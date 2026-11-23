@@ -1,6 +1,7 @@
 name: "[MEASURE][PUBLISHED-RIGHTZF][NETCUP]"
 run-name: "[MEASURE][PublishedRightZeroFree] ${{ github.sha }}"
 
+# External cached verification only; no local Lean execution.
 on:
   push:
     branches:
