@@ -1,0 +1,24 @@
+RH-SPINE BRIDGE 1 STATUS
+========================
+BRANCH := bridge/cofinal-riesz-to-alltheta-zero-free
+BRIDGE := B1
+SOURCE := CofinalCriticalRieszWindows
+DESTINATION := AllThetaZetaZeroFree
+
+TARGET_SIGNATURE :=
+  CofinalCriticalRieszWindows -> AllThetaZetaZeroFree
+
+B_TIER := DERIVED
+PREPARED := YES
+A_TIER := PENDING_EXTERNAL_NETCUP
+FROZEN := NO
+
+IMPLEMENTATION:
+  internal singleton modulus-one CharFamily
+  -> exact Deduction.Gm = Formalism.Gz adapter
+  -> published Deduction.zeroFree_of_rpow_window
+  -> singleton-family LFunction = actual riemannZeta.
+
+EXTRA_UNRESOLVED_MATHEMATICAL_PREMISES := NONE_INTENDED
+
+No local Lean/Lake/kernel execution.

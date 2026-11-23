@@ -11,14 +11,14 @@ permissions:
 
 concurrency:
   group: rh-spine-b1
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   lean:
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b1]
     timeout-minutes: 180
     steps:
-      - name: Checkout exact branch revision
+      - name: Checkout exact Bridge 1 revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -26,8 +26,10 @@ jobs:
       - name: Runner identity
         run: |
           set -euo pipefail
+          echo "bridge=B1"
           echo "branch=bridge/cofinal-riesz-to-alltheta-zero-free"
           echo "runner=$RUNNER_NAME"
+          echo "sha=$GITHUB_SHA"
           uname -a
           nproc
           free -h
@@ -42,16 +44,27 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
 
-      - name: Materialize pinned dependency graph
+      - name: Materialize pinned dependency graph in isolated cache
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache"
+          mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
 
-      - name: Build spine surface
+      - name: Compile and audit Bridge 1
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build Spine
-          lake env lean Spine/EndpointTypes.lean
+          mkdir -p ci-results
+          lake env lean Spine/Bridge1Audit.lean 2>&1 | tee ci-results/b1-audit.log
+
+      - name: Preserve Bridge 1 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-spine-b1-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
