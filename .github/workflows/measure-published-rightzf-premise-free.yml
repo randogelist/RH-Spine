@@ -8,7 +8,7 @@ on:
     paths:
       - '.github/workflows/measure-published-rightzf-premise-free.yml'
       - 'provider-cutouts/PublishedRightZeroFreePremiseFree.lean'
-      - 'ops/measure-published-rightzf-premise-free.sh'
+      - 'ops/compile-published-rightzf-premise-free.sh'
       - 'ops/run-timed-command.py'
   workflow_dispatch:
 
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   measure:
-    name: "[NETCUP] premise-free cutout compile + closure measurement"
+    name: "[NETCUP] premise-free cutout exact-type + axiom audit"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 240
     steps:
@@ -41,18 +41,18 @@ jobs:
           elan default leanprover/lean4:v4.33.1
           lean --version
 
-      - name: Measure and compile premise-free provider
+      - name: Restore clean cache and compile premise-free provider
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          chmod +x ops/measure-published-rightzf-premise-free.sh
-          ops/measure-published-rightzf-premise-free.sh
+          chmod +x ops/compile-published-rightzf-premise-free.sh
+          ops/compile-published-rightzf-premise-free.sh
 
       - name: Preserve premise-free evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: published-rightzf-premise-free-${{ github.sha }}-${{ github.run_attempt }}
-          path: ci-results/published-rightzf-premise-free/
+          path: ci-results/published-rightzf-premise-free-compile/
           if-no-files-found: warn
           retention-days: 90
