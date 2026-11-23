@@ -1,4 +1,5 @@
-name: Persistent RH verifier cache experiment
+name: "[CI][WARMBASE][FRONTIER→LAST-GOOD][EXPERIMENT]"
+run-name: "[CI][WARMBASE][BOOTSTRAP→DELTA][EXTERNAL] ${{ github.sha }}"
 
 on:
   push:
@@ -15,6 +16,7 @@ concurrency:
 
 jobs:
   verify:
+    name: "[WARMBASE][BASE→FRONTIER→LAST-GOOD] Persistent verifier staging"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
