@@ -46,15 +46,18 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
   No seal signal for this new spine. Every producer/Bridge and the final
   integrated composition require matching external compilation and axiom audit.
 
-[PW-WORKFLOW-001] Sync Workflow v1.0
+[PW-WORKFLOW-001] Sync Workflow v1.0 — CURRENT
   WORKFLOW_BASE_SHA:
-    7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+    0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
 
   Adopted workflow surfaces:
     WARMBASE v1.0
     SPINE WORKFLOW v2.0 local-spine role
     CI observability v1.0
     CUTOUT-FIRST / STRUCTURAL METRICS v1.1
+    Sync Main v1.0 semantics
+    Reason Sync-Main v1.0 semantics
+    Strengthen Rule v1.0
     successful-evidence retention
     inspected-failure cleanup
 
@@ -72,5 +75,41 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
     no-admission route
 
   Status:
-    WORKFLOW_SYNC_APPLIED_PENDING_EXTERNAL_RUN.
-    No theorem or Bridge status changed by synchronization.
+    CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC.
+    No theorem, cutout, metric route, workflow YAML, Bridge or evidence status
+    changed in this synchronization.
+
+[PW-WORKFLOW-002] Sync Main v1.0 — AVAILABLE, NOT EXECUTED
+  Direction:
+    spine/published-window-direct-v1 -> main.
+
+  Meaning:
+    controlled mathematical integration with selected-branch priority, useful
+    main preservation, superseded-main retirement, and mandatory post-sync
+    integrated audit.
+
+  Canonical specification:
+    SYNC_MAIN.txt
+
+[PW-WORKFLOW-003] Reason Sync-Main v1.0 — AVAILABLE
+  Role:
+    non-mutating integration planning using UPSTREAM_FRONTIER,
+    DOWNSTREAM_FRONTIER, CLOSURE_GAP, and explicit emission classes.
+
+  Current state:
+    plan not requested; main not mutated.
+
+  Canonical specification:
+    REASON_SYNC_MAIN.txt
+
+[PW-WORKFLOW-004] Strengthen Rule v1.0 — AVAILABLE
+  Commands:
+    "strenghten <rule>"
+    "strengthen <rule>"
+
+  Invariant:
+    every strengthening creates a newer version, preserves useful guarantees
+    and historical provenance, and forbids silent weakening.
+
+  Canonical specification:
+    STRENGTHEN_RULE.txt

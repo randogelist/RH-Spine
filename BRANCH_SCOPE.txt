@@ -27,14 +27,21 @@ WARMBASE:
 
 SYNC_WORKFLOW:
 - version: 1.0.
-- canonical main base: 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8.
+- canonical main base: 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2.
+- adopted: Sync Main v1.0, Reason Sync-Main v1.0, Strengthen Rule v1.0.
 - cutout-first exact audit: Cutouts/Local/PublishedWindowConditionalClosure.lean.
 - dynamic metric route: local.published-window-direct.conditional.
 - branch mathematics, nodes, Bridges, source producer, route and statuses preserved.
 - explicit overrides are recorded in WORKFLOW_SYNC.txt.
+- this rule-only sync does not require a fresh verifier run.
+
+AVAILABLE_OPERATIONS:
+- Sync Main: branch -> main mathematical integration; not executed.
+- Reason Sync-Main: non-mutating integration plan; not requested.
+- strenghten/strengthen <rule>: strict versioned rule strengthening; not executed.
 
 EVIDENCE:
 - No local Lean/Lake/kernel execution.
 - Prepared source is not A-tier.
 - Workflow synchronization is not proof promotion.
-- Matching external cutout, endpoint and metric evidence remain required.
+- Matching external cutout, endpoint and metric evidence remain independently pending.

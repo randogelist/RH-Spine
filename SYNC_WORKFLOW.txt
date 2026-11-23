@@ -19,8 +19,10 @@ COMMAND("Sync Workflow across active branches") :=
   apply the same operation independently to every active research/proof branch.
 
 COMMAND("Sync Main") :=
-  a distinct mathematical/source synchronization or rebase operation.
-  It is NOT implied by Sync Workflow.
+  a distinct branch -> main mathematical integration operation defined by
+  SYNC_MAIN.txt. It gives the selected branch mathematical priority while
+  preserving compatible/useful main material and removing superseded main
+  active material. It is NOT implied by Sync Workflow.
 
 CANONICAL SOURCE
 ================

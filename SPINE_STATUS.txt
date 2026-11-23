@@ -46,10 +46,12 @@ WARMBASE:
 
 WORKFLOW_SYNC:
   version := 1.0
-  base_sha := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
-  status := APPLIED_PENDING_MATCHING_EXTERNAL_RUN
+  base_sha := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
+  status := CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC
+  adopted_rules := {SYNC_MAIN_1_0, REASON_SYNC_MAIN_1_0, STRENGTHEN_RULE_1_0}
   proof_status_change := NONE
   mathematical_route_change := NONE
+  compile_surface_change := NONE
 
 CUTOUT_FIRST:
   cutout := Cutouts/Local/PublishedWindowConditionalClosure.lean
@@ -57,14 +59,19 @@ CUTOUT_FIRST:
   metric_id := local.published-window-direct.conditional
   metric_status := UNMEASURED_PENDING_EXTERNAL_RUN
 
+OPERATIONS:
+  sync_main := NOT_EXECUTED
+  reason_sync_main := NOT_REQUESTED
+  strengthen_rule := NOT_EXECUTED
+
 EVIDENCE:
   local_lean_execution := FORBIDDEN_AND_NOT_RUN
-  external_ci := PENDING_FOR_SYNCED_REVISION
-  exact_type_audit := NOT_RUN_FOR_SYNCED_REVISION
-  transitive_axiom_audit := NOT_RUN_FOR_SYNCED_REVISION
-  structural_metric := NOT_RUN_FOR_SYNCED_REVISION
+  conditional_external_ci := PENDING_INDEPENDENTLY
+  exact_type_audit := NOT_YET_PASSED_FOR_CURRENT_PROOF_SURFACE
+  transitive_axiom_audit := NOT_YET_PASSED_FOR_CURRENT_PROOF_SURFACE
+  structural_metric := NOT_YET_MEASURED
 
 NEXT:
-  allow the synchronized branch-local WARMBASE workflow to compile the exact
-  conditional cutout first, audit the full endpoint surface, and emit the
-  structural metric receipt. Only then classify Main Goal 1 for this spine.
+  allow the existing branch-local WARMBASE workflow to compile the exact
+  conditional cutout, audit the full endpoint surface, and emit the structural
+  metric receipt. Only then classify Main Goal 1 for this spine.

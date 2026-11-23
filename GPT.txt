@@ -46,8 +46,8 @@ NEXT :=
   self-contained producer/B0/B1/B2 branches from the exact audited revision.
 
 WORKFLOW_SYNC_VERSION := 1.0.
-WORKFLOW_BASE_SHA := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8.
-WORKFLOW_SYNC_STATUS := APPLIED_PENDING_MATCHING_EXTERNAL_RUN.
+WORKFLOW_BASE_SHA := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2.
+WORKFLOW_SYNC_STATUS := CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC.
 WORKFLOW_SYNC_RECORD := WORKFLOW_SYNC.txt.
 WORKFLOW_ROLE := LOCAL_SPINE.
 
@@ -72,3 +72,40 @@ SYNC_WORKFLOW ⇏ GOAL_CHANGE.
 SYNC_WORKFLOW ⇏ BRIDGE_CLOSURE.
 SYNC_WORKFLOW ⇏ A_TIER_PROMOTION.
 SYNC_WORKFLOW ⇏ SPINE_REROUTE.
+
+SYNC_MAIN_VERSION := 1.0.
+SYNC_MAIN_STATUS := FROZEN_AVAILABLE_NOT_EXECUTED.
+COMMAND("Sync Main") :=
+  integrate this selected branch mathematics into main with branch mathematical
+  priority while preserving compatible/useful main material and provenance.
+SYNC_MAIN_DIRECTION := spine/published-window-direct-v1 -> main.
+SYNC_MAIN_PROJECT_GOAL_PRESERVED := TRUE unless COMMAND("CHANGE", G).
+SYNC_MAIN_OPERATION := NOT_EXECUTED.
+SYNC_MAIN_REQUIRES_POST_INTEGRATION_AUDIT := TRUE.
+SYNC_MAIN_SPEC := SYNC_MAIN.txt.
+
+REASON_SYNC_MAIN_VERSION := 1.0.
+REASON_SYNC_MAIN_STATUS := FROZEN_AVAILABLE_NOT_EXECUTED.
+COMMAND("Reason Sync-Main") :=
+  emit a non-mutating branch-vs-main integration plan using upstream/downstream
+  frontiers, closure-gap analysis, and explicit emission classifications.
+REASON_SYNC_MAIN_OUTPUT := PLAN_ONLY.
+REASON_SYNC_MAIN_PLAN := NOT_REQUESTED.
+REASON_SYNC_MAIN_SPEC := REASON_SYNC_MAIN.txt.
+
+STRENGTHEN_RULE_VERSION := 1.0.
+STRENGTHEN_RULE_STATUS := FROZEN_AVAILABLE.
+COMMAND("strenghten <rule>") :=
+  revise the named frozen rule to a strictly stronger/newer version while
+  preserving useful prior guarantees and historical provenance.
+COMMAND("strengthen <rule>") := COMMAND("strenghten <rule>").
+STRENGTHEN_RULE_NO_SILENT_WEAKENING := TRUE.
+STRENGTHEN_RULE_SPEC := STRENGTHEN_RULE.txt.
+
+SYNC_MAIN ⇏ A_TIER.
+SYNC_MAIN ⇏ SPINE_SEALED.
+REASON_SYNC_MAIN ⇏ MAIN_MUTATION.
+REASON_SYNC_MAIN ⇏ A_TIER.
+STRENGTHEN_RULE ⇏ PROJECT_GOAL_CHANGE.
+STRENGTHEN_RULE ⇏ THEOREM_PROOF.
+STRENGTHEN_RULE ⇏ A_TIER.
