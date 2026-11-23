@@ -1,0 +1,46 @@
+name: Local_spine hosted kernel compile
+
+on:
+  push:
+    branches:
+      - 'research/solobolo-residual-spine'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-spine-hosted-kernel
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+
+      - name: Materialize pinned dependency graph
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update tree
+          lake exe cache get
+
+      - name: Compile Local_spine kernel
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build Local_spine
+          lake env lean Local_spine/EndpointTypes.lean
