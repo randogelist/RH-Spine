@@ -1,0 +1,46 @@
+PUBLISHED WINDOW SPINE STATUS
+=============================
+DATE := 2026-11-23
+BRANCH := spine/published-window-direct-v1
+PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
+MODE := NO_ADMISSION_PUBLISHED_SOURCE
+STRUCTURAL_PHASE := SPINE_CONSTRUCTION
+
+NODES:
+  P0 SourceBundle
+  P1 ZetaWindowGain
+  P2 RightHalfPlaneZeroFree
+  P3 _root_.RiemannHypothesis
+
+ENTRY_PRODUCER:
+  publishedSourceBundle : P0
+  status := PREPARED_NOT_EXTERNALLY_VERIFIED
+
+BRIDGES:
+  B0 P0 -> P1 : PREPARED_NOT_EXTERNALLY_VERIFIED
+  B1 P1 -> P2 : PREPARED_NOT_EXTERNALLY_VERIFIED
+  B2 P2 -> P3 : PREPARED_NOT_EXTERNALLY_VERIFIED
+
+X := 3
+
+MG1_B_TIER := ACHIEVED
+IDENTITY_INDEX := ACHIEVED
+CONDITIONAL_HARNESS_SOURCE := PREPARED
+CONDITIONAL_FORMAL_CLOSURE := NOT_EXTERNALLY_VERIFIED
+SPINE_SEALED := FALSE
+SIGNAL_!=! := NOT_EMITTED_FOR_THIS_SPINE
+
+ADMISSION:
+  used := FALSE
+  witness := NONE_REQUIRED
+  checker := NONE_REQUIRED
+
+EVIDENCE:
+  local_lean_execution := FORBIDDEN_AND_NOT_RUN
+  external_ci := NOT_RUN_FOR_THIS_BRANCH
+  exact_type_audit := NOT_RUN
+  transitive_axiom_audit := NOT_RUN
+
+NEXT:
+  externally audit the conditional harness, then create self-contained producer
+  and Bridge-discharge branches from the audited spine revision.

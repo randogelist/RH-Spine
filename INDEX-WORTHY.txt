@@ -1,52 +1,47 @@
-RH-SPINE ACTIVE INDEX
-=====================
+PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
+=====================================================
 
-[ACTIVE-001] Repository branch state
-  main is the only branch.
-  All former non-main branch tips are archived as lightweight tags:
-    archive-branch/<former-branch-name>.
-  Exact mapping: BRANCH_ARCHIVE.json.
+[PW-SPINE-001] No-admission spine
+  P0 SourceBundle
+    -> P1 ZetaWindowGain
+    -> P2 RightHalfPlaneZeroFree
+    -> P3 literal Mathlib RiemannHypothesis.
+  X=3.
 
-[ACTIVE-002] Admission Anchor
-  RHSpine.AdmissionAnchor.
-  Sole active mathematical entry point.
+[PW-SPINE-002] Entry producer
+  PublishedWindowSpine.publishedSourceBundle : SourceBundle.
+  Prepared from the pinned row, LLC and VWin theorems.
+  Status: PREPARED_NOT_EXTERNALLY_VERIFIED.
 
-[ACTIVE-003] Admission checker target
-  check(w)=true -> RHSpine.AdmissionAnchor.
+[PW-BRIDGE-000]
+  PublishedWindowSpine.sourceBundle_to_zetaWindowGain.
+  Exact type: SourceBundle -> ZetaWindowGain.
+  Status: PREPARED_NOT_EXTERNALLY_VERIFIED.
 
-[ACTIVE-004] Witness target
-  exists w, check(w)=true.
+[PW-BRIDGE-001]
+  PublishedWindowSpine.zetaWindowGain_to_rightHalfPlaneZeroFree.
+  Exact type: ZetaWindowGain -> RightHalfPlaneZeroFree.
+  Status: PREPARED_NOT_EXTERNALLY_VERIFIED.
 
-[SEAL-001] SPINE_SEALED — A-TIER PASS
-  theorem:
-    RHSpine.rh_of_admission_anchor :
-      AdmissionAnchor -> RiemannHypothesis
-  archive tag:
-    archive-branch/seal/RH-SPINE_SEALED
-  audited revision:
-    f33e33af1087297b7b2c797f2ddb92a8a2df608b
-  run/job:
-    45136037762 / 137562421734
-  artifact:
-    14799284191
-  axioms:
-    [propext, Classical.choice, Quot.sound]
-  unresolved mathematical premises:
-    NONE
+[PW-BRIDGE-002]
+  PublishedWindowSpine.rightHalfPlaneZeroFree_to_rh.
+  Exact type: RightHalfPlaneZeroFree -> _root_.RiemannHypothesis.
+  Status: PREPARED_NOT_EXTERNALLY_VERIFIED.
 
-[ARCHIVE-001]
-  archive-branch/archive/expanded-spine-sealed-v1
-  preserves the complete sealed A0->A1->A2->A3->RH construction.
+[PW-HARNESS-001]
+  PublishedWindowSpine.conditional_spine_closure.
+  Exact intended type:
+    (P0->P1)->(P1->P2)->(P2->P3)->P0->P3.
+  Status: PREPARED_NOT_EXTERNALLY_VERIFIED.
 
-[ARCHIVE-002]
-  archive-branch/archive/pre-admission-clean-main-v1
-  preserves the prior admission-facing main snapshot.
+[PW-PROVENANCE-001]
+  Exact cut source blobs and published dependency pin are recorded in
+  SOURCE_CUT_MANIFEST.json and PUBLISHED_WINDOW_IDENTITY_INDEX.txt.
 
-[STATUS]
-  structural phase: ADMISSION_CERTIFICATION
-  branch count: 1
-  active branch: main
-  spine sealed: YES
-  !=!: EMITTED
-  admission: UNADMITTED
-  !!!!: NOT EMITTED
+[PW-SEPARATION]
+  No AdmissionAnchor, checker, witness or DummyAdmission participates in the
+  active chain.
+
+[PW-SIGNAL]
+  No seal signal for this new spine. Every producer/Bridge and the final
+  integrated composition require matching external compilation and axiom audit.

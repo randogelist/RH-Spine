@@ -16,3 +16,6 @@ name = "PNTCertificate"
 
 [[lean_lib]]
 name = "Spine"
+
+[[lean_lib]]
+name = "PublishedWindowSpine"

@@ -1,44 +1,46 @@
 PROJECT := RH-Spine
-STATUS := ADMISSION_CERTIFICATION
+BRANCH := spine/published-window-direct-v1
+STATUS := SPINE_CONSTRUCTION
 PROJECT_GOAL := _root_.RiemannHypothesis
+MODE := NO_ADMISSION_PUBLISHED_SOURCE
 
 CRITICAL := NO_LOCAL_LEAN_EXECUTION
+LOCAL_LEAN := STRICTLY_FORBIDDEN
 VERIFICATION := AUTHORIZED_EXTERNAL_ONLY
+PREPARED_CODE ⇏ A_TIER
 
-ACTIVE_BRANCH := main.
-NONMAIN_BRANCH_COUNT := 0.
-ARCHIVE_REF_SCHEME := archive-branch/<former-branch-name> tags.
-ARCHIVE_MANIFEST := BRANCH_ARCHIVE.json.
+ACTIVE_LIBRARY := PublishedWindowSpine
 
-ACTIVE_SCOPE := ADMISSION_CERTIFICATION.
+PROOF_SPINE :=
+  P0 SourceBundle
+  -> P1 ZetaWindowGain
+  -> P2 RightHalfPlaneZeroFree
+  -> P3 _root_.RiemannHypothesis.
 
-ACTIVE_TOP_LEVEL :=
-  check(w)=true
-  -> AdmissionAnchor
-  -> _root_.RiemannHypothesis.
+ENTRY_PRODUCER := publishedSourceBundle : P0.
+BRIDGE_0 := P0 -> P1.
+BRIDGE_1 := P1 -> P2.
+BRIDGE_2 := P2 -> P3.
+X := 3.
 
-SPINE_SEALED := TRUE.
-SIGNAL !=! := EMITTED.
+MG1_B_TIER := ACHIEVED.
+IDENTITY_INDEX := ACHIEVED.
+CONDITIONAL_FORMAL_CLOSURE := PREPARED_NOT_VERIFIED.
+SOURCE_PRODUCER := PREPARED_NOT_VERIFIED.
+B0 := PREPARED_NOT_VERIFIED.
+B1 := PREPARED_NOT_VERIFIED.
+B2 := PREPARED_NOT_VERIFIED.
+SPINE_SEALED := FALSE.
 
-SEALED_ROOT_THEOREM := RHSpine.rh_of_admission_anchor.
-SEALED_ARCHIVE_TAG := archive-branch/seal/RH-SPINE_SEALED.
-SEALED_REVISION := f33e33af1087297b7b2c797f2ddb92a8a2df608b.
-SEALED_RUN := 45136037762.
-SEALED_JOB := 137562421734.
-SEALED_ARTIFACT := 14799284191.
-SEALED_AXIOMS := {propext,Classical.choice,Quot.sound}.
-SEALED_UNRESOLVED_PREMISES := NONE.
+ADMISSION := NOT_USED.
+WITNESS := NONE_REQUIRED.
+CHECKER := NONE_REQUIRED.
 
-ADMISSION_ANCHOR := RHSpine.AdmissionAnchor.
-ADMISSION_CHECKER_TARGET := check(w)=true -> AdmissionAnchor.
-WITNESS_TARGET := exists w, check(w)=true.
-ADMISSION_STATUS := UNADMITTED.
-ADMISSION_REACH := UNADMITTED.
-SIGNAL !!!! := NOT_EMITTED.
+SELF_CONTAINMENT :=
+  active code imports only branch-local PublishedWindowSpine modules and the
+  pinned published dependency; local PNTCertificate and old Spine modules are
+  inert and must not be imported into the active library.
 
-MAIN_POLICY :=
-  main contains only admission-facing definitions, status, seal receipt,
-  archive manifests, source pins, and admission CI.
-
-WITNESS_SEARCH MUST_NOT_MUTATE SEALED_SPINE_ARCHIVE.
-ADMISSION_CHECKER PROVES ONLY ENTRY INTO AdmissionAnchor.
+NEXT :=
+  externally audit conditional_spine_closure; then derive independent
+  self-contained producer/B0/B1/B2 branches from the exact audited revision.

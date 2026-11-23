@@ -1,0 +1,107 @@
+PUBLISHED WINDOW SPINE — IDENTITY INDEX v0.1.0
+================================================
+Branch: spine/published-window-direct-v1
+Base revision: 21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
+Mode: static source extraction; no local Lean/Lake/kernel execution.
+
+PURPOSE
+-------
+Index the exact source identities used by the no-admission published-window
+spine. Each identity is copied into branch-local modules or referenced only
+through the pinned published dependency. No theorem below receives A-tier
+status merely by appearing in this index.
+
+ENTRY PRODUCER IDENTITIES
+-------------------------
+I00  UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter
+     Role: published row theorem used twice in OpenLiteratureStatements.
+
+I01  UpperTheory.Zero.LLC.recTExists
+     Role: local-Langlands component of OpenLiteratureStatements.
+
+I02  UpperTheory.One.vwin_of_row
+     Role: row theorem -> UpperTheory.Top.VWin.
+
+I03  UpperTheory.LiteratureTheorems.OpenLiteratureStatements
+     Role: bundled published literature input stored in P₀.
+
+BRIDGE B0 IDENTITIES — SOURCE BUNDLE -> ZETA WINDOW GAIN
+--------------------------------------------------------
+I10  UpperTheory.LiteratureTheorems.published_results_eigen
+I11  UpperTheory.LiteratureTheorems.published_results_first
+I12  theta_integrals_agree_and_local_matching_of_literature
+I13  SelfIntersectionVolumeEstimates.topCovolSlim2_use_alt_alt
+I14  UpperTheory.LiteratureTheorems.local_langlands_gl_recT_exists_of_literature
+I15  GlobalTheory.GreenBridge.green_of_regular
+I16  UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound
+I17  UpperTheory.N.boundAtTwoThree_linked_of_recT
+I18  GlobalTheory.Fc.forall_goal_of_shape_of_hyps
+I19  UpperTheory.Top.shape_closed_link_n_of_green
+I20  UpperTheory.Top.supplyChi
+I21  UpperTheory.Top.eFamC_of_cls
+
+Cut modules:
+  PublishedWindowSpine/SourceProducer.lean
+  PublishedWindowSpine/Bridges/SourceToWindow.lean
+
+BRIDGE B1 IDENTITIES — ZETA WINDOW GAIN -> RIGHT-HALF-PLANE ZERO-FREE
+--------------------------------------------------------------------
+I30  zeroFreeOn_of_tiedWin_cyc
+I31  UpperTheory.Comparison₂.level_gm_le_on_family_scales
+I32  UpperTheory.Comparison₂.formB
+I33  LFunction_modOne_eq
+
+Cut module:
+  PublishedWindowSpine/Bridges/WindowToRight.lean
+
+BRIDGE B2 IDENTITIES — RIGHT-HALF-PLANE ZERO-FREE -> RH
+-------------------------------------------------------
+I40  Formalism.VW.rh_of_right
+
+Cut module:
+  PublishedWindowSpine/Bridges/RightToRH.lean
+
+NEW SPINE
+---------
+P0 := PublishedWindowSpine.SourceBundle
+P1 := PublishedWindowSpine.ZetaWindowGain
+P2 := PublishedWindowSpine.RightHalfPlaneZeroFree
+P3 := _root_.RiemannHypothesis
+
+SEED := PublishedWindowSpine.publishedSourceBundle : P0
+B0 := P0 -> P1
+B1 := P1 -> P2
+B2 := P2 -> P3
+
+X := 3 Bridges.
+
+CONDITIONAL HARNESS
+-------------------
+PublishedWindowSpine.conditional_spine_closure :
+  (P0 -> P1) -> (P1 -> P2) -> (P2 -> P3) -> P0 -> P3.
+
+PublishedWindowSpine.conditional_root_closure additionally consumes the seed P0.
+
+SOURCE CUT PROVENANCE
+---------------------
+Original local extraction files:
+  PNTCertificate/PublishedInputs.lean
+    blob 25cc14dd99834155815916777c85624bcd38814f
+  PNTCertificate/PublishedCut.lean
+    blob 4edab925772335cd3c180bb1436fba0e30907cde
+  PNTCertificate/PublishedLiterature.lean
+    blob 6491a7b8d07d83c2a2b2ddac039671cfb1925dfe
+
+Pinned published dependency:
+  leanprover-community/riemann-hypothesis
+  revision 40e56bab026552e089d7afcfeff08d2defb9c005
+
+STATUS
+------
+Identity inventory: COMPLETE for the selected chain.
+Source producer: PREPARED, externally unverified on this branch.
+B0: PREPARED, externally unverified on this branch.
+B1: PREPARED, externally unverified on this branch.
+B2: PREPARED, externally unverified on this branch.
+Conditional formal closure: PREPARED, externally unverified.
+SPINE_SEALED: FALSE.

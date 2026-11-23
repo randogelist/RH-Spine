@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "branch": "spine/published-window-direct-v1",
+  "base_commit": "21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8",
+  "published_dependency": {
+    "repository": "leanprover-community/riemann-hypothesis",
+    "revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "local_cut_sources": [
+    {
+      "path": "PNTCertificate/PublishedInputs.lean",
+      "blob": "25cc14dd99834155815916777c85624bcd38814f",
+      "role": "source inputs to ZetaWindowGain"
+    },
+    {
+      "path": "PNTCertificate/PublishedCut.lean",
+      "blob": "4edab925772335cd3c180bb1436fba0e30907cde",
+      "role": "ZetaWindowGain and zero-free/reflection adapters"
+    },
+    {
+      "path": "PNTCertificate/PublishedLiterature.lean",
+      "blob": "6491a7b8d07d83c2a2b2ddac039671cfb1925dfe",
+      "role": "unconditional published source producer"
+    }
+  ],
+  "active_modules": [
+    "PublishedWindowSpine/Nodes.lean",
+    "PublishedWindowSpine/SourceProducer.lean",
+    "PublishedWindowSpine/Bridges/SourceToWindow.lean",
+    "PublishedWindowSpine/Bridges/WindowToRight.lean",
+    "PublishedWindowSpine/Bridges/RightToRH.lean",
+    "PublishedWindowSpine/ConditionalClosure.lean",
+    "PublishedWindowSpine/EndpointTypes.lean"
+  ]
+}

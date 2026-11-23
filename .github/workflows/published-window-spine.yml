@@ -1,0 +1,66 @@
+name: Published window direct spine audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: published-window-direct-v1
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Branch identity
+        run: |
+          set -euo pipefail
+          echo "runner=$RUNNER_NAME"
+          echo "sha=$GITHUB_SHA"
+          cat BRANCH_SCOPE.txt
+          cat PUBLISHED_WINDOW_SPINE_STATUS.txt
+          cat SOURCE_CUT_MANIFEST.json
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+
+      - name: Materialize pinned dependency graph
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-published-window"
+          mkdir -p "$MATHLIB_CACHE_DIR"
+          lake update tree
+          lake exe cache get
+
+      - name: Compile new conditional spine and audit all prepared endpoints
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p ci-results
+          lake build PublishedWindowSpine 2>&1 | tee ci-results/build.log
+          lake env lean PublishedWindowSpine/EndpointTypes.lean 2>&1 | tee ci-results/endpoint-types.log
+
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: published-window-direct-v1-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90

@@ -1,0 +1,133 @@
+PUBLISHED WINDOW DIRECT SPINE — B-TIER v0.1.0
+================================================
+Date: 2026-11-23
+Branch: spine/published-window-direct-v1
+Structural phase: SPINE_CONSTRUCTION
+No local Lean/Lake/kernel execution. No new A-tier claim.
+
+1. PROJECT GOAL
+---------------
+Construct a self-contained no-admission spine from the pinned published source
+inputs to literal Mathlib RiemannHypothesis.
+
+2. PROOF SPINE
+--------------
+P0 := PublishedWindowSpine.SourceBundle
+      exists a published OpenLiteratureStatements record together with VWin.
+
+P1 := PublishedWindowSpine.ZetaWindowGain
+      the zeta-only ChebyshevInequalityAtWindowScale cut at la=3/2 and the
+      cyclic level of the trivial character.
+
+P2 := PublishedWindowSpine.RightHalfPlaneZeroFree
+      forall s, 1/2 < Re(s) -> s != 1 -> riemannZeta(s) != 0.
+
+P3 := _root_.RiemannHypothesis.
+
+Thus X=3 Bridges:
+
+  P0 --B0--> P1 --B1--> P2 --B2--> P3.
+
+No AdmissionAnchor and no Boolean witness occur in this spine.
+
+3. UNCONDITIONAL ENTRY PRODUCER
+-------------------------------
+S := PublishedWindowSpine.publishedSourceBundle : P0.
+
+The candidate constructs the source record from:
+  UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter,
+  UpperTheory.Zero.LLC.recTExists,
+  UpperTheory.One.vwin_of_row.
+
+Status: PREPARED, not externally audited on this branch.
+
+4. BRIDGE B0 — SOURCE BUNDLE -> ZETA WINDOW GAIN
+------------------------------------------------
+Signature:
+  B0 : P0 -> P1.
+
+The cut follows the exact published extraction:
+  literature selectors
+    -> theta/local-matching inputs
+    -> Green + VWin + HypsAlt
+    -> TopG + trivial-character host supply
+    -> ZetaWindowGain.
+
+Candidate theorem:
+  PublishedWindowSpine.sourceBundle_to_zetaWindowGain.
+
+Status: PREPARED, not A-tier.
+
+5. BRIDGE B1 — WINDOW GAIN -> RIGHT-HALF-PLANE ZERO-FREE
+---------------------------------------------------------
+Signature:
+  B1 : P1 -> P2.
+
+The candidate applies zeroFreeOn_of_tiedWin_cyc to the singleton trivial
+character, using the published comparison and form identities, then rewrites
+the modulus-one L-function as riemannZeta.
+
+Candidate theorem:
+  PublishedWindowSpine.zetaWindowGain_to_rightHalfPlaneZeroFree.
+
+Status: PREPARED, not A-tier.
+
+6. BRIDGE B2 — RIGHT-HALF-PLANE ZERO-FREE -> RH
+-----------------------------------------------
+Signature:
+  B2 : P2 -> P3.
+
+Candidate theorem:
+  PublishedWindowSpine.rightHalfPlaneZeroFree_to_rh,
+implemented by Formalism.VW.rh_of_right.
+
+Status: PREPARED, not A-tier on this new branch.
+
+7. CONDITIONAL HARNESS
+----------------------
+Target:
+  (P0->P1) -> (P1->P2) -> (P2->P3) -> P0 -> P3.
+
+Prepared theorem:
+  PublishedWindowSpine.conditional_spine_closure.
+
+With the source producer supplied:
+  PublishedWindowSpine.conditional_root_closure.
+
+Conditional formal closure is not promoted until matching external compilation,
+exact-type audit and transitive axiom audit pass.
+
+8. SELF-CONTAINMENT RULE
+------------------------
+The new library imports only the pinned published dependency and branch-local
+PublishedWindowSpine modules. It does not import PNTCertificate.PublishedInputs,
+PNTCertificate.PublishedCut, PNTCertificate.PublishedLiterature,
+Spine.DummyAdmission, or the archived sealed admission spine.
+
+Inherited repository files outside PublishedWindowSpine are inert reference
+material for this branch unless explicitly imported.
+
+9. PLANNED DISCHARGE BRANCHES
+-----------------------------
+After the conditional harness is externally audited, create self-contained
+branches from this exact branch revision:
+
+  bridge-published/source-bundle-to-window
+  bridge-published/window-to-rhp-zero-free
+  bridge-published/rhp-zero-free-to-rh
+  producer-published/source-bundle
+
+Each branch must retain the full source pins, node definitions, conditional
+harness and identity index.
+
+10. CURRENT STATUS
+------------------
+MG1_B_TIER := ACHIEVED.
+IDENTITY_INDEX := ACHIEVED.
+LEAN_SOURCE_ASSEMBLY := PREPARED.
+CONDITIONAL_FORMAL_CLOSURE := NOT_EXTERNALLY_VERIFIED.
+SOURCE_PRODUCER := PREPARED.
+B0 := PREPARED.
+B1 := PREPARED.
+B2 := PREPARED.
+SPINE_SEALED := FALSE.

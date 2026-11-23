@@ -1,70 +1,69 @@
-# RH-Spine
+# RH-Spine — Published Window Direct v1
 
-Clean admission-certification surface for the sealed Riemann Hypothesis spine.
+Self-contained no-admission proof-spine branch.
 
-## Active objective
+## Active chain
 
-The proof spine is sealed. The repository now has exactly one branch:
+\[
+P_0 \longrightarrow P_1 \longrightarrow P_2 \longrightarrow P_3
+\]
 
-`main`
+- `P₀` — `PublishedWindowSpine.SourceBundle`
+- `P₁` — `PublishedWindowSpine.ZetaWindowGain`
+- `P₂` — `PublishedWindowSpine.RightHalfPlaneZeroFree`
+- `P₃` — literal Mathlib `_root_.RiemannHypothesis`
 
-The sole active research frontier is
+The unconditional entry candidate is:
 
-[
-exists w,quad check(w)=true
-]
+```lean
+PublishedWindowSpine.publishedSourceBundle : SourceBundle
+```
 
-with a sound checker theorem
+The three Bridge candidates are:
 
-[
-check(w)=true 	o RHSpine.AdmissionAnchor.
-]
+```lean
+sourceBundle_to_zetaWindowGain :
+  SourceBundle → ZetaWindowGain
 
-The sealed proof then supplies
+zetaWindowGain_to_rightHalfPlaneZeroFree :
+  ZetaWindowGain → RightHalfPlaneZeroFree
 
-[
-AdmissionAnchor 	o RiemannHypothesis.
-]
+rightHalfPlaneZeroFree_to_rh :
+  RightHalfPlaneZeroFree → _root_.RiemannHypothesis
+```
 
-## Sealed proof
+## Self-contained rule
 
-Archived seal tag:
+The active library is `PublishedWindowSpine`. It imports only the exact pinned
+published dependency and branch-local modules. It does **not** import the local
+`PNTCertificate` extraction, the old `Spine` admission surface, or a published
+final RH declaration.
 
-`archive-branch/seal/RH-SPINE_SEALED`
+Inherited files outside `PublishedWindowSpine/` are reference material only and
+are not part of the active build root.
 
-Audited revision:
+## Current status
 
-`f33e33af1087297b7b2c797f2ddb92a8a2df608b`
+- Identity index: complete for the selected chain
+- B-tier spine: assembled
+- Conditional Lean harness: prepared
+- Source producer: prepared
+- B0/B1/B2: prepared
+- External compilation/audit: not yet run
+- Spine sealed: no
 
-External receipt:
+Prepared source is not A-tier. No local Lean, Lake, or kernel execution is
+permitted.
 
-- run `45136037762`
-- job `137562421734`
-- artifact `14799284191`
-- axioms `[propext, Classical.choice, Quot.sound]`
+## Files
 
-Exact theorem:
+- `BRANCH_SCOPE.txt`
+- `PUBLISHED_WINDOW_IDENTITY_INDEX.txt`
+- `PUBLISHED_WINDOW_SPINE_B_TIER.txt`
+- `PUBLISHED_WINDOW_SPINE_STATUS.txt`
+- `SOURCE_CUT_MANIFEST.json`
+- `PublishedWindowSpine/`
+- `PublishedWindowSpine.lean`
 
-`RHSpine.rh_of_admission_anchor : AdmissionAnchor -> RiemannHypothesis`
-
-All former non-main branch tips are preserved as lightweight tags under
-`archive-branch/<former-branch-name>`. Their exact mapping is recorded in
-`BRANCH_ARCHIVE.json`.
-
-## Active main contents
-
-- `Spine/Nodes.lean` — exact Admission Anchor.
-- `Spine/TopLevel.lean` — sealed top-level contract type.
-- `Spine/EndpointTypes.lean` — minimal compile surface.
-- `ADMISSION_TARGET.txt` — current certification target.
-- `evidence/SPINE_SEAL_A_TIER.txt` — immutable seal receipt.
-- `ARCHIVE_POINTERS.txt` / `BRANCH_ARCHIVE.json` — archive provenance.
-- metadata + source/toolchain pins + admission CI.
-
-No bridge branch, downstream branch, seal branch, runner-bootstrap payload, or
-old B-tier research branch remains active.
-
-## Verification discipline
-
-No local Lean/Lake/kernel execution. New admission claims require the authorized
-external verifier.
+The workflow `.github/workflows/published-window-spine.yml` is manual-only until
+we explicitly begin external closure of the new spine.

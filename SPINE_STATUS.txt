@@ -1,37 +1,46 @@
-RH-SPINE STATUS
-===============
+PUBLISHED WINDOW SPINE STATUS
+=============================
 DATE := 2026-11-23
+BRANCH := spine/published-window-direct-v1
 PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
+MODE := NO_ADMISSION_PUBLISHED_SOURCE
+STRUCTURAL_PHASE := SPINE_CONSTRUCTION
 
-REPOSITORY:
-  active_branch := main
-  branch_count := 1
-  former_branch_archive := lightweight tags under archive-branch/
-  archive_manifest := BRANCH_ARCHIVE.json
+NODES:
+  P0 SourceBundle
+  P1 ZetaWindowGain
+  P2 RightHalfPlaneZeroFree
+  P3 _root_.RiemannHypothesis
 
-STRUCTURAL_PHASE := ADMISSION_CERTIFICATION
+ENTRY_PRODUCER:
+  publishedSourceBundle : P0
+  status := PREPARED_NOT_EXTERNALLY_VERIFIED
 
-ACTIVE_TOP_LEVEL:
-  check(w)=true -> AdmissionAnchor -> RiemannHypothesis
+BRIDGES:
+  B0 P0 -> P1 : PREPARED_NOT_EXTERNALLY_VERIFIED
+  B1 P1 -> P2 : PREPARED_NOT_EXTERNALLY_VERIFIED
+  B2 P2 -> P3 : PREPARED_NOT_EXTERNALLY_VERIFIED
 
-SPINE_SEALED := TRUE
-SIGNAL_!=! := EMITTED
+X := 3
 
-SEALED_ROOT:
-  theorem := RHSpine.rh_of_admission_anchor
-  exact_type := AdmissionAnchor -> RiemannHypothesis
-  archive_tag := archive-branch/seal/RH-SPINE_SEALED
-  audited_revision := f33e33af1087297b7b2c797f2ddb92a8a2df608b
-  run := 45136037762
-  job := 137562421734
-  artifact := 14799284191
-  axiom_audit := [propext, Classical.choice, Quot.sound]
-  unresolved_mathematical_premises := NONE
+MG1_B_TIER := ACHIEVED
+IDENTITY_INDEX := ACHIEVED
+CONDITIONAL_HARNESS_SOURCE := PREPARED
+CONDITIONAL_FORMAL_CLOSURE := NOT_EXTERNALLY_VERIFIED
+SPINE_SEALED := FALSE
+SIGNAL_!=! := NOT_EMITTED_FOR_THIS_SPINE
 
 ADMISSION:
-  status := UNADMITTED
-  reach := UNADMITTED
-  checker_target := check(w)=true -> AdmissionAnchor
-  witness_target := exists w, check(w)=true
+  used := FALSE
+  witness := NONE_REQUIRED
+  checker := NONE_REQUIRED
 
-SIGNAL_!!!! := NOT_EMITTED
+EVIDENCE:
+  local_lean_execution := FORBIDDEN_AND_NOT_RUN
+  external_ci := NOT_RUN_FOR_THIS_BRANCH
+  exact_type_audit := NOT_RUN
+  transitive_axiom_audit := NOT_RUN
+
+NEXT:
+  externally audit the conditional harness, then create self-contained producer
+  and Bridge-discharge branches from the audited spine revision.

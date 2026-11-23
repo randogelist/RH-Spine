@@ -1,0 +1,22 @@
+BRANCH := spine/published-window-direct-v1
+ROLE := SELF_CONTAINED_NO_ADMISSION_SPINE
+BASE := main@21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
+DATE := 2026-11-23
+
+ACTIVE_LIBRARY := PublishedWindowSpine
+ACTIVE_GOAL := _root_.RiemannHypothesis
+ACTIVE_CHAIN := SourceBundle -> ZetaWindowGain -> RightHalfPlaneZeroFree -> RH
+BRIDGE_COUNT := 3
+ENTRY_PRODUCER := publishedSourceBundle
+
+SELF_CONTAINMENT:
+- All active node definitions are under PublishedWindowSpine/Nodes.lean.
+- All active source/Bridge candidates are copied into PublishedWindowSpine/.
+- The active library does not import local PNTCertificate or Spine modules.
+- Only the pinned published dependency is imported externally.
+- Inherited admission files are inert reference material on this branch.
+
+EVIDENCE:
+- No local Lean/Lake/kernel execution.
+- Prepared source is not A-tier.
+- External CI workflow is manual-only until Bridge discharge begins.
