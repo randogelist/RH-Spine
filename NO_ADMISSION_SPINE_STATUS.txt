@@ -1,0 +1,49 @@
+NO-ADMISSION PUBLISHED-PNT SPINE STATUS
+VERSION: 0.1.0
+BRANCH: spine/published-pnt-no-admission-self-contained
+BASE: main@21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
+MODE: SOURCE_ONLY / EXTERNAL CI REQUIRED
+
+STRUCTURAL_PHASE: BRIDGE_DISCHARGE
+
+SPINE
+-----
+A0  RHNoAdmissionSpine.PublishedLiteratureInputs
+B0  RHNoAdmissionSpine.bridge_publishedInputs_to_windowGain
+A1  RHNoAdmissionSpine.WindowGainNode
+B1  RHNoAdmissionSpine.bridge_windowGain_to_diagonalWindows
+A2  RHNoAdmissionSpine.DiagonalWindowsNode
+B2  RHNoAdmissionSpine.bridge_diagonalWindows_to_rightHalfPlaneZeroFree
+A3  RHNoAdmissionSpine.RightHalfPlaneZeroFreeNode
+B3  RHNoAdmissionSpine.bridge_rightHalfPlaneZeroFree_to_nativeRH
+A4  _root_.RiemannHypothesis
+
+UNCONDITIONAL SEED
+------------------
+RHNoAdmissionSpine.publishedLiteratureInputs : A0
+
+INTEGRATED ENDPOINT
+-------------------
+RHNoAdmissionSpine.nativeRH : _root_.RiemannHypothesis
+
+SEPARATION
+----------
+The new spine does not import or use:
+- Spine.DummyAdmission
+- RHSpine.AdmissionAnchor
+- a Boolean checker
+- a W9 witness tag
+- PNTCertificate.publishedRH_via_diagonalPNT as a shortcut
+
+EVIDENCE STATUS
+---------------
+Identity index: COMPLETE
+Source cutout: COMPLETE
+Exact bridge signatures: PREPARED
+Integrated composition: PREPARED
+Matching external compilation: PENDING
+Exact-type audit: PENDING
+Transitive axiom audit: PENDING
+
+No A_TIER_UNCONDITIONAL or SPINE_SEALED claim is made before the branch-specific
+external workflow succeeds at the exact branch revision.
