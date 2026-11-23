@@ -1,5 +1,5 @@
-name: "[CI][SPINAL-RELAY][Spine_0001][BOTTOM]"
-run-name: "[CI][SPINAL-RELAY][A0→A5][NETCUP] ${{ github.sha }}"
+name: "[CI][SPINAL-RELAY][Spine_0001][BOTTOM-CLICK]"
+run-name: "[CI][SPINAL-RELAY][A0→A5][NAMED-CONDITIONAL] ${{ github.sha }}"
 
 on:
   push:
@@ -19,14 +19,14 @@ concurrency:
 
 jobs:
   verify:
-    name: "[SPINAL][Spine_0001][BOTTOM] Netcup relay compile"
+    name: "[SPINAL][Spine_0001][BOTTOM] named conditional chain"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 120
     env:
-      SPINAL_EXPECTED_SHA: e8e2759d6d0ff6ab784d56384a45a197bd66bb20
+      SPINAL_EXPECTED_SHA: db65a318ab3fb02831a9cf36c26da990511851e2
       SPINAL_WORKTREE: ${{ github.workspace }}/spinal-relay/Spine_0001-bottom
     steps:
-      - name: Checkout exact relay snapshot
+      - name: Checkout exact relay snapshot without deleting warm state
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -43,13 +43,16 @@ jobs:
           expected = os.environ['SPINAL_EXPECTED_SHA']
           assert data['source_commit'] == expected, (data['source_commit'], expected)
           assert data['source_branch'] == 'spine/Spine_0001/bottom'
+          assert data['conditional_root'] == 'Spinal.Spine_0001.Bottom.conditional_edge_chain_to_goal'
+          assert len(data['conditional_inputs']) == 5
           print(f"SPINAL_SNAPSHOT_OK={expected}")
           PY
 
-      - name: Resolve Lean and pinned Mathlib cache
+      - name: Resolve Lean and reuse pinned Mathlib cache
         run: |
           set -euo pipefail
           cd "$SPINAL_WORKTREE"
+          start="$(date +%s)"
           if ! command -v elan >/dev/null 2>&1; then
             curl --fail --location --retry 3 \
               https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
@@ -58,22 +61,35 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
-          lake update
-          lake exe cache get
+          if [ ! -f lake-manifest.json ]; then
+            echo "DEPENDENCY_MANIFEST=COLD"
+            lake update
+          else
+            echo "DEPENDENCY_MANIFEST=WARM"
+          fi
+          if [ ! -f .lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean ]; then
+            echo "MATHLIB_CACHE=COLD"
+            lake exe cache get
+          else
+            echo "MATHLIB_CACHE=WARM"
+          fi
+          finish="$(date +%s)"
+          mkdir -p ci-results
+          echo "DEPENDENCY_ELAPSED_SECONDS=$((finish-start))" | tee ci-results/dependency-timing.txt
 
-      - name: Compile conditional Bottom Spine
+      - name: Compile named conditional edge chain
         run: |
           set -euo pipefail
           cd "$SPINAL_WORKTREE"
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
           start="$(date +%s)"
-          lake build Spinal.Spines.Spine_0001.Bottom.ConditionalClosure \
+          lake build Spinal.Spines.Spine_0001.Bottom.ClickedChain \
             2>&1 | tee ci-results/build.log
           finish="$(date +%s)"
           echo "ELAPSED_SECONDS=$((finish-start))" | tee ci-results/build-timing.txt
 
-      - name: Audit exact target and conditional root
+      - name: Audit exact named inputs, target, and axiom surface
         run: |
           set -euo pipefail
           cd "$SPINAL_WORKTREE"
@@ -88,7 +104,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: spinal-relay-spine-0001-bottom-${{ github.sha }}-${{ github.run_attempt }}
+          name: spinal-relay-spine-0001-bottom-click-${{ github.sha }}-${{ github.run_attempt }}
           path: spinal-relay/Spine_0001-bottom/ci-results/
           if-no-files-found: warn
           retention-days: 30
