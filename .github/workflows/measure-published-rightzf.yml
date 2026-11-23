@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 240
     steps:
       - name: Checkout measurement branch
-        uses: actions/checkout@11d5960a326750d583807c70cfca8fa48b5984c
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
