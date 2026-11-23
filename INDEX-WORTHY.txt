@@ -302,3 +302,34 @@ RH-SPINE ACTIVE INDEX
   Canonical specification:
     REASON_SYNC_MAIN.txt
 
+[WORKFLOW-005] STRENGTHEN RULE v1.0 — FROZEN
+  Command:
+    "strenghten <rule>"
+  Alias:
+    "strengthen <rule>"
+
+  Meaning:
+    make the named frozen rule strictly stronger/more protective/precise/capable,
+    create a new version, and preserve the prior version as historical provenance.
+
+  Invariant:
+    no silent weakening.
+
+  Each strengthening records:
+    old/new version
+    added/replaced requirements
+    preserved guarantees
+    compatibility class
+    affected branches/surfaces
+    required follow-up
+
+  Older successful receipts remain historically valid for the checks they
+  actually performed. New stronger requirements may mark current compliance
+  PENDING_REAUDIT.
+
+  Workflow strengthenings propagate to branches through Sync Workflow.
+  Sync Main must not downgrade main to an older workflow-rule version.
+
+  Canonical specification:
+    STRENGTHEN_RULE.txt
+

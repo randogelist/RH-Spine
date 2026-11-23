@@ -400,3 +400,44 @@ REASON_SYNC_MAIN ⇏ !!!!.
 
 REASON_SYNC_MAIN_SPEC := REASON_SYNC_MAIN.txt.
 
+STRENGTHEN_RULE_VERSION := 1.0.
+STRENGTHEN_RULE_STATUS := FROZEN.
+
+COMMAND("strenghten <rule>") :=
+  revise the named frozen rule to a strictly stronger/newer version while
+  preserving useful prior guarantees and historical provenance.
+
+COMMAND("strengthen <rule>") :=
+  alias of COMMAND("strenghten <rule>").
+
+STRENGTHEN_RULE_NO_SILENT_WEAKENING := TRUE.
+STRENGTHEN_RULE_OLD_VERSION_PRESERVED := TRUE.
+STRENGTHEN_RULE_CREATES_NEW_VERSION := TRUE.
+
+STRENGTHENING_COMPATIBILITY := {
+  BACKWARD_COMPATIBLE,
+  REQUIRES_SYNC_WORKFLOW,
+  REQUIRES_CI_REFRESH,
+  REQUIRES_METRIC_RECOMPUTE,
+  REQUIRES_EVIDENCE_REAUDIT,
+  BREAKING_WORKFLOW_CHANGE
+}.
+
+STRENGTHEN_RULE_EVIDENCE :=
+  old receipts remain historical evidence;
+  stronger newly required checks mark current compliance PENDING_REAUDIT until
+  externally satisfied.
+
+STRENGTHEN_RULE_BRANCH_EFFECT :=
+  workflow strengthening on main marks affected branch workflow baselines stale
+  and is propagated by Sync Workflow.
+
+STRENGTHEN_RULE ⇏ PROJECT_GOAL_CHANGE.
+STRENGTHEN_RULE ⇏ THEOREM_PROOF.
+STRENGTHEN_RULE ⇏ A_TIER.
+STRENGTHEN_RULE ⇏ SPINE_SEALED.
+STRENGTHEN_RULE ⇏ !=!.
+STRENGTHEN_RULE ⇏ !!!!.
+
+STRENGTHEN_RULE_SPEC := STRENGTHEN_RULE.txt.
+
