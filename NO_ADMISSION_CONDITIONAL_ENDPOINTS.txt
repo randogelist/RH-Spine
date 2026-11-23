@@ -1,0 +1,60 @@
+NO-ADMISSION PUBLISHED-PNT CONDITIONAL ENDPOINTS
+================================================
+VERSION: 0.1.0
+BRANCH: spine/published-pnt-no-admission-self-contained
+MODE: SOURCE_ONLY / EXTERNAL CI REQUIRED
+
+NODES
+-----
+A0 := RHNoAdmissionSpine.PublishedLiteratureInputs
+A1 := RHNoAdmissionSpine.WindowGainNode
+A2 := RHNoAdmissionSpine.DiagonalWindowsNode
+A3 := RHNoAdmissionSpine.RightHalfPlaneZeroFreeNode
+A4 := RHNoAdmissionSpine.TerminalRH
+      definitionally _root_.RiemannHypothesis
+
+CONDITIONAL ENDPOINTS
+---------------------
+E0 := RHNoAdmissionSpine.Bridge0Endpoint
+      A0 -> A1
+
+E1 := RHNoAdmissionSpine.Bridge1Endpoint
+      A1 -> A2
+
+E2 := RHNoAdmissionSpine.Bridge2Endpoint
+      A2 -> A3
+
+E3 := RHNoAdmissionSpine.Bridge3Endpoint
+      A3 -> A4
+
+CONDITIONAL COMPOSITION
+-----------------------
+RHNoAdmissionSpine.ConditionalEndpointClosure :=
+  E0 -> E1 -> E2 -> E3 -> A0 -> A4
+
+RHNoAdmissionSpine.conditional_endpoints_compose :
+  RHNoAdmissionSpine.ConditionalEndpointClosure
+
+The theorem is pure implication composition. It proves no bridge and imports no
+seed. It establishes that exact discharge of E0, E1, E2 and E3 closes A0 to
+literal Mathlib RH.
+
+CONCRETE INSTANTIATION
+----------------------
+RHNoAdmissionSpine.conditional_spine_closure :
+  A0 -> A4
+
+is obtained by applying conditional_endpoints_compose to the four prepared
+bridge theorems.
+
+EVIDENCE STATUS
+---------------
+Endpoint definitions: PREPARED
+Generic conditional composition: PREPARED
+Concrete bridge instantiation: PREPARED
+Matching external compilation: PENDING
+Exact-type audit: PENDING
+Transitive axiom audit: PENDING
+
+Prepared code is not A-tier until the exact branch revision passes the external
+workflow.
