@@ -1,9 +1,6 @@
 name: Local_spine native Windows compile
 
 on:
-  push:
-    branches:
-      - 'research/solobolo-residual-spine'
   workflow_dispatch:
 
 permissions:
