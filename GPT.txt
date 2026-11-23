@@ -190,3 +190,31 @@ CI_HISTORY_ROLE :=
   retained successful runs form a chronological external evidence ledger for
   Spine nodes, Bridges, Local Spines, admissions, reroutes, seals, and WARMBASE.
 
+STRUCTURAL_METRICS_VERSION := 1.0.
+STRUCTURAL_COORD_S(T) := (UP_S(T), DOWN(T)).
+
+DOWN(T) :=
+  unique transitive .lean source-line count required to externally build exact
+  unconditional theorem T at pinned source revisions.
+DOWN_REQUIRES := MATCHING_EXTERNAL_COMPILATION.
+DOWN_EXTERNAL_SOURCE_COUNTS := TRUE.
+DOWN_GENERATED_ARTIFACTS_COUNT := FALSE.
+UNKNOWN_DOWNSTREAM_EVIDENCE => DOWN(T) := UNKNOWN.
+
+UP_S(T) :=
+  unique project-authored/derived .lean source-line count assigned to indexed
+  route S upstream/away from PROJECT_GOAL toward its selected entry/frontier.
+UP_VENDOR_SOURCE_COUNTS := FALSE.
+UP_UNRELATED_BRANCHES_COUNT := FALSE.
+LOCAL_SPINE_METRICS_ARE_LOCAL_UNTIL_INTEGRATED := TRUE.
+
+STRUCTURAL_DOMINANCE(T1,T2) :=
+  UP(T1) >= UP(T2) AND DOWN(T1) >= DOWN(T2)
+  AND (UP(T1) > UP(T2) OR DOWN(T1) > DOWN(T2)).
+
+METRIC_PRINCIPLE :=
+  higher UP/DOWN is structurally better, but metrics never replace
+  theorem status, exact-type audit, premise audit, or axiom audit.
+
+METRIC_SPEC := STRUCTURAL_METRICS.txt.
+
