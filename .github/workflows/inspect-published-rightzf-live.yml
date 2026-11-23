@@ -1,6 +1,7 @@
 name: "[INSPECT][PUBLISHED-RIGHTZF-LIVE][NETCUP]"
 run-name: "[INSPECT][PublishedRightZeroFreeLive] ${{ github.sha }}"
 
+# Read-only external inspection; no Lean invocation.
 on:
   push:
     branches:
