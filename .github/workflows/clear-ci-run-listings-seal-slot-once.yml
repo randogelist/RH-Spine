@@ -1,4 +1,4 @@
-name: One-time clear CI listings via redundant seal slot
+name: One-time clear CI listings via stale main slot
 run-name: "[CI][CLEANUP][RUN_HISTORY][ONCE] ${{ github.run_id }}"
 
 on:
@@ -10,9 +10,9 @@ permissions:
   actions: write
   contents: write
 
-# Supersedes the older redundant shared-seal run. The dedicated B3 audit remains untouched.
+# Supersedes only the older main run at a stale revision. Dedicated B3 remains untouched.
 concurrency:
-  group: rh-spine-structural-seal-b0
+  group: rh-spine-main
   cancel-in-progress: true
 
 jobs:
@@ -53,7 +53,6 @@ jobs:
           : > cleanup-evidence/deleted-runs.tsv
           deleted=0
 
-          # Cancel only temporary cleanup/release helpers; proof runs are not selected.
           collect_runs cleanup-evidence/initial
           jq -r --arg current "$GITHUB_RUN_ID" '
             .[]
@@ -61,6 +60,7 @@ jobs:
             | select(.status != "completed")
             | select(
                 .head_branch == "ci/clear-run-listings-once-20261123"
+                or .head_branch == "ci/clear-run-listings-seal-slot-once"
                 or (.name | contains("[RUNNER_RELEASE][ONCE]"))
               )
             | [(.id | tostring), .name, (.head_branch // ""), .head_sha] | @tsv
@@ -84,7 +84,6 @@ jobs:
             esac
           done < cleanup-evidence/helper-runs.tsv
 
-          # Repeated passes include runs that finish or become cancelled during cleanup.
           for pass in 1 2 3 4 5 6 7 8; do
             sleep 2
             collect_runs "cleanup-evidence/pass-$pass"
