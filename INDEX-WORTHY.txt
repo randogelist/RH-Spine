@@ -366,3 +366,22 @@ RH-SPINE ACTIVE INDEX
   provisioning workflow:
     .github/workflows/scale-runner-pool-16.yml
 
+[CI-004] RUNNER POOL LIVE STATUS — OBSERVED
+  target: 16
+  observed active: 3
+    rh-spine-main
+    rh-spine-b2
+    rh-spine-b3
+  failed legacy services:
+    rh-spine-b0
+    rh-spine-b1
+  generic w05..w15: not yet provisioned
+  obstruction:
+    existing runner user has no passwordless sudo
+  evidence:
+    run 45162466177 / job 137651129940
+  scheduling response:
+    use shared [self-hosted, linux, x64, rh-spine] selector
+  status file:
+    RUNNER_POOL_STATUS.txt
+
