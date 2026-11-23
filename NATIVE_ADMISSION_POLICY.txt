@@ -51,9 +51,13 @@ WARMBASE Last-Good source revision for the same verifier channel.
 This is intentionally NOT merely the previous Git commit.
 
 If the Last-Good source SHA is unavailable during first adoption:
-  use the push-before revision as a one-time fallback;
-  if no push-before revision exists, use the nearest available parent/merge
-  base only for classification and record FALLBACK_BASE.
+  use the pinned NATIVE_ADMISSION_BASE.txt revision recorded when the rule was
+  adopted on that branch.
+  Only if that pinned base is unavailable may the gate fall back to push-before
+  or parent/merge-base classification.
+
+This makes the pre-first-PASS distance cumulative and prevents repeated small
+pushes from bypassing the hard ceiling before Last-Good exists.
 
 Once a successful native run occurs, the WARMBASE channel records its exact
 GITHUB_SHA as LAST_GOOD_SOURCE_SHA.

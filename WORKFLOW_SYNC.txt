@@ -3,7 +3,7 @@ RH-SPINE WORKFLOW SYNC
 DATE := 2026-11-23
 ACTIVE_BRANCH := seal/STRUCTURAL-SPINE
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := a662e0e381d03ad01c956d34bfceeba94f91055a
+WORKFLOW_BASE_SHA := ee5c9030dbb92d4d416d1a599606c582da2634a8
 SYNC_KIND := BRANCH_WORKFLOW_SYNC
 
 CANONICAL_SOURCE :=
@@ -123,3 +123,11 @@ NATIVE_BASE := WARMBASE_LAST_GOOD_SOURCE_SHA_WITH_ONE_TIME_FALLBACK
 CUTOUT_DIAGNOSTIC_LANE := structural-seal-hosted-cutout
 CUTOUT_DIAGNOSTIC_CANCEL_IN_PROGRESS := TRUE
 CUTOUT_DIAGNOSTIC_A_TIER_AUTHORITY := NONE
+
+
+PINNED INITIAL NATIVE BASE
+--------------------------
+NATIVE_ADMISSION_BASE.txt := aef1e753a0662ef1a671c85e7e1f41a2f3b36643
+meaning := pre-tranche structural seal candidate; cumulative native delta remains
+bounded from this revision until the first successful seal-channel Last-Good
+source SHA exists.
