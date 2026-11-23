@@ -45,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-admission"
+          export MATHLIB_CACHE_DIR="$HOME/.cache/mathlib-rh-spine-admission"
           mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
