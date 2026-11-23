@@ -1,10 +1,11 @@
-name: "[CI][WARMBASE][RUNNER_RELEASE][ONCE]"
-run-name: "[CI][WARMBASE][RUNNER_RELEASE][ONCE] ${{ github.sha }}"
+name: "[CI][WARMBASE][FRONTIER→LAST-GOOD][EXPERIMENT]"
+run-name: "[CI][WARMBASE][BOOTSTRAP→DELTA][EXTERNAL] ${{ github.sha }}"
 
 on:
   push:
     branches:
       - 'ci/persistent-verifier-cache'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,11 +15,84 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  release:
-    name: "Cancel stale cache experiment and release runner"
+  verify:
+    name: "[WARMBASE][BASE→FRONTIER→LAST-GOOD] Persistent verifier staging"
     runs-on: [self-hosted, linux, x64, rh-spine]
-    timeout-minutes: 5
+    timeout-minutes: 180
+    env:
+      RH_VERIFIER_CHANNEL: admission-main
     steps:
-      - name: Release runner slot
+      - name: Checkout exact cache-experiment revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Configure shared verifier cache paths
         run: |
-          echo "The prior non-proof WARMBASE experiment was superseded for one-time CI history cleanup."
+          set -euo pipefail
+          echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
+          echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
+
+      - name: Host and Docker capability
+        run: |
+          set -euo pipefail
+          echo "runner=$RUNNER_NAME"
+          echo "workspace=$GITHUB_WORKSPACE"
+          echo "cache_root=$RH_VERIFIER_CACHE_ROOT"
+          uname -a
+          df -h "$GITHUB_WORKSPACE"
+          if command -v docker >/dev/null 2>&1; then
+            echo "docker=available"
+            docker version || true
+          else
+            echo "docker=unavailable"
+          fi
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+
+      - name: Attach persistent resolved dependency cache
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p "$MATHLIB_CACHE_DIR"
+          bash ops/attach-verifier-cache.sh
+
+      - name: Warm published RH endpoint frontier once
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          bash ops/warm-verifier-endpoints.sh
+
+      - name: Compile candidate from last-good project state
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p ci-results
+          start="$(date +%s)"
+          bash ops/run-with-last-good-build-cache.sh \
+            bash -lc 'lake build Spine 2>&1 | tee ci-results/build.log && lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/types.log'
+          finish="$(date +%s)"
+          echo "candidate_seconds=$((finish-start))" | tee ci-results/timing.txt
+
+      - name: Probe optional Docker snapshot layer
+        if: success()
+        run: |
+          set -euo pipefail
+          bash ops/build-verifier-image.sh | tee ci-results/docker.txt
+
+      - name: Preserve cache experiment evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: persistent-verifier-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 30
