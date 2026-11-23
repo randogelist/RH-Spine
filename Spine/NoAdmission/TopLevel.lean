@@ -8,6 +8,18 @@ import Spine.NoAdmission.ConditionalEndpoints
 The concrete composition is obtained by instantiating the generic conditional
 endpoint harness with the four explicit bridge theorems. The existing
 precomposed `PNTCertificate.publishedRH_via_diagonalPNT` theorem is not used.
+
+STRUCTURAL_METRIC_METADATA
+metric_version: 1.1
+metric_id: local.no_admission_published_pnt.nativeRH
+route: LOCAL/NO_ADMISSION_PUBLISHED_PNT
+cutout: Cutouts/NoAdmission/NativeRH.lean
+upstream_lines: AUTO
+downstream_lines: AUTO
+metric_evidence: UNMEASURED
+measured_revision: UNMEASURED
+measured_run: UNMEASURED
+route_manifest: metrics/routes/local.no_admission_published_pnt.nativeRH.json
 -/
 
 set_option autoImplicit false

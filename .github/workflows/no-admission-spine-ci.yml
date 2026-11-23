@@ -1,4 +1,5 @@
-name: RH Spine no-admission PNT WARMBASE CI
+name: "[LOCAL][PUBLISHED_PNT][A0→RH][WARMBASE] No-admission spine"
+run-name: "[LOCAL][PUBLISHED_PNT][A0→RH][EXACT_AUDIT] ${{ github.sha }}"
 
 on:
   push:
@@ -15,6 +16,7 @@ concurrency:
 
 jobs:
   lean:
+    name: "[A0→RH][LOCAL_SPINE] Cutout + composition + axiom audit"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
@@ -31,7 +33,7 @@ jobs:
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-warmbase" >> "$GITHUB_ENV"
 
-      - name: Record branch and WARMBASE identity
+      - name: Record branch, sync, and WARMBASE identity
         run: |
           set -euo pipefail
           mkdir -p ci-results
@@ -40,6 +42,7 @@ jobs:
             echo "sha=$GITHUB_SHA"
             echo "ref=$GITHUB_REF"
             echo "channel=$RH_VERIFIER_CHANNEL"
+            cat WORKFLOW_SYNC.txt
             cat NO_ADMISSION_SPINE_STATUS.txt
             cat NO_ADMISSION_SPINE_IDENTITY_INDEX.txt
             cat WARMBASE_STATUS.txt
@@ -88,7 +91,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version | tee ci-results/lean-version.log
 
-      - name: Attach hash-keyed dependency WARMBASE
+      - name: WARMBASE — attach hash-keyed dependency base
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
@@ -96,7 +99,7 @@ jobs:
           bash ops/warmbase/attach-dependency-cache.sh \
             | tee ci-results/warmbase-dependencies.log
 
-      - name: Warm expensive endpoint frontier
+      - name: WARMBASE — warm expensive endpoint frontier
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
@@ -109,13 +112,13 @@ jobs:
           bash ops/warmbase/report-state.sh \
             | tee ci-results/warmbase-before.log
 
-      - name: Compile and audit candidate from last-good state
+      - name: CUTOUT-FIRST — verify, measure, then compile integration
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           start="$(date +%s)"
           bash ops/warmbase/run-candidate-from-last-good.sh \
-            bash -lc 'set -euo pipefail; lake build Spine.NoAdmission 2>&1 | tee ci-results/build.log; lake env lean Spine/NoAdmission/EndpointTypes.lean 2>&1 | tee ci-results/types.log; python3 ci/verify_no_admission_audit.py ci-results/types.log 2>&1 | tee ci-results/axiom-audit.log'
+            bash -lc 'set -euo pipefail; lake build Cutouts.NoAdmission.NativeRH 2>&1 | tee ci-results/cutout-build.log; lake env lean Cutouts/NoAdmission/NativeRH.lean 2>&1 | tee ci-results/cutout-audit.log; python3 ops/measure-lean-cutout.py --cutout Cutouts/NoAdmission/NativeRH.lean --route-manifest metrics/routes/local.no_admission_published_pnt.nativeRH.json --out-json ci-results/structural-metric.json --out-comment ci-results/structural-metric-comment.txt; lake build Spine.NoAdmission 2>&1 | tee ci-results/build.log; lake env lean Spine/NoAdmission/EndpointTypes.lean 2>&1 | tee ci-results/types.log; python3 ci/verify_no_admission_audit.py ci-results/types.log 2>&1 | tee ci-results/axiom-audit.log'
           finish="$(date +%s)"
           echo "candidate_seconds=$((finish-start))" | tee ci-results/timing.txt
 
@@ -126,11 +129,11 @@ jobs:
           bash ops/warmbase/report-state.sh \
             | tee ci-results/warmbase-after.log
 
-      - name: Preserve no-admission WARMBASE evidence
+      - name: Preserve local-spine evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rh-spine-no-admission-warmbase-${{ github.sha }}-${{ github.run_attempt }}
+          name: rh-spine-local-published-pnt-a0-rh-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90

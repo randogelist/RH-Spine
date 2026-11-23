@@ -1,0 +1,70 @@
+WORKFLOW SYNC RECORD
+====================
+BRANCH := spine/published-pnt-no-admission-self-contained
+WORKFLOW_BASE_SHA := 75c8fba408c169d3ba6bbbbc0bb9679f7cb32799
+WORKFLOW_SYNC_VERSION := 1.0
+SYNC_SOURCE := main
+SYNC_DATE := 2026-11-23
+
+BRANCH_ROLE := LOCAL_SPINE
+PROJECT_GOAL := _root_.RiemannHypothesis
+LOCAL_ROUTE := PUBLISHED_LITERATURE_INPUTS -> ZETA_WINDOW_GAIN -> DIAGONAL_WINDOWS -> RIGHT_HALF_PLANE_ZERO_FREE -> RH
+
+ADOPTED_WORKFLOW_FEATURES := {
+  WARMBASE v1.0 semantics,
+  SPINE WORKFLOW v2.0 Local-Spine conventions,
+  CI OBSERVABILITY v1.0 title/run/job grammar,
+  CI success-evidence retention,
+  CUTOUT-FIRST STRUCTURAL METRICS v1.1,
+  canonical ops/measure-lean-cutout.py,
+  exact route manifest + metric artifact generation,
+  branch-local sync provenance
+}.
+
+BRANCH_ADAPTATIONS := {
+  workflow scope := LOCAL,
+  semantic stage := PUBLISHED_PNT,
+  audited edge := A0->RH,
+  exact cutout := Cutouts/NoAdmission/NativeRH.lean,
+  exact theorem := RHNoAdmissionSpine.nativeRH,
+  route manifest := metrics/routes/local.no_admission_published_pnt.nativeRH.json,
+  WARMBASE channel := no-admission-published-pnt
+}.
+
+WORKFLOW_OVERRIDES := {
+  retain branch-owned self-contained WARMBASE implementation under ops/warmbase/;
+  extend the cache key with SOURCE_PIN.json and the branch frontier manifest;
+  retain indexed source-blob and no-admission shortcut guards;
+  retain the branch-specific multi-theorem standard-axiom gate
+}.
+
+PRESERVED_BRANCH_STATE := {
+  PublishedLiteratureInputs node,
+  WindowGainNode,
+  DiagonalWindowsNode,
+  RightHalfPlaneZeroFreeNode,
+  all four Bridge signatures and theorem bodies,
+  publishedLiteratureInputs seed,
+  conditional endpoint harness,
+  nativeRH composition,
+  no-admission route choice,
+  PREPARED evidence status
+}.
+
+UNRESOLVED_WORKFLOW_CONFLICTS := NONE.
+
+METRIC_STATUS := UNMEASURED.
+METRIC_STALE_REASON := new cutout/route manifest introduced by workflow sync.
+
+VERIFICATION_EFFECT :=
+  workflow and compilation/audit surfaces changed;
+  matching authorized external CI is required;
+  no Bridge, theorem, or A-tier status is promoted by this sync.
+
+SYNC_WORKFLOW_DOES_NOT_IMPLY := {
+  GOAL_CHANGE,
+  BRIDGE_CLOSURE,
+  A_TIER_PROMOTION,
+  SPINE_REROUTE,
+  SYNC_MAIN
+}.

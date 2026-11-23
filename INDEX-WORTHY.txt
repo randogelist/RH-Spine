@@ -1,52 +1,77 @@
-RH-SPINE ACTIVE INDEX
-=====================
+RH-SPINE LOCAL BRANCH INDEX
+===========================
 
-[ACTIVE-001] Repository branch state
-  main is the only branch.
-  All former non-main branch tips are archived as lightweight tags:
-    archive-branch/<former-branch-name>.
-  Exact mapping: BRANCH_ARCHIVE.json.
+[LOCAL-001] No-admission published-PNT Local Spine
+  Branch:
+    spine/published-pnt-no-admission-self-contained
+  Project goal:
+    literal Mathlib _root_.RiemannHypothesis
+  Route:
+    A0 PublishedLiteratureInputs
+      -> A1 WindowGainNode
+      -> A2 DiagonalWindowsNode
+      -> A3 RightHalfPlaneZeroFreeNode
+      -> A4 RiemannHypothesis.
 
-[ACTIVE-002] Admission Anchor
-  RHSpine.AdmissionAnchor.
-  Sole active mathematical entry point.
+[LOCAL-002] Unconditional source seed — PREPARED
+  RHNoAdmissionSpine.publishedLiteratureInputs : A0.
+  This is published source data, not admission and not a finite witness.
 
-[ACTIVE-003] Admission checker target
-  check(w)=true -> RHSpine.AdmissionAnchor.
+[LOCAL-003] Exact Bridge endpoints — PREPARED
+  B0 PublishedLiteratureInputs -> WindowGainNode.
+  B1 WindowGainNode -> DiagonalWindowsNode.
+  B2 DiagonalWindowsNode -> RightHalfPlaneZeroFreeNode.
+  B3 RightHalfPlaneZeroFreeNode -> RiemannHypothesis.
 
-[ACTIVE-004] Witness target
-  exists w, check(w)=true.
+[LOCAL-004] Conditional endpoint harness — PREPARED
+  RHNoAdmissionSpine.conditional_endpoints_compose.
+  Pure composition only; no Bridge is discharged by the harness itself.
 
-[SEAL-001] SPINE_SEALED — A-TIER PASS
-  theorem:
-    RHSpine.rh_of_admission_anchor :
-      AdmissionAnchor -> RiemannHypothesis
-  archive tag:
-    archive-branch/seal/RH-SPINE_SEALED
-  audited revision:
-    f33e33af1087297b7b2c797f2ddb92a8a2df608b
-  run/job:
-    45136037762 / 137562421734
-  artifact:
-    14799284191
-  axioms:
-    [propext, Classical.choice, Quot.sound]
-  unresolved mathematical premises:
-    NONE
+[LOCAL-005] Integrated local endpoint — PREPARED
+  RHNoAdmissionSpine.nativeRH : _root_.RiemannHypothesis.
+  Matching external compile and axiom audit remain required.
 
-[ARCHIVE-001]
-  archive-branch/archive/expanded-spine-sealed-v1
-  preserves the complete sealed A0->A1->A2->A3->RH construction.
+[WORKFLOW-001] Sync Workflow v1.0 — APPLIED
+  Workflow base:
+    main@75c8fba408c169d3ba6bbbbc0bb9679f7cb32799
+  Record:
+    WORKFLOW_SYNC.txt
+  Preserved:
+    all branch mathematics, route choice, theorem bodies, statuses, and evidence.
+  Conflicts:
+    NONE.
 
-[ARCHIVE-002]
-  archive-branch/archive/pre-admission-clean-main-v1
-  preserves the prior admission-facing main snapshot.
+[CI-001] WARMBASE v1.0 — BRANCH-ADAPTED
+  Self-contained implementation:
+    ops/warmbase/
+  Channel:
+    no-admission-published-pnt
+  Transaction:
+    PASS => promote candidate as Last-Good;
+    FAIL => discard candidate and preserve prior Last-Good.
+
+[CI-002] CI observability v1.0
+  Workflow title:
+    [LOCAL][PUBLISHED_PNT][A0->RH][WARMBASE]
+  Job role:
+    cutout + composition + exact endpoint + transitive axiom audit.
+  Successful runs remain part of the external evidence ledger.
+
+[METRIC-001] CUTOUT-FIRST structural metric v1.1 — UNMEASURED
+  Cutout:
+    Cutouts/NoAdmission/NativeRH.lean
+  Theorem:
+    RHNoAdmissionSpine.nativeRH
+  Route manifest:
+    metrics/routes/local.no_admission_published_pnt.nativeRH.json
+  Tool:
+    ops/measure-lean-cutout.py
+  Status:
+    UNMEASURED pending matching successful external cutout run.
 
 [STATUS]
-  structural phase: ADMISSION_CERTIFICATION
-  branch count: 1
-  active branch: main
-  spine sealed: YES
-  !=!: EMITTED
-  admission: UNADMITTED
-  !!!!: NOT EMITTED
+  Branch role: LOCAL_SPINE.
+  Structural phase: BRIDGE_DISCHARGE.
+  B0/B1/B2/B3: PREPARED.
+  A-tier promotions from workflow sync: NONE.
+  Sync Main: NOT PERFORMED.

@@ -4,7 +4,9 @@ BRANCH: spine/published-pnt-no-admission-self-contained
 BASE: main@21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
 MODE: SOURCE_ONLY / EXTERNAL CI REQUIRED
 
-STRUCTURAL_PHASE: CONDITIONAL_HARNESS_PREPARED / BRIDGE_DISCHARGE
+STRUCTURAL_PHASE: BRIDGE_DISCHARGE
+BRANCH_ROLE: LOCAL_SPINE
+PROJECT_GOAL: _root_.RiemannHypothesis
 
 SPINE
 -----
@@ -18,28 +20,9 @@ A3  RHNoAdmissionSpine.RightHalfPlaneZeroFreeNode
 B3  RHNoAdmissionSpine.bridge_rightHalfPlaneZeroFree_to_nativeRH
 A4  _root_.RiemannHypothesis
 
-CONDITIONAL ENDPOINT HARNESS
-----------------------------
-E0 := RHNoAdmissionSpine.Bridge0Endpoint = A0 -> A1
-E1 := RHNoAdmissionSpine.Bridge1Endpoint = A1 -> A2
-E2 := RHNoAdmissionSpine.Bridge2Endpoint = A2 -> A3
-E3 := RHNoAdmissionSpine.Bridge3Endpoint = A3 -> A4
-
-RHNoAdmissionSpine.ConditionalEndpointClosure :=
-  E0 -> E1 -> E2 -> E3 -> A0 -> A4
-
-RHNoAdmissionSpine.conditional_endpoints_compose :
-  RHNoAdmissionSpine.ConditionalEndpointClosure
-
-This generic theorem is pure implication composition and discharges no bridge.
-
 UNCONDITIONAL SEED
 ------------------
 RHNoAdmissionSpine.publishedLiteratureInputs : A0
-
-CONCRETE CONDITIONAL CLOSURE
-----------------------------
-RHNoAdmissionSpine.conditional_spine_closure : A0 -> A4
 
 INTEGRATED ENDPOINT
 -------------------
@@ -47,12 +30,29 @@ RHNoAdmissionSpine.nativeRH : _root_.RiemannHypothesis
 
 SEPARATION
 ----------
-The new spine does not import or use:
+The Local Spine does not import or use:
 - Spine.DummyAdmission
 - RHSpine.AdmissionAnchor
 - a Boolean checker
 - a W9 witness tag
-- PNTCertificate.publishedRH_via_diagonalPNT as a shortcut
+- PNTCertificate.publishedRH_via_diagonalPNT as a proof shortcut
+
+WORKFLOW SYNC
+-------------
+WORKFLOW_BASE_SHA: 75c8fba408c169d3ba6bbbbc0bb9679f7cb32799
+WORKFLOW_SYNC_VERSION: 1.0
+WORKFLOW_SYNC_RECORD: WORKFLOW_SYNC.txt
+WORKFLOW_CONFLICTS: NONE
+SYNC_MAIN: NOT PERFORMED
+
+WORKFLOW FEATURES
+-----------------
+WARMBASE: BRANCH-ADAPTED / PREPARED
+CI OBSERVABILITY: SYNCED
+CUTOUT-FIRST: SYNCED
+EXACT CUTOUT: Cutouts/NoAdmission/NativeRH.lean
+STRUCTURAL METRIC: UNMEASURED
+ROUTE MANIFEST: metrics/routes/local.no_admission_published_pnt.nativeRH.json
 
 EVIDENCE STATUS
 ---------------
@@ -61,11 +61,11 @@ Source cutout: COMPLETE
 Conditional endpoint register: COMPLETE
 Generic endpoint composition: PREPARED
 Exact bridge signatures: PREPARED
-Concrete conditional closure: PREPARED
 Integrated composition: PREPARED
 Matching external compilation: PENDING
 Exact-type audit: PENDING
 Transitive axiom audit: PENDING
+Structural metric receipt: PENDING
 
-No A_TIER_UNCONDITIONAL or SPINE_SEALED claim is made before the branch-specific
-external workflow succeeds at the exact branch revision.
+No A_TIER_UNCONDITIONAL, SPINE_SEALED, or root-closure claim is made before the
+branch-specific matching external workflow succeeds at the exact branch revision.

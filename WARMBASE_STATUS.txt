@@ -5,6 +5,10 @@ SCHEMA := rh-spine-warmbase-v1
 CHANNEL := no-admission-published-pnt
 MODE := AUTHORIZED_EXTERNAL_CI_ONLY
 
+WORKFLOW_BASE_SHA := 75c8fba408c169d3ba6bbbbc0bb9679f7cb32799
+WORKFLOW_SYNC_VERSION := 1.0
+WORKFLOW_SYNC_RECORD := WORKFLOW_SYNC.txt
+
 CACHE KEY INPUTS:
   lean-toolchain
   lakefile.toml
@@ -18,16 +22,21 @@ PERSISTENT LAYERS:
 
 CANDIDATE RULE:
   start from last-good
-  build only the candidate delta and affected dependents
-  run exact endpoint compilation
-  run standard-only transitive axiom audit
+  compile exact cutout first
+  measure the exact cutout import cone
+  compile the broader Local Spine integration
+  run exact endpoint and standard-only transitive axiom audits
   PASS  => atomically promote candidate as last-good
   FAIL  => discard candidate and retain previous last-good
+
+BRANCH OVERRIDE:
+  retain the self-contained ops/warmbase implementation instead of blindly
+  copying main's root-level verifier scripts.
 
 SELF_CONTAINED := TRUE
 LOCAL_LEAN_EXECUTION := FORBIDDEN
 
-IMPLEMENTATION_STATUS := PREPARED
+IMPLEMENTATION_STATUS := WORKFLOW_SYNCED
 MATCHING_EXTERNAL_WARMBASE_RUN := PENDING
 LAST_GOOD_INITIAL_STATE := UNKNOWN_UNTIL_EXTERNAL_RUN
 A_TIER_STATUS_CHANGE := NONE
