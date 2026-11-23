@@ -130,3 +130,27 @@ RH-SPINE ACTIVE INDEX
 
   The CI run history is part of the proof-observation surface.
 
+[METRIC-001] STRUCTURAL METRICS v1.0 — FROZEN
+  Coordinate for an indexed theorem T on route S:
+    (UP_S(T), DOWN(T))
+
+  DOWN(T):
+    unique transitive Lean source-line count needed to build the exact
+    unconditional theorem at pinned externally verified revisions.
+    External/vendored Lean dependencies count.
+    Generated build artifacts do not.
+    No matching external compile => DOWN=UNKNOWN.
+
+  UP_S(T):
+    unique project-authored Lean source-line count on the indexed route
+    upstream/away from PROJECT_GOAL toward its entry/frontier.
+    Vendored source and unrelated experimental branches do not count.
+    Local Spines retain local metrics until integrated.
+
+  Higher is structurally better.
+  Compare as a 2D coordinate; no default weighted scalar.
+  Metrics do not substitute for proof/evidence status.
+
+  Canonical specification:
+    STRUCTURAL_METRICS.txt
+
