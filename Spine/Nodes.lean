@@ -1,35 +1,22 @@
-import Development.AutomorphicArithmetic.PrimitiveCosets.GzEq
-import Development.AutomorphicArithmetic.DedekindLFunctions.LandauTheorems.ZeroFreeOfRpowWindow
-import Formalism.GammaFactorNonvanishing.RhOfRight
+import Formalism.StatementOC
 
 /-!
 # RH Proof Spine nodes
 
-This file defines only the semantic top-level endpoints.
-It contains no Bridge proof and no certificate checker.
+Semantic top-level endpoints only.
+No Bridge proof and no certificate checker lives on `main`.
 
-\`AdmissionAnchor\` has the same semantic content as the pinned source-only
-\`PNTCertificate.DiagonalIntegerWindows\` definition.
+The Admission Anchor has the same intended semantic content as the pinned
+source-only `PNTCertificate.DiagonalIntegerWindows`, but the witness encoding
+and the published Landau implementation remain outside the top-level Spine.
 -/
 
 set_option autoImplicit false
 noncomputable section
 
-open Complex Set DirichletCharacter
-open Formalism.HC
+open Complex Set
 
 namespace RHSpine
-
-/-- Singleton character family for the actual Riemann zeta function. -/
-def zetaFamily : Deduction.CharFamily where
-  ι := Unit
-  fin := inferInstance
-  N := fun _ => 1
-  nz := fun _ => inferInstance
-  χ := fun _ => (1 : DirichletCharacter ℂ 1)
-  a := fun _ => 1
-  a_pos := fun _ => one_pos
-  adm := fun _ => Or.inl rfl
 
 /-- Natural stage index used by the Admission Anchor. -/
 def stageQ (shift stage : ℕ) : ℕ :=
@@ -58,10 +45,12 @@ def CofinalCriticalRieszWindows : Prop :=
         y ∈ Set.Icc Y (Y ^ ((4 : ℝ) / 3)) →
         Formalism.Gz y ≤ y ^ θ
 
-/-- A₂: every critical exponent above 1/2 gives zeta-family zero-freeness. -/
+/-- A₂: for every θ strictly right of 1/2, actual zeta is nonzero to the right
+of θ (apart from the pole point s=1). This is semantic and does not expose the
+published Landau-family implementation. -/
 def AllThetaZetaZeroFree : Prop :=
   ∀ θ : ℝ, (1 : ℝ) / 2 < θ → θ < 1 →
-    Deduction.ZeroFree zetaFamily θ
+    ∀ s : ℂ, θ < s.re → s ≠ 1 → riemannZeta s ≠ 0
 
 /-- A₃: actual Riemann zeta is nonzero in the open right half critical strip. -/
 def RightHalfPlaneZeroFree : Prop :=
