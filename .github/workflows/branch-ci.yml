@@ -11,26 +11,31 @@ permissions:
 
 concurrency:
   group: rh-spine-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   lean:
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 180
+    env:
+      MATHLIB_CACHE_DIR: ${{ runner.temp }}/mathlib-cache
     steps:
       - name: Checkout exact branch revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
-      - name: Runner identity
+      - name: Runner identity and source pin
         run: |
           set -euo pipefail
           echo "branch=main"
           echo "runner=$RUNNER_NAME"
+          echo "sha=$GITHUB_SHA"
           uname -a
           nproc
           free -h
+          cat lean-toolchain
+          cat SOURCE_PIN.json
 
       - name: Install pinned Lean toolchain
         run: |
@@ -42,16 +47,27 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
 
-      - name: Materialize pinned dependency graph
+      - name: Materialize pinned dependency graph in isolated cache
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
 
-      - name: Build spine surface
+      - name: Build conditional spine and audit endpoint
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build Spine
-          lake env lean Spine/EndpointTypes.lean
+          mkdir -p ci-results
+          lake build Spine 2>&1 | tee ci-results/build.log
+          lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/endpoint-types.log
+
+      - name: Preserve main-spine evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-spine-main-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
