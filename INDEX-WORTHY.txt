@@ -20,7 +20,17 @@ RH-SPINE INDEX-WORTHY REGISTER
   axioms [propext, Classical.choice, Quot.sound].
 
 [BRIDGE-000] A0 -> A1
-  Status: B_TIER.
+  Status: FROZEN_UNCONDITIONAL.
+  Theorem: RHSpine.Bridge0.admissionAnchor_to_cofinalCriticalRieszWindows.
+  Exact type: AdmissionAnchor -> CofinalCriticalRieszWindows.
+  Audited revision: bac0d1f79a3685f3f9f62fe40e415f07e902c492.
+  Run: 45135265299.
+  Job: 137559936042.
+  Artifact: 14800135587.
+  Digest: sha256:d362f4f17caff5f828f7ead23c0c6f04b149e00a97902848616cee8b1977ad5b.
+  Axioms: [propext, Classical.choice, Quot.sound].
+  Frozen branch: bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL.
+  Extra unresolved mathematical premises: NONE.
 
 [BRIDGE-001] A1 -> A2
   Status: FROZEN_UNCONDITIONAL.
@@ -61,9 +71,11 @@ RH-SPINE INDEX-WORTHY REGISTER
   Classification: VERIFIED PARTIAL DOWNSTREAM CLOSURE, NOT SPINE SEAL.
 
 [STATUS]
-  Bridge closure: 3/4.
-  Bridges remaining: 1.
+  Bridge closure: 4/4.
+  Bridges remaining: 0.
   Downstream A1->RH: CLOSED.
+  All Bridges frozen unconditional: YES.
+  Seal integration: PENDING.
   Spine sealed: NO.
   !=!: NOT EMITTED.
   Admission Reach: UNADMITTED.
