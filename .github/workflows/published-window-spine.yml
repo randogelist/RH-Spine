@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: published-window-direct-v1
@@ -86,6 +87,17 @@ jobs:
         run: |
           set -euo pipefail
           bash ops/build-verifier-image.sh | tee ci-results/docker.txt
+
+      - name: Sieve superseded cancelled runs
+        if: ${{ always() && !cancelled() }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SIEVE_WORKFLOW_FILE: published-window-spine.yml
+        run: |
+          set -euo pipefail
+          bash ops/sieve-ci-runs.sh | tee ci-results/ci-run-sieve.log
+          cat ci-results/ci-run-sieve.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Preserve WARMBASE evidence
         if: always()
