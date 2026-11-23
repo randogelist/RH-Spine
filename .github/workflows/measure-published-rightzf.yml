@@ -1,0 +1,56 @@
+name: "[MEASURE][PUBLISHED-RIGHTZF][NETCUP]"
+run-name: "[MEASURE][PublishedRightZeroFree] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'measure/published-rightzf-footprint'
+    paths:
+      - '.github/workflows/measure-published-rightzf.yml'
+      - 'ops/measure-published-rightzf-footprint.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: published-rightzf-footprint-netcup
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    name: "[NETCUP] restore published cache + trace import closure + compile cut"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 240
+    steps:
+      - name: Checkout measurement branch
+        uses: actions/checkout@11d5960a326750d583807c70cfca8fa48b5984c
+        with:
+          persist-credentials: false
+
+      - name: Install pinned published Lean toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan default leanprover/lean4:v4.33.1
+          lean --version
+
+      - name: Measure full published dependency footprint
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          chmod +x ops/measure-published-rightzf-footprint.sh
+          ops/measure-published-rightzf-footprint.sh
+
+      - name: Preserve footprint evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: published-rightzf-footprint-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/published-rightzf-footprint/
+          if-no-files-found: warn
+          retention-days: 90
