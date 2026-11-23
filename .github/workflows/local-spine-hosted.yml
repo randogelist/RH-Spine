@@ -1,9 +1,6 @@
 name: Local_spine hosted kernel compile
 
 on:
-  push:
-    branches:
-      - 'research/solobolo-residual-spine'
   workflow_dispatch:
 
 permissions:
