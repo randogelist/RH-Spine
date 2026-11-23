@@ -1,0 +1,107 @@
+name: "[LOCAL][PUBLISHED_PNT][A0][EXACT_AUDIT] Hosted seed cutout"
+run-name: "[LOCAL][PUBLISHED_PNT][A0][HOSTED_AUDIT] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'spine/published-pnt-no-admission-self-contained'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-no-admission-a0-hosted
+  cancel-in-progress: true
+
+jobs:
+  a0:
+    name: "[A0][NATIVE_CUTOUT] Compile seed + transitive axiom audit"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Record exact probe identity
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          {
+            echo "sha=$GITHUB_SHA"
+            echo "ref=$GITHUB_REF"
+            echo "cutout=Cutouts/NoAdmission/PublishedLiteratureInputs.lean"
+            echo "theorem=RHNoAdmissionSpine.publishedLiteratureInputs"
+            cat NO_ADMISSION_SPINE_STATUS.txt
+          } | tee ci-results/identity.log
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -sSf | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ci-results/lean-version.log
+
+      - name: Materialize pinned dependency graph
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-a0-hosted"
+          mkdir -p "$MATHLIB_CACHE_DIR"
+          lake update tree
+          lake exe cache get
+          df -h . | tee ci-results/disk-after-cache.log
+
+      - name: Compile exact A0 native cutout
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build Cutouts.NoAdmission.PublishedLiteratureInputs \
+            2>&1 | tee ci-results/a0-build.log
+          lake env lean Cutouts/NoAdmission/PublishedLiteratureInputs.lean \
+            2>&1 | tee ci-results/a0-audit.log
+
+      - name: Enforce exact A0 transitive axiom policy
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' | tee ci-results/a0-axiom-gate.log
+          import re
+          from pathlib import Path
+
+          theorem = "RHNoAdmissionSpine.publishedLiteratureInputs"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          text = Path("ci-results/a0-audit.log").read_text(
+              encoding="utf-8", errors="replace"
+          )
+          pattern = re.compile(
+              rf"'{re.escape(theorem)}'\s+depends on axioms:\s*\[([^\]]*)\]",
+              re.MULTILINE | re.DOTALL,
+          )
+          match = pattern.search(text)
+          if match is None:
+              raise SystemExit(f"MISSING_AXIOM_RECORD {theorem}")
+          body = " ".join(match.group(1).split())
+          axioms = {item.strip() for item in body.split(",") if item.strip()}
+          forbidden = sorted(axioms - allowed)
+          if forbidden:
+              raise SystemExit(
+                  f"FORBIDDEN_AXIOMS {theorem}: {', '.join(forbidden)}"
+              )
+          rendered = ", ".join(sorted(axioms)) if axioms else "none"
+          print(f"A0_AXIOMS_OK {theorem}: {rendered}")
+          print("NO_ADMISSION_A0_HOSTED_AUDIT=PASS")
+          PY
+
+      - name: Preserve hosted A0 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-spine-no-admission-a0-hosted-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
