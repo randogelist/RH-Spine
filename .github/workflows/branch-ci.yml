@@ -1,0 +1,57 @@
+name: RH Spine main CI
+
+on:
+  push:
+    branches:
+      - 'main'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-main
+  cancel-in-progress: false
+
+jobs:
+  lean:
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Runner identity
+        run: |
+          set -euo pipefail
+          echo "branch=main"
+          echo "runner=$RUNNER_NAME"
+          uname -a
+          nproc
+          free -h
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+
+      - name: Materialize pinned dependency graph
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update tree
+          lake exe cache get
+
+      - name: Build spine surface
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build Spine
+          lake env lean Spine/EndpointTypes.lean
