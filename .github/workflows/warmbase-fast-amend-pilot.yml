@@ -1,0 +1,59 @@
+name: "[CI][WARMBASE-FAST][SOLOBOLO][PERSISTENT]"
+run-name: "[CI][WARMBASE-FAST][${{ contains(github.event.head_commit.message, '[fast]') && 'FAST' || 'PROMOTE' }}] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - "ci/warmbase-v2-fast-amend-pilot"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "fast checks changed modules only; promote performs root/type/axiom audit"
+        type: choice
+        options:
+          - fast
+          - promote
+        default: promote
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-warmbase-v2-fast-amend-pilot
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: "[WARMBASE-FAST][AMEND] Persistent changed-module-first verification"
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 90
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Apply amendment in persistent branch container
+        env:
+          FAST_REQUESTED: ${{ contains(github.event.head_commit.message, '[fast]') }}
+          DISPATCH_MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          mode=promote
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            mode="${DISPATCH_MODE:-promote}"
+          elif [[ "${FAST_REQUESTED}" == "true" ]]; then
+            mode=fast
+          fi
+          echo "WARMBASE_MODE=$mode" >> "$GITHUB_ENV"
+          WARMBASE_MODE="$mode" python3 ops/warmbase-container/transaction-fast.py
+
+      - name: Preserve structured diagnostics and timing receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: warmbase-fast-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90

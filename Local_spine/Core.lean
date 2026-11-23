@@ -1,4 +1,4 @@
-import Formalism.StatementOC
+import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 /-!
 # Local chain spine kernel
@@ -6,7 +6,8 @@ import Formalism.StatementOC
 A small generic five-bridge chain whose terminal node is literal Mathlib
 `_root_.RiemannHypothesis`.
 
-This file contains no SOLOBOLO implementation details.
+This file contains no SOLOBOLO implementation details and imports only the
+Mathlib module that defines the root proposition.
 -/
 
 set_option autoImplicit false
