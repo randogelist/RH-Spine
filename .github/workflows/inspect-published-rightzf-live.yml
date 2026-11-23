@@ -1,0 +1,45 @@
+name: "[INSPECT][PUBLISHED-RIGHTZF-LIVE][NETCUP]"
+run-name: "[INSPECT][PublishedRightZeroFreeLive] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'measure/published-rightzf-premise-free'
+    paths:
+      - '.github/workflows/inspect-published-rightzf-live.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    name: "[NETCUP] inspect shared published-provider state"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 10
+    steps:
+      - name: Inspect shared cache and active processes
+        run: |
+          set -euo pipefail
+          ROOT="$HOME/.cache/rh-published-rightzf-premise-free/riemann-hypothesis"
+          date -u
+          hostname
+          nproc
+          free -h
+          df -h /
+          echo '=== ACTIVE RELEVANT PROCESSES ==='
+          ps -eo pid,ppid,etimes,%cpu,%mem,rss,vsz,stat,cmd --sort=-rss \
+            | grep -E 'lake|lean|cache|zstd|tar|git' \
+            | grep -v grep \
+            | head -80 || true
+          echo '=== PROVIDER ROOT ==='
+          if [[ -d "$ROOT" ]]; then
+            du -sh "$ROOT" || true
+            du -sh "$ROOT/.lake" "$ROOT/.lake/build" "$ROOT/.lake/packages" 2>/dev/null || true
+            printf 'project_olean_count='; find "$ROOT/.lake/build" -type f -name '*.olean' 2>/dev/null | wc -l || true
+            printf 'project_ilean_count='; find "$ROOT/.lake/build" -type f -name '*.ilean' 2>/dev/null | wc -l || true
+            printf 'mathlib_olean_count='; find "$ROOT/.lake/packages/mathlib/.lake/build" -type f -name '*.olean' 2>/dev/null | wc -l || true
+            git -C "$ROOT" status --porcelain --untracked-files=all || true
+          else
+            echo 'provider root absent'
+          fi
