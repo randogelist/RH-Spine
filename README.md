@@ -2,12 +2,20 @@
 
 Canonical structural proof-routing surface for the Riemann Hypothesis project.
 
+## Analytical design maps
+
+- [`UPSTREAM_ANALYTICAL_MAP.md`](UPSTREAM_ANALYTICAL_MAP.md) — human-facing mathematical map of the PNT, Native Möbius, HVR, GP/BKQR, and finite-admission producers: what is already built, the first open obstruction, and the downstream RH socket each route feeds.
+- [`FRONTLEVEL_ENDPOINT_INDEX.md`](FRONTLEVEL_ENDPOINT_INDEX.md) — exact theorem-contract registry with evidence classes and provider pins.
+- [`FRONTLEVEL_ENDPOINT_CATALOG.tsv`](FRONTLEVEL_ENDPOINT_CATALOG.tsv) — canonical machine-readable endpoint table.
+
+The analytical map is the normal research presentation. The endpoint index and TSV remain the formal integration layer.
+
 ## Active Main Spine
 
 The active route is now witness-free:
 
 [
-S_0 	o S_1 	o S_2 	o A_0 	o _root_.RiemannHypothesis.
+S_0 \to S_1 \to S_2 \to A_0 \to _root_.RiemannHypothesis.
 ]
 
 Exact nodes:
