@@ -18,3 +18,12 @@ theorem rightHalfPlaneZeroFree_to_rh :
   exact Formalism.VW.rh_of_right h
 
 end RHSpine
+
+#check RHSpine.RightHalfPlaneZeroFree
+#check RHSpine.rightHalfPlaneZeroFree_to_rh
+#print RHSpine.rightHalfPlaneZeroFree_to_rh
+#print axioms RHSpine.rightHalfPlaneZeroFree_to_rh
+
+example :
+    RHSpine.RightHalfPlaneZeroFree → _root_.RiemannHypothesis :=
+  RHSpine.rightHalfPlaneZeroFree_to_rh
