@@ -4,32 +4,46 @@ DATE := 2026-11-23
 BRANCH := research/solobolo-residual-spine
 PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 
-LOCAL_CHAIN:
-  A0 -> A1 -> A2 -> A3 -> A4 -> A5
-  A5 := _root_.RiemannHypothesis
+ROLE := LOCAL CONDITIONAL CHAIN KERNEL
+
+GENERIC LOCAL CHAIN:
+  C.A0 -> C.A1 -> C.A2 -> C.A3 -> C.A4 -> _root_.RiemannHypothesis
 
 BRIDGES:
-  Bridge01 := A0 -> A1
-  Bridge12 := A1 -> A2
-  Bridge23 := A2 -> A3
-  Bridge34 := A3 -> A4
-  Bridge45 := A4 -> A5
+  Bridge01(C) := C.A0 -> C.A1
+  Bridge12(C) := C.A1 -> C.A2
+  Bridge23(C) := C.A2 -> C.A3
+  Bridge34(C) := C.A3 -> C.A4
+  Bridge45(C) := C.A4 -> _root_.RiemannHypothesis
 
-CONDITIONAL_ENDPOINTS:
-  conditional_A1
-  conditional_A2
-  conditional_A3
-  conditional_A4
-  conditional_A5
-  conditional_RH
-  conditional_local_spine_closure
+CONDITIONAL ENDPOINTS:
+  Chain.conditional_A1
+  Chain.conditional_A2
+  Chain.conditional_A3
+  Chain.conditional_A4
+  Chain.conditional_A5
+  Chain.conditional_RH
+  Local_spine.conditional_local_spine_closure
 
-MATHEMATICAL_STATUS:
-  conditional composition prepared.
-  no Bridge is claimed discharged by Local_spine itself.
+SOLOBOLO_BINDING:
+  file := Local_spine/SoloboloBinding.lean
+  status := separate from core compile gate
+  mapping:
+    A0 := SOLOBOLOResidualSuccessor
+    A1 := SOLOBOLOResidualEnvelope
+    A2 := SOLOBOLOUniformResidual
+    A3 := ThetaSlitNonvanishing
+    A4 := RightHalfPlaneZeroFree
 
-LEAN_STATUS:
-  external compile requested after creation.
-  no local Lean/Lake/kernel execution.
+CORE_IMPORT:
+  Formalism.StatementOC
+  no recovered SOLOBOLO analytic module imported by Local_spine.lean
+
+LEAN_EXTERNAL:
+  hosted runner := infrastructure failure before steps
+  native Windows exact-head run := queued
+  self-hosted Linux exact-head run := queued
+  core compile verdict := UNKNOWN until one authorized runner reaches Lean
 
 SEALED_GLOBAL_SPINE_MUTATED := FALSE
+LOCAL_LEAN_EXECUTION := FALSE
