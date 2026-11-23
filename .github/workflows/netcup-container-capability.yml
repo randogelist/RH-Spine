@@ -1,0 +1,71 @@
+name: "[CI][NETCUP][CONTAINER-CAPABILITY][ONCE]"
+run-name: "[CI][NETCUP][CONTAINER-CAPABILITY] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - "ci/netcup-container-capability"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 10
+    steps:
+      - name: Inspect available container authority and rootless alternatives
+        run: |
+          set -uo pipefail
+          mkdir -p ci-results
+          {
+            echo '=== identity ==='
+            id
+            groups
+            echo "USER=$USER HOME=$HOME XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-}"
+            echo
+            echo '=== docker binary/context/socket ==='
+            command -v docker || true
+            docker --version || true
+            docker context ls || true
+            ls -l /var/run/docker.sock 2>/dev/null || true
+            stat -c 'mode=%A uid=%u gid=%g user=%U group=%G path=%n' /var/run/docker.sock 2>/dev/null || true
+            getent group docker || true
+            echo
+            echo '=== direct docker ==='
+            docker info --format '{{json .ServerVersion}}' || true
+            echo
+            echo '=== docker group transition ==='
+            command -v sg || true
+            timeout 20 sg docker -c "docker info --format '{{json .ServerVersion}}'" || true
+            command -v newgrp || true
+            echo
+            echo '=== rootless sockets ==='
+            find /run/user "$HOME" -maxdepth 4 -type s \( -name 'docker.sock' -o -name 'podman.sock' \) -ls 2>/dev/null || true
+            echo
+            echo '=== alternative engines ==='
+            for x in podman nerdctl buildah ctr crun runc; do command -v "$x" || true; "$x" --version 2>/dev/null || true; done
+            podman info 2>/dev/null || true
+            echo
+            echo '=== user namespace/rootless prerequisites ==='
+            command -v unshare || true
+            timeout 10 unshare -Ur true; echo "unshare_rc=$?"
+            command -v newuidmap || true
+            command -v newgidmap || true
+            grep "^${USER}:" /etc/subuid /etc/subgid 2>/dev/null || true
+            sysctl kernel.unprivileged_userns_clone 2>/dev/null || true
+            sysctl user.max_user_namespaces 2>/dev/null || true
+            echo
+            echo '=== service/elevation boundary ==='
+            systemctl --user is-system-running 2>/dev/null || true
+            sudo -n true 2>/dev/null; echo "sudo_noninteractive_rc=$?"
+          } 2>&1 | tee ci-results/container-capability.log
+      - name: Preserve capability evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-container-capability-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 30
