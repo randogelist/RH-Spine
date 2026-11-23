@@ -1,4 +1,4 @@
-name: SOLOBOLO residual spine external compile
+name: Local_spine external Lean compile
 
 on:
   push:
@@ -10,12 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: solo-residual-spine
+  group: local-spine-compile
   cancel-in-progress: true
 
 jobs:
   lean:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 180
     steps:
       - name: Checkout exact branch revision
@@ -23,11 +23,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Identify source
+      - name: Identify Local_spine source
         run: |
           set -euo pipefail
           echo "sha=$GITHUB_SHA"
-          cat SoloSpine/SPINE_STATUS.txt
+          cat Local_spine/STATUS.txt
           cat SoloSpine/SOURCE_MANIFEST.json
 
       - name: Install pinned Lean toolchain
@@ -44,24 +44,24 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-solo-spine"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-local-spine"
           mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
 
-      - name: Compile vendored SOLOBOLO source and new spine
+      - name: Compile Local_spine and exact endpoint audit
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
-          lake build AWPIRH AngularMaster SoloboloAdmission SoloSpine 2>&1 | tee ci-results/build.log
-          lake env lean SoloSpine/EndpointTypes.lean 2>&1 | tee ci-results/types.log
+          lake build Local_spine 2>&1 | tee ci-results/local-spine-build.log
+          lake env lean Local_spine/EndpointTypes.lean 2>&1 | tee ci-results/local-spine-types.log
 
-      - name: Preserve compile evidence
+      - name: Preserve Local_spine evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: solo-residual-spine-${{ github.sha }}-${{ github.run_attempt }}
+          name: local-spine-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90
