@@ -1,0 +1,32 @@
+RH-SPINE ARCHIVE / FROZEN POINTERS
+==================================
+
+FULL EXPANDED SEALED MAIN SNAPSHOT:
+  archive/expanded-spine-sealed-v1
+  revision c786463fa57c286ece8a623c9cedacb24dfc49ce
+
+EARLIER EXPANDED SNAPSHOT:
+  archive/expanded-spine-v1
+
+FINAL SEALED PROOF ARTIFACT:
+  seal/RH-SPINE_SEALED
+  audited revision f33e33af1087297b7b2c797f2ddb92a8a2df608b
+
+FROZEN BRIDGES:
+  bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL
+    audited revision bac0d1f79a3685f3f9f62fe40e415f07e902c492
+  bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
+    audited revision 6bbd5527482cdf7c802622417d4bf631b78292a5
+  bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
+    audited revision 28484b8eee847448609ad4d5bd7a65745dba130a
+  bridge/rhp-zero-free-to-rh_UNCONDITIONAL
+    audited revision 189d6e283c1b06671bc755443ddf29dc7fddf960
+
+FROZEN DOWNSTREAM COMPOSITIONS:
+  merge/downstream-a2-to-rh_UNCONDITIONAL
+    audited revision f390eceae96e5a238dbb9589b5dadcff2a83c14e
+  merge/downstream-a1-to-rh_UNCONDITIONAL
+    audited revision 796ce60751ae20993517ede3e24c87d31016b163
+
+All detailed internal receipts removed from active main remain recoverable from
+the expanded archive and frozen branches.

@@ -1,4 +1,4 @@
-name: RH Spine main CI
+name: RH Spine admission facade CI
 
 on:
   push:
@@ -18,22 +18,18 @@ jobs:
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 180
     steps:
-      - name: Checkout exact branch revision
+      - name: Checkout exact main revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
-      - name: Runner identity and source pin
+      - name: Active facade identity
         run: |
           set -euo pipefail
-          echo "branch=main"
           echo "runner=$RUNNER_NAME"
           echo "sha=$GITHUB_SHA"
-          uname -a
-          nproc
-          free -h
-          cat lean-toolchain
-          cat SOURCE_PIN.json
+          cat SPINE_STATUS.txt
+          cat evidence/SPINE_SEAL_A_TIER.txt
 
       - name: Install pinned Lean toolchain
         run: |
@@ -45,28 +41,28 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
 
-      - name: Materialize pinned dependency graph in isolated cache
+      - name: Materialize pinned dependency graph
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-facade"
           mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
 
-      - name: Build conditional spine and audit endpoint
+      - name: Compile minimal admission facade
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
-          lake build Spine 2>&1 | tee ci-results/build.log
-          lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/endpoint-types.log
+          lake build Spine 2>&1 | tee ci-results/facade-build.log
+          lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/facade-types.log
 
-      - name: Preserve main-spine evidence
+      - name: Preserve facade evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rh-spine-main-${{ github.sha }}-${{ github.run_attempt }}
+          name: rh-spine-admission-facade-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90

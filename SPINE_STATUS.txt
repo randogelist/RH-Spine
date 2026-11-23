@@ -1,93 +1,45 @@
 RH-SPINE STATUS
 ===============
 DATE := 2026-11-23
-STRUCTURAL_PHASE := BRIDGE_DISCHARGE
 PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 
-MAIN_GOAL_1_B_TIER := ACHIEVED
-MAIN_GOAL_1_A_TIER := ACHIEVED
-CONDITIONAL_FORMAL_CLOSURE := ACHIEVED
-MAIN_GOAL_2 := ACTIVE
-SPINE_SEALED := FALSE
-SIGNAL_!=! := NOT_EMITTED
-ADMISSION_PHASE := INACTIVE
-ADMISSION_REACH := UNADMITTED
+STRUCTURAL_PHASE := ADMISSION_CERTIFICATION
 
-SPINE:
+ACTIVE_TOP_LEVEL:
+  A0 AdmissionAnchor -> A4 _root_.RiemannHypothesis
+
+SPINE_SEALED := TRUE
+SIGNAL_!=! := EMITTED
+
+SEALED_ROOT:
+  theorem := RHSpine.rh_of_admission_anchor
+  exact_type := AdmissionAnchor -> RiemannHypothesis
+  branch := seal/RH-SPINE_SEALED
+  audited_revision := f33e33af1087297b7b2c797f2ddb92a8a2df608b
+  run := 45136037762
+  job := 137562421734
+  artifact := 14799284191
+  artifact_digest := sha256:a276bea934628ce11bcc2cdfdfd070dcce73364a361ba744a38d54501d45532a
+  axiom_audit := [propext, Classical.choice, Quot.sound]
+  unresolved_mathematical_premises := NONE
+
+SEALED_INTERNAL_SPINE:
   A0 AdmissionAnchor
-  A1 CofinalCriticalRieszWindows
-  A2 AllThetaZetaZeroFree
-  A3 RightHalfPlaneZeroFree
-  A4 _root_.RiemannHypothesis
+  -> A1 CofinalCriticalRieszWindows
+  -> A2 AllThetaZetaZeroFree
+  -> A3 RightHalfPlaneZeroFree
+  -> A4 RiemannHypothesis
+  X := 4
+  archive := archive/expanded-spine-sealed-v1
 
-BRIDGES:
-  B0 A0 -> A1 : FROZEN_UNCONDITIONAL
-  B1 A1 -> A2 : FROZEN_UNCONDITIONAL
-  B2 A2 -> A3 : FROZEN_UNCONDITIONAL
-  B3 A3 -> A4 : FROZEN_UNCONDITIONAL
+ADMISSION:
+  status := UNADMITTED
+  reach := UNADMITTED
+  checker_target := check(w)=true -> AdmissionAnchor
+  witness_target := exists w, check(w)=true
 
-BRIDGE_CLOSURE := 4/4
-BRIDGES_REMAINING := 0
-X := 4
-
-DOWNSTREAM_PARTIAL_CLOSURE:
-  status := A_TIER_UNCONDITIONAL
-  source := A1 CofinalCriticalRieszWindows
-  destination := A4 RiemannHypothesis
-  theorem := RHSpine.cofinalCriticalRieszWindows_to_rh
-  branch := merge/downstream-a1-to-rh_UNCONDITIONAL
-  merge_revision := 796ce60751ae20993517ede3e24c87d31016b163
-  run := 45134650641
-  job := 137557915674
-  artifact := 14798993464
-  axiom_audit := [propext, Classical.choice, Quot.sound]
-  unresolved_mathematical_premises := NONE
-
-DOWNSTREAM_A2_TO_RH:
-  branch := merge/downstream-a2-to-rh_UNCONDITIONAL
-  merge_revision := f390eceae96e5a238dbb9589b5dadcff2a83c14e
-  run := 45133489964
-  artifact := 14798254677
-
-B1_FROZEN:
-  branch := bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
-  audited_revision := 6bbd5527482cdf7c802622417d4bf631b78292a5
-  run := 45133565886
-  job := 137554380987
-  artifact := 14799525521
-
-B2_FROZEN:
-  branch := bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
-  audited_source_revision := 28484b8eee847448609ad4d5bd7a65745dba130a
-  run := 45131844810
-  job := 137548896371
-  artifact := 14798800291
-
-B3_FROZEN:
-  branch := bridge/rhp-zero-free-to-rh_UNCONDITIONAL
-  audited_revision := 189d6e283c1b06671bc755443ddf29dc7fddf960
-  run := 45132349030
-  job := 137550605045
-  artifact := 14798283332
-
-B0_FROZEN:
-  branch := bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL
-  audited_revision := bac0d1f79a3685f3f9f62fe40e415f07e902c492
-  run := 45135265299
-  job := 137559936042
-  artifact := 14800135587
-  exact_type := AdmissionAnchor -> CofinalCriticalRieszWindows
-  axiom_audit := [propext, Classical.choice, Quot.sound]
-  unresolved_mathematical_premises := NONE
-
-ALL_BRIDGES_FROZEN_UNCONDITIONAL := TRUE
+SIGNAL_!!!! := NOT_EMITTED
 
 NEXT_STRUCTURAL_ENDPOINT :=
-  create seal/RH-SPINE and run integrated spine composition audit.
-
-EVIDENCE NOTE :=
-  no local Lean/Lake/kernel execution;
-  B0+B1+B2+B3 are individually frozen unconditional;
-  integrated seal audit remains pending;
-  SPINE_SEALED remains false;
-  nonconsecutive Bridge closure does not increase ADMISSION_REACH.
+  build and externally verify the Admission Checker without modifying the
+  sealed proof spine.

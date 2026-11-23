@@ -1,82 +1,79 @@
 # RH-Spine
 
-Thin repository for the Riemann Hypothesis **Proof Spine**.
+Minimal admission-facing facade for the sealed Riemann Hypothesis proof spine.
 
-## Canonical spine
+## Active top level
+
+The active top-level contract is now only
 
 [
-A_0 \to A_1 \to A_2 \to A_3 \to A_4
+oxed{	exttt{AdmissionAnchor} longrightarrow _root_.	exttt{RiemannHypothesis}}
 ]
 
-- `A₀` — **AdmissionAnchor**
-- `A₁` — **CofinalCriticalRieszWindows**
-- `A₂` — **AllThetaZetaZeroFree**
-- `A₃` — **RightHalfPlaneZeroFree**
-- `A₄` — literal Mathlib `_root_.RiemannHypothesis`
+The complete internal spine
 
-There are `X=4` Bridges; Admission Reach is `Y/4`.
+[
+A_0 	o A_1 	o A_2 	o A_3 	o RH
+]
 
-## Main Goal 1 — closed
+has been externally audited, sealed, frozen, and archived. It is no longer part
+of the active top-level research surface.
 
-The conditional top-level harness was externally compiled on the dedicated
-netcup `rh-spine-main` runner at revision
-`6dfeae6864e0e69d0db00ed7c58208165bb04254`, run `45130614840`.
+## Seal receipt
 
-Exact audited theorem:
+Frozen seal branch:
 
-`(A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4`
+`seal/RH-SPINE_SEALED`
 
-Axiom audit:
+Audited revision:
+
+`f33e33af1087297b7b2c797f2ddb92a8a2df608b`
+
+External netcup audit:
+
+- run `45136037762`
+- job `137562421734`
+- artifact `14799284191`
+- artifact digest `sha256:a276bea934628ce11bcc2cdfdfd070dcce73364a361ba744a38d54501d45532a`
+
+Exact root theorem:
+
+`RHSpine.rh_of_admission_anchor : AdmissionAnchor -> RiemannHypothesis`
+
+Axioms:
 
 `[propext, Classical.choice, Quot.sound]`
 
-Therefore **CONDITIONAL_FORMAL_CLOSURE is achieved**.
+Therefore the original four-Bridge spine is **SEALED**.
 
-This does not prove any Bridge and does not seal the Spine.
+## Active phase
 
-## Current structural phase
+`ADMISSION_CERTIFICATION`
 
-`BRIDGE_DISCHARGE`
+The remaining objective is independent of the sealed proof:
 
-Bridge branches:
+[
+exists w,quad check(w)=true
+]
 
-- `bridge/diagonal-windows-to-cofinal-riesz`
-- `bridge/cofinal-riesz-to-alltheta-zero-free`
-- `bridge/alltheta-zero-free-to-rhp-zero-free`
-- `bridge/rhp-zero-free-to-rh`
+with checker soundness
 
-Each Bridge must independently reach exact type `A_i -> A_(i+1)`, source-matched
-external compilation, exact endpoint audit, transitive axiom audit, and no
-unresolved mathematical premise before freezing as `<name>_UNCONDITIONAL`.
+[
+check(w)=true 	o AdmissionAnchor.
+]
 
-Only after all frozen Bridges are integrated and audited on `seal/<SPINE_NAME>`
-may `SPINE_SEALED` and `!=!` be emitted.
+No witness is admitted yet.
 
-## Bridge discharge status
+## Archive
 
-- `B0: A0 -> A1` — **FROZEN_UNCONDITIONAL**
-- `B1: A1 -> A2` — **FROZEN_UNCONDITIONAL**
-- `B2: A2 -> A3` — **FROZEN_UNCONDITIONAL**
-- `B3: A3 -> A4` — **FROZEN_UNCONDITIONAL**
+The completed expanded top-level repository state is preserved at:
 
-Bridge closure: **4/4**. All four Bridges are individually frozen unconditional. The final integrated seal audit remains pending.
+`archive/expanded-spine-sealed-v1`
 
-Bridge 1 was externally verified on `rh-spine-b1` at revision
-`6bbd5527482cdf7c802622417d4bf631b78292a5`, run `45133565886`, with exact
-type `CofinalCriticalRieszWindows -> AllThetaZetaZeroFree` and axioms
-`[propext, Classical.choice, Quot.sound]`.
-
-Bridge 0 was externally verified on `rh-spine-b0` at revision
-`bac0d1f79a3685f3f9f62fe40e415f07e902c492`, run `45135265299`, with exact
-type `AdmissionAnchor -> CofinalCriticalRieszWindows` and axioms
-`[propext, Classical.choice, Quot.sound]`.
-
-Because independent Bridge receipts are not by themselves an integrated proof,
-`SPINE_SEALED` remains false until `seal/RH-SPINE` pins the four frozen
-revisions and passes combined compilation/type/axiom audit.
+All individual frozen Bridge branches and downstream merge branches are also
+retained. See `ARCHIVE_POINTERS.txt`.
 
 ## Evidence discipline
 
-No local Lean/Lake/kernel execution. Prepared code is never A-tier.
-The recorded Main Goal 1 receipt is in
-`evidence/MAIN_CONDITIONAL_CLOSURE_A_TIER.txt`.
+No local Lean/Lake/kernel execution. The seal was verified on the external
+netcup `rh-spine-main` runner.

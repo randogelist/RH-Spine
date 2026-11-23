@@ -1,0 +1,42 @@
+RH-SPINE FINAL SEAL — A-TIER RECEIPT
+======================================
+STATUS := SPINE_SEALED
+SIGNAL := !=!
+
+SEALED BRANCH := seal/RH-SPINE_SEALED
+AUDITED REVISION := f33e33af1087297b7b2c797f2ddb92a8a2df608b
+EXTERNAL RUN := 45136037762
+EXTERNAL JOB := 137562421734
+RUNNER := rh-spine-main
+ARTIFACT := 14799284191
+ARTIFACT DIGEST := sha256:a276bea934628ce11bcc2cdfdfd070dcce73364a361ba744a38d54501d45532a
+
+LEAN := 4.33.1
+PUBLISHED RH SOURCE := 40e56bab026552e089d7afcfeff08d2defb9c005
+MATHLIB := 0df444a360eaa60ab8c11dca51a86af692955474
+
+EXACT ROOT THEOREM:
+  RHSpine.rh_of_admission_anchor :
+    RHSpine.AdmissionAnchor -> _root_.RiemannHypothesis
+
+PROOF:
+  B0 AdmissionAnchor -> CofinalCriticalRieszWindows
+  composed with frozen downstream
+  CofinalCriticalRieszWindows -> RiemannHypothesis.
+
+AXIOMS:
+  [propext, Classical.choice, Quot.sound]
+
+FROZEN INPUT REVISIONS:
+  B0 bac0d1f79a3685f3f9f62fe40e415f07e902c492
+  B1 6bbd5527482cdf7c802622417d4bf631b78292a5
+  B2 28484b8eee847448609ad4d5bd7a65745dba130a
+  B3 189d6e283c1b06671bc755443ddf29dc7fddf960
+  downstream A1->RH 796ce60751ae20993517ede3e24c87d31016b163
+
+EXTRA UNRESOLVED MATHEMATICAL PREMISES := NONE
+INTEGRATED SPINE COMPOSITION := PASS
+TRANSITIVE AXIOM AUDIT := PASS
+
+The proof spine is sealed. This receipt does NOT assert that any finite witness
+has been admitted into AdmissionAnchor.
