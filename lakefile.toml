@@ -16,3 +16,15 @@ name = "PNTCertificate"
 
 [[lean_lib]]
 name = "Spine"
+
+[[lean_lib]]
+name = "AWPIRH"
+
+[[lean_lib]]
+name = "AngularMaster"
+
+[[lean_lib]]
+name = "SoloboloAdmission"
+
+[[lean_lib]]
+name = "SoloSpine"
