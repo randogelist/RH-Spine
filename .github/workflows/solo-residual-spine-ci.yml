@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   lean:
-    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     steps:
       - name: Checkout exact branch revision
