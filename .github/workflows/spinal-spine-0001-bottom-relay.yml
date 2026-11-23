@@ -1,0 +1,115 @@
+name: "[CI][SPINAL-RELAY][Spine_0001][BOTTOM]"
+run-name: "[CI][SPINAL-RELAY][A0→A5][NETCUP] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'ci/persistent-verifier-cache'
+    paths:
+      - '.github/workflows/spinal-spine-0001-bottom-relay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spinal-relay-spine-0001-bottom
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: "[SPINAL][Spine_0001][BOTTOM] Netcup relay compile"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 120
+    env:
+      SPINAL_REPOSITORY: randogelist/SPINAL
+      SPINAL_BRANCH: spine/Spine_0001/bottom
+      SPINAL_EXPECTED_SHA: e8e2759d6d0ff6ab784d56384a45a197bd66bb20
+      SPINAL_WORKTREE: /srv/spinal-verifier/spine-0001-bottom
+    steps:
+      - name: Materialize exact private SPINAL revision with host GitHub credential
+        env:
+          NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/spinal-materialize.sh <<'ROOT_SCRIPT'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          export HOME=/root
+          repo="${SPINAL_REPOSITORY}"
+          branch="${SPINAL_BRANCH}"
+          expected="${SPINAL_EXPECTED_SHA}"
+          dest="${SPINAL_WORKTREE}"
+          mkdir -p "$(dirname "$dest")"
+          if [[ -d "$dest/.git" ]]; then
+            cd "$dest"
+            gh auth setup-git
+            git remote set-url origin "https://github.com/${repo}.git"
+            git fetch --prune origin "$branch"
+            git checkout -B "$branch" "origin/$branch"
+            git reset --hard "$expected"
+          else
+            rm -rf "$dest"
+            gh repo clone "$repo" "$dest" -- --branch "$branch" --single-branch
+            cd "$dest"
+            git reset --hard "$expected"
+          fi
+          test "$(git rev-parse HEAD)" = "$expected"
+          chown -R ghrunner:ghrunner "$(dirname "$dest")"
+          ROOT_SCRIPT
+          chmod +x /tmp/spinal-materialize.sh
+          if sudo -n true 2>/dev/null; then
+            sudo -n --preserve-env=SPINAL_REPOSITORY,SPINAL_BRANCH,SPINAL_EXPECTED_SHA,SPINAL_WORKTREE \
+              /tmp/spinal-materialize.sh
+          else
+            if [[ -z "${NETCUP_ROOT_PASSWORD:-}" ]]; then
+              echo "OBSTRUCTION: root credential unavailable for private cross-repository checkout."
+              exit 30
+            fi
+            printf '%s\n' "$NETCUP_ROOT_PASSWORD" | sudo -S -p '' \
+              --preserve-env=SPINAL_REPOSITORY,SPINAL_BRANCH,SPINAL_EXPECTED_SHA,SPINAL_WORKTREE \
+              /tmp/spinal-materialize.sh
+          fi
+
+      - name: Resolve Lean and pinned Mathlib cache
+        run: |
+          set -euo pipefail
+          cd "$SPINAL_WORKTREE"
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 \
+              https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+              -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake update
+          lake exe cache get
+
+      - name: Compile conditional Bottom Spine
+        run: |
+          set -euo pipefail
+          cd "$SPINAL_WORKTREE"
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p ci-results
+          { /usr/bin/time -f 'ELAPSED_SECONDS=%e' \
+              lake build Spinal.Spines.Spine_0001.Bottom.ConditionalClosure; } \
+            2>&1 | tee ci-results/build.log
+
+      - name: Audit exact target and conditional root
+        run: |
+          set -euo pipefail
+          cd "$SPINAL_WORKTREE"
+          export PATH="$HOME/.elan/bin:$PATH"
+          { /usr/bin/time -f 'AUDIT_ELAPSED_SECONDS=%e' \
+              lake env lean Spinal/Spines/Spine_0001/Bottom/Audit.lean; } \
+            2>&1 | tee ci-results/audit.log
+
+      - name: Preserve SPINAL relay evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: spinal-relay-spine-0001-bottom-${{ github.sha }}-${{ github.run_attempt }}
+          path: /srv/spinal-verifier/spine-0001-bottom/ci-results/
+          if-no-files-found: warn
+          retention-days: 30
