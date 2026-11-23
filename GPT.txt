@@ -354,3 +354,49 @@ SYNC_MAIN ⇏ !!!!.
 
 SYNC_MAIN_SPEC := SYNC_MAIN.txt.
 
+REASON_SYNC_MAIN_VERSION := 1.0.
+REASON_SYNC_MAIN_STATUS := FROZEN.
+
+COMMAND("Reason Sync-Main") :=
+  non-mutating branch-vs-main integration analysis that decides what to emit,
+  preserve, merge, supersede, archive, leave branch-local, or not emit before
+  an actual Sync Main.
+
+REASON_SYNC_MAIN_FRONTIERS := {
+  UPSTREAM_FRONTIER,
+  DOWNSTREAM_FRONTIER,
+  CLOSURE_GAP
+}.
+
+REASON_SYNC_MAIN_MAY_PLAN_BIDIRECTIONAL_CLOSURE := TRUE.
+REASON_SYNC_MAIN_UPSTREAM :=
+  advance entry-side mathematics downstream toward closure.
+REASON_SYNC_MAIN_DOWNSTREAM :=
+  extend target-side closed mathematics upstream toward closure.
+
+REASON_SYNC_MAIN_EMISSION_CLASSES := {
+  EMIT_MAIN,
+  EMIT_MAIN_SUPPORT,
+  PRESERVE_MAIN,
+  MERGE_WITH_MAIN,
+  ARCHIVE_ONLY,
+  BRANCH_LOCAL_ONLY,
+  SUPERSEDE_MAIN,
+  DO_NOT_EMIT,
+  REQUIRES_DECISION
+}.
+
+REASON_SYNC_MAIN_DEFAULT_OBJECTIVE :=
+  reduce CLOSURE_GAP using the strongest compatible combination of branch and
+  main upstream/downstream structure while preserving evidence and reusable
+  mathematics.
+
+REASON_SYNC_MAIN_OUTPUT := PLAN_ONLY.
+REASON_SYNC_MAIN ⇏ MAIN_MUTATION.
+REASON_SYNC_MAIN ⇏ A_TIER.
+REASON_SYNC_MAIN ⇏ SPINE_SEALED.
+REASON_SYNC_MAIN ⇏ !=!.
+REASON_SYNC_MAIN ⇏ !!!!.
+
+REASON_SYNC_MAIN_SPEC := REASON_SYNC_MAIN.txt.
+

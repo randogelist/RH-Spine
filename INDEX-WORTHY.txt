@@ -263,3 +263,42 @@ RH-SPINE ACTIVE INDEX
   Canonical specification:
     SYNC_MAIN.txt
 
+[WORKFLOW-004] REASON SYNC-MAIN v1.0 — FROZEN
+  Command:
+    "Reason Sync-Main"
+
+  Role:
+    non-mutating planning pass before Sync Main.
+
+  It identifies:
+    UPSTREAM_FRONTIER
+    DOWNSTREAM_FRONTIER
+    CLOSURE_GAP
+
+  It can plan bidirectional integration:
+    move upstream results downstream toward closure;
+    move downstream closure results upstream toward closure;
+    merge the strongest compatible branch/main pieces at exact shared nodes.
+
+  Every relevant item is classified:
+    EMIT_MAIN
+    EMIT_MAIN_SUPPORT
+    PRESERVE_MAIN
+    MERGE_WITH_MAIN
+    SUPERSEDE_MAIN
+    ARCHIVE_ONLY
+    BRANCH_LOCAL_ONLY
+    DO_NOT_EMIT
+    REQUIRES_DECISION
+
+  Default objective:
+    minimize the remaining closure gap without sacrificing exact endpoints,
+    evidence quality, reusable structure, or hidden-premise discipline.
+
+  Output is a plan only.
+  It does not mutate main, promote evidence, change seals, or emit closure
+  signals.
+
+  Canonical specification:
+    REASON_SYNC_MAIN.txt
+

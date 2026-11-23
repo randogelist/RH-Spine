@@ -190,3 +190,9 @@ Use titles that make the integration state obvious, e.g.:
 SUCCESSFUL pre-sync and post-sync evidence runs are retained.
 
 NO LOCAL LEAN EXECUTION.
+
+REASONING PHASE
+===============
+Before executing Sync Main, use COMMAND("Reason Sync-Main") when integration is
+nontrivial. REASON_SYNC_MAIN.txt defines the non-mutating emission/retention
+plan, including bidirectional upstream/downstream closure-gap analysis.
