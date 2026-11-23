@@ -50,3 +50,20 @@ RH-SPINE ACTIVE INDEX
   !=!: EMITTED
   admission: UNADMITTED
   !!!!: NOT EMITTED
+
+[CI-001] WARMBASE v1.0 — FROZEN
+  Canonical cross-branch verifier architecture:
+    pinned verifier base
+    + hashed dependency cache
+    + warmed endpoint frontier
+    + last-good compiled state
+    + candidate delta build
+    + PASS => promote
+    + FAIL => discard candidate state.
+  Docker/container snapshots are optional transport layers, not part of the
+  logical definition.
+  Command:
+    "apply WARMBASE"
+  means enable this architecture for the active branch without changing its
+  mathematical target.
+
