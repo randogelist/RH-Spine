@@ -1,30 +1,24 @@
-RH-SPINE ADMISSION TARGET
-========================
+RH-SPINE LEGACY ADMISSION TARGET
+================================
+STATUS := INACTIVE / PRESERVED_PROVENANCE_ONLY
+DATE := 2026-11-23
 
-ACTIVE SEMANTIC ANCHOR:
+The active canonical route no longer requires a witness or checker.
 
-  RHSpine.AdmissionAnchor :=
-    exists shift : Nat, exists start : Nat -> Nat,
-      forall stage : Nat,
-        max (stage + 1) 5 <= start stage
-        and
-        forall y : Real,
-          RHSpine.IntegerWindow (start stage) y ->
-          Formalism.Gz y ^ (2 * RHSpine.stageQ shift stage + 1)
-            <= y ^ (RHSpine.stageQ shift stage + 1).
+Historical semantic anchor:
+  RHSpine.AdmissionAnchor
 
-ACTIVE CERTIFICATION CONTRACT:
+Historical certification contract:
+  check(w)=true -> RHSpine.AdmissionAnchor
 
-  check(w)=true -> RHSpine.AdmissionAnchor.
+Historical witness objective:
+  exists w, check(w)=true
 
-ACTIVE WITNESS OBJECTIVE:
+Current active replacement:
+  see STRUCTURAL_TARGET.txt
 
-  exists w, check(w)=true.
+Current canonical route:
+  S0 -> S1 -> S2 -> AdmissionAnchor -> _root_.RiemannHypothesis
 
-SEALED DOWNSTREAM CONTRACT:
-
-  RHSpine.AdmissionAnchor -> _root_.RiemannHypothesis.
-
-SEPARATION:
-  The checker proves only entry into AdmissionAnchor.
-  Witness search/checker development must not modify the sealed proof.
+The old dummy/W9 admission source is retained only for provenance and optional
+future comparison. It is not imported by the active Spine surface.
