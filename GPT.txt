@@ -7,9 +7,6 @@ LOCAL_LEAN := STRICTLY_FORBIDDEN
 VERIFICATION := AUTHORIZED_EXTERNAL_ONLY
 PREPARED_CODE ⇏ A_TIER
 
-MAIN_ROLE :=
-  main contains META + SPINE_DEFINITIONS + CONDITIONAL_HARNESS + STATUS only.
-
 PROOF_SPINE :=
   A0 AdmissionAnchor
   -> A1 CofinalCriticalRieszWindows
@@ -17,40 +14,30 @@ PROOF_SPINE :=
   -> A3 RightHalfPlaneZeroFree
   -> A4 _root_.RiemannHypothesis.
 
-A2 := semantic actual-zeta zero-freeness above every theta>1/2.
-Published Deduction.ZeroFree/Landau machinery belongs INSIDE B1, not in main nodes.
-
-X := 4 Bridges.
-ADMISSION_REACH := Y/4.
-UNADMITTED != 0/4.
-
-BRIDGE_0 := A0 -> A1.
-BRIDGE_1 := A1 -> A2.
-BRIDGE_2 := A2 -> A3.
-BRIDGE_3 := A3 -> A4.
+X := 4.
+BRIDGE_CLOSURE := 1/4.
+ADMISSION_REACH := UNADMITTED.
 
 MAIN_GOAL_1_B_TIER := ACHIEVED.
 MAIN_GOAL_1_A_TIER := ACHIEVED.
 CONDITIONAL_FORMAL_CLOSURE := ACHIEVED.
-MAIN_AUDIT_REVISION := 6dfeae6864e0e69d0db00ed7c58208165bb04254.
-MAIN_AUDIT_RUN := 45130614840.
-MAIN_AUDIT_ARTIFACT := 14797103306.
-MAIN_AUDIT_AXIOMS := {propext,Classical.choice,Quot.sound}.
 
-MAIN_GOAL_2 := ACTIVE.
+BRIDGE_0 := A0 -> A1 : B_TIER.
+BRIDGE_1 := A1 -> A2 : B_TIER.
+BRIDGE_2 := A2 -> A3 : FROZEN_UNCONDITIONAL.
+BRIDGE_3 := A3 -> A4 : B_TIER.
+
+B2_FROZEN_BRANCH := bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL.
+B2_EVIDENCE_REVISION := 54d312121324d9c52ced8875929e4a16aaec5038.
+B2_AUDITED_REVISION := 28484b8eee847448609ad4d5bd7a65745dba130a.
+B2_EXTERNAL_RUN := 45131844810.
+B2_AXIOMS := {propext,Classical.choice,Quot.sound}.
+B2_UNRESOLVED_PREMISES := NONE.
+
 SPINE_SEALED := FALSE.
 SIGNAL !=! := NOT_EMITTED.
 ADMISSION_PHASE := INACTIVE.
 
 BRIDGE_SIGNATURE := SOURCE_NODE -> DESTINATION_NODE ONLY.
-EXTRA_UNRESOLVED_MATHEMATICAL_PREMISE => BRIDGE_NOT_CLOSED.
-NO hidden premise via typeclass, axiom, or certificate acceptance.
-
-After every Bridge is externally verified exact-type unconditional, freeze its
-branch as <name>_UNCONDITIONAL. Then create seal/<SPINE_NAME>, pin exact frozen
-revisions, compile integrated composition, and audit endpoint+transitive axioms.
 EVERY_BRIDGE_UNCONDITIONAL alone does not imply SPINE_SEALED.
-
-ADMISSION_ANCHOR := A0.
-ADMISSION_CHECKER := check(w)=true -> A0.
-Witness search MUST_NOT_MUTATE sealed Spine/Closed Bridges.
+Nonconsecutive Bridge closure does not increase ADMISSION_REACH.

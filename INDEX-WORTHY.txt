@@ -11,35 +11,39 @@ RH-SPINE INDEX-WORTHY REGISTER
 
 [SPINE-002] Admission Anchor
   Semantic predicate matching the intended content of pinned
-  PNTCertificate.DiagonalIntegerWindows. It is stage data, not a finite witness
-  encoding.
+  PNTCertificate.DiagonalIntegerWindows.
 
-[SPINE-003] Semantic A2
-  AllThetaZetaZeroFree states actual riemannZeta nonvanishing above each
-  theta in (1/2,1). Published Deduction.ZeroFree/zetaFamily types are Bridge-B1
-  implementation machinery and are hidden from main.
+[SPINE-003] Conditional Formal Closure — A-TIER PASS
+  revision 6dfeae6864e0e69d0db00ed7c58208165bb04254
+  run 45130614840
+  exact type (A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4
+  axioms [propext, Classical.choice, Quot.sound].
 
-[SPINE-004] Conditional Formal Closure — A-TIER PASS
-  Audited revision: 6dfeae6864e0e69d0db00ed7c58208165bb04254
-  External run: 45130614840
-  Job: 137545126977
-  Artifact: 14797103306
-  Exact type:
-    (A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4.
-  Axioms:
-    [propext, Classical.choice, Quot.sound].
-  Status: MAIN_GOAL_1 CLOSED.
+[BRIDGE-000] A0 -> A1
+  Status: B_TIER.
 
-[BRIDGE-000] diagonal-windows-to-cofinal-riesz : B_TIER.
-[BRIDGE-001] cofinal-riesz-to-alltheta-zero-free : B_TIER.
-[BRIDGE-002] alltheta-zero-free-to-rhp-zero-free : B_TIER.
-[BRIDGE-003] rhp-zero-free-to-rh : B_TIER in RH-Spine.
+[BRIDGE-001] A1 -> A2
+  Status: B_TIER.
 
-[PHASE]
-  STRUCTURAL_PHASE := BRIDGE_DISCHARGE.
-  MAIN_GOAL_2 := ACTIVE.
+[BRIDGE-002] A2 -> A3
+  Status: FROZEN_UNCONDITIONAL.
+  Theorem: RHSpine.allThetaZetaZeroFree_to_rightHalfPlaneZeroFree.
+  Exact type: AllThetaZetaZeroFree -> RightHalfPlaneZeroFree.
+  Audited revision: 28484b8eee847448609ad4d5bd7a65745dba130a.
+  Run: 45131844810.
+  Job: 137548896371.
+  Artifact: 14798800291.
+  Axioms: [propext, Classical.choice, Quot.sound].
+  Frozen evidence revision: 54d312121324d9c52ced8875929e4a16aaec5038.
+  Frozen branch: bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL.
+  Extra unresolved mathematical premises: NONE.
 
-[SIGNAL]
-  !=! NOT EMITTED.
-  It requires all Bridges frozen unconditional plus seal integration.
-  !!!! requires admitted witness reach 4/4 plus final root audit.
+[BRIDGE-003] A3 -> A4
+  Status: B_TIER.
+
+[STATUS]
+  Bridge closure: 1/4.
+  Bridges remaining: 3.
+  Spine sealed: NO.
+  !=!: NOT EMITTED.
+  Admission Reach: UNADMITTED.

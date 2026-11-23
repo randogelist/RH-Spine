@@ -23,24 +23,34 @@ SPINE:
 BRIDGES:
   B0 A0 -> A1 : B_TIER
   B1 A1 -> A2 : B_TIER
-  B2 A2 -> A3 : B_TIER
+  B2 A2 -> A3 : FROZEN_UNCONDITIONAL
   B3 A3 -> A4 : B_TIER
 
+BRIDGE_CLOSURE := 1/4
+BRIDGES_REMAINING := 3
 X := 4
+
+B2_FROZEN:
+  branch := bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
+  evidence_revision := 54d312121324d9c52ced8875929e4a16aaec5038
+  audited_source_revision := 28484b8eee847448609ad4d5bd7a65745dba130a
+  run := 45131844810
+  job := 137548896371
+  artifact := 14798800291
+  exact_type := AllThetaZetaZeroFree -> RightHalfPlaneZeroFree
+  axiom_audit := [propext, Classical.choice, Quot.sound]
+  unresolved_mathematical_premises := NONE
 
 MAIN_A_TIER_RECEIPT:
   revision := 6dfeae6864e0e69d0db00ed7c58208165bb04254
   run := 45130614840
   job := 137545126977
   artifact := 14797103306
-  exact_type := PASS
-  axiom_audit := [propext, Classical.choice, Quot.sound]
-  source_matched_external_compile := PASS
 
 NEXT_STRUCTURAL_ENDPOINT :=
-  discharge B0, B1, B2, B3 independently on their Bridge branches.
+  discharge B0, B1, and B3 independently.
 
 EVIDENCE NOTE :=
   no local Lean/Lake/kernel execution;
-  no Bridge is frozen unconditional;
-  conditional formal closure does not imply SPINE_SEALED.
+  one Bridge frozen unconditional does not imply SPINE_SEALED;
+  nonconsecutive Bridge closure does not increase ADMISSION_REACH.
