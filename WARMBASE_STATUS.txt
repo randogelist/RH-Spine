@@ -16,14 +16,33 @@ CACHE KEY INPUTS:
   ops/warmbase/FRONTIER.txt
 
 PERSISTENT LAYERS:
-  dependency graph + dependency compiler objects
-  warmed published-RH endpoint frontier
+  hash-keyed dependency graph + dependency compiler objects
   per-channel last-good local .lake/build state
+  optional broad published-RH endpoint frontier
+
+CRITICAL-PATH POLICY:
+  attach dependency base
+  -> immediately compile A0 native cutout
+  -> A1 native cutout
+  -> A2 native cutout
+  -> A3 native cutout
+  -> A4 native RH cutout
+  -> native axiom gate
+  -> structural metric
+  -> broader Local Spine integration and audit.
+
+BROAD FRONTIER WARMING:
+  available through ops/warmbase/warm-endpoint-frontier.sh;
+  ON_DEMAND_ONLY;
+  NOT_A_PREREQUISITE for native cutout evidence;
+  removed from the branch verification critical path after an observed warm
+  attempt expanded toward approximately 9000 dependency jobs before any native
+  cutout could run.
 
 CANDIDATE RULE:
   start from last-good
-  compile exact cutout first
-  measure the exact cutout import cone
+  compile exact native cutouts first
+  measure the exact terminal cutout import cone
   compile the broader Local Spine integration
   run exact endpoint and standard-only transitive axiom audits
   PASS  => atomically promote candidate as last-good
@@ -36,7 +55,7 @@ BRANCH OVERRIDE:
 SELF_CONTAINED := TRUE
 LOCAL_LEAN_EXECUTION := FORBIDDEN
 
-IMPLEMENTATION_STATUS := WORKFLOW_SYNCED
+IMPLEMENTATION_STATUS := NATIVE_CUTOUT_FIRST
 MATCHING_EXTERNAL_WARMBASE_RUN := PENDING
 LAST_GOOD_INITIAL_STATE := UNKNOWN_UNTIL_EXTERNAL_RUN
 A_TIER_STATUS_CHANGE := NONE

@@ -1,5 +1,5 @@
 NO-ADMISSION PUBLISHED-PNT SPINE STATUS
-VERSION: 0.3.0
+VERSION: 0.3.1
 BRANCH: spine/published-pnt-no-admission-self-contained
 BASE: main@21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
 MODE: SOURCE_ONLY / EXTERNAL CI REQUIRED
@@ -63,17 +63,19 @@ SYNC_MAIN: NOT PERFORMED
 
 WORKFLOW FEATURES
 -----------------
-WARMBASE: BRANCH-ADAPTED / PREPARED
+WARMBASE: BRANCH-ADAPTED / NATIVE-CUTOUT-FIRST
 CI OBSERVABILITY: SYNCED
 CUTOUT-FIRST: NATIVE PREFIX LADDER PREPARED
 NATIVE CUTOUT COUNT: 5
 TERMINAL METRIC CUTOUT: Cutouts/NoAdmission/NativeRH.lean
 STRUCTURAL METRIC: UNMEASURED
 ROUTE MANIFEST: metrics/routes/local.no_admission_published_pnt.nativeRH.json
+BROAD FRONTIER WARM: ON_DEMAND / OFF CRITICAL PATH
 
 CI ORDER
 --------
-A0 native cutout
+attach hash-keyed dependency base
+-> A0 native cutout
 -> A1 native cutout
 -> A2 native cutout
 -> A3 native cutout
@@ -82,6 +84,14 @@ A0 native cutout
 -> terminal structural metric
 -> broad Local Spine integration build
 -> complete multi-theorem axiom gate.
+
+FIRST OBSERVED VERIFIER OBSTRUCTION
+-----------------------------------
+The previous critical path invoked the broad endpoint-frontier warmer before
+A0. That warm expanded toward approximately 9000 dependency jobs and prevented
+any native cutout from producing evidence. This is classified as verifier
+staging overhead, not a mathematical obstruction. Broad warming is retained as
+an optional utility but removed as a prerequisite for the native ladder.
 
 EVIDENCE STATUS
 ---------------
