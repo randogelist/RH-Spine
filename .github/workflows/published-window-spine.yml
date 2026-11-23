@@ -1,6 +1,9 @@
 name: Published window direct spine audit
 
 on:
+  push:
+    branches:
+      - 'spine/published-window-direct-v1'
   workflow_dispatch:
 
 permissions:
