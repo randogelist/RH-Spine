@@ -1,0 +1,39 @@
+RH-SPINE BRIDGE 2 — A-TIER UNCONDITIONAL RECEIPT
+=================================================
+BRIDGE := B2
+SOURCE_NODE := RHSpine.AllThetaZetaZeroFree
+DESTINATION_NODE := RHSpine.RightHalfPlaneZeroFree
+
+AUDITED REVISION := 28484b8eee847448609ad4d5bd7a65745dba130a
+EXTERNAL RUN := 45131844810
+EXTERNAL JOB := 137548896371
+RUNNER := rh-spine-b2
+LEAN := 4.33.1
+PUBLISHED RH SOURCE PIN := 40e56bab026552e089d7afcfeff08d2defb9c005
+MATHLIB PIN := 0df444a360eaa60ab8c11dca51a86af692955474
+
+RESULT := PASS
+BUILD := lake build Spine
+BUILD_RESULT := Build completed successfully (8713 jobs)
+ENDPOINT_AUDIT := lake env lean Spine/Bridge2EndpointTypes.lean
+
+EXACT TYPE:
+RHSpine.allThetaZetaZeroFree_to_rightHalfPlaneZeroFree :
+  RHSpine.AllThetaZetaZeroFree ->
+  RHSpine.RightHalfPlaneZeroFree
+
+AXIOMS:
+  [propext, Classical.choice, Quot.sound]
+
+EXTRA_UNRESOLVED_MATHEMATICAL_PREMISES := NONE
+CERTIFICATE_DEPENDENCY := NONE
+HIDDEN_TYPECLASS_RESEARCH_PREMISE := NONE
+
+ARTIFACT:
+  id := 14798800291
+  name := rh-spine-b2-28484b8eee847448609ad4d5bd7a65745dba130a-1
+  digest := sha256:ecd9b59c35287038ee4821443ccae9139e144dbf9a92ac82b640c253075ae4b4
+
+CLASSIFICATION:
+  BRIDGE_STATUS := A_TIER_UNCONDITIONAL
+  FROZEN := YES
