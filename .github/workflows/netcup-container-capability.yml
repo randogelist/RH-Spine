@@ -1,5 +1,5 @@
-name: "[CI][NETCUP][CONTAINER-CAPABILITY][ONCE]"
-run-name: "[CI][NETCUP][CONTAINER-CAPABILITY] ${{ github.sha }}"
+name: "[CI][NETCUP][CACHE-CAPABILITY][ONCE]"
+run-name: "[CI][NETCUP][CACHE-CAPABILITY] ${{ github.sha }}"
 
 on:
   push:
@@ -15,57 +15,51 @@ jobs:
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 10
     steps:
-      - name: Inspect available container authority and rootless alternatives
+      - name: Inspect retained dependency and project verifier state
         run: |
           set -uo pipefail
           mkdir -p ci-results
           {
             echo '=== identity ==='
             id
-            groups
-            echo "USER=$USER HOME=$HOME XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-}"
+            echo "USER=$USER HOME=$HOME"
             echo
-            echo '=== docker binary/context/socket ==='
-            command -v docker || true
-            docker --version || true
-            docker context ls || true
+            echo '=== docker boundary ==='
             ls -l /var/run/docker.sock 2>/dev/null || true
-            stat -c 'mode=%A uid=%u gid=%g user=%U group=%G path=%n' /var/run/docker.sock 2>/dev/null || true
             getent group docker || true
-            echo
-            echo '=== direct docker ==='
             docker info --format '{{json .ServerVersion}}' || true
             echo
-            echo '=== docker group transition ==='
-            command -v sg || true
-            timeout 20 sg docker -c "docker info --format '{{json .ServerVersion}}'" || true
-            command -v newgrp || true
+            echo '=== canonical cache key ==='
+            key="60ff725345b4b4c9eb4142211ba360d03456607dfa185c59547ad3baa505e13d"
+            root="$HOME/.cache/rh-spine-verifier"
+            echo "root=$root key=$key"
             echo
-            echo '=== rootless sockets ==='
-            find /run/user "$HOME" -maxdepth 4 -type s \( -name 'docker.sock' -o -name 'podman.sock' \) -ls 2>/dev/null || true
+            echo '=== dependency cache ==='
+            ls -lad "$root" "$root/deps" "$root/deps/$key" 2>/dev/null || true
+            test -f "$root/deps/$key/READY" && cat "$root/deps/$key/READY" || true
+            test -f "$root/deps/$key/lake-manifest.json" && sha256sum "$root/deps/$key/lake-manifest.json" || true
+            du -sh "$root/deps/$key" 2>/dev/null || true
             echo
-            echo '=== alternative engines ==='
-            for x in podman nerdctl buildah ctr crun runc; do command -v "$x" || true; "$x" --version 2>/dev/null || true; done
-            podman info 2>/dev/null || true
+            echo '=== project channels ==='
+            find "$root/project/$key" -maxdepth 4 -printf '%y %p\n' 2>/dev/null | sort || true
+            find "$root/project/$key" -maxdepth 4 -name LAST_GOOD_SOURCE_SHA -type f -print -exec cat {} \; 2>/dev/null || true
+            find "$root/project/$key" -maxdepth 4 -type d -name last-good -print -exec du -sh {} \; 2>/dev/null || true
             echo
-            echo '=== user namespace/rootless prerequisites ==='
-            command -v unshare || true
-            timeout 10 unshare -Ur true; echo "unshare_rc=$?"
-            command -v newuidmap || true
-            command -v newgidmap || true
-            grep "^${USER}:" /etc/subuid /etc/subgid 2>/dev/null || true
-            sysctl kernel.unprivileged_userns_clone 2>/dev/null || true
-            sysctl user.max_user_namespaces 2>/dev/null || true
+            echo '=== newer branch instances ==='
+            find "$HOME/.cache/rh-spine-branch-containers" "$HOME/.cache/rh-spine-branch-instances" -maxdepth 7 -printf '%y %p\n' 2>/dev/null | sort || true
             echo
-            echo '=== service/elevation boundary ==='
-            systemctl --user is-system-running 2>/dev/null || true
-            sudo -n true 2>/dev/null; echo "sudo_noninteractive_rc=$?"
-          } 2>&1 | tee ci-results/container-capability.log
+            echo '=== runner checkout build roots ==='
+            find /srv/rh-spine-runners -maxdepth 8 -type d -path '*/.lake/build' -print -exec du -sh {} \; 2>/dev/null || true
+            echo
+            echo '=== filesystem/reflink ==='
+            df -T "$HOME" 2>/dev/null || true
+          } 2>&1 | tee ci-results/cache-capability.log
+          true
       - name: Preserve capability evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: netcup-container-capability-${{ github.sha }}-${{ github.run_attempt }}
+          name: netcup-cache-capability-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 30
