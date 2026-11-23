@@ -9,17 +9,56 @@ REPOSITORY:
   former_branch_archive := lightweight tags under archive-branch/
   archive_manifest := BRANCH_ARCHIVE.json
 
-STRUCTURAL_PHASE := ADMISSION_CERTIFICATION
+STRUCTURAL_PHASE := BRIDGE_DISCHARGE
+ENTRY_MODE := DIRECT_THEOREM_ENTRY / STRUCTURAL_REDUCTION
 
-ACTIVE_TOP_LEVEL:
-  check(w)=true -> AdmissionAnchor -> RiemannHypothesis
+CURRENT_SPINE:
+  S0 RHSpine.Structural.S0
+    := Nonempty UpperTheory.LiteratureTheorems.OpenLiteratureStatements
+       ∧ UpperTheory.Top.VWin
+  S1 RHSpine.Structural.S1
+    := PNTCertificate.ZetaWindowGain
+  S2 RHSpine.Structural.S2
+    := PNTCertificate.DiagonalIntegerWindows
+  A0 RHSpine.AdmissionAnchor
+  ROOT _root_.RiemannHypothesis
 
-SPINE_SEALED := TRUE
-SIGNAL_!=! := EMITTED
+CURRENT_CHAIN:
+  S0 -> S1 -> S2 -> A0 -> ROOT
 
-SEALED_ROOT:
+BRIDGES:
+  SB0 S0 -> S1 : PREPARED
+  SB1 S1 -> S2 : PREPARED
+  SB2 S2 -> A0 : PREPARED
+  SUFFIX A0 -> ROOT : FROZEN_A_TIER
+
+CURRENT_BRIDGE_CLOSURE := 1/4
+CURRENT_BRIDGES_REMAINING := 3
+
+CONDITIONAL_CLOSURE:
+  theorem := RHSpine.MainSpine.conditional_spine_closure
+  exact_type :=
+    (S0->S1) -> (S1->S2) -> (S2->A0) -> (A0->ROOT) -> S0 -> ROOT
+  status := PREPARED
+
+PREPARED_PREFIX:
+  theorem := RHSpine.Structural.structural_prefix_to_admissionAnchor
+  exact_type := S0 -> A0
+  external_status := PENDING
+
+PREPARED_SOURCE_ENTRY:
+  theorem := RHSpine.Structural.published_s0
+  exact_type := S0
+  external_status := PENDING
+
+PREPARED_SOURCE_ANCHOR:
+  theorem := RHSpine.Structural.published_admissionAnchor
+  exact_type := A0
+  external_status := PENDING
+
+FROZEN_SUFFIX:
   theorem := RHSpine.rh_of_admission_anchor
-  exact_type := AdmissionAnchor -> RiemannHypothesis
+  exact_type := A0 -> ROOT
   archive_tag := archive-branch/seal/RH-SPINE_SEALED
   audited_revision := f33e33af1087297b7b2c797f2ddb92a8a2df608b
   run := 45136037762
@@ -28,10 +67,19 @@ SEALED_ROOT:
   axiom_audit := [propext, Classical.choice, Quot.sound]
   unresolved_mathematical_premises := NONE
 
-ADMISSION:
-  status := UNADMITTED
-  reach := UNADMITTED
-  checker_target := check(w)=true -> AdmissionAnchor
-  witness_target := exists w, check(w)=true
+CURRENT_SPINE_SEALED := FALSE
+CURRENT_SIGNAL_!=! := NOT_EMITTED
+
+HISTORICAL_SUFFIX_SEAL := TRUE
+HISTORICAL_SIGNAL_!=! := EMITTED_FOR_A0_TO_ROOT_SEAL
+
+WITNESS_ROUTE:
+  status := INACTIVE
+  dummy_admission_source := PRESERVED_PROVENANCE_ONLY
+  checker/witness := NOT_REQUIRED_BY_CURRENT_SPINE
 
 SIGNAL_!!!! := NOT_EMITTED
+
+NEXT_STRUCTURAL_ENDPOINT :=
+  externally audit SB0, SB1, SB2 and the integrated structural prefix;
+  then seal the enlarged S0->S1->S2->A0->ROOT Spine.
