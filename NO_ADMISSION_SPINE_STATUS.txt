@@ -1,10 +1,10 @@
 NO-ADMISSION PUBLISHED-PNT SPINE STATUS
-VERSION: 0.1.0
+VERSION: 0.2.0
 BRANCH: spine/published-pnt-no-admission-self-contained
 BASE: main@21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
 MODE: SOURCE_ONLY / EXTERNAL CI REQUIRED
 
-STRUCTURAL_PHASE: BRIDGE_DISCHARGE
+STRUCTURAL_PHASE: CONDITIONAL_HARNESS_PREPARED / BRIDGE_DISCHARGE
 
 SPINE
 -----
@@ -18,9 +18,28 @@ A3  RHNoAdmissionSpine.RightHalfPlaneZeroFreeNode
 B3  RHNoAdmissionSpine.bridge_rightHalfPlaneZeroFree_to_nativeRH
 A4  _root_.RiemannHypothesis
 
+CONDITIONAL ENDPOINT HARNESS
+----------------------------
+E0 := RHNoAdmissionSpine.Bridge0Endpoint = A0 -> A1
+E1 := RHNoAdmissionSpine.Bridge1Endpoint = A1 -> A2
+E2 := RHNoAdmissionSpine.Bridge2Endpoint = A2 -> A3
+E3 := RHNoAdmissionSpine.Bridge3Endpoint = A3 -> A4
+
+RHNoAdmissionSpine.ConditionalEndpointClosure :=
+  E0 -> E1 -> E2 -> E3 -> A0 -> A4
+
+RHNoAdmissionSpine.conditional_endpoints_compose :
+  RHNoAdmissionSpine.ConditionalEndpointClosure
+
+This generic theorem is pure implication composition and discharges no bridge.
+
 UNCONDITIONAL SEED
 ------------------
 RHNoAdmissionSpine.publishedLiteratureInputs : A0
+
+CONCRETE CONDITIONAL CLOSURE
+----------------------------
+RHNoAdmissionSpine.conditional_spine_closure : A0 -> A4
 
 INTEGRATED ENDPOINT
 -------------------
@@ -39,7 +58,10 @@ EVIDENCE STATUS
 ---------------
 Identity index: COMPLETE
 Source cutout: COMPLETE
+Conditional endpoint register: COMPLETE
+Generic endpoint composition: PREPARED
 Exact bridge signatures: PREPARED
+Concrete conditional closure: PREPARED
 Integrated composition: PREPARED
 Matching external compilation: PENDING
 Exact-type audit: PENDING
