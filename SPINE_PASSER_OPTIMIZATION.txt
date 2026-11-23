@@ -1,0 +1,53 @@
+STRUCTURAL SPINE PASSER OPTIMIZATION
+====================================
+DATE := 2026-11-23
+STATUS := ACTIVE
+MATHEMATICAL_SOURCE_CHANGED := FALSE
+
+OLD_AUTOMATIC_PATH :=
+  native tranche gate
+  -> attach dependency cache
+  -> broad published-frontier warm
+  -> build Spine.StructuralSeal
+  -> build seal cutout
+  -> replay seal cutout audit.
+
+OPTIMIZED_AUTOMATIC_PATH :=
+  native tranche gate
+  -> attach dependency cache
+  -> seed project Last-Good from compatible verifier channels when available
+  -> build Cutouts.Seal.StructuralSpineSeal
+  -> replay only the tiny seal cutout audit.
+
+OPTIMIZATIONS := {
+  BROAD_FRONTIER_PREWARM_REMOVED_FROM_AUTOMATIC_LANE,
+  REDUNDANT_SEAL_MODULE_BUILD_REMOVED,
+  EXACT_CUTOUT_IS_SINGLE_COMPILE_ROOT,
+  CROSS_CHANNEL_BUILD_STATE_SEEDING_ENABLED,
+  SLOW_FULL_AND_SHARED_WARM_LANES_MANUAL_ONLY,
+  AUTOMATIC_TRIGGER_PATH_FILTERED,
+  NATIVE_TRANCHE_GATE_PRESERVED,
+  EXACT_TYPE_AND_AXIOM_AUDIT_PRESERVED,
+  LAST_GOOD_SOURCE_SHA_TRACKING_PRESERVED
+}
+
+SEED_CHANNEL_ORDER := {
+  structural-main,
+  admission-main,
+  structural-seal,
+  structural-seal-shared,
+  structural-seal-fast
+}
+
+ACTIVE_AUTOMATIC_WORKFLOW :=
+  .github/workflows/structural-seal-fast-ci.yml
+
+EXPLICIT_TRIGGER :=
+  CI_TRIGGER_STRUCTURAL_SEAL.txt
+
+SOURCE_IDENTITY :=
+  Spine/StructuralSeal.lean blob
+    cc424b06b9678df94901e2f14e3c112a357619de
+
+A_TIER_SEMANTICS_CHANGED := FALSE
+NO_LOCAL_LEAN_EXECUTION := TRUE
