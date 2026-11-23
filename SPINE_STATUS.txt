@@ -35,12 +35,36 @@ ADMISSION:
   witness := NONE_REQUIRED
   checker := NONE_REQUIRED
 
+WARMBASE:
+  applied := TRUE
+  source_revision := 7963304b5175be5123ebac43061f3ea7060d5c71
+  dependency_cache := PIN_HASHED_SHARED
+  endpoint_frontier := EXACT_BRANCH_FRONTIER
+  project_state := BRANCH_CHANNEL_LAST_GOOD
+  promotion := ATOMIC_ON_COMPLETE_PASS
+  failed_candidate := DISCARDED
+
+WORKFLOW_SYNC:
+  version := 1.0
+  base_sha := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+  status := APPLIED_PENDING_MATCHING_EXTERNAL_RUN
+  proof_status_change := NONE
+  mathematical_route_change := NONE
+
+CUTOUT_FIRST:
+  cutout := Cutouts/Local/PublishedWindowConditionalClosure.lean
+  theorem := PublishedWindowSpine.conditional_spine_closure
+  metric_id := local.published-window-direct.conditional
+  metric_status := UNMEASURED_PENDING_EXTERNAL_RUN
+
 EVIDENCE:
   local_lean_execution := FORBIDDEN_AND_NOT_RUN
-  external_ci := NOT_RUN_FOR_THIS_BRANCH
-  exact_type_audit := NOT_RUN
-  transitive_axiom_audit := NOT_RUN
+  external_ci := PENDING_FOR_SYNCED_REVISION
+  exact_type_audit := NOT_RUN_FOR_SYNCED_REVISION
+  transitive_axiom_audit := NOT_RUN_FOR_SYNCED_REVISION
+  structural_metric := NOT_RUN_FOR_SYNCED_REVISION
 
 NEXT:
-  externally audit the conditional harness, then create self-contained producer
-  and Bridge-discharge branches from the audited spine revision.
+  allow the synchronized branch-local WARMBASE workflow to compile the exact
+  conditional cutout first, audit the full endpoint surface, and emit the
+  structural metric receipt. Only then classify Main Goal 1 for this spine.

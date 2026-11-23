@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "metric_id": "local.published-window-direct.conditional",
+  "route": "LOCAL/PUBLISHED_WINDOW_DIRECT/P0_TO_RH_CONDITIONAL",
+  "theorem": "PublishedWindowSpine.conditional_spine_closure",
+  "cutout": "Cutouts/Local/PublishedWindowConditionalClosure.lean",
+  "project_prefixes": [
+    "PublishedWindowSpine/"
+  ],
+  "project_exclude_prefixes": [
+    "Cutouts/",
+    "vendor/",
+    "third_party/"
+  ],
+  "toolchain_baseline_excluded": true,
+  "line_unit": "physical_source_lines"
+}

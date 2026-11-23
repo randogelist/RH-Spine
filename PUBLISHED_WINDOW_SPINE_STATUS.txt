@@ -43,14 +43,28 @@ WARMBASE:
   project_state := BRANCH_CHANNEL_LAST_GOOD
   promotion := ATOMIC_ON_COMPLETE_PASS
   failed_candidate := DISCARDED
-  external_run := PENDING
+
+WORKFLOW_SYNC:
+  version := 1.0
+  base_sha := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+  status := APPLIED_PENDING_MATCHING_EXTERNAL_RUN
+  proof_status_change := NONE
+  mathematical_route_change := NONE
+
+CUTOUT_FIRST:
+  cutout := Cutouts/Local/PublishedWindowConditionalClosure.lean
+  theorem := PublishedWindowSpine.conditional_spine_closure
+  metric_id := local.published-window-direct.conditional
+  metric_status := UNMEASURED_PENDING_EXTERNAL_RUN
 
 EVIDENCE:
   local_lean_execution := FORBIDDEN_AND_NOT_RUN
-  external_ci := NOT_RUN_FOR_THIS_WARMBASE_REVISION
-  exact_type_audit := NOT_RUN
-  transitive_axiom_audit := NOT_RUN
+  external_ci := PENDING_FOR_SYNCED_REVISION
+  exact_type_audit := NOT_RUN_FOR_SYNCED_REVISION
+  transitive_axiom_audit := NOT_RUN_FOR_SYNCED_REVISION
+  structural_metric := NOT_RUN_FOR_SYNCED_REVISION
 
 NEXT:
-  allow the branch-local WARMBASE workflow to externally compile and audit the
-  conditional harness; only then classify Main Goal 1 for this spine.
+  allow the synchronized branch-local WARMBASE workflow to compile the exact
+  conditional cutout first, audit the full endpoint surface, and emit the
+  structural metric receipt. Only then classify Main Goal 1 for this spine.

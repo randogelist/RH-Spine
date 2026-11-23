@@ -26,9 +26,17 @@ TRANSACTION:
   pass := atomically promote candidate to last-good
   fail := delete candidate and retain prior last-good
 
-ACTIVE_CANDIDATE_COMMAND:
-  lake build PublishedWindowSpine
-  lake env lean PublishedWindowSpine/EndpointTypes.lean
+CUTOUT_FIRST_CANDIDATE:
+  1 := lake build Cutouts.Local.PublishedWindowConditionalClosure
+  2 := lake env lean Cutouts/Local/PublishedWindowConditionalClosure.lean
+  3 := lake build PublishedWindowSpine
+  4 := lake env lean PublishedWindowSpine/EndpointTypes.lean
+  shell_safety := set -euo pipefail
+
+STRUCTURAL_METRIC:
+  tool := ops/measure-lean-cutout.py
+  manifest := metrics/routes/local.published-window-direct.conditional.json
+  status := UNMEASURED_PENDING_EXTERNAL_RUN
 
 CI_RUN_SIEVE:
   schema := rh-spine-ci-run-sieve-v1
@@ -38,7 +46,12 @@ CI_RUN_SIEVE:
   failure_timeout_action_required := always retained
   outputs := ci-results/ci-run-sieve.json + ci-results/ci-run-sieve.md
 
+WORKFLOW_SYNC:
+  version := 1.0
+  base_sha := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+  record := WORKFLOW_SYNC.txt
+
 DOCKER_SNAPSHOT := OPTIONAL_AFTER_PASS
 LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_RUN
-EXTERNAL_WARMBASE_RUN := PENDING
+EXTERNAL_WARMBASE_RUN := PENDING_FOR_SYNCED_REVISION
 A_TIER_PROMOTION := NONE

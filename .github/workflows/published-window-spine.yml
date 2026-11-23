@@ -1,4 +1,5 @@
-name: Published window direct spine WARMBASE audit
+name: "[LOCAL][SPINE][P0→RH][WARMBASE] Published-window direct"
+run-name: "[LOCAL][CONDITIONAL][SourceBundle→RH][EXACT_AUDIT] ${{ github.sha }}"
 
 on:
   push:
@@ -16,11 +17,14 @@ concurrency:
 
 jobs:
   verify:
+    name: "[P0→RH][LOCAL] Cutout-first closure + endpoint audit"
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b0]
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: published-window-direct-v1
       WARMBASE_SOURCE_REVISION: 7963304b5175be5123ebac43061f3ea7060d5c71
+      WORKFLOW_BASE_SHA: 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+      WORKFLOW_SYNC_VERSION: "1.0"
     steps:
       - name: Checkout exact branch revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -33,16 +37,19 @@ jobs:
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
 
-      - name: Branch and WARMBASE identity
+      - name: Branch, workflow and WARMBASE identity
         run: |
           set -euo pipefail
           echo "runner=$RUNNER_NAME"
           echo "sha=$GITHUB_SHA"
+          echo "workflow_base=$WORKFLOW_BASE_SHA"
+          echo "workflow_sync_version=$WORKFLOW_SYNC_VERSION"
           echo "warmbase_source=$WARMBASE_SOURCE_REVISION"
           echo "channel=$RH_VERIFIER_CHANNEL"
           uname -a
           df -h "$GITHUB_WORKSPACE"
           cat BRANCH_SCOPE.txt
+          cat WORKFLOW_SYNC.txt
           cat PUBLISHED_WINDOW_SPINE_STATUS.txt
           cat WARMBASE_STATUS.txt
           cat SOURCE_CUT_MANIFEST.json
@@ -56,31 +63,51 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
+          python3 --version
 
-      - name: Attach persistent resolved dependency cache
+      - name: WARMBASE — attach hashed dependency base
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p "$MATHLIB_CACHE_DIR"
           bash ops/attach-verifier-cache.sh
 
-      - name: Warm exact published-window endpoint frontier once
+      - name: WARMBASE — warm exact published-window frontier
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           bash ops/warm-verifier-endpoints.sh
 
-      - name: Compile candidate from last-good branch state
+      - name: WARMBASE — cutout-first candidate from Last-Good
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
-          bash ops/verifier-cache-key.sh | tee ci-results/cache-key.txt
+          {
+            echo "warmbase_key=$(bash ops/verifier-cache-key.sh)"
+            echo "warmbase_channel=$RH_VERIFIER_CHANNEL"
+            echo "warmbase_cache_root=$RH_VERIFIER_CACHE_ROOT"
+            echo "workflow_base_sha=$WORKFLOW_BASE_SHA"
+            echo "workflow_sync_version=$WORKFLOW_SYNC_VERSION"
+          } | tee ci-results/workflow-identity.txt
           start="$(date +%s)"
           bash ops/run-with-last-good-build-cache.sh \
-            bash -lc 'lake build PublishedWindowSpine 2>&1 | tee ci-results/build.log && lake env lean PublishedWindowSpine/EndpointTypes.lean 2>&1 | tee ci-results/endpoint-types.log'
+            bash -lc 'set -euo pipefail
+              lake build Cutouts.Local.PublishedWindowConditionalClosure 2>&1 | tee ci-results/cutout-build.log
+              lake env lean Cutouts/Local/PublishedWindowConditionalClosure.lean 2>&1 | tee ci-results/cutout-audit.log
+              lake build PublishedWindowSpine 2>&1 | tee ci-results/build.log
+              lake env lean PublishedWindowSpine/EndpointTypes.lean 2>&1 | tee ci-results/endpoint-types.log'
           finish="$(date +%s)"
           echo "candidate_seconds=$((finish-start))" | tee ci-results/timing.txt
+
+      - name: Structural metric — dynamic U/D from exact cutout
+        run: |
+          set -euo pipefail
+          python3 ops/measure-lean-cutout.py \
+            --cutout Cutouts/Local/PublishedWindowConditionalClosure.lean \
+            --route-manifest metrics/routes/local.published-window-direct.conditional.json \
+            --out-json ci-results/structural-metric.json \
+            --out-comment ci-results/structural-metric-comment.txt
 
       - name: Probe optional Docker snapshot layer
         if: success()
@@ -99,11 +126,11 @@ jobs:
           bash ops/sieve-ci-runs.sh | tee ci-results/ci-run-sieve.log
           cat ci-results/ci-run-sieve.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Preserve WARMBASE evidence
+      - name: Preserve local-spine workflow evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: warmbase-published-window-direct-v1-${{ github.sha }}-${{ github.run_attempt }}
+          name: local-published-window-direct-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90

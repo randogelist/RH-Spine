@@ -1,0 +1,86 @@
+WORKFLOW SYNC RECORD
+====================
+DATE := 2026-11-23
+BRANCH := spine/published-window-direct-v1
+WORKFLOW_SYNC_VERSION := 1.0
+WORKFLOW_BASE_SHA := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+STATUS := APPLIED_PENDING_MATCHING_EXTERNAL_RUN
+
+CANONICAL_SOURCE
+----------------
+main@7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+SYNC_WORKFLOW.txt := FROZEN v1.0
+
+SAFE_GENERIC_ADOPTIONS
+----------------------
+- canonical SYNC_WORKFLOW v1.0 specification;
+- canonical CUTOUT-FIRST / STRUCTURAL_METRICS v1.1 specification;
+- canonical dynamic metric tool ops/measure-lean-cutout.py;
+- CI title grammar with explicit scope, stage, edge and evidence role;
+- successful-run retention and inspected-failure cleanup conventions;
+- exact revision, route and verifier identity in preserved artifacts;
+- cutout-first compilation before broad local-spine integration build.
+
+NEEDS_BRANCH_ADAPTATION
+-----------------------
+- Main admission cutout was replaced by the branch-local conditional theorem:
+    PublishedWindowSpine.conditional_spine_closure.
+- Main route MAIN/PUBLISHED_DIAGONAL_PNT was replaced by:
+    LOCAL/PUBLISHED_WINDOW_DIRECT/P0_TO_RH_CONDITIONAL.
+- Main library Spine was replaced by branch library PublishedWindowSpine.
+- Main runner label rh-spine-main remains overridden by free verifier label
+    rh-spine-b0.
+- WARMBASE frontier remains the exact published-window import frontier.
+- Branch-local cancelled-run sieve remains enabled as an observability extension.
+
+WORKFLOW_OVERRIDES
+------------------
+- runner := [self-hosted, linux, x64, rh-spine, rh-spine-b0]
+- workflow_file := .github/workflows/published-window-spine.yml
+- warmbase_channel := published-window-direct-v1
+- cancellation_sieve := ops/sieve-ci-runs.sh
+- active_cutout := Cutouts/Local/PublishedWindowConditionalClosure.lean
+- metric_manifest := metrics/routes/local.published-window-direct.conditional.json
+- no AdmissionAnchor, witness, checker or admission CI is imported into the
+  active local-spine verification surface.
+
+PROTECTED_BRANCH_STATE
+----------------------
+PRESERVED := {
+  PROJECT_GOAL,
+  SourceBundle,
+  ZetaWindowGain,
+  RightHalfPlaneZeroFree,
+  literal Mathlib RiemannHypothesis terminal,
+  B0/B1/B2 signatures,
+  all PublishedWindowSpine theorem/proof sources,
+  source producer,
+  source-cut manifest and identity index,
+  B-tier derivation,
+  all proof/evidence statuses,
+  no-admission route choice
+}.
+
+CONFLICTS_WITH_BRANCH_MATH := NONE.
+NO_SILENT_MAIN_OVERRIDE := SATISFIED.
+
+STRUCTURAL_METRIC
+-----------------
+metric_version := 1.1
+metric_id := local.published-window-direct.conditional
+metric_status := UNMEASURED
+metric_evidence := PENDING_EXTERNAL_CUTOUT_COMPILE
+historical_metric_receipts := NONE
+
+VERIFICATION_EFFECT
+-------------------
+SYNC_WORKFLOW ⇏ GOAL_CHANGE.
+SYNC_WORKFLOW ⇏ BRIDGE_CLOSURE.
+SYNC_WORKFLOW ⇏ A_TIER_PROMOTION.
+SYNC_WORKFLOW ⇏ SPINE_REROUTE.
+
+The push-triggered external workflow must compile the exact cutout, audit its
+exact type and axioms, compile the broader branch surface, and emit the dynamic
+metric receipt before this workflow surface is considered current.
+
+NO LOCAL LEAN EXECUTION.

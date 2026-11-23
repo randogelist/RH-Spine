@@ -1,0 +1,152 @@
+SYNC WORKFLOW v1.0
+==================
+STATUS := FROZEN
+DATE := 2026-11-23
+
+PURPOSE
+=======
+Propagate improvements to the proof-development operating model from main into
+long-lived research branches without implicitly merging or changing the
+mathematics of those branches.
+
+COMMAND
+=======
+COMMAND("Sync Workflow") :=
+  update the current branch to the latest frozen workflow conventions on main,
+  preserving branch-owned mathematics and evidence.
+
+COMMAND("Sync Workflow across active branches") :=
+  apply the same operation independently to every active research/proof branch.
+
+COMMAND("Sync Main") :=
+  a distinct mathematical/source synchronization or rebase operation.
+  It is NOT implied by Sync Workflow.
+
+CANONICAL SOURCE
+================
+main is the canonical workflow source.
+
+A branch records:
+  WORKFLOW_BASE_SHA := exact main commit whose workflow model it has adopted.
+  WORKFLOW_SYNC_VERSION := latest adopted SYNC_WORKFLOW version.
+  WORKFLOW_OVERRIDES := explicit branch-local workflow exceptions only.
+
+Preferred provenance file:
+  WORKFLOW_SYNC.txt
+
+INHERITED WORKFLOW SURFACES
+===========================
+Sync Workflow may adopt/adapt:
+
+  - WARMBASE definitions and verifier staging;
+  - SPINE WORKFLOW operating-model rules;
+  - CI observability/title/retention rules;
+  - STRUCTURAL METRICS and CUTOUT-FIRST rules;
+  - metric/cutout/verifier helper scripts;
+  - generic CI workflow improvements;
+  - branch-role conventions;
+  - evidence-handling and cleanup conventions;
+  - future workflow-only specifications frozen on main.
+
+Inheritance is semantic, not blind file copying.
+Branch-specific CI must be adapted to the branch's own chain edge, target,
+runner requirements, and cutouts.
+
+PROTECTED BRANCH STATE
+======================
+Sync Workflow MUST preserve unless the user explicitly requests otherwise:
+
+  PROJECT_GOAL
+  MESO/local target
+  branch mathematical nodes
+  branch Bridge signatures
+  theorem/proof/candidate source
+  certificate/witness payloads
+  Local Spine mathematical content
+  axiom-frontier mathematical premises
+  admission anchors/checkers
+  branch proof/evidence statuses
+  frozen revisions and receipts
+  branch-specific route choice
+  structural metric historical receipts
+
+In particular:
+  Sync Workflow MUST_NOT import a new AdmissionAnchor, replace a Bridge, reroute
+  a Spine, merge a theorem, or change PROJECT_GOAL merely because main changed.
+
+CONFLICT RULE
+=============
+If a workflow update conflicts with branch mathematics:
+
+  REPORT_CONFLICT
+  + PRESERVE_BRANCH_MATHEMATICS
+  + ADAPT_WORKFLOW_AROUND_BRANCH
+  + DO_NOT_SILENTLY_RESOLVE_BY_MAIN_OVERRIDE.
+
+If safe adaptation is impossible, leave the branch workflow unsynced for that
+item and record the obstruction.
+
+SYNC PROCEDURE
+==============
+1. Resolve current branch and current main.
+2. Read main workflow specifications:
+     GPT.txt workflow sections,
+     INDEX-WORTHY.txt workflow entries,
+     WARMBASE,
+     SPINE WORKFLOW,
+     CI OBSERVABILITY,
+     STRUCTURAL METRICS,
+     CUTOUT-FIRST,
+     SYNC WORKFLOW,
+     and their referenced canonical files/scripts.
+3. Read branch WORKFLOW_SYNC.txt if present.
+4. Diff workflow semantics from WORKFLOW_BASE_SHA to current main.
+5. Classify each change:
+     SAFE_GENERIC,
+     NEEDS_BRANCH_ADAPTATION,
+     CONFLICTS_WITH_BRANCH_MATH.
+6. Apply SAFE_GENERIC changes.
+7. Adapt NEEDS_BRANCH_ADAPTATION changes to branch-local targets/edges.
+8. Preserve/report conflicts.
+9. Write/update WORKFLOW_SYNC.txt with:
+     WORKFLOW_BASE_SHA,
+     WORKFLOW_SYNC_VERSION,
+     adopted features,
+     branch overrides,
+     unresolved workflow conflicts.
+10. If verifier/cutout/metric surfaces changed, prepare matching external CI.
+11. Do not alter theorem evidence merely because workflow text changed.
+
+VERIFICATION EFFECT
+===================
+A workflow sync is not a mathematical proof event.
+
+SYNC_WORKFLOW ⇏ GOAL_CHANGE.
+SYNC_WORKFLOW ⇏ BRIDGE_CLOSURE.
+SYNC_WORKFLOW ⇏ A_TIER_PROMOTION.
+SYNC_WORKFLOW ⇏ SPINE_REROUTE.
+
+If the sync changes the actual compilation/audit surface, run the appropriate
+external verification before claiming that surface is current.
+
+WARMBASE RELATION
+=================
+A Sync Workflow may newly enable or update WARMBASE on a branch.
+WARMBASE state is verifier state, not mathematical evidence.
+
+METRIC RELATION
+===============
+A Sync Workflow may update metric/cutout methodology.
+Historical metric receipts remain provenance.
+If the metric definition changes materially, mark affected current metrics
+STALE/UNMEASURED until recomputed under the new version.
+
+BRANCH CREATION RULE
+====================
+New branches should initialize:
+  WORKFLOW_BASE_SHA := current main SHA
+  WORKFLOW_SYNC_VERSION := current frozen version
+  WORKFLOW_OVERRIDES := NONE
+unless an explicit exception is required.
+
+NO LOCAL LEAN EXECUTION.

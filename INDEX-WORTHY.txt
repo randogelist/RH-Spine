@@ -45,3 +45,32 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
 [PW-SIGNAL]
   No seal signal for this new spine. Every producer/Bridge and the final
   integrated composition require matching external compilation and axiom audit.
+
+[PW-WORKFLOW-001] Sync Workflow v1.0
+  WORKFLOW_BASE_SHA:
+    7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+
+  Adopted workflow surfaces:
+    WARMBASE v1.0
+    SPINE WORKFLOW v2.0 local-spine role
+    CI observability v1.0
+    CUTOUT-FIRST / STRUCTURAL METRICS v1.1
+    successful-evidence retention
+    inspected-failure cleanup
+
+  Exact cutout:
+    Cutouts/Local/PublishedWindowConditionalClosure.lean
+
+  Metric route:
+    local.published-window-direct.conditional
+    LOCAL/PUBLISHED_WINDOW_DIRECT/P0_TO_RH_CONDITIONAL
+
+  Branch overrides:
+    runner rh-spine-b0
+    branch-local WARMBASE frontier
+    cancelled-run sieve
+    no-admission route
+
+  Status:
+    WORKFLOW_SYNC_APPLIED_PENDING_EXTERNAL_RUN.
+    No theorem or Bridge status changed by synchronization.

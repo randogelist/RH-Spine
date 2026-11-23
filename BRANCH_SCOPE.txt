@@ -14,7 +14,7 @@ SELF_CONTAINMENT:
 - All active source/Bridge candidates are copied into PublishedWindowSpine/.
 - The active library does not import local PNTCertificate or Spine modules.
 - Only the pinned published dependency is imported externally.
-- The WARMBASE scripts, documentation, status and workflow are branch-local.
+- The WARMBASE and synchronized workflow helpers are branch-local.
 - Inherited admission files are inert reference material on this branch.
 
 WARMBASE:
@@ -25,7 +25,16 @@ WARMBASE:
 - Complete-pass promotion; failed-candidate deletion.
 - Push-triggered and manual external workflow on the free rh-spine-b0 runner.
 
+SYNC_WORKFLOW:
+- version: 1.0.
+- canonical main base: 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8.
+- cutout-first exact audit: Cutouts/Local/PublishedWindowConditionalClosure.lean.
+- dynamic metric route: local.published-window-direct.conditional.
+- branch mathematics, nodes, Bridges, source producer, route and statuses preserved.
+- explicit overrides are recorded in WORKFLOW_SYNC.txt.
+
 EVIDENCE:
 - No local Lean/Lake/kernel execution.
 - Prepared source is not A-tier.
-- External WARMBASE compilation and audit are required for promotion.
+- Workflow synchronization is not proof promotion.
+- Matching external cutout, endpoint and metric evidence remain required.
