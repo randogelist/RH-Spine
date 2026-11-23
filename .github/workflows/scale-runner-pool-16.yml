@@ -38,13 +38,21 @@ jobs:
           df -h /srv/rh-spine-runners || true
 
       - name: Scale runner pool to sixteen
+        env:
+          NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
         run: |
           set -euo pipefail
-          if ! sudo -n true; then
-            echo "OBSTRUCTION: existing runner user has no passwordless sudo."
-            exit 30
+          if sudo -n true 2>/dev/null; then
+            echo "sudo_mode=passwordless"
+            sudo -n bash ops/scale-netcup-runners-16.sh
+          else
+            if [[ -z "${NETCUP_ROOT_PASSWORD:-}" ]]; then
+              echo "OBSTRUCTION: no passwordless sudo and NETCUP_ROOT_PASSWORD secret is unavailable."
+              exit 30
+            fi
+            echo "sudo_mode=repository_secret"
+            printf '%s\n' "$NETCUP_ROOT_PASSWORD" | sudo -S -p '' bash ops/scale-netcup-runners-16.sh
           fi
-          sudo -n bash ops/scale-netcup-runners-16.sh
 
       - name: Observe configured services
         if: always()
