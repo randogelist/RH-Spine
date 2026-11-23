@@ -303,3 +303,54 @@ SYNC_WORKFLOW ⇏ SPINE_REROUTE.
 
 SYNC_WORKFLOW_SPEC := SYNC_WORKFLOW.txt.
 
+SYNC_MAIN_VERSION := 1.0.
+SYNC_MAIN_STATUS := FROZEN.
+
+COMMAND("Sync Main") :=
+  promote/integrate the current branch mathematics into main with
+  BRANCH_MATH_PRIORITY, while preserving compatible/useful main material and
+  removing/deactivating main material superseded by the branch.
+
+SYNC_MAIN_DIRECTION := CURRENT_BRANCH -> main.
+SYNC_MAIN_BRANCH_PRIORITY := TRUE.
+SYNC_MAIN_PROJECT_GOAL_PRESERVED := TRUE unless COMMAND("CHANGE", G).
+
+SYNC_MAIN_PARTITION := {
+  KEEP_MAIN,
+  TAKE_BRANCH,
+  MERGE_COMPATIBLE,
+  SUPERSEDED_MAIN,
+  CONFLICT
+}.
+
+SYNC_MAIN_CONFLICT :=
+  BRANCH_MATH_PRIORITY
+  + PRESERVE_MAIN_PROVENANCE
+  + NO_UNCHECKED_EVIDENCE_PROMOTION.
+
+SYNC_MAIN_DELETION_RULE :=
+  obsolete/superseded main active material MAY_BE_REMOVED after provenance is
+  preserved; branch priority applies to canonical mathematical structure.
+
+SYNC_MAIN_PRESERVES_WHEN_COMPATIBLE := {
+  main theorem source,
+  frozen/A_TIER receipts,
+  successful CI evidence,
+  workflow specs,
+  WARMBASE,
+  metric methodology/history,
+  archive provenance,
+  unrelated useful routes
+}.
+
+SYNC_MAIN_REQUIRES_POST_INTEGRATION_AUDIT := TRUE.
+SYNC_MAIN_MAY_REROUTE_MAIN_SPINE := TRUE.
+SYNC_MAIN_MAY_COMPRESS_MAIN_SPINE := TRUE.
+SYNC_MAIN_MAY_REMOVE_OBSOLETE_MAIN_NODES := TRUE.
+
+SYNC_MAIN ⇏ A_TIER.
+SYNC_MAIN ⇏ SPINE_SEALED.
+SYNC_MAIN ⇏ !!!!.
+
+SYNC_MAIN_SPEC := SYNC_MAIN.txt.
+

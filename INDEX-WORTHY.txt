@@ -220,3 +220,46 @@ RH-SPINE ACTIVE INDEX
   Canonical specification:
     SYNC_WORKFLOW.txt
 
+[WORKFLOW-003] SYNC MAIN v1.0 — FROZEN
+  Command:
+    "Sync Main"
+
+  Direction:
+    selected/current branch -> main.
+
+  Semantics:
+    integrate branch mathematics into canonical main with branch mathematical
+    priority, while carefully preserving compatible/useful main material.
+
+  Main content is partitioned into:
+    KEEP_MAIN
+    TAKE_BRANCH
+    MERGE_COMPATIBLE
+    SUPERSEDED_MAIN
+    CONFLICT
+
+  Conflict rule:
+    branch mathematics gets canonical priority;
+    main provenance/evidence is preserved before replacement.
+
+  Obsolete main material may be deleted/deactivated when the branch makes it
+  unnecessary, including superseded nodes, Bridges, wrappers, admissions,
+  cutouts, and route-specific CI surfaces.
+
+  Sync Main may reroute/compress the Main Spine but preserves PROJECT_GOAL by
+  default.
+
+  Evidence:
+    no automatic proof promotion.
+    Any changed canonical route requires matching post-integration compile,
+    exact-type, transitive-axiom, premise, and composition audits.
+
+  Recommended long-lived branch lifecycle:
+    Sync Workflow
+    -> verify branch mathematics
+    -> Sync Main
+    -> integrated main audit/seal.
+
+  Canonical specification:
+    SYNC_MAIN.txt
+

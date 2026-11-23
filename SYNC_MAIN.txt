@@ -1,0 +1,192 @@
+SYNC MAIN v1.0
+==============
+STATUS := FROZEN
+DATE := 2026-11-23
+
+PURPOSE
+=======
+Promote the mathematics of a selected branch into main while preserving useful,
+compatible main material and removing main material that the selected branch
+supersedes or makes unnecessary.
+
+This is NOT a blind merge, rebase, or branch overwrite.
+It is a controlled mathematical integration with selected-branch priority.
+
+COMMAND
+=======
+COMMAND("Sync Main") :=
+  integrate the current branch into main under the rules below.
+
+DIRECTION
+=========
+SOURCE := current selected branch.
+DESTINATION := main.
+
+PRIORITY
+========
+BRANCH_MATH_PRIORITY := TRUE.
+
+Where branch and main overlap mathematically:
+  - preserve both if they are compatible and independently useful;
+  - if one route/theorem/node/bridge is superseded by the branch, prefer branch;
+  - if keeping both would create duplicate/conflicting canonical definitions,
+    branch wins;
+  - obsolete main material may be removed from canonical main.
+
+MAIN_PRESERVATION
+=================
+Sync Main must carefully retain main content that remains useful, compatible,
+or evidentially important, including where applicable:
+
+  - still-valid theorem source not superseded by branch mathematics;
+  - compatible Spine nodes and Bridge endpoints;
+  - frozen/A-tier receipts and historical evidence;
+  - successful CI evidence references;
+  - workflow specifications and policies;
+  - WARMBASE infrastructure;
+  - structural metric methodology and historical receipts;
+  - archive manifests and provenance;
+  - unrelated mathematical routes still useful after integration.
+
+Do not delete merely because material originated on main.
+
+OBSOLESCENCE / DELETION
+=======================
+Main content may be removed from the canonical active surface when the selected
+branch makes it unnecessary, for example:
+
+  - superseded Spine nodes or Bridges;
+  - redundant wrappers replaced by stronger/direct branch theorems;
+  - old admission surfaces no longer used by the canonical route;
+  - duplicate theorem implementations whose canonical role is replaced;
+  - obsolete CI/cutout surfaces tied only to the superseded route;
+  - stale status files that misdescribe the new main.
+
+Before deletion:
+  preserve provenance by tag/archive/manifest or retained git history as
+  appropriate.
+
+PRIORITY DOES NOT MEAN UNCHECKED OVERWRITE
+==========================================
+Branch priority applies to mathematical integration choices, not evidence.
+
+A branch theorem does not become canonical merely because it is preferred.
+Its current evidence status is preserved through the integration.
+
+PREPARED remains PREPARED.
+B_TIER remains B_TIER.
+A_TIER remains A_TIER only if exact source/evidence remains valid after
+integration.
+
+If integration changes imports, endpoints, or transitive axioms, re-audit is
+required.
+
+INTEGRATION PROCEDURE
+=====================
+1. Resolve exact source-branch head and exact main head.
+2. Freeze/archive the pre-sync main revision:
+     PRE_SYNC_MAIN_SHA.
+3. Sync Workflow on source branch first if its workflow baseline is stale.
+4. Recover both mathematical states:
+     main Spine/targets/routes/evidence,
+     source branch Spine/local-spine/bridges/certificates/evidence.
+5. Partition content:
+     KEEP_MAIN,
+     TAKE_BRANCH,
+     MERGE_COMPATIBLE,
+     SUPERSEDED_MAIN,
+     CONFLICT.
+6. For CONFLICT:
+     give branch mathematical priority,
+     but preserve/report main provenance and evidence before replacement.
+7. Construct the proposed integrated canonical Spine/route.
+8. Delete or de-activate SUPERSEDED_MAIN material from active main.
+9. Preserve historical material via git/tag/archive manifest when needed.
+10. Rebuild cutouts, metric route manifests, CI titles, WARMBASE frontier, and
+    status files for the new canonical main route.
+11. Recompute structural metrics for affected current endpoints.
+12. Run matching external compilation and exact endpoint/axiom audits.
+13. Only after successful integrated audit update main status/seal claims.
+14. Retain successful pre-sync and post-sync CI runs as evidence.
+
+SPINE EFFECT
+============
+Sync Main MAY:
+  - reroute the canonical Main Spine;
+  - replace a main segment with a Local Spine;
+  - compress/truncate the Main Spine;
+  - change the active admission/frontier/socket;
+  - remove obsolete main nodes/bridges;
+  - promote branch mathematics into canonical main.
+
+Sync Main MUST NOT silently change PROJECT_GOAL unless COMMAND("CHANGE", G)
+was separately issued.
+
+PROJECT_GOAL_PRESERVATION := TRUE by default.
+
+EVIDENCE EFFECT
+===============
+SYNC_MAIN is a mathematical integration event.
+
+SYNC_MAIN ⇏ automatic A_TIER.
+SYNC_MAIN ⇏ automatic SPINE_SEALED.
+SYNC_MAIN ⇏ automatic !!!!.
+
+After integration:
+  exact type audit,
+  transitive axiom audit,
+  unresolved-premise audit,
+  and integrated composition audit
+must be refreshed wherever the canonical route changed.
+
+SEALED MAIN
+===========
+If current main contains a sealed Spine and Sync Main changes any active sealed
+node/bridge/composition:
+
+  previous seal remains historical evidence only;
+  new canonical route is NOT sealed until a new integrated seal audit passes.
+
+Unchanged frozen subproofs may retain their evidence if their exact declarations,
+imports, and transitive axiom context are unchanged.
+
+WORKFLOW RELATION
+=================
+Sync Workflow:
+  main -> branch workflow semantics only; preserves branch mathematics.
+
+Sync Main:
+  branch -> main mathematics and canonical route; branch mathematics has
+  integration priority while compatible main material is preserved.
+
+Recommended order for a long-lived branch:
+  Sync Workflow
+  -> finish/verify branch mathematics
+  -> Sync Main.
+
+STRUCTURAL METRICS
+==================
+Before Sync Main:
+  preserve old Main U/D receipts as historical provenance.
+
+After Sync Main:
+  recompute current Main route metrics dynamically from the new cutouts.
+  Branch Local-Spine metrics do not automatically equal new Main metrics.
+
+WARMBASE
+========
+Update the main WARMBASE frontier to the new canonical endpoint/import surface.
+Existing compatible dependency cache may be reused; candidate Last-Good state
+is promoted only after the post-sync integrated PASS.
+
+CI OBSERVABILITY
+================
+Use titles that make the integration state obvious, e.g.:
+
+  [REROUTE][SYNC-MAIN][branch→main][PREPARED]
+  [MAIN][POST-SYNC][A0→RH][EXACT_AUDIT]
+  [MAIN][SEAL][new-spine][A_TIER]
+
+SUCCESSFUL pre-sync and post-sync evidence runs are retained.
+
+NO LOCAL LEAN EXECUTION.
