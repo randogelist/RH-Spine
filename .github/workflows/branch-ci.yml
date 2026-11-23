@@ -44,20 +44,26 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
 
-      - name: Materialize pinned dependency graph in isolated cache
+      - name: Materialize pinned dependency graph in B1 cache
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache"
+          export MATHLIB_CACHE_DIR="$HOME/.cache/mathlib-rh-spine-b1"
           mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
 
-      - name: Compile and audit Bridge 1
+      - name: Compile Bridge 1 module
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
+          lake build Spine.Bridge1 2>&1 | tee ci-results/b1-build.log
+
+      - name: Audit exact Bridge 1 endpoint
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
           lake env lean Spine/Bridge1Audit.lean 2>&1 | tee ci-results/b1-audit.log
 
       - name: Preserve Bridge 1 evidence
