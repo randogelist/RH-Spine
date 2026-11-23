@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   purge:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b3]
     timeout-minutes: 15
     steps:
       - name: Delete completed unsuccessful workflow runs
