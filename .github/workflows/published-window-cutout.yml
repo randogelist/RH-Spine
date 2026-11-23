@@ -1,5 +1,5 @@
-name: "[LOCAL][PUBLISHED_WINDOW][CUTOUT][UNLIMITED]"
-run-name: "[LOCAL][PUBLISHED_WINDOW][CUTOUT][SUPERSEDABLE] ${{ github.sha }}"
+name: "[LOCAL][PUBLISHED_WINDOW][TIMING×3][UNLIMITED]"
+run-name: "[LOCAL][PUBLISHED_WINDOW][TIMING][3-STRATEGIES] ${{ github.sha }}"
 
 on:
   push:
@@ -22,15 +22,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  cutout:
-    name: "[P0→RH][CUTOUT][UNLIMITED] Conditional-closure cutout + metric"
+  timing:
+    name: "[P0→RH][CUTOUT][TIMING×3] Select fastest exact check plan"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: published-window-direct-v1-cutout
       WORKFLOW_BASE_SHA: ee5c9030dbb92d4d416d1a599606c582da2634a8
     steps:
-      - name: Checkout exact cutout revision
+      - name: Checkout exact timing revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -41,17 +41,21 @@ jobs:
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
 
-      - name: Cutout lane identity
+      - name: Timing lane identity
         run: |
           set -euo pipefail
-          mkdir -p ci-results
-          echo "runner=$RUNNER_NAME" | tee ci-results/workflow-identity.txt
-          echo "sha=$GITHUB_SHA" | tee -a ci-results/workflow-identity.txt
-          echo "workflow_base=$WORKFLOW_BASE_SHA" | tee -a ci-results/workflow-identity.txt
-          echo "channel=$RH_VERIFIER_CHANNEL" | tee -a ci-results/workflow-identity.txt
+          mkdir -p ci-results/timing
+          {
+            echo "runner=$RUNNER_NAME"
+            echo "sha=$GITHUB_SHA"
+            echo "workflow_base=$WORKFLOW_BASE_SHA"
+            echo "channel=$RH_VERIFIER_CHANNEL"
+            echo "strategies=baseline,full_first,conditional_first"
+          } | tee ci-results/workflow-identity.txt
           cat WORKFLOW_SYNC.txt
           cat NATIVE_ADMISSION_POLICY.txt
           cat WARMBASE_STATUS.txt
+          cat Cutouts/Timing/README.md
 
       - name: Install pinned Lean toolchain
         run: |
@@ -71,12 +75,13 @@ jobs:
           mkdir -p "$MATHLIB_CACHE_DIR"
           bash ops/attach-verifier-cache.sh
 
-      - name: CUTOUT-FIRST — newest cutout candidate
+      - name: Benchmark three exact local-spine check plans
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           bash ops/run-with-last-good-build-cache.sh \
-            bash -lc 'set -euo pipefail; lake build Cutouts.Local.PublishedWindowConditionalClosure 2>&1 | tee ci-results/cutout-build.log; lake env lean Cutouts/Local/PublishedWindowConditionalClosure.lean 2>&1 | tee ci-results/cutout-audit.log'
+            bash Cutouts/Timing/benchmark-local-spine.sh ci-results/timing
+          cat ci-results/timing/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Structural metric — dynamic U/D
         run: |
@@ -87,7 +92,7 @@ jobs:
             --out-json ci-results/structural-metric.json \
             --out-comment ci-results/structural-metric-comment.txt
 
-      - name: Sieve superseded cancelled cutout runs
+      - name: Sieve superseded cancelled timing runs
         if: ${{ always() && !cancelled() }}
         continue-on-error: true
         env:
@@ -98,11 +103,11 @@ jobs:
           bash ops/sieve-ci-runs.sh | tee ci-results/ci-run-sieve.log
           cat ci-results/ci-run-sieve.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Preserve cutout evidence
+      - name: Preserve timing evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: published-window-cutout-${{ github.sha }}-${{ github.run_attempt }}
+          name: published-window-timing-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90
