@@ -51,8 +51,32 @@ recorded in every receipt and Last-Good record.
   structured diagnostics, but never advance Last-Good.
 - No local Lean execution is permitted or performed.
 
-## Benchmark sequence
+## Measured results
 
-1. Promote this import/frontier optimization and record bootstrap timings.
-2. Submit a one-line `[fast]` amendment and record changed-module latency.
-3. Submit a promotion commit and record the full hot audit latency.
+### Initial optimized promotion
+
+Run `45265887457`, revision
+`7f6fd734425a4c9c2dc57774270899261f8186f7`:
+
+- persistent-instance bootstrap: `0.122 s`
+- changed `Local_spine.Core`: `15.182 s`
+- integrated `Local_spine`: `8.381 s`
+- exact type and transitive axiom audit: `3.579 s`
+- total verifier transaction: `27.430 s`
+- result: `PASS`
+- Last-Good promoted: yes
+
+### One-line fast amendment
+
+Run `45266052554`, revision
+`73dc7fcbfee5439902cfac3b8baddcffbda81cb9`:
+
+- instance reused: yes
+- changed module: `Local_spine.ConditionalEndpoints`
+- changed-module compilation: `4.135 s`
+- total verifier transaction: `4.268 s`
+- result: `FAST_PASS`
+- Last-Good promoted: no
+
+The next run promotes the same one-line Lean amendment through the integrated
+root and axiom audit, measuring the hot promotion path.
