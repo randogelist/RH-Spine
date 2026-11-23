@@ -1,0 +1,60 @@
+name: Local_spine native Windows compile
+
+on:
+  push:
+    branches:
+      - 'research/solobolo-residual-spine'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-spine-native-windows
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: [self-hosted, Windows, X64, native-windows]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Verify runner and toolchain
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          Write-Host "runner=$env:RUNNER_NAME"
+          Write-Host "sha=$env:GITHUB_SHA"
+          $toolchain = (Get-Content lean-toolchain -Raw).Trim()
+          elan toolchain install $toolchain
+          lean --version
+
+      - name: Materialize pinned dependency graph
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          lake update tree
+          lake exe cache get
+
+      - name: Compile Local_spine and exact endpoint audit
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path ci-results | Out-Null
+          lake build Local_spine 2>&1 | Tee-Object -FilePath ci-results/local-spine-build.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          lake env lean Local_spine/EndpointTypes.lean 2>&1 | Tee-Object -FilePath ci-results/local-spine-types.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Preserve Local_spine native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: local-spine-native-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
