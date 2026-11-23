@@ -3,10 +3,10 @@ WORKFLOW SYNC RECORD
 DATE := 2026-11-23
 BRANCH := ci/persistent-verifier-cache
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+WORKFLOW_BASE_SHA := 6a172acc36e0b1a4ab7cd5148bea09f513671bf6
 STATUS := SYNCED_CURRENT_VERIFIER_HELPERS
 
-CANONICAL_SOURCE := main@ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+CANONICAL_SOURCE := main@6a172acc36e0b1a4ab7cd5148bea09f513671bf6
 BRANCH_ROLE := CI_EXPERIMENT
 
 ADOPTED_WORKFLOW_FEATURES := {
@@ -46,3 +46,14 @@ UNRESOLVED_WORKFLOW_CONFLICTS := NONE.
 VERIFICATION_EFFECT := no executable verifier helper changed during this sync.
 
 NO LOCAL LEAN EXECUTION.
+
+
+LATEST MAIN DELTA CLASSIFICATION
+--------------------------------
+latest_main := 6a172acc36e0b1a4ab7cd5148bea09f513671bf6
+previous_workflow_base := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+global workflow spec blobs changed := NO
+main delta type := mathematical/canonical Main-Spine changes + main-specific CI retargeting
+branch inheritance := WORKFLOW_ONLY
+LATEST_MAIN_STRUCTURAL_SPINE_INHERITED := FALSE
+reason := Sync Workflow preserves branch mathematics and route choice.
