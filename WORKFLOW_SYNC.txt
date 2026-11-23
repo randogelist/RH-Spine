@@ -1,0 +1,78 @@
+RH-SPINE WORKFLOW SYNC
+======================
+DATE := 2026-11-23
+ACTIVE_BRANCH := main
+WORKFLOW_SYNC_VERSION := 1.0
+WORKFLOW_BASE_SHA := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+SYNC_KIND := SELF_SYNC_CANONICAL_MAIN
+
+CANONICAL_SOURCE :=
+  main
+
+ADOPTED_FEATURES := {
+  WARMBASE_1_0,
+  SPINE_WORKFLOW_2_0,
+  CI_OBSERVABILITY_1_0,
+  CI_SUCCESS_EVIDENCE_RETENTION,
+  STRUCTURAL_METRICS_1_0,
+  CUTOUT_FIRST_METRICS_1_1,
+  SYNC_WORKFLOW_1_0,
+  verifier_cache_helpers,
+  metric_cutout_helpers,
+  generic_external_CI_conventions
+}
+
+ACTIVE_WORKFLOW :=
+  .github/workflows/admission-ci.yml
+
+ACTIVE_CI_ROLE :=
+  [MAIN][ADMISSION][AdmissionAnchor->RH][EXTERNAL]
+
+WARMBASE_CHANNEL :=
+  admission-main
+
+CURRENT_CUTOUT :=
+  Cutouts/Main/PublishedRHViaDiagonalPNT.lean
+
+CURRENT_ROUTE_MANIFEST :=
+  metrics/routes/main.publishedRH_via_diagonalPNT.json
+
+WORKFLOW_OVERRIDES := NONE
+
+UNRESOLVED_WORKFLOW_CONFLICTS := NONE
+
+PRESERVED_MATHEMATICS := {
+  PROJECT_GOAL = _root_.RiemannHypothesis,
+  STRUCTURAL_PHASE = ADMISSION_CERTIFICATION,
+  SPINE_SEALED = TRUE,
+  sealed_root_revision = f33e33af1087297b7b2c797f2ddb92a8a2df608b,
+  AdmissionAnchor,
+  DummyAdmission witness/checker source,
+  published PNT admission source,
+  ADMISSION_STATUS = UNADMITTED,
+  ADMISSION_REACH = UNADMITTED,
+  SIGNAL_!!!! = NOT_EMITTED
+}
+
+PRESERVED_EVIDENCE := {
+  sealed_root_receipt,
+  archived branch receipts,
+  existing successful CI evidence,
+  current mathematical statuses
+}
+
+SYNC_CLASSIFICATION :=
+  workflow-only provenance synchronization;
+  no theorem source change;
+  no target change;
+  no checker semantic change;
+  no bridge/spine reroute;
+  no A-tier promotion;
+  no admission promotion.
+
+EXTERNAL_VERIFICATION_EFFECT :=
+  NONE_REQUIRED_FOR_THIS_SYNC_RECORD.
+  The compile/audit surface was not changed by this receipt.
+  Existing/future admission CI continues independently.
+
+NO_LOCAL_LEAN_EXECUTION := TRUE
