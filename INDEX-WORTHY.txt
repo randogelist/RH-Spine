@@ -27,32 +27,33 @@ RH-SPINE INDEX-WORTHY REGISTER
 
 [BRIDGE-002] A2 -> A3
   Status: FROZEN_UNCONDITIONAL.
-  Theorem: RHSpine.allThetaZetaZeroFree_to_rightHalfPlaneZeroFree.
-  Exact type: AllThetaZetaZeroFree -> RightHalfPlaneZeroFree.
   Audited revision: 28484b8eee847448609ad4d5bd7a65745dba130a.
   Run: 45131844810.
-  Job: 137548896371.
-  Artifact: 14798800291.
-  Axioms: [propext, Classical.choice, Quot.sound].
-  Frozen evidence revision: 54d312121324d9c52ced8875929e4a16aaec5038.
   Frozen branch: bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL.
-  Extra unresolved mathematical premises: NONE.
 
 [BRIDGE-003] A3 -> A4
   Status: FROZEN_UNCONDITIONAL.
-  Theorem: RHSpine.rightHalfPlaneZeroFree_to_rh.
-  Exact type: RightHalfPlaneZeroFree -> RiemannHypothesis.
   Audited revision: 189d6e283c1b06671bc755443ddf29dc7fddf960.
   Run: 45132349030.
-  Job: 137550605045.
-  Artifact: 14798283332.
-  Axioms: [propext, Classical.choice, Quot.sound].
   Frozen branch: bridge/rhp-zero-free-to-rh_UNCONDITIONAL.
+
+[DOWNSTREAM-001] Frozen B2+B3 composition — A-TIER PASS
+  Theorem: RHSpine.allThetaZetaZeroFree_to_rh.
+  Exact type: AllThetaZetaZeroFree -> RiemannHypothesis.
+  Merge revision: f390eceae96e5a238dbb9589b5dadcff2a83c14e.
+  Run: 45133489964.
+  Job: 137554140046.
+  Artifact: 14798254677.
+  Digest: sha256:894283e60ea16ae7561d244010c4fce2a34c7d1f376e25a7a2c0edba7870254a.
+  Axioms: [propext, Classical.choice, Quot.sound].
+  Frozen branch: merge/downstream-a2-to-rh_UNCONDITIONAL.
   Extra unresolved mathematical premises: NONE.
+  Classification: VERIFIED PARTIAL DOWNSTREAM CLOSURE, NOT SPINE SEAL.
 
 [STATUS]
   Bridge closure: 2/4.
   Bridges remaining: 2.
+  Downstream A2->RH: CLOSED.
   Spine sealed: NO.
   !=!: NOT EMITTED.
   Admission Reach: UNADMITTED.

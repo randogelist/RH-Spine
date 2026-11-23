@@ -1,0 +1,46 @@
+RH-SPINE DOWNSTREAM PARTIAL MERGE — A2 -> RH A-TIER RECEIPT
+================================================================
+MERGE_BRANCH := merge/downstream-a2-to-rh
+FROZEN_BRANCH := merge/downstream-a2-to-rh_UNCONDITIONAL
+
+SOURCE_NODE := A2 RHSpine.AllThetaZetaZeroFree
+DESTINATION_NODE := A4 _root_.RiemannHypothesis
+
+MERGE_REVISION := f390eceae96e5a238dbb9589b5dadcff2a83c14e
+EXTERNAL_RUN := 45133489964
+EXTERNAL_JOB := 137554140046
+RUNNER := rh-spine-main
+ARTIFACT := 14798254677
+ARTIFACT_DIGEST := sha256:894283e60ea16ae7561d244010c4fce2a34c7d1f376e25a7a2c0edba7870254a
+
+FROZEN INPUT B2:
+  audited revision := 28484b8eee847448609ad4d5bd7a65745dba130a
+  theorem := RHSpine.allThetaZetaZeroFree_to_rightHalfPlaneZeroFree
+  exact type := AllThetaZetaZeroFree -> RightHalfPlaneZeroFree
+
+FROZEN INPUT B3:
+  audited revision := 189d6e283c1b06671bc755443ddf29dc7fddf960
+  theorem := RHSpine.rightHalfPlaneZeroFree_to_rh
+  exact type := RightHalfPlaneZeroFree -> RiemannHypothesis
+
+COMPOSED THEOREM:
+  RHSpine.allThetaZetaZeroFree_to_rh :
+    RHSpine.AllThetaZetaZeroFree -> _root_.RiemannHypothesis
+
+COMPOSED PROOF BODY:
+  fun h =>
+    RHSpine.rightHalfPlaneZeroFree_to_rh
+      (RHSpine.allThetaZetaZeroFree_to_rightHalfPlaneZeroFree h)
+
+AXIOMS:
+  [propext, Classical.choice, Quot.sound]
+
+EXTRA UNRESOLVED MATHEMATICAL PREMISES := NONE
+SOURCE-MATCHED EXTERNAL COMPILATION := PASS
+EXACT TYPE AUDIT := PASS
+TRANSITIVE AXIOM AUDIT := PASS
+
+CLASSIFICATION := A_TIER_UNCONDITIONAL_PARTIAL_DOWNSTREAM_CLOSURE
+
+This is NOT SPINE_SEALED. B0 and B1 remain open, and the final seal branch
+remains mandatory after all four Bridges are frozen unconditional.

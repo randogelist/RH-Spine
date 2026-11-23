@@ -30,6 +30,19 @@ BRIDGE_CLOSURE := 2/4
 BRIDGES_REMAINING := 2
 X := 4
 
+DOWNSTREAM_PARTIAL_CLOSURE:
+  status := A_TIER_UNCONDITIONAL
+  source := A2 AllThetaZetaZeroFree
+  destination := A4 RiemannHypothesis
+  theorem := RHSpine.allThetaZetaZeroFree_to_rh
+  branch := merge/downstream-a2-to-rh_UNCONDITIONAL
+  merge_revision := f390eceae96e5a238dbb9589b5dadcff2a83c14e
+  run := 45133489964
+  job := 137554140046
+  artifact := 14798254677
+  axiom_audit := [propext, Classical.choice, Quot.sound]
+  unresolved_mathematical_premises := NONE
+
 B2_FROZEN:
   branch := bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
   evidence_revision := 54d312121324d9c52ced8875929e4a16aaec5038
@@ -37,9 +50,6 @@ B2_FROZEN:
   run := 45131844810
   job := 137548896371
   artifact := 14798800291
-  exact_type := AllThetaZetaZeroFree -> RightHalfPlaneZeroFree
-  axiom_audit := [propext, Classical.choice, Quot.sound]
-  unresolved_mathematical_premises := NONE
 
 B3_FROZEN:
   branch := bridge/rhp-zero-free-to-rh_UNCONDITIONAL
@@ -47,9 +57,6 @@ B3_FROZEN:
   run := 45132349030
   job := 137550605045
   artifact := 14798283332
-  exact_type := RightHalfPlaneZeroFree -> RiemannHypothesis
-  axiom_audit := [propext, Classical.choice, Quot.sound]
-  unresolved_mathematical_premises := NONE
 
 MAIN_A_TIER_RECEIPT:
   revision := 6dfeae6864e0e69d0db00ed7c58208165bb04254
@@ -62,5 +69,5 @@ NEXT_STRUCTURAL_ENDPOINT :=
 
 EVIDENCE NOTE :=
   no local Lean/Lake/kernel execution;
-  two Bridges frozen unconditional do not imply SPINE_SEALED;
+  downstream A2->RH closure is verified but does not imply SPINE_SEALED;
   nonconsecutive Bridge closure does not increase ADMISSION_REACH.
