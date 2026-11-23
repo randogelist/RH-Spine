@@ -1,10 +1,10 @@
 RH-SPINE WORKFLOW SYNC
 ======================
 DATE := 2026-11-23
-ACTIVE_BRANCH := main
+ACTIVE_BRANCH := seal/STRUCTURAL-SPINE
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := d294baeba340c3077411cfa5958944fce8c3a4c6
-SYNC_KIND := SELF_SYNC_CANONICAL_MAIN
+WORKFLOW_BASE_SHA := 9a81c4ed5895eae6d04d19588fa744774aff38ff
+SYNC_KIND := BRANCH_WORKFLOW_SYNC
 
 CANONICAL_SOURCE :=
   main
@@ -20,79 +20,85 @@ ADOPTED_FEATURES := {
   SYNC_MAIN_1_0_WORKFLOW_SEMANTICS,
   REASON_SYNC_MAIN_1_0,
   STRENGTHEN_RULE_1_0,
+  RUNNER_POOL_POLICY_1_0,
+  RUNNER_POOL_LIVE_STATUS,
+  SHARED_RH_SPINE_SCHEDULING,
   verifier_cache_helpers,
   metric_cutout_helpers,
   generic_external_CI_conventions
 }
 
-ACTIVE_WORKFLOW :=
-  .github/workflows/admission-ci.yml
+ACTIVE_WORKFLOWS := {
+  .github/workflows/structural-seal-ci.yml,
+  .github/workflows/structural-seal-b0-ci.yml,
+  .github/workflows/structural-seal-hosted-ci.yml
+}
 
 ACTIVE_CI_ROLE :=
-  [MAIN][STRUCTURAL][S0->S1->S2->A0][EXTERNAL]
+  [SEAL][STRUCTURAL][S0->S1->S2->A0->RH][EXTERNAL]
 
 WARMBASE_CHANNEL :=
-  structural-main
+  structural-seal
 
 CURRENT_CUTOUT :=
-  Cutouts/Main/StructuralSpine.lean
+  Cutouts/Seal/StructuralSpineSeal.lean
 
-CURRENT_ROUTE_MANIFEST :=
-  metrics/routes/main.structural_spine_prefix.json
+CURRENT_SEAL_SOURCE :=
+  Spine/StructuralSeal.lean
 
-SYNC_MAIN_OPERATION := NOT_EXECUTED
-REASON_SYNC_MAIN_OPERATION := NOT_EXECUTED
-STRENGTHEN_RULE_OPERATION := NOT_EXECUTED
-WORKFLOW_OVERRIDES := NONE
+RUNNER_POOL_POLICY_TARGET := 16
+RUNNER_POOL_OBSERVED_ACTIVE := 3
+RUNNER_POOL_FAILED_LEGACY := {rh-spine-b0,rh-spine-b1}
+RUNNER_POOL_GENERIC_UNPROVISIONED := 11
+RUNNER_POOL_PROVISIONING_OBSTRUCTION := NO_PASSWORDLESS_SUDO_FOR_GHRUNNER
+RUNNER_POOL_SCHEDULING := SHARED_RH_SPINE_LABEL
+HOSTED_SEAL_STARTUP_FAILURE := INFRASTRUCTURE_ONLY_NO_MATHEMATICAL_EVIDENCE
+
+WORKFLOW_OVERRIDES := {
+  seal-specific cutout and integrated audit surface,
+  branch-specific WARMBASE channel
+}
 
 UNRESOLVED_WORKFLOW_CONFLICTS := NONE
 
 PRESERVED_MATHEMATICS := {
   PROJECT_GOAL = _root_.RiemannHypothesis,
-  STRUCTURAL_PHASE = ADMISSION_CERTIFICATION,
-  SPINE_SEALED = TRUE,
-  sealed_root_revision = f33e33af1087297b7b2c797f2ddb92a8a2df608b,
-  AdmissionAnchor,
-  canonical structural S0/S1/S2 nodes,
-  prepared structural bridge source,
-  frozen AdmissionAnchor -> RH suffix receipt,
-  witness route = INACTIVE,
-  SIGNAL_!!!! = NOT_EMITTED
+  CURRENT_SPINE = S0 -> S1 -> S2 -> AdmissionAnchor -> RiemannHypothesis,
+  SB0 source = RHSpine.Structural.s0_to_s1,
+  SB1 source = RHSpine.Structural.s1_to_s2,
+  SB2 source = RHSpine.Structural.s2_to_admissionAnchor,
+  suffix source = RHSpine.Structural.admissionAnchor_to_rh,
+  integrated source = RHSpine.MainSpine.structural_spine_to_rh,
+  root candidate = RHSpine.MainSpine.published_structural_rh,
+  current A-tier status = PENDING_EXTERNAL_AUDIT,
+  current Spine sealed = FALSE,
+  current !=! = NOT_EMITTED
 }
 
 PRESERVED_EVIDENCE := {
-  sealed_root_receipt,
-  archived branch receipts,
+  historical A0 -> RH seal receipt,
+  prepared structural bridge source,
+  integrated structural seal candidate,
   existing successful CI evidence,
-  current mathematical statuses
+  inspected hosted startup failure classification
 }
 
+SYNC_MAIN_OPERATION := NOT_EXECUTED
+REASON_SYNC_MAIN_OPERATION := NOT_EXECUTED
+STRENGTHEN_RULE_OPERATION := NOT_EXECUTED
+
 SYNC_CLASSIFICATION :=
-  workflow-only provenance synchronization;
-  adopted Reason Sync-Main v1.0 planning semantics;
-  adopted Strengthen Rule v1.0 versioning/evidence semantics;
+  workflow-only synchronization;
+  runner-pool live-status provenance refreshed;
+  shared scheduler convention adopted;
   no theorem source change;
   no target change;
-  no checker semantic change;
-  no bridge/spine reroute;
+  no bridge signature change;
   no A-tier promotion;
-  no admission promotion.
+  no seal promotion.
 
 EXTERNAL_VERIFICATION_EFFECT :=
-  NONE_REQUIRED_FOR_THIS_SYNC_RECORD.
-  The compile/audit surface was not changed by this receipt.
-  Existing/future admission CI continues independently.
+  NONE_REQUIRED_FOR_THIS_METADATA_SYNC.
+  Existing in-flight structural seal audits remain the authoritative evidence path.
 
 NO_LOCAL_LEAN_EXECUTION := TRUE
-
-
-RUNNER POOL LIVE STATUS SYNC
-----------------------------
-main baseline := d294baeba340c3077411cfa5958944fce8c3a4c6
-policy target := 16
-observed live := 3
-failed legacy services := rh-spine-b0, rh-spine-b1
-generic w05..w15 := not yet provisioned
-provisioning obstruction := no passwordless sudo for ghrunner
-scheduler rule := use shared rh-spine selector where semantically possible
-mathematical branch state changed := NO
