@@ -8,6 +8,8 @@ on:
     paths:
       - '.github/workflows/measure-published-rightzf.yml'
       - 'ops/measure-published-rightzf-footprint.sh'
+      - 'ops/measure-published-rightzf-footprint-v2.sh'
+      - 'ops/run-timed-command.py'
   workflow_dispatch:
 
 permissions:
@@ -43,8 +45,8 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          chmod +x ops/measure-published-rightzf-footprint.sh
-          ops/measure-published-rightzf-footprint.sh
+          chmod +x ops/measure-published-rightzf-footprint-v2.sh
+          ops/measure-published-rightzf-footprint-v2.sh
 
       - name: Preserve footprint evidence
         if: always()
