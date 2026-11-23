@@ -3,7 +3,7 @@ RH-SPINE WORKFLOW SYNC
 DATE := 2026-11-23
 ACTIVE_BRANCH := seal/STRUCTURAL-SPINE
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := 9a81c4ed5895eae6d04d19588fa744774aff38ff
+WORKFLOW_BASE_SHA := a662e0e381d03ad01c956d34bfceeba94f91055a
 SYNC_KIND := BRANCH_WORKFLOW_SYNC
 
 CANONICAL_SOURCE :=
@@ -23,6 +23,8 @@ ADOPTED_FEATURES := {
   RUNNER_POOL_POLICY_1_0,
   RUNNER_POOL_LIVE_STATUS,
   SHARED_RH_SPINE_SCHEDULING,
+  NATIVE_ADMISSION_TRANCHE_1_0,
+  LAST_GOOD_SOURCE_SHA_TRACKING,
   verifier_cache_helpers,
   metric_cutout_helpers,
   generic_external_CI_conventions
@@ -91,6 +93,10 @@ SYNC_CLASSIFICATION :=
   workflow-only synchronization;
   runner-pool live-status provenance refreshed;
   shared scheduler convention adopted;
+  Native Admission Tranche v1.0 adopted;
+  Last-Good source-SHA tracking adopted;
+  authoritative native runs made non-cancelling;
+  hosted fallback demoted to manual cutout diagnostics;
   no theorem source change;
   no target change;
   no bridge signature change;
@@ -98,7 +104,22 @@ SYNC_CLASSIFICATION :=
   no seal promotion.
 
 EXTERNAL_VERIFICATION_EFFECT :=
-  NONE_REQUIRED_FOR_THIS_METADATA_SYNC.
-  Existing in-flight structural seal audits remain the authoritative evidence path.
+  VERIFIER_SURFACE_REFRESH_REQUIRED.
+  A non-mathematical trigger will exercise the synced native tranche gate.
+  Existing theorem source/evidence status remains unchanged until that external run passes.
 
 NO_LOCAL_LEAN_EXECUTION := TRUE
+
+NATIVE_ADMISSION_POLICY := NATIVE_ADMISSION_TRANCHE_1_0
+NATIVE_ADMISSION_LANES := {
+  structural-seal,
+  structural-seal-shared
+}
+NATIVE_ADMISSION_HARD_MAX := 100
+NATIVE_ADMISSION_DEFAULT_MAX := 50
+NATIVE_RUN_CANCEL_IN_PROGRESS := FALSE
+NATIVE_TRANCHE_GATE := ops/check-native-admission.py
+NATIVE_BASE := WARMBASE_LAST_GOOD_SOURCE_SHA_WITH_ONE_TIME_FALLBACK
+CUTOUT_DIAGNOSTIC_LANE := structural-seal-hosted-cutout
+CUTOUT_DIAGNOSTIC_CANCEL_IN_PROGRESS := TRUE
+CUTOUT_DIAGNOSTIC_A_TIER_AUTHORITY := NONE
