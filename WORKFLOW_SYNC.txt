@@ -1,7 +1,7 @@
 WORKFLOW SYNC RECORD
 ====================
 BRANCH := spine/published-pnt-no-admission-self-contained
-WORKFLOW_BASE_SHA := 6a172acc36e0b1a4ab7cd5148bea09f513671bf6
+WORKFLOW_BASE_SHA := d294baeba340c3077411cfa5958944fce8c3a4c6
 WORKFLOW_SYNC_VERSION := 1.0
 SYNC_SOURCE := main
 SYNC_DATE := 2026-11-23
@@ -116,3 +116,15 @@ main delta type := mathematical/canonical Main-Spine changes + main-specific CI 
 branch inheritance := WORKFLOW_ONLY
 LATEST_MAIN_STRUCTURAL_SPINE_INHERITED := FALSE
 reason := Sync Workflow preserves branch mathematics and route choice.
+
+
+RUNNER POOL LIVE STATUS SYNC
+----------------------------
+main baseline := d294baeba340c3077411cfa5958944fce8c3a4c6
+policy target := 16
+observed live := 3
+failed legacy services := rh-spine-b0, rh-spine-b1
+generic w05..w15 := not yet provisioned
+provisioning obstruction := no passwordless sudo for ghrunner
+scheduler rule := use shared rh-spine selector where semantically possible
+mathematical branch state changed := NO
