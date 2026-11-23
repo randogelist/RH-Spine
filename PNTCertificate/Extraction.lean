@@ -132,7 +132,6 @@ theorem ceil_integerWindow_mem_threeHalves
       rw [← Real.rpow_natCast]
       rw [← Real.rpow_mul hY0]
       norm_num
-      rw [Real.rpow_natCast]
     have hy6' : y ^ 6 ≤ (Y ^ ((3 : ℝ) / 2)) ^ 6 := by
       rw [htargetPow]
       exact hy6.trans hceilY
