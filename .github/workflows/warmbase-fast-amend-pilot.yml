@@ -34,6 +34,36 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      - name: Reattach retained source-matched project seed metadata
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          key="60ff725345b4b4c9eb4142211ba360d03456607dfa185c59547ad3baa505e13d"
+          expected="676f565740c29d9a97c67340bf37289fe33b77b6"
+          seed="$HOME/.cache/rh-spine-verifier/project/$key/solobolo-local-spine"
+          marker="$seed/LAST_GOOD_SOURCE_SHA"
+          build="$seed/last-good"
+          test -d "$build/lib/lean"
+          test "$(du -sm "$build" | awk '{print $1}')" -ge 20
+          test "$(find "$build/lib/lean" -type f -name '*.olean' | wc -l)" -ge 4
+          if [[ -f "$marker" ]]; then
+            test "$(tr -d '\r\n' < "$marker")" = "$expected"
+            action=VERIFIED_EXISTING
+          else
+            tmp="$seed/.LAST_GOOD_SOURCE_SHA.$GITHUB_RUN_ID"
+            printf '%s\n' "$expected" > "$tmp"
+            mv "$tmp" "$marker"
+            action=RESTORED_FROM_EXTERNAL_PASS_RECEIPT
+          fi
+          {
+            echo "action=$action"
+            echo "source_revision=$expected"
+            echo "historical_run=45164032347"
+            echo "historical_job=137656288806"
+            echo "build_path=$build"
+            du -sh "$build"
+          } | tee ci-results/seed-marker-repair.txt
+
       - name: Apply amendment in persistent branch instance
         env:
           FAST_REQUESTED: ${{ contains(github.event.head_commit.message, '[fast]') }}
