@@ -1,17 +1,106 @@
+RH-SPINE WORKFLOW SYNC
+======================
+DATE := 2026-11-23
+ACTIVE_BRANCH := main
 WORKFLOW_SYNC_VERSION := 1.0
+WORKFLOW_BASE_SHA := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
+SYNC_KIND := SELF_SYNC_CANONICAL_MAIN
+
+CANONICAL_SOURCE :=
+  main
+
+ADOPTED_FEATURES := {
+  WARMBASE_1_0,
+  SPINE_WORKFLOW_2_0,
+  CI_OBSERVABILITY_1_0,
+  CI_SUCCESS_EVIDENCE_RETENTION,
+  STRUCTURAL_METRICS_1_0,
+  CUTOUT_FIRST_METRICS_1_1,
+  SYNC_WORKFLOW_1_0,
+  SYNC_MAIN_1_0_WORKFLOW_SEMANTICS,
+  REASON_SYNC_MAIN_1_0,
+  STRENGTHEN_RULE_1_0,
+  verifier_cache_helpers,
+  metric_cutout_helpers,
+  generic_external_CI_conventions
+}
+
+ACTIVE_WORKFLOW :=
+  .github/workflows/admission-ci.yml
+
+ACTIVE_CI_ROLE :=
+  [MAIN][STRUCTURAL][S0->S1->S2->A0][EXTERNAL]
+
+WARMBASE_CHANNEL :=
+  structural-main
+
+CURRENT_CUTOUT :=
+  Cutouts/Main/StructuralSpine.lean
+
+CURRENT_ROUTE_MANIFEST :=
+  metrics/routes/main.structural_spine_prefix.json
+
+SYNC_MAIN_OPERATION := NOT_EXECUTED
+REASON_SYNC_MAIN_OPERATION := NOT_EXECUTED
+STRENGTHEN_RULE_OPERATION := NOT_EXECUTED
+WORKFLOW_OVERRIDES := NONE
+
+UNRESOLVED_WORKFLOW_CONFLICTS := NONE
+
+PRESERVED_MATHEMATICS := {
+  PROJECT_GOAL = _root_.RiemannHypothesis,
+  STRUCTURAL_PHASE = ADMISSION_CERTIFICATION,
+  SPINE_SEALED = TRUE,
+  sealed_root_revision = f33e33af1087297b7b2c797f2ddb92a8a2df608b,
+  AdmissionAnchor,
+  canonical structural S0/S1/S2 nodes,
+  prepared structural bridge source,
+  frozen AdmissionAnchor -> RH suffix receipt,
+  witness route = INACTIVE,
+  SIGNAL_!!!! = NOT_EMITTED
+}
+
+PRESERVED_EVIDENCE := {
+  sealed_root_receipt,
+  archived branch receipts,
+  existing successful CI evidence,
+  current mathematical statuses
+}
+
+SYNC_CLASSIFICATION :=
+  workflow-only provenance synchronization;
+  adopted Reason Sync-Main v1.0 planning semantics;
+  adopted Strengthen Rule v1.0 versioning/evidence semantics;
+  no theorem source change;
+  no target change;
+  no checker semantic change;
+  no bridge/spine reroute;
+  no A-tier promotion;
+  no admission promotion.
+
+EXTERNAL_VERIFICATION_EFFECT :=
+  NONE_REQUIRED_FOR_THIS_SYNC_RECORD.
+  The compile/audit surface was not changed by this receipt.
+  Existing/future admission CI continues independently.
+
+NO_LOCAL_LEAN_EXECUTION := TRUE
+
+
+LOCAL-SPINE ADOPTION ADDENDUM
+============================
 WORKFLOW_SYNC_STATUS := ADOPTED_AT_BRANCH_CREATION
 WORKFLOW_BASE_BRANCH := main
-WORKFLOW_BASE_SHA := ee5c9030dbb92d4d416d1a599606c582da2634a8
+LOCAL_WORKFLOW_BASE_SHA := ee5c9030dbb92d4d416d1a599606c582da2634a8
 TARGET_BRANCH := local-spine/pnt-rightzf-actualgp-rh
 
-INHERITED := {
+INHERITED_ON_LOCAL_SPINE := {
   WARMBASE,
   SPINE_WORKFLOW_V2,
   CI_OBSERVABILITY,
   STRUCTURAL_METRICS,
   CUTOUT_FIRST,
   NATIVE_ADMISSION_TRANCHE
-}.
+}
 
 PRESERVED_BRANCH_MATHEMATICS :=
   G0 -> G1 -> G2 -> G3 -> G4.
