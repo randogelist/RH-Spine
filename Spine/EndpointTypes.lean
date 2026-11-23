@@ -1,37 +1,34 @@
-import Spine.TopLevel
-import Spine.DummyAdmission
-import Spine.StructuralConditionalClosure
-
-#check RHSpine.AdmissionAnchor
-#check RHSpine.SealedTopLevelContract
-
-#check RHSpine.DummyAdmission.Witness
-#check RHSpine.DummyAdmission.check
-#check RHSpine.DummyAdmission.publishedAdmissionAnchor
-#check RHSpine.DummyAdmission.check_sound
-#check RHSpine.DummyAdmission.w9_check_true
-#check RHSpine.DummyAdmission.exists_checked
-
-#print RHSpine.DummyAdmission.check_sound
-#print axioms RHSpine.DummyAdmission.publishedAdmissionAnchor
-#print axioms RHSpine.DummyAdmission.check_sound
-#print axioms RHSpine.DummyAdmission.exists_checked
-
-example : Prop :=
-  RHSpine.SealedTopLevelContract
-
-example :
-    RHSpine.DummyAdmission.check RHSpine.DummyAdmission.Witness.w9 = true :=
-  RHSpine.DummyAdmission.w9_check_true
-
-example :
-    RHSpine.DummyAdmission.check RHSpine.DummyAdmission.Witness.w9 = true →
-      RHSpine.AdmissionAnchor :=
-  RHSpine.DummyAdmission.check_sound RHSpine.DummyAdmission.Witness.w9
-
+import Spine.MainSpine
 
 #check RHSpine.Structural.S0
 #check RHSpine.Structural.S1
 #check RHSpine.Structural.S2
-#check RHSpine.Structural.conditional_anchor_closure
-#check RHSpine.Structural.conditional_rh_closure
+#check RHSpine.AdmissionAnchor
+#check RHSpine.TerminalRH
+
+#check RHSpine.Structural.s0_to_s1
+#check RHSpine.Structural.s1_to_s2
+#check RHSpine.Structural.s2_to_admissionAnchor
+#check RHSpine.Structural.structural_prefix_to_admissionAnchor
+#check RHSpine.Structural.published_s0
+#check RHSpine.Structural.published_admissionAnchor
+
+#check RHSpine.MainSpine.conditional_spine_closure
+#check RHSpine.MainSpine.structural_prefix_to_anchor
+#check RHSpine.MainSpine.structural_entry_to_rh
+
+#print axioms RHSpine.Structural.s0_to_s1
+#print axioms RHSpine.Structural.s1_to_s2
+#print axioms RHSpine.Structural.s2_to_admissionAnchor
+#print axioms RHSpine.Structural.structural_prefix_to_admissionAnchor
+#print axioms RHSpine.Structural.published_admissionAnchor
+#print axioms RHSpine.MainSpine.conditional_spine_closure
+
+example :
+    RHSpine.MainSpine.S0 → RHSpine.AdmissionAnchor :=
+  RHSpine.MainSpine.structural_prefix_to_anchor
+
+example
+    (hARH : RHSpine.AdmissionAnchor → _root_.RiemannHypothesis) :
+    RHSpine.MainSpine.S0 → _root_.RiemannHypothesis :=
+  RHSpine.MainSpine.structural_entry_to_rh hARH
