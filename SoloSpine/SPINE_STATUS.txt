@@ -5,24 +5,36 @@ BRANCH := research/solobolo-residual-spine
 PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 
 STRUCTURAL_PHASE := SPINE_CONSTRUCTION
+B_TIER_SPINE := DEFINED
 
 SPINE:
-  S0 FiniteGeneratorAvailable
-  -> S1 ResidualSuccessorExists
-  -> S2 ResidualEnvelopeExists
-  -> S3 UniformResidualExists
-  -> S4 ThetaSlitNonvanishing
-  -> S5 RightHalfPlaneZeroFree
-  -> S6 RiemannHypothesis
+  A0 SOLOBOLOResidualSuccessor
+  -> A1 SOLOBOLOResidualEnvelope
+  -> A2 SOLOBOLOUniformResidual
+  -> A3 ThetaSlitNonvanishing
+  -> A4 RightHalfPlaneZeroFree
+  -> A5 RiemannHypothesis
+
+ENTRY_PRODUCER_FRONTIER:
+  prove/construct A0.
+  Bare finite syntax is not a spine node.
 
 BRIDGES:
-  B0 OPEN
-  B1 PREPARED_SOURCE
-  B2 OPEN
-  B3 SOURCE_IDENTITY_UNVERIFIED_IN_THIS_BRANCH
-  B4 NEW_B_TIER_TARGET
-  B5 FROZEN_ENDPOINT_REUSE
+  B0 A0 -> A1 := B_TIER_CLOSED / LEAN_PREPARATION_PENDING
+  B1 A1 -> A2 := B_TIER_CLOSED / LEAN_PREPARATION_PENDING
+  B2 A2 -> A3 := B_TIER_CLOSED / SOURCE_IDENTITY_PRESENT
+  B3 A3 -> A4 := B_TIER_CLOSED / LEAN_PREPARATION_PENDING
+  B4 A4 -> A5 := FROZEN_A_TIER_ENDPOINT_AVAILABLE
 
+CONDITIONAL_ENDPOINTS:
+  A0 -> RH prepared
+  A1 -> RH prepared
+  A2 -> RH prepared
+  A3 -> RH prepared
+  A4 -> RH prepared
+
+CONDITIONAL_COMPOSITION := PREPARED_SOURCE
+EXTERNAL_COMPILE := NOT_YET_MATCHING_AFTER_B_TIER_REALIGNMENT
 SPINE_SEALED := FALSE
 SIGNAL_!=! := NOT_EMITTED
 SIGNAL_!!!! := NOT_EMITTED
