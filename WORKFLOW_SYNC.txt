@@ -1,7 +1,7 @@
 WORKFLOW SYNC RECORD
 ====================
 BRANCH := spine/published-pnt-no-admission-self-contained
-WORKFLOW_BASE_SHA := 346cf4441245d15bd4b1561bcaef8a792c18c27d
+WORKFLOW_BASE_SHA := ee5c9030dbb92d4d416d1a599606c582da2634a8
 WORKFLOW_SYNC_VERSION := 1.0
 SYNC_SOURCE := main
 SYNC_DATE := 2026-11-23
@@ -156,3 +156,10 @@ cutout cancel-in-progress := TRUE
 cutout channel := no-admission-published-pnt-cutout
 preserved override := NATIVE_CUTOUT_BEFORE_BROAD_FRONTIER
 mathematical source changed by sync := NO
+
+
+PINNED INITIAL NATIVE BASE
+--------------------------
+NATIVE_ADMISSION_BASE.txt := 9d9c4681aaf84b7f568977a47e8224a2a8957596
+meaning := cumulative native delta is measured from the pre-policy branch math
+head until the first successful branch WARMBASE Last-Good source SHA exists.
