@@ -1,0 +1,68 @@
+name: "[SEAL][STRUCTURAL][S0→RH][HOSTED-CACHE] RH Spine"
+run-name: "[SEAL][STRUCTURAL][S0→RH][HOSTED-EXTERNAL] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'seal/STRUCTURAL-SPINE'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-structural-seal-hosted
+  cancel-in-progress: true
+
+jobs:
+  hosted-seal:
+    name: "[S0→RH][HOSTED] Pinned cache compile + exact audit"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact seal revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Seal identity and pins
+        run: |
+          set -euo pipefail
+          echo "sha=$GITHUB_SHA"
+          cat lean-toolchain
+          cat STRUCTURAL_SEAL_PINS.json
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+
+      - name: Restore pinned remote dependency cache
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-structural-seal"
+          mkdir -p "$MATHLIB_CACHE_DIR"
+          lake update tree
+          lake exe cache get
+
+      - name: Compile exact structural seal
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p ci-results
+          lake build Spine.StructuralSeal 2>&1 | tee ci-results/seal-build.log
+          lake build Cutouts.Seal.StructuralSpineSeal 2>&1 | tee ci-results/cutout-build.log
+          lake env lean Cutouts/Seal/StructuralSpineSeal.lean 2>&1 | tee ci-results/root-audit.log
+
+      - name: Preserve hosted structural seal evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-spine-structural-seal-hosted-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
