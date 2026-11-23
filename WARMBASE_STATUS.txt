@@ -1,0 +1,33 @@
+WARMBASE STATUS
+===============
+BRANCH := spine/published-pnt-no-admission-self-contained
+SCHEMA := rh-spine-warmbase-v1
+CHANNEL := no-admission-published-pnt
+MODE := AUTHORIZED_EXTERNAL_CI_ONLY
+
+CACHE KEY INPUTS:
+  lean-toolchain
+  lakefile.toml
+  SOURCE_PIN.json
+  ops/warmbase/FRONTIER.txt
+
+PERSISTENT LAYERS:
+  dependency graph + dependency compiler objects
+  warmed published-RH endpoint frontier
+  per-channel last-good local .lake/build state
+
+CANDIDATE RULE:
+  start from last-good
+  build only the candidate delta and affected dependents
+  run exact endpoint compilation
+  run standard-only transitive axiom audit
+  PASS  => atomically promote candidate as last-good
+  FAIL  => discard candidate and retain previous last-good
+
+SELF_CONTAINED := TRUE
+LOCAL_LEAN_EXECUTION := FORBIDDEN
+
+IMPLEMENTATION_STATUS := PREPARED
+MATCHING_EXTERNAL_WARMBASE_RUN := PENDING
+LAST_GOOD_INITIAL_STATE := UNKNOWN_UNTIL_EXTERNAL_RUN
+A_TIER_STATUS_CHANGE := NONE
