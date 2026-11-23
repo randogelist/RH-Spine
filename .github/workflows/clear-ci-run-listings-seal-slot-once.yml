@@ -1,4 +1,4 @@
-name: One-time clear CI listings via stale main slot
+name: One-time clear CI listings final pass
 run-name: "[CI][CLEANUP][RUN_HISTORY][ONCE] ${{ github.run_id }}"
 
 on:
@@ -10,7 +10,6 @@ permissions:
   actions: write
   contents: write
 
-# Supersedes only the older main run at a stale revision. Dedicated B3 remains untouched.
 concurrency:
   group: rh-spine-main
   cancel-in-progress: true
@@ -18,7 +17,7 @@ concurrency:
 jobs:
   cleanup:
     name: Clear completed non-success run listings
-    runs-on: [self-hosted, linux, x64, rh-spine]
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b2]
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
