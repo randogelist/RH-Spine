@@ -84,6 +84,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--head", default=os.environ.get("GITHUB_SHA", "HEAD"))
     ap.add_argument("--fallback-base", default="")
+    ap.add_argument("--last-good-source-file", default=os.environ.get("NATIVE_LAST_GOOD_SOURCE_FILE", ""))
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
@@ -97,7 +98,7 @@ def main():
     channel = os.environ.get("RH_VERIFIER_CHANNEL", os.environ.get("GITHUB_REF_NAME", "local"))
     safe_channel = re.sub(r"[^A-Za-z0-9._-]", "_", channel)
     base_dir = root / "project" / cache_key(repo) / safe_channel
-    last_good_file = base_dir / "LAST_GOOD_SOURCE_SHA"
+    last_good_file = Path(args.last_good_source_file).expanduser() if args.last_good_source_file else (base_dir / "LAST_GOOD_SOURCE_SHA")
 
     base_source = "NONE"
     base = ""
@@ -105,7 +106,7 @@ def main():
         candidate = last_good_file.read_text(encoding="utf-8").strip()
         if exists_commit(candidate):
             base = candidate
-            base_source = "WARMBASE_LAST_GOOD"
+            base_source = "EXPLICIT_LAST_GOOD" if args.last_good_source_file else "WARMBASE_LAST_GOOD"
     if not base and exists_commit(args.fallback_base):
         base = args.fallback_base
         base_source = "PUSH_BEFORE_FALLBACK"
