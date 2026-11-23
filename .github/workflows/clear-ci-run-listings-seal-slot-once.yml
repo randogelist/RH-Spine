@@ -1,0 +1,187 @@
+name: One-time clear CI listings via redundant seal slot
+run-name: "[CI][CLEANUP][RUN_HISTORY][ONCE] ${{ github.run_id }}"
+
+on:
+  push:
+    branches:
+      - 'ci/clear-run-listings-seal-slot-once'
+
+permissions:
+  actions: write
+  contents: write
+
+# Supersedes the older redundant shared-seal run. The dedicated B3 audit remains untouched.
+concurrency:
+  group: rh-spine-structural-seal-b0
+  cancel-in-progress: true
+
+jobs:
+  cleanup:
+    name: Clear completed non-success run listings
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel cleanup helpers and delete completed non-success runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p cleanup-evidence
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          auth=(
+            -H "Authorization: Bearer $GH_TOKEN"
+            -H "Accept: application/vnd.github+json"
+            -H "X-GitHub-Api-Version: 2022-11-28"
+          )
+
+          collect_runs() {
+            local out="$1"
+            local page=1
+            : > "$out.jsonl"
+            while :; do
+              body="$(curl -fsS "${auth[@]}" "$api/actions/runs?per_page=100&page=$page")"
+              count="$(jq '.workflow_runs | length' <<<"$body")"
+              [ "$count" -gt 0 ] || break
+              jq -c '.workflow_runs[]' <<<"$body" >> "$out.jsonl"
+              page=$((page + 1))
+            done
+            jq -s '.' "$out.jsonl" > "$out.json"
+          }
+
+          : > cleanup-evidence/cancelled-helpers.tsv
+          : > cleanup-evidence/deleted-runs.tsv
+          deleted=0
+
+          # Cancel only temporary cleanup/release helpers; proof runs are not selected.
+          collect_runs cleanup-evidence/initial
+          jq -r --arg current "$GITHUB_RUN_ID" '
+            .[]
+            | select((.id | tostring) != $current)
+            | select(.status != "completed")
+            | select(
+                .head_branch == "ci/clear-run-listings-once-20261123"
+                or (.name | contains("[RUNNER_RELEASE][ONCE]"))
+              )
+            | [(.id | tostring), .name, (.head_branch // ""), .head_sha] | @tsv
+          ' cleanup-evidence/initial.json > cleanup-evidence/helper-runs.tsv
+
+          while IFS=$'\t' read -r id name branch sha; do
+            [ -n "$id" ] || continue
+            code="$(curl -sS -o /tmp/cancel-run.json -w '%{http_code}' \
+              "${auth[@]}" -X POST "$api/actions/runs/$id/cancel")"
+            case "$code" in
+              202|409)
+                printf '%s\t%s\t%s\t%s\n' "$id" "$name" "$branch" "$sha" \
+                  >> cleanup-evidence/cancelled-helpers.tsv
+                ;;
+              404) echo "helper run $id already absent" ;;
+              *)
+                echo "failed cancelling helper run $id (HTTP $code)" >&2
+                cat /tmp/cancel-run.json >&2 || true
+                exit 1
+                ;;
+            esac
+          done < cleanup-evidence/helper-runs.tsv
+
+          # Repeated passes include runs that finish or become cancelled during cleanup.
+          for pass in 1 2 3 4 5 6 7 8; do
+            sleep 2
+            collect_runs "cleanup-evidence/pass-$pass"
+            jq -r --arg current "$GITHUB_RUN_ID" '
+              .[]
+              | select((.id | tostring) != $current)
+              | select(.status == "completed")
+              | select(.conclusion != "success")
+              | [
+                  (.id | tostring),
+                  (.conclusion // ""),
+                  .name,
+                  (.head_branch // ""),
+                  .head_sha,
+                  .created_at
+                ]
+              | @tsv
+            ' "cleanup-evidence/pass-$pass.json" > "cleanup-evidence/eligible-pass-$pass.tsv"
+
+            count="$(wc -l < "cleanup-evidence/eligible-pass-$pass.tsv")"
+            echo "pass=$pass eligible=$count"
+            if [ "$count" -eq 0 ]; then
+              break
+            fi
+
+            while IFS=$'\t' read -r id conclusion name branch sha created; do
+              [ -n "$id" ] || continue
+              code="$(curl -sS -o /tmp/delete-run.json -w '%{http_code}' \
+                "${auth[@]}" -X DELETE "$api/actions/runs/$id")"
+              case "$code" in
+                204)
+                  printf '%s\t%s\t%s\t%s\t%s\t%s\n' \
+                    "$id" "$conclusion" "$name" "$branch" "$sha" "$created" \
+                    >> cleanup-evidence/deleted-runs.tsv
+                  deleted=$((deleted + 1))
+                  ;;
+                404) echo "run $id already absent" ;;
+                *)
+                  echo "failed deleting run $id (HTTP $code)" >&2
+                  cat /tmp/delete-run.json >&2 || true
+                  exit 1
+                  ;;
+              esac
+            done < "cleanup-evidence/eligible-pass-$pass.tsv"
+          done
+
+          collect_runs cleanup-evidence/final
+          remaining="$(jq -r --arg current "$GITHUB_RUN_ID" '
+            [.[]
+              | select((.id | tostring) != $current)
+              | select(.status == "completed")
+              | select(.conclusion != "success")]
+            | length
+          ' cleanup-evidence/final.json)"
+          successes="$(jq '[.[] | select(.status == "completed" and .conclusion == "success")] | length' cleanup-evidence/final.json)"
+          active="$(jq '[.[] | select(.status != "completed")] | length' cleanup-evidence/final.json)"
+
+          {
+            echo "deleted_completed_non_success=$deleted"
+            echo "remaining_completed_non_success=$remaining"
+            echo "preserved_successful_runs=$successes"
+            echo "preserved_active_proof_runs=$active"
+          } | tee cleanup-evidence/summary.txt
+
+          test "$remaining" -eq 0
+
+      - name: Preserve cleanup manifest
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ci-run-cleanup-${{ github.run_id }}
+          path: cleanup-evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Delete temporary cleanup branches
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          for branch in \
+            ci/clear-run-listings-once-20261123 \
+            ci/clear-run-listings-seal-slot-once
+          do
+            code="$(curl -sS -o /tmp/delete-branch.json -w '%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              -X DELETE "$api/git/refs/heads/$branch")"
+            case "$code" in
+              204) echo "deleted temporary branch $branch" ;;
+              404) echo "temporary branch $branch already absent" ;;
+              *)
+                echo "failed deleting temporary branch $branch (HTTP $code)" >&2
+                cat /tmp/delete-branch.json >&2 || true
+                exit 1
+                ;;
+            esac
+          done
