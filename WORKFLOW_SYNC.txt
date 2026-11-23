@@ -128,3 +128,17 @@ generic w05..w15 := not yet provisioned
 provisioning obstruction := no passwordless sudo for ghrunner
 scheduler rule := use shared rh-spine selector where semantically possible
 mathematical branch state changed := NO
+
+
+BRANCH-LOCAL WORKFLOW STRENGTHENING
+-----------------------------------
+source revisions := 5c323711f351235570f905faaea543188d173f02 -> 4781b72368ef60f2dafc834cbe6d4a9d9869b5fa
+classification := BRANCH_OVERRIDE_COMPATIBLE_WITH_MAIN_RULES
+NATIVE_CUTOUT_BEFORE_BROAD_FRONTIER := TRUE
+meaning :=
+  verify the five native premise-free cutouts before warming/compiling the
+  broader Local Spine frontier.
+effect :=
+  stronger CUTOUT-FIRST observability; branch mathematics unchanged by the
+  workflow reordering itself.
+preserve on future Sync Workflow := YES.
