@@ -1,0 +1,26 @@
+RH-SPINE BRIDGE 0 STATUS
+========================
+BRANCH := bridge/diagonal-windows-to-cofinal-riesz
+BRIDGE := B0
+SOURCE := AdmissionAnchor
+DESTINATION := CofinalCriticalRieszWindows
+
+TARGET_SIGNATURE :=
+  AdmissionAnchor -> CofinalCriticalRieszWindows
+
+B_TIER := DERIVED
+PREPARED := YES
+A_TIER := PENDING_EXTERNAL_NETCUP
+FROZEN := NO
+
+PROOF ROUTE:
+  AdmissionAnchor
+  -> choose a sufficiently late stage with odd exponent below theta
+  -> convert [M,M^(4/3)] to IntegerWindow M
+  -> decode the signed odd-power inequality
+  -> weaken y^theta_q <= y^theta for y>=1
+  -> CofinalCriticalRieszWindows.
+
+EXTRA_UNRESOLVED_MATHEMATICAL_PREMISES := NONE_INTENDED
+
+No local Lean/Lake/kernel execution.
