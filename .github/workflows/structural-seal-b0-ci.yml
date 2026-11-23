@@ -1,5 +1,5 @@
-name: "[SEAL][STRUCTURAL][S0→RH][B0-RUNNER] RH Spine"
-run-name: "[SEAL][STRUCTURAL][S0→RH][B0-EXTERNAL] ${{ github.sha }}"
+name: "[SEAL][STRUCTURAL][S0→RH][SHARED-POOL] RH Spine"
+run-name: "[SEAL][STRUCTURAL][S0→RH][SHARED-EXTERNAL] ${{ github.sha }}"
 
 on:
   push:
@@ -16,8 +16,8 @@ concurrency:
 
 jobs:
   seal-b0:
-    name: "[S0→RH][B0] Integrated compile + exact audit"
-    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b0]
+    name: "[S0→RH][SHARED] Integrated compile + exact audit"
+    runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: structural-seal-b0
