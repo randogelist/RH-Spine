@@ -1,70 +1,76 @@
 # RH-Spine
 
-Clean admission-certification surface for the sealed Riemann Hypothesis spine.
+Canonical structural proof-routing surface for the Riemann Hypothesis project.
 
-## Active objective
+## Active Main Spine
 
-The proof spine is sealed. The repository now has exactly one branch:
-
-`main`
-
-The sole active research frontier is
+The active route is now witness-free:
 
 [
-exists w,quad check(w)=true
+S_0 	o S_1 	o S_2 	o A_0 	o _root_.RiemannHypothesis.
 ]
 
-with a sound checker theorem
+Exact nodes:
 
-[
-check(w)=true 	o RHSpine.AdmissionAnchor.
-]
+- `S0 = RHSpine.Structural.S0`
+  = published literature bundle + `UpperTheory.Top.VWin`.
+- `S1 = RHSpine.Structural.S1`
+  = `PNTCertificate.ZetaWindowGain`.
+- `S2 = RHSpine.Structural.S2`
+  = `PNTCertificate.DiagonalIntegerWindows`.
+- `A0 = RHSpine.AdmissionAnchor`.
+- terminal = literal Mathlib `_root_.RiemannHypothesis`.
 
-The sealed proof then supplies
+The old witness/checker route is inactive and retained only for provenance.
 
-[
-AdmissionAnchor 	o RiemannHypothesis.
-]
+## Prepared structural bridges
 
-## Sealed proof
+- `RHSpine.Structural.s0_to_s1 : S0 -> S1`
+- `RHSpine.Structural.s1_to_s2 : S1 -> S2`
+- `RHSpine.Structural.s2_to_admissionAnchor : S2 -> AdmissionAnchor`
 
-Archived seal tag:
+Prepared composition:
 
-`archive-branch/seal/RH-SPINE_SEALED`
+- `RHSpine.Structural.structural_prefix_to_admissionAnchor : S0 -> AdmissionAnchor`
+- `RHSpine.MainSpine.conditional_spine_closure`
+  has exact conditional type
+  `(S0->S1)->(S1->S2)->(S2->A0)->(A0->RH)->S0->RH`.
 
-Audited revision:
+These prefix results are prepared source candidates until matching external
+compile/type/axiom audits pass.
 
-`f33e33af1087297b7b2c797f2ddb92a8a2df608b`
+## Frozen downstream suffix
 
-External receipt:
+The previously sealed suffix remains preserved:
 
+`RHSpine.rh_of_admission_anchor : AdmissionAnchor -> RiemannHypothesis`
+
+Historical receipt:
+
+- audited revision `f33e33af1087297b7b2c797f2ddb92a8a2df608b`
 - run `45136037762`
 - job `137562421734`
 - artifact `14799284191`
 - axioms `[propext, Classical.choice, Quot.sound]`
+- unresolved mathematical premises: none
 
-Exact theorem:
+This is a frozen suffix receipt, not a seal of the enlarged structural Spine.
 
-`RHSpine.rh_of_admission_anchor : AdmissionAnchor -> RiemannHypothesis`
+## Current phase
 
-All former non-main branch tips are preserved as lightweight tags under
-`archive-branch/<former-branch-name>`. Their exact mapping is recorded in
-`BRANCH_ARCHIVE.json`.
+`BRIDGE_DISCHARGE`
 
-## Active main contents
+Current bridge accounting:
 
-- `Spine/Nodes.lean` — exact Admission Anchor.
-- `Spine/TopLevel.lean` — sealed top-level contract type.
-- `Spine/EndpointTypes.lean` — minimal compile surface.
-- `ADMISSION_TARGET.txt` — current certification target.
-- `evidence/SPINE_SEAL_A_TIER.txt` — immutable seal receipt.
-- `ARCHIVE_POINTERS.txt` / `BRANCH_ARCHIVE.json` — archive provenance.
-- metadata + source/toolchain pins + admission CI.
+- SB0 — prepared
+- SB1 — prepared
+- SB2 — prepared
+- A0 -> RH suffix — frozen A-tier
 
-No bridge branch, downstream branch, seal branch, runner-bootstrap payload, or
-old B-tier research branch remains active.
+So the enlarged current Spine is not yet sealed.
 
-## Verification discipline
+## Verification
 
-No local Lean/Lake/kernel execution. New admission claims require the authorized
-external verifier.
+Local Lean/Lake/kernel execution is forbidden. WARMBASE and cutout-first external
+CI are the verification path. The active structural cutout is
+`Cutouts/Main/StructuralSpine.lean`.
