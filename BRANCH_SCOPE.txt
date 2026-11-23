@@ -15,7 +15,8 @@ SELF_CONTAINMENT:
 - The active library does not import local PNTCertificate or Spine modules.
 - Only the pinned published dependency is imported externally.
 - The WARMBASE and synchronized workflow helpers are branch-local.
-- Runner-pool policy is copied branch-locally; root provisioning remains main-owned.
+- Runner-pool policy/status are copied branch-locally; root provisioning remains
+  main-owned.
 - Inherited admission files are inert reference material on this branch.
 
 WARMBASE:
@@ -29,21 +30,25 @@ WARMBASE:
 RUNNER_POOL:
 - policy version: 1.0.
 - target registered workers: 16.
+- observed active capacity: 3.
 - selector: [self-hosted, linux, x64, rh-spine].
 - no pre-emptive throttling.
 - tune only from retained contention/OOM/timeout/latency evidence.
 - provisioning workflow and root scaler remain canonical on main.
+- automated provisioning is currently blocked: the runner identity has neither
+  passwordless sudo nor an available NETCUP_ROOT_PASSWORD secret.
+- host root action is required before the target pool can become live.
 
 SYNC_WORKFLOW:
 - version: 1.0.
-- canonical main base: ef95b2b50dda0014f2e13f3a832d11c729d4b2a7.
+- canonical main base: 53c9620805221bf9fd9e2ba1612ad299702e9c08.
 - adopted: Sync Main v1.0, Reason Sync-Main v1.0, Strengthen Rule v1.0,
-  Runner Pool Policy v1.0.
+  Runner Pool Policy v1.0, runner obstruction/evidence classification.
 - cutout-first exact audit: Cutouts/Local/PublishedWindowConditionalClosure.lean.
 - dynamic metric route: local.published-window-direct.conditional.
 - branch mathematics, nodes, Bridges, source producer, route and statuses preserved.
 - explicit adaptations are recorded in WORKFLOW_SYNC.txt.
-- this scheduling/provenance sync does not require mathematical re-audit.
+- this operational/provenance sync does not require mathematical re-audit.
 
 AVAILABLE_OPERATIONS:
 - Sync Main: branch -> main mathematical integration; not executed.
@@ -55,3 +60,4 @@ EVIDENCE:
 - Prepared source is not A-tier.
 - Workflow synchronization is not proof promotion.
 - Matching external cutout, endpoint and metric evidence remain independently pending.
+- startup failures with no job steps carry no mathematical evidence.

@@ -50,14 +50,20 @@ RUNNER_POOL:
   policy_version := 1.0
   target := 16
   selector := [self-hosted,linux,x64,rh-spine]
+  observed_active_capacity := 3
   dedicated_b0_override := RETIRED
   no_preemptive_throttle := TRUE
   tune_on_ci_evidence := TRUE
+  automated_provisioning_blocked := TRUE
+  obstruction := NO_PASSWORDLESS_SUDO_AND_NO_NETCUP_ROOT_PASSWORD_SECRET
+  host_root_action_required := TRUE
+  status_source := RUNNER_POOL_STATUS.txt
 
 WORKFLOW_SYNC:
   version := 1.0
-  base_sha := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+  base_sha := 53c9620805221bf9fd9e2ba1612ad299702e9c08
   record := WORKFLOW_SYNC.txt
+  effect := PROVENANCE_AND_OPERATIONAL_STATUS_ONLY
 
 DOCKER_SNAPSHOT := OPTIONAL_AFTER_PASS
 LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_RUN

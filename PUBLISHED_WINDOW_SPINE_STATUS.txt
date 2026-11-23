@@ -46,12 +46,25 @@ WARMBASE:
 
 WORKFLOW_SYNC:
   version := 1.0
-  base_sha := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
+  base_sha := 53c9620805221bf9fd9e2ba1612ad299702e9c08
   status := CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC
-  adopted_rules := {SYNC_MAIN_1_0, REASON_SYNC_MAIN_1_0, STRENGTHEN_RULE_1_0}
+  adopted_rules := {
+    SYNC_MAIN_1_0,
+    REASON_SYNC_MAIN_1_0,
+    STRENGTHEN_RULE_1_0,
+    RUNNER_POOL_POLICY_1_0,
+    RUNNER_OBSTRUCTION_EVIDENCE_CLASSIFICATION
+  }
   proof_status_change := NONE
   mathematical_route_change := NONE
   compile_surface_change := NONE
+
+RUNNER_POOL:
+  policy_target := 16
+  observed_active_capacity := 3
+  automated_provisioning_blocked := TRUE
+  host_root_action_required := TRUE
+  proof_status_effect := NONE
 
 CUTOUT_FIRST:
   cutout := Cutouts/Local/PublishedWindowConditionalClosure.lean
@@ -70,8 +83,10 @@ EVIDENCE:
   exact_type_audit := NOT_YET_PASSED_FOR_CURRENT_PROOF_SURFACE
   transitive_axiom_audit := NOT_YET_PASSED_FOR_CURRENT_PROOF_SURFACE
   structural_metric := NOT_YET_MEASURED
+  startup_infrastructure_failure := NO_MATHEMATICAL_EVIDENCE
 
 NEXT:
-  allow the existing branch-local WARMBASE workflow to compile the exact
-  conditional cutout, audit the full endpoint surface, and emit the structural
-  metric receipt. Only then classify Main Goal 1 for this spine.
+  restore healthy runner capacity, then allow the branch-local WARMBASE workflow
+  to compile the exact conditional cutout, audit the full endpoint surface, and
+  emit the structural metric receipt. Only then classify Main Goal 1 for this
+  spine.

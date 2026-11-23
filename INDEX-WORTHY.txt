@@ -48,7 +48,7 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
 
 [PW-WORKFLOW-001] Sync Workflow v1.0 — CURRENT
   WORKFLOW_BASE_SHA:
-    ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+    53c9620805221bf9fd9e2ba1612ad299702e9c08
 
   Adopted workflow surfaces:
     WARMBASE v1.0
@@ -59,6 +59,7 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
     Reason Sync-Main v1.0 semantics
     Strengthen Rule v1.0
     Runner Pool Policy v1.0
+    runner obstruction/evidence classification
     successful-evidence retention
     inspected-failure cleanup
 
@@ -119,7 +120,7 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
 [PW-CI-001] Runner Pool Policy v1.0 — ADOPTED
   target registered Linux workers: 16
   existing canonical identities preserved: 5
-  generic workers added: 11
+  generic workers planned: 11
   local workflow selector:
     [self-hosted, linux, x64, rh-spine]
   baseline workload:
@@ -131,3 +132,22 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
   main-owned provisioning support:
     .github/workflows/scale-runner-pool-16.yml
     ops/scale-netcup-runners-16.sh
+
+[PW-CI-002] Runner Pool Live Status — OBSTRUCTED
+  observed running:
+    rh-spine-main, rh-spine-b2, rh-spine-b3
+  observed failed:
+    rh-spine-b0, rh-spine-b1
+  generic workers w05..w15:
+    not yet provisioned
+  observed active capacity:
+    3/16
+  authoritative obstruction:
+    no passwordless sudo and no available NETCUP_ROOT_PASSWORD secret
+  required action:
+    host root intervention
+  startup run with steps=null:
+    infrastructure noise; no mathematical evidence; cleanup-eligible after
+    inspection
+  status source:
+    RUNNER_POOL_STATUS.txt

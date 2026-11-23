@@ -3,31 +3,55 @@ WORKFLOW SYNC RECORD
 DATE := 2026-11-23
 BRANCH := spine/published-window-direct-v1
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := d294baeba340c3077411cfa5958944fce8c3a4c6
+WORKFLOW_BASE_SHA := 53c9620805221bf9fd9e2ba1612ad299702e9c08
 STATUS := CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC
 
 CANONICAL_SOURCE
 ----------------
-main@d294baeba340c3077411cfa5958944fce8c3a4c6
+main@53c9620805221bf9fd9e2ba1612ad299702e9c08
 SYNC_WORKFLOW.txt := FROZEN v1.0
 
 DELTA_FROM_PREVIOUS_BASE
 ------------------------
-previous_base := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
-new_base := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
-main_delta_commits := 3
+previous_base := d294baeba340c3077411cfa5958944fce8c3a4c6
+new_base := 53c9620805221bf9fd9e2ba1612ad299702e9c08
+main_delta_commits := 2
+
+DELTA_CLASSIFICATION
+--------------------
+SAFE_GENERIC := {
+  authoritative runner-pool obstruction provenance,
+  startup-infrastructure-failure classification,
+  historical evidence separation for runner startup noise
+}.
+
+MAIN_ONLY_GLOBAL_INFRASTRUCTURE := {
+  .github/workflows/scale-runner-pool-16.yml,
+  ops/scale-netcup-runners-16.sh
+}.
+
+NEEDS_BRANCH_ADAPTATION := {
+  retain shared selector [self-hosted, linux, x64, rh-spine],
+  retain branch-local WARMBASE channel and cutout,
+  record that provisioning remains main-owned and currently blocked
+}.
+
+CONFLICTS_WITH_BRANCH_MATH := NONE.
 
 SAFE_GENERIC_ADOPTIONS
 ----------------------
-- Runner Pool Policy v1.0 with fixed target size 16;
-- preservation of the existing five canonical runner identities;
-- eleven additional generic workers carrying the shared rh-spine label;
-- WARMBASE hot incremental and cutout-first verification as the capacity-planning baseline;
-- no pre-emptive concurrency throttling;
-- contention, OOM, timeout and latency evidence as the trigger for future runner-policy strengthening;
-- branch verifier routing through the shared rh-spine pool rather than a dedicated b0-only selector.
+- main provisioning can use passwordless sudo or a protected
+  NETCUP_ROOT_PASSWORD repository secret;
+- the observed second provisioning attempt had neither privilege route;
+- no generic worker registration was attempted in that failed run;
+- the authoritative provisioning state is HOST_ROOT_ACTION_REQUIRED;
+- workflow startup failures with steps=null are infrastructure noise and carry
+  no mathematical evidence;
+- inspected startup-noise runs are cleanup-eligible under the ordinary evidence
+  retention rules;
+- branch proof workflows continue to request the shared rh-spine selector.
 
-PREVIOUSLY_ADOPTED_SURFACES_RETAINED
+PREVIOUSLY_ADOPTED SURFACES RETAINED
 ------------------------------------
 - WARMBASE v1.0;
 - SPINE WORKFLOW v2.0;
@@ -36,28 +60,22 @@ PREVIOUSLY_ADOPTED_SURFACES_RETAINED
 - Sync Main v1.0;
 - Reason Sync-Main v1.0;
 - Strengthen Rule v1.0;
+- Runner Pool Policy v1.0;
 - dynamic metric helper;
 - exact local conditional cutout and metric route;
 - branch-local cancelled-run sieve.
 
-NEEDS_BRANCH_ADAPTATION
------------------------
-- The local verifier job now requests:
-    [self-hosted, linux, x64, rh-spine]
-  so any compatible existing or generic worker may execute it.
-- The old dedicated rh-spine-b0 route is retired as a branch override.
-- The global provisioning workflow and root-only scaler remain main-owned
-  infrastructure; they are not duplicated as an active branch provisioning job.
-- The fixed policy specification is copied branch-locally for self-contained
-  workflow provenance.
-
-MAIN_ONLY_GLOBAL_INFRASTRUCTURE
--------------------------------
-- .github/workflows/scale-runner-pool-16.yml
-- ops/scale-netcup-runners-16.sh
-
-Canonical revisions:
-  workflow/script source := main@d294baeba340c3077411cfa5958944fce8c3a4c6
+RUNNER_POOL_STATE
+-----------------
+policy_target := 16
+observed_running := {rh-spine-main, rh-spine-b2, rh-spine-b3}
+observed_failed := {rh-spine-b0, rh-spine-b1}
+generic_w05_through_w15 := NOT_YET_PROVISIONED
+observed_active_capacity := 3
+automated_provisioning_blocked := TRUE
+host_root_action_required := TRUE
+status_source := RUNNER_POOL_STATUS.txt
+status_blob := 12ec431fe7b28b11d816cf77dbf57266a8d7161d
 
 WORKFLOW_OVERRIDES
 ------------------
@@ -88,7 +106,6 @@ PRESERVED := {
   no-admission route choice
 }.
 
-CONFLICTS_WITH_BRANCH_MATH := NONE.
 NO_SILENT_MAIN_OVERRIDE := SATISFIED.
 
 OPERATIONAL_STATE
@@ -98,20 +115,19 @@ REASON_SYNC_MAIN_PLAN := NOT_REQUESTED.
 STRENGTHEN_RULE_OPERATION := NOT_EXECUTED.
 RUNNER_POOL_POLICY := ADOPTED.
 RUNNER_POOL_TARGET := 16.
+RUNNER_POOL_16_LIVE := FALSE.
 
 VERIFICATION_EFFECT
 -------------------
 NONE_REQUIRED_FOR_THIS_SYNC_RECORD.
 
 Reason:
-  this sync changes runner selection and workflow provenance only. It does not
-  change Lean theorem source, imports, cutout, route manifest, WARMBASE frontier,
-  exact audit commands, or metric methodology.
+  this sync changes workflow provenance and operational runner status only. It
+  does not change Lean theorem source, imports, cutout, route manifest,
+  WARMBASE frontier, exact audit commands, or metric methodology.
 
-The already queued verification at revision
-  6359f7b01ba5ed381155db2be48a9f5fb57ddcc8
-remains independent historical work under the prior dedicated-runner selector.
-Future runs use the shared runner pool.
+Existing queued/completed proof-verification runs remain independent evidence
+and are neither promoted nor invalidated by this sync.
 
 SYNC_WORKFLOW ⇏ GOAL_CHANGE.
 SYNC_WORKFLOW ⇏ BRIDGE_CLOSURE.
@@ -119,26 +135,3 @@ SYNC_WORKFLOW ⇏ A_TIER_PROMOTION.
 SYNC_WORKFLOW ⇏ SPINE_REROUTE.
 
 NO LOCAL LEAN EXECUTION.
-
-
-LATEST MAIN DELTA CLASSIFICATION
---------------------------------
-latest_main := 6a172acc36e0b1a4ab7cd5148bea09f513671bf6
-previous_workflow_base := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
-global workflow spec blobs changed := NO
-main delta type := mathematical/canonical Main-Spine changes + main-specific CI retargeting
-branch inheritance := WORKFLOW_ONLY
-LATEST_MAIN_STRUCTURAL_SPINE_INHERITED := FALSE
-reason := Sync Workflow preserves branch mathematics and route choice.
-
-
-RUNNER POOL LIVE STATUS SYNC
-----------------------------
-main baseline := d294baeba340c3077411cfa5958944fce8c3a4c6
-policy target := 16
-observed live := 3
-failed legacy services := rh-spine-b0, rh-spine-b1
-generic w05..w15 := not yet provisioned
-provisioning obstruction := no passwordless sudo for ghrunner
-scheduler rule := use shared rh-spine selector where semantically possible
-mathematical branch state changed := NO
