@@ -1,0 +1,81 @@
+name: "[LOCAL][PUBLISHED_WINDOW][CUTOUT][UNLIMITED]"
+run-name: "[LOCAL][PUBLISHED_WINDOW][CUTOUT][SUPERSEDABLE] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'spine/published-window-direct-v1'
+    paths:
+      - 'Cutouts/**'
+      - 'metrics/**'
+      - 'ops/measure-lean-cutout.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: published-window-direct-v1-cutout
+  cancel-in-progress: true
+
+jobs:
+  cutout:
+    name: "[P0→RH][CUTOUT][UNLIMITED] Conditional-closure cutout + metric"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 180
+    env:
+      RH_VERIFIER_CHANNEL: published-window-direct-v1-cutout
+    steps:
+      - name: Checkout exact cutout revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Configure shared WARMBASE paths
+        run: |
+          set -euo pipefail
+          echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
+          echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+
+      - name: WARMBASE — attach hashed dependency base
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p "$MATHLIB_CACHE_DIR"
+          bash ops/attach-verifier-cache.sh
+
+      - name: CUTOUT-FIRST — newest cutout candidate
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p ci-results
+          bash ops/run-with-last-good-build-cache.sh \
+            bash -lc 'set -euo pipefail; lake build Cutouts.Local.PublishedWindowConditionalClosure 2>&1 | tee ci-results/cutout-build.log; lake env lean Cutouts/Local/PublishedWindowConditionalClosure.lean 2>&1 | tee ci-results/cutout-audit.log'
+
+      - name: Structural metric — dynamic U/D
+        run: |
+          set -euo pipefail
+          python3 ops/measure-lean-cutout.py \
+            --cutout Cutouts/Local/PublishedWindowConditionalClosure.lean \
+            --route-manifest metrics/routes/local.published-window-direct.conditional.json \
+            --out-json ci-results/structural-metric.json \
+            --out-comment ci-results/structural-metric-comment.txt
+
+      - name: Preserve cutout evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: published-window-cutout-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
