@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "catalog_version": "1.1",
+  "canonical_catalog": "FRONTLEVEL_ENDPOINT_CATALOG.tsv",
+  "providers": {
+    "RH_SPINE_FROZEN_SUFFIX": {
+      "repo": "randogelist/RH-Spine",
+      "revision": "f33e33af1087297b7b2c797f2ddb92a8a2df608b"
+    },
+    "RH_SPINE_STRUCTURAL_AND_PNT_SOURCE": {
+      "repo": "randogelist/RH-Spine",
+      "revision": "ee5c9030dbb92d4d416d1a599606c582da2634a8"
+    },
+    "HVR_AUDITED": {
+      "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+      "revision": "c6b95fd9e3d792270026da083bddddbc72bacb22"
+    },
+    "GP_SOURCE_PRESENT": {
+      "repo": "randogelist/Riemann-Hypothesis-Final",
+      "revision": "8e8828fcb73ad0776024e59fcd586acb5c8ca12d"
+    },
+    "NATIVE_MOBIUS_A_TIER": {
+      "repo": "randogelist/Riemann-Hypothesis-Final",
+      "revision": "20874a324f9e306bcb21b35d93f89d5a14ff7a5d",
+      "external_run": 44875970839,
+      "job": 136760614896,
+      "artifact": 14695684064,
+      "lean": "4.33.0",
+      "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "audited_public_declarations": 160,
+      "fresh_project_modules": 17
+    }
+  },
+  "mutable_provider_refs_allowed": false
+}

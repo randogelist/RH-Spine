@@ -1,0 +1,34 @@
+FRONTLEVEL ENDPOINT CATALOG — CANONICAL POINTER
+==============================================
+
+CATALOG_VERSION := 1.1
+CANONICAL_CATALOG := FRONTLEVEL_ENDPOINT_CATALOG.tsv
+POLICY := FRONTLEVEL_ENDPOINT_POLICY.txt
+STATUS := FRONTLEVEL_ENDPOINT_STATUS.txt
+PROVIDER_PINS := FRONTLEVEL_PROVIDER_PINS.json
+
+SUPERSEDED_DISCOVERY_EXPORTS := {
+  FRONTLEVEL_ENDPOINT_INDEX.json,
+  FRONTLEVEL_ENDPOINT_INDEX.md
+}.
+
+The superseded files remain as the original discovery snapshot. They MUST NOT
+be used as provider-pin authority because some source-present entries used the
+mutable ref `main` and the verified Native Möbius frontier was not yet listed.
+
+The canonical TSV contains only exact front-level Lean contracts, exact pinned
+provider revisions, evidence classes, allowed orientations, and short
+backstream labels. It is the branch-local source of truth for Spine design.
+
+A theorem contract is unconditional when its provider proof has no hidden
+unresolved mathematical premise beyond the binders displayed in the contract.
+This does not assert that an explicit premise such as H00, Ladder, VWin, or a
+cancellation budget is inhabited.
+
+Spine design may select any provider contract at its recorded evidence class.
+Final composition may treat an endpoint as frozen only when FINAL_MERGE_READY=YES
+or after a new matching exact-type and transitive-axiom receipt promotes it.
+
+NO_LOCAL_LEAN_EXECUTION := TRUE.
+MAIN_SPINE_MUTATED := FALSE.
+EVIDENCE_PROMOTED_BY_CATALOG_UPDATE := FALSE.
