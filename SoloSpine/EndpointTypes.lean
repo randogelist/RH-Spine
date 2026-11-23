@@ -1,18 +1,22 @@
 import SoloSpine.ConditionalClosure
 import SoloSpine.ReuseIndex
 
-#check SoloSpine.FiniteGeneratorAvailable
-#check SoloSpine.ResidualSuccessorExists
-#check SoloSpine.ResidualEnvelopeExists
-#check SoloSpine.UniformResidualExists
+#check SoloSpine.SOLOBOLOResidualSuccessor
+#check SoloSpine.SOLOBOLOResidualEnvelope
+#check SoloSpine.SOLOBOLOUniformResidual
 #check SoloSpine.ThetaSlitNonvanishing
 #check SoloSpine.RightHalfPlaneZeroFree
 #check SoloSpine.TerminalRH
 
-#check SoloSpine.B0_FiniteGenerator_to_ResidualSuccessor
-#check SoloSpine.B1_ResidualSuccessor_to_Envelope
-#check SoloSpine.B2_Envelope_to_UniformResidual
-#check SoloSpine.B3_UniformResidual_to_ThetaSlitNonvanishing
-#check SoloSpine.B4_ThetaSlitNonvanishing_to_RightHalfPlaneZeroFree
-#check SoloSpine.B5_RightHalfPlaneZeroFree_to_RH
+#check SoloSpine.B0_ResidualSuccessor_to_Envelope
+#check SoloSpine.B1_Envelope_to_UniformResidual
+#check SoloSpine.B2_UniformResidual_to_ThetaSlitNonvanishing
+#check SoloSpine.B3_ThetaSlitNonvanishing_to_RightHalfPlaneZeroFree
+#check SoloSpine.B4_RightHalfPlaneZeroFree_to_RH
+
+#check SoloSpine.conditional_rh_of_residualSuccessor
+#check SoloSpine.conditional_rh_of_residualEnvelope
+#check SoloSpine.conditional_rh_of_uniformResidual
+#check SoloSpine.conditional_rh_of_thetaSlitNonvanishing
+#check SoloSpine.conditional_rh_of_rightHalfPlaneZeroFree
 #check SoloSpine.conditional_solobolo_spine_closure
