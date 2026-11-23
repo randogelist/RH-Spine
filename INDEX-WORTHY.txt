@@ -24,16 +24,9 @@ RH-SPINE INDEX-WORTHY REGISTER
 
 [BRIDGE-001] A1 -> A2
   Status: FROZEN_UNCONDITIONAL.
-  Theorem: RHSpine.Bridge1.cofinalCriticalRieszWindows_to_allThetaZetaZeroFree.
-  Exact type: CofinalCriticalRieszWindows -> AllThetaZetaZeroFree.
   Audited revision: 6bbd5527482cdf7c802622417d4bf631b78292a5.
   Run: 45133565886.
-  Job: 137554380987.
-  Artifact: 14799525521.
-  Digest: sha256:477646c196d993d77ea347c0abe0e251eed76e5ee750aac8c2532ec1347bf31b.
-  Axioms: [propext, Classical.choice, Quot.sound].
   Frozen branch: bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL.
-  Extra unresolved mathematical premises: NONE.
 
 [BRIDGE-002] A2 -> A3
   Status: FROZEN_UNCONDITIONAL.
@@ -52,18 +45,25 @@ RH-SPINE INDEX-WORTHY REGISTER
   Exact type: AllThetaZetaZeroFree -> RiemannHypothesis.
   Merge revision: f390eceae96e5a238dbb9589b5dadcff2a83c14e.
   Run: 45133489964.
-  Job: 137554140046.
-  Artifact: 14798254677.
-  Digest: sha256:894283e60ea16ae7561d244010c4fce2a34c7d1f376e25a7a2c0edba7870254a.
-  Axioms: [propext, Classical.choice, Quot.sound].
   Frozen branch: merge/downstream-a2-to-rh_UNCONDITIONAL.
+
+[DOWNSTREAM-002] Frozen B1+B2+B3 composition — A-TIER PASS
+  Theorem: RHSpine.cofinalCriticalRieszWindows_to_rh.
+  Exact type: CofinalCriticalRieszWindows -> RiemannHypothesis.
+  Merge revision: 796ce60751ae20993517ede3e24c87d31016b163.
+  Run: 45134650641.
+  Job: 137557915674.
+  Artifact: 14798993464.
+  Digest: sha256:0b7cc3d5d9be1b99a9548fe5bd30c90b06de3a0c726be16a3e31706d97031de0.
+  Axioms: [propext, Classical.choice, Quot.sound].
+  Frozen branch: merge/downstream-a1-to-rh_UNCONDITIONAL.
   Extra unresolved mathematical premises: NONE.
   Classification: VERIFIED PARTIAL DOWNSTREAM CLOSURE, NOT SPINE SEAL.
 
 [STATUS]
   Bridge closure: 3/4.
   Bridges remaining: 1.
-  Downstream A2->RH: CLOSED.
+  Downstream A1->RH: CLOSED.
   Spine sealed: NO.
   !=!: NOT EMITTED.
   Admission Reach: UNADMITTED.

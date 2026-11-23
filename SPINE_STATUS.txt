@@ -32,20 +32,32 @@ X := 4
 
 DOWNSTREAM_PARTIAL_CLOSURE:
   status := A_TIER_UNCONDITIONAL
-  source := A2 AllThetaZetaZeroFree
+  source := A1 CofinalCriticalRieszWindows
   destination := A4 RiemannHypothesis
-  theorem := RHSpine.allThetaZetaZeroFree_to_rh
-  branch := merge/downstream-a2-to-rh_UNCONDITIONAL
-  merge_revision := f390eceae96e5a238dbb9589b5dadcff2a83c14e
-  run := 45133489964
-  job := 137554140046
-  artifact := 14798254677
+  theorem := RHSpine.cofinalCriticalRieszWindows_to_rh
+  branch := merge/downstream-a1-to-rh_UNCONDITIONAL
+  merge_revision := 796ce60751ae20993517ede3e24c87d31016b163
+  run := 45134650641
+  job := 137557915674
+  artifact := 14798993464
   axiom_audit := [propext, Classical.choice, Quot.sound]
   unresolved_mathematical_premises := NONE
 
+DOWNSTREAM_A2_TO_RH:
+  branch := merge/downstream-a2-to-rh_UNCONDITIONAL
+  merge_revision := f390eceae96e5a238dbb9589b5dadcff2a83c14e
+  run := 45133489964
+  artifact := 14798254677
+
+B1_FROZEN:
+  branch := bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
+  audited_revision := 6bbd5527482cdf7c802622417d4bf631b78292a5
+  run := 45133565886
+  job := 137554380987
+  artifact := 14799525521
+
 B2_FROZEN:
   branch := bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
-  evidence_revision := 54d312121324d9c52ced8875929e4a16aaec5038
   audited_source_revision := 28484b8eee847448609ad4d5bd7a65745dba130a
   run := 45131844810
   job := 137548896371
@@ -58,26 +70,12 @@ B3_FROZEN:
   job := 137550605045
   artifact := 14798283332
 
-MAIN_A_TIER_RECEIPT:
-  revision := 6dfeae6864e0e69d0db00ed7c58208165bb04254
-  run := 45130614840
-  job := 137545126977
-  artifact := 14797103306
-
-B1_FROZEN:
-  branch := bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
-  audited_revision := 6bbd5527482cdf7c802622417d4bf631b78292a5
-  run := 45133565886
-  job := 137554380987
-  artifact := 14799525521
-  exact_type := CofinalCriticalRieszWindows -> AllThetaZetaZeroFree
-  axiom_audit := [propext, Classical.choice, Quot.sound]
-  unresolved_mathematical_premises := NONE
-
 NEXT_STRUCTURAL_ENDPOINT :=
   discharge B0.
 
 EVIDENCE NOTE :=
   no local Lean/Lake/kernel execution;
-  B1, B2, B3 are frozen unconditional; only B0 remains before seal integration;
+  B1+B2+B3 are integrated and externally audited as A1 -> RH;
+  B0 remains open;
+  SPINE_SEALED remains false;
   nonconsecutive Bridge closure does not increase ADMISSION_REACH.
