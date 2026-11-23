@@ -13,6 +13,8 @@ on:
       - 'WORKFLOW_SYNC.txt'
       - 'RUNNER_POOL_*.txt'
       - 'NATIVE_ADMISSION_POLICY.txt'
+      - '.github/workflows/local-spine-timing.yml'
+      - 'bench/local-spine/**'
   workflow_dispatch:
 
 permissions:
