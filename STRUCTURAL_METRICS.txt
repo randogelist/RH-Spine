@@ -1,0 +1,100 @@
+STRUCTURAL METRICS v1.0
+========================
+STATUS := FROZEN
+DATE := 2026-11-23
+
+PURPOSE
+=======
+Measure how much formal Lean structure supports an unconditional theorem and
+how far our own formal development extends away from the project target.
+
+These are STRUCTURAL metrics, not truth/proof-status metrics.
+A larger metric does not make a theorem "more true".
+It means the formal scaffold is deeper/larger under the frozen counting rules.
+
+COORDINATE
+==========
+For an indexed theorem T on a specified Spine/route S:
+
+  STRUCTURAL_COORD_S(T) := (UP_S(T), DOWN(T)).
+
+DOWNSTREAM METRIC
+=================
+DOWN(T) is defined only for an exact unconditional theorem T with matching
+external compilation evidence.
+
+DOWN(T) :=
+  number of unique Lean source lines in the exact transitive source/import cone
+  required to build T under the pinned toolchain and dependency revisions.
+
+Counting rules:
+  - count .lean source only;
+  - count each source line/file once in the transitive union;
+  - exclude generated .olean/.ilean artifacts, caches, workflow YAML, docs;
+  - use the source revisions actually matched by the external verifier;
+  - vendored/external Lean source DOES count in DOWN(T), because it is part of
+    the theorem's build cone;
+  - a theorem without matching external build evidence has DOWN := UNKNOWN,
+    never an estimated A-tier value.
+
+Interpretation:
+  larger DOWN means the unconditional theorem sits on a larger formally built
+  Lean dependency foundation.
+
+UPSTREAM METRIC
+===============
+UP_S(T) :=
+  number of unique Lean source lines authored/derived by this project on the
+  indexed upstream route S extending away from PROJECT_GOAL toward the selected
+  entry/frontier and supporting T.
+
+Counting rules:
+  - count only project-authored/derived .lean source;
+  - exclude copied/vendored third-party source;
+  - count a source line once even if imported multiple times;
+  - count only files/declarations assigned to the indexed route S;
+  - unrelated experimental branches do not inflate UP_S(T);
+  - a Local Spine has its own UP metric until integrated/rerouted into Main;
+  - after a reroute, recompute the Main-Spine UP metric from the new indexed route.
+
+Interpretation:
+  larger UP means we have formalized more of our own structure upstream/away
+  from the target rather than merely depending on an external endpoint.
+
+ORDER
+=====
+Do not collapse (UP, DOWN) into one weighted scalar by default.
+
+Structural dominance:
+  T1 DOMINATES T2 on the same target/route context iff
+    UP(T1) >= UP(T2)
+    and DOWN(T1) >= DOWN(T2)
+    and at least one inequality is strict.
+
+Higher values in either coordinate are assessed positively as structural depth,
+subject to proof quality, exactness, and no hidden-premise rules.
+
+STATUS LABELS
+=============
+Metrics must carry evidence status:
+
+  DOWN=UNKNOWN    source not externally source-matched compiled.
+  DOWN=MEASURED   exact unconditional theorem externally compiled; cone counted.
+  UP=PREPARED     project route exists but contains uncompiled prepared source.
+  UP=VERIFIED     all counted route source is externally compiled/audited as required.
+
+Suggested display:
+  theorem_name  [U=<lines>:VERIFIED] [D=<lines>:MEASURED]
+
+RELATION TO SPINE WORKFLOW
+==========================
+- Bridge compression may reduce Lean line count on the canonical route, so keep
+  pre-compression metrics in provenance.
+- Local Spines are measured separately until integration.
+- Certificate/checker routes can increase UP even when DOWN is inherited from
+  an existing downstream theorem.
+- Direct theorem entry can give large DOWN with small UP.
+- Axiom-frontier work can increase UP while the root theorem remains conditional.
+- WARMBASE affects compile time only; it does not change UP or DOWN.
+
+NO LOCAL LEAN EXECUTION.
