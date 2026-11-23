@@ -54,17 +54,26 @@ may `SPINE_SEALED` and `!=!` be emitted.
 
 ## Bridge discharge status
 
-- `B0: A0 -> A1` — B-tier
+- `B0: A0 -> A1` — **FROZEN_UNCONDITIONAL**
 - `B1: A1 -> A2` — **FROZEN_UNCONDITIONAL**
 - `B2: A2 -> A3` — **FROZEN_UNCONDITIONAL**
 - `B3: A3 -> A4` — **FROZEN_UNCONDITIONAL**
 
-Bridge closure: **3/4**. Only B0 remains before the final seal integration.
+Bridge closure: **4/4**. All four Bridges are individually frozen unconditional. The final integrated seal audit remains pending.
 
 Bridge 1 was externally verified on `rh-spine-b1` at revision
 `6bbd5527482cdf7c802622417d4bf631b78292a5`, run `45133565886`, with exact
 type `CofinalCriticalRieszWindows -> AllThetaZetaZeroFree` and axioms
 `[propext, Classical.choice, Quot.sound]`.
+
+Bridge 0 was externally verified on `rh-spine-b0` at revision
+`bac0d1f79a3685f3f9f62fe40e415f07e902c492`, run `45135265299`, with exact
+type `AdmissionAnchor -> CofinalCriticalRieszWindows` and axioms
+`[propext, Classical.choice, Quot.sound]`.
+
+Because independent Bridge receipts are not by themselves an integrated proof,
+`SPINE_SEALED` remains false until `seal/RH-SPINE` pins the four frozen
+revisions and passes combined compilation/type/axiom audit.
 
 ## Evidence discipline
 
