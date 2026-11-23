@@ -1,11 +1,11 @@
 import Formalism.StatementOC
 
 /-!
-# Active RH-Spine node
+# Preserved RH-Spine socket node
 
-After the final seal, only the Admission Anchor remains an active top-level
-semantic node. The internal sealed nodes are archived on
-archive/expanded-spine-sealed-v1.
+AdmissionAnchor is the preserved socket into the previously sealed downstream
+suffix. The active canonical Spine now extends upstream through structural
+nodes S0, S1, and S2 before entering this socket.
 -/
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ def stageQ (shift stage : ℕ) : ℕ :=
 def IntegerWindow (M : ℕ) (y : ℝ) : Prop :=
   (M : ℝ) ≤ y ∧ y ^ 3 ≤ (M : ℝ) ^ 4
 
-/-- Sole active entry point for witness admission. -/
+/-- Preserved semantic socket into the frozen downstream suffix. -/
 def AdmissionAnchor : Prop :=
   ∃ shift : ℕ, ∃ start : ℕ → ℕ,
     ∀ stage : ℕ,
