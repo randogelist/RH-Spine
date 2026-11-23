@@ -23,7 +23,17 @@ RH-SPINE INDEX-WORTHY REGISTER
   Status: B_TIER.
 
 [BRIDGE-001] A1 -> A2
-  Status: B_TIER.
+  Status: FROZEN_UNCONDITIONAL.
+  Theorem: RHSpine.Bridge1.cofinalCriticalRieszWindows_to_allThetaZetaZeroFree.
+  Exact type: CofinalCriticalRieszWindows -> AllThetaZetaZeroFree.
+  Audited revision: 6bbd5527482cdf7c802622417d4bf631b78292a5.
+  Run: 45133565886.
+  Job: 137554380987.
+  Artifact: 14799525521.
+  Digest: sha256:477646c196d993d77ea347c0abe0e251eed76e5ee750aac8c2532ec1347bf31b.
+  Axioms: [propext, Classical.choice, Quot.sound].
+  Frozen branch: bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL.
+  Extra unresolved mathematical premises: NONE.
 
 [BRIDGE-002] A2 -> A3
   Status: FROZEN_UNCONDITIONAL.
@@ -51,8 +61,8 @@ RH-SPINE INDEX-WORTHY REGISTER
   Classification: VERIFIED PARTIAL DOWNSTREAM CLOSURE, NOT SPINE SEAL.
 
 [STATUS]
-  Bridge closure: 2/4.
-  Bridges remaining: 2.
+  Bridge closure: 3/4.
+  Bridges remaining: 1.
   Downstream A2->RH: CLOSED.
   Spine sealed: NO.
   !=!: NOT EMITTED.
