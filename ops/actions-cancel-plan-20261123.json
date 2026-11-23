@@ -1,0 +1,125 @@
+{
+  "policy": "cancel outstanding snapshot; no rerun; preserve completed evidence",
+  "runs": [
+    {
+      "id": 45261158576,
+      "branch": "ci/restart-active-actions-20261123",
+      "sha": "9a8bcdb88866d14e392e636c947522fc09176665",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45260718666,
+      "branch": "ci/warmbase-v2-solobolo-pilot",
+      "sha": "1fb8219587274bab2a712ddfa789c9e2ef41c68f",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45174842335,
+      "branch": "ci/clear-run-listings-seal-slot-once",
+      "sha": "312de20f3a902a065e5a9b62bcd0dcfd9b3ec515",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45173785138,
+      "branch": "ci/clear-run-listings-seal-slot-once",
+      "sha": "217c8db65653e98ba3fcfe93637bd4ff337e551a",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45170939981,
+      "branch": "ci/clear-run-listings-once-20261123",
+      "sha": "1eab92ade078fe16b4f7697900776e2e806dc743",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45170751714,
+      "branch": "spine/published-window-direct-v1",
+      "sha": "3bb71c06e091a94216455719062692746fefe7ee",
+      "observed_status": "in_progress"
+    },
+    {
+      "id": 45170513885,
+      "branch": "research/solobolo-residual-spine",
+      "sha": "f726e1da10f4a95acabaade55427e67138e3c36d",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45170513670,
+      "branch": "research/solobolo-residual-spine",
+      "sha": "f726e1da10f4a95acabaade55427e67138e3c36d",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45170271596,
+      "branch": "seal/STRUCTURAL-SPINE",
+      "sha": "dd5c56cef9e7c20ad4d7a1f617fbfe3ca40069c4",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45169391870,
+      "branch": "spine/published-window-direct-v1",
+      "sha": "fb9abf545c751b8f692bc47c7fb9e7342ad61300",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45168876003,
+      "branch": "ci/structural-seal-b2",
+      "sha": "124db27c64c493bcd6501feb64945156e279b891",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45168248604,
+      "branch": "spine/published-pnt-no-admission-self-contained",
+      "sha": "e51ef3a9eac86e8425c9990f59c815e65a9c4572",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45168247705,
+      "branch": "seal/STRUCTURAL-SPINE",
+      "sha": "4ac2147fdd6500ebf99d1edc898a90dfa190f8be",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45168247674,
+      "branch": "seal/STRUCTURAL-SPINE",
+      "sha": "4ac2147fdd6500ebf99d1edc898a90dfa190f8be",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45168120351,
+      "branch": "research/solobolo-residual-spine",
+      "sha": "a0c80dde1d824ee76b8679328058c0317f9b0c3d",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45167880399,
+      "branch": "seal/STRUCTURAL-SPINE",
+      "sha": "10204e11fb57cd165ddfe5a51846b812b0e2e737",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45167880360,
+      "branch": "seal/STRUCTURAL-SPINE",
+      "sha": "10204e11fb57cd165ddfe5a51846b812b0e2e737",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45167368475,
+      "branch": "main",
+      "sha": "a662e0e381d03ad01c956d34bfceeba94f91055a",
+      "observed_status": "queued"
+    },
+    {
+      "id": 45167311876,
+      "branch": "spine/published-pnt-no-admission-self-contained",
+      "sha": "9d9c4681aaf84b7f568977a47e8224a2a8957596",
+      "observed_status": "in_progress"
+    },
+    {
+      "id": 45160875778,
+      "branch": "spine/published-window-direct-v1",
+      "sha": "6359f7b01ba5ed381155db2be48a9f5fb57ddcc8",
+      "observed_status": "queued"
+    }
+  ]
+}

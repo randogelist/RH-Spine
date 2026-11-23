@@ -1,5 +1,5 @@
-name: "[CI][RESTART][ACTIVE-ACTIONS][ONCE]"
-run-name: "[CI][RESTART][ALL-ACTIVE] ${{ github.sha }}"
+name: "[CI][CANCEL][ALL-OLD-ACTIONS][ONCE]"
+run-name: "[CI][CANCEL-ONLY][NO-RERUN] ${{ github.sha }}"
 on:
   push:
     branches: ['ci/restart-active-actions-20261123']
@@ -8,46 +8,23 @@ permissions:
   actions: write
 concurrency:
   group: rh-spine-restart-active-actions-20261123
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  hosted:
-    name: "[CI][RESTART][ACTIVE-ACTIONS] hosted"
+  cancel-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Cancel snapshot and restart latest unfinished verification lanes
+      - name: Cancel existing Actions without replay
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 ops/restart-active-actions-20261123.py
-      - name: Preserve restart report
+        run: python3 ops/cancel-active-actions-20261123.py
+      - name: Preserve cancellation report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rh-spine-action-restart-hosted-${{ github.run_id }}-${{ github.run_attempt }}
+          name: rh-spine-cancel-only-${{ github.run_id }}-${{ github.run_attempt }}
           path: restart-results/
           if-no-files-found: warn
-  external:
-    name: "[CI][RESTART][ACTIVE-ACTIONS] external"
-    needs: hosted
-    if: ${{ always() && needs.hosted.result == 'failure' }}
-    runs-on: [self-hosted, linux, x64, rh-spine]
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - name: Cancel snapshot and restart latest unfinished verification lanes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 ops/restart-active-actions-20261123.py
-      - name: Preserve restart report
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: rh-spine-action-restart-external-${{ github.run_id }}-${{ github.run_attempt }}
-          path: restart-results/
-          if-no-files-found: warn
-
