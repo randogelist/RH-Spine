@@ -1,0 +1,9 @@
+{
+  "schema": "spinal-relay-snapshot-v1",
+  "source_repository": "randogelist/SPINAL",
+  "source_branch": "spine/Spine_0001/bottom",
+  "source_commit": "e8e2759d6d0ff6ab784d56384a45a197bd66bb20",
+  "target": "Spinal.Spine_0001.Bottom.T3RegularNonTimeAnalyticUnforcedNSE",
+  "conditional_root": "Spinal.Spine_0001.Bottom.conditional_bottom_closure",
+  "purpose": "Bootstrap source-matched external compilation before a repository-scoped SPINAL runner is registered"
+}

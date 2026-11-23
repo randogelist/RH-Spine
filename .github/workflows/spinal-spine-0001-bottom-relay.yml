@@ -7,6 +7,7 @@ on:
       - 'ci/persistent-verifier-cache'
     paths:
       - '.github/workflows/spinal-spine-0001-bottom-relay.yml'
+      - 'spinal-relay/Spine_0001-bottom/**'
   workflow_dispatch:
 
 permissions:
@@ -22,54 +23,28 @@ jobs:
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 120
     env:
-      SPINAL_REPOSITORY: randogelist/SPINAL
-      SPINAL_BRANCH: spine/Spine_0001/bottom
       SPINAL_EXPECTED_SHA: e8e2759d6d0ff6ab784d56384a45a197bd66bb20
-      SPINAL_WORKTREE: /srv/spinal-verifier/spine-0001-bottom
+      SPINAL_WORKTREE: ${{ github.workspace }}/spinal-relay/Spine_0001-bottom
     steps:
-      - name: Materialize exact private SPINAL revision with host GitHub credential
-        env:
-          NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
+      - name: Checkout exact relay snapshot
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: false
+
+      - name: Validate pinned SPINAL snapshot
         run: |
           set -euo pipefail
-          cat > /tmp/spinal-materialize.sh <<'ROOT_SCRIPT'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          export HOME=/root
-          repo="${SPINAL_REPOSITORY}"
-          branch="${SPINAL_BRANCH}"
-          expected="${SPINAL_EXPECTED_SHA}"
-          dest="${SPINAL_WORKTREE}"
-          mkdir -p "$(dirname "$dest")"
-          if [[ -d "$dest/.git" ]]; then
-            cd "$dest"
-            gh auth setup-git
-            git remote set-url origin "https://github.com/${repo}.git"
-            git fetch --prune origin "$branch"
-            git checkout -B "$branch" "origin/$branch"
-            git reset --hard "$expected"
-          else
-            rm -rf "$dest"
-            gh repo clone "$repo" "$dest" -- --branch "$branch" --single-branch
-            cd "$dest"
-            git reset --hard "$expected"
-          fi
-          test "$(git rev-parse HEAD)" = "$expected"
-          chown -R ghrunner:ghrunner "$(dirname "$dest")"
-          ROOT_SCRIPT
-          chmod +x /tmp/spinal-materialize.sh
-          if sudo -n true 2>/dev/null; then
-            sudo -n --preserve-env=SPINAL_REPOSITORY,SPINAL_BRANCH,SPINAL_EXPECTED_SHA,SPINAL_WORKTREE \
-              /tmp/spinal-materialize.sh
-          else
-            if [[ -z "${NETCUP_ROOT_PASSWORD:-}" ]]; then
-              echo "OBSTRUCTION: root credential unavailable for private cross-repository checkout."
-              exit 30
-            fi
-            printf '%s\n' "$NETCUP_ROOT_PASSWORD" | sudo -S -p '' \
-              --preserve-env=SPINAL_REPOSITORY,SPINAL_BRANCH,SPINAL_EXPECTED_SHA,SPINAL_WORKTREE \
-              /tmp/spinal-materialize.sh
-          fi
+          cd "$SPINAL_WORKTREE"
+          python3 - <<'PY'
+          import json, os
+          with open('SNAPSHOT.json', encoding='utf-8') as f:
+              data = json.load(f)
+          expected = os.environ['SPINAL_EXPECTED_SHA']
+          assert data['source_commit'] == expected, (data['source_commit'], expected)
+          assert data['source_branch'] == 'spine/Spine_0001/bottom'
+          print(f"SPINAL_SNAPSHOT_OK={expected}")
+          PY
 
       - name: Resolve Lean and pinned Mathlib cache
         run: |
@@ -110,6 +85,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: spinal-relay-spine-0001-bottom-${{ github.sha }}-${{ github.run_attempt }}
-          path: /srv/spinal-verifier/spine-0001-bottom/ci-results/
+          path: spinal-relay/Spine_0001-bottom/ci-results/
           if-no-files-found: warn
           retention-days: 30
