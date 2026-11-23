@@ -1,4 +1,5 @@
-name: Local_spine native Windows compile
+name: "[LOCAL][SOLOBOLO][A0→RH][WINDOWS-FALLBACK]"
+run-name: "[LOCAL][SOLOBOLO][A0→RH][WINDOWS-FALLBACK] ${{ github.sha }}"
 
 on:
   workflow_dispatch:
@@ -12,6 +13,7 @@ concurrency:
 
 jobs:
   lean:
+    name: "[A0→RH][FALLBACK] Native-Windows conditional-kernel compile"
     runs-on: [self-hosted, Windows, X64, native-windows]
     timeout-minutes: 180
     steps:
