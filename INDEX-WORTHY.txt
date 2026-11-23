@@ -10,7 +10,6 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
 
 [PW-SPINE-002] Entry producer
   PublishedWindowSpine.publishedSourceBundle : SourceBundle.
-  Prepared from the pinned row, LLC and VWin theorems.
   Status: PREPARED_NOT_EXTERNALLY_VERIFIED.
 
 [PW-BRIDGE-000]
@@ -35,119 +34,98 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
   Status: PREPARED_NOT_EXTERNALLY_VERIFIED.
 
 [PW-PROVENANCE-001]
-  Exact cut source blobs and published dependency pin are recorded in
-  SOURCE_CUT_MANIFEST.json and PUBLISHED_WINDOW_IDENTITY_INDEX.txt.
+  SOURCE_CUT_MANIFEST.json and PUBLISHED_WINDOW_IDENTITY_INDEX.txt pin the
+  source extraction and published dependency revision.
 
 [PW-SEPARATION]
-  No AdmissionAnchor, checker, witness or DummyAdmission participates in the
-  active chain.
+  No AdmissionAnchor, witness, checker, or DummyAdmission participates in the
+  active mathematical chain.
 
-[PW-SIGNAL]
-  No seal signal for this new spine. Every producer/Bridge and the final
-  integrated composition require matching external compilation and axiom audit.
-
-[PW-WORKFLOW-001] Sync Workflow v1.0 — CURRENT
+[PW-WORKFLOW-001] Sync Workflow v1.0 — CURRENT BASE
   WORKFLOW_BASE_SHA:
-    53c9620805221bf9fd9e2ba1612ad299702e9c08
-
-  Adopted workflow surfaces:
-    WARMBASE v1.0
-    SPINE WORKFLOW v2.0 local-spine role
-    CI observability v1.0
-    CUTOUT-FIRST / STRUCTURAL METRICS v1.1
-    Sync Main v1.0 semantics
-    Reason Sync-Main v1.0 semantics
-    Strengthen Rule v1.0
-    Runner Pool Policy v1.0
-    runner obstruction/evidence classification
-    successful-evidence retention
-    inspected-failure cleanup
-
-  Exact cutout:
-    Cutouts/Local/PublishedWindowConditionalClosure.lean
-
-  Metric route:
-    local.published-window-direct.conditional
-    LOCAL/PUBLISHED_WINDOW_DIRECT/P0_TO_RH_CONDITIONAL
-
-  Branch adaptations:
-    shared runner selector [self-hosted, linux, x64, rh-spine]
-    branch-local WARMBASE frontier
-    cancelled-run sieve
-    no-admission route
-    main-owned runner provisioning workflow/scaler
-
+    ee5c9030dbb92d4d416d1a599606c582da2634a8
   Status:
-    CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC.
-    No theorem, cutout, metric route, Bridge, audit command or evidence status
-    changed in this synchronization.
+    APPLIED_MATCHING_EXTERNAL_RUNS_PENDING.
 
-[PW-WORKFLOW-002] Sync Main v1.0 — AVAILABLE, NOT EXECUTED
-  Direction:
+[PW-WORKFLOW-002] Native mathematical lane — BOUNDED
+  workflow:
+    .github/workflows/published-window-spine.yml
+  channel:
+    published-window-direct-v1
+  base order:
+    Last-Good source SHA
+    -> NATIVE_ADMISSION_BASE.txt
+    -> fallback
+  pinned initial base:
+    6ca85350daee69e61838043eca7baeb3aae14193
+  hard ceiling:
+    100 changed project-authored Lean lines.
+  cancellation:
+    disabled.
+  gate:
+    ops/check-native-admission.py
+
+[PW-WORKFLOW-003] Cutout lane — UNLIMITED
+  workflow:
+    .github/workflows/published-window-cutout.yml
+  channel:
+    published-window-direct-v1-cutout
+  amendment limit:
+    none.
+  cancellation:
+    superseded runs may cancel.
+  exact cutout:
+    Cutouts/Local/PublishedWindowConditionalClosure.lean
+  metric:
+    local.published-window-direct.conditional
+  native Last-Good mutation:
+    prevented by channel separation.
+
+[PW-WORKFLOW-004] Native admission terminology
+  NATIVE ADMISSION TRANCHE is a CI change-budget policy.
+  It is not RHSpine.AdmissionAnchor and does not change the no-admission route.
+
+[PW-WORKFLOW-005] Initial baseline hardening
+  Canonical main rule:
+    first adoption pins the exact pre-adoption branch SHA.
+  Branch file:
+    NATIVE_ADMISSION_BASE.txt
+  Purpose:
+    prevent stacked pre-first-PASS commits from bypassing the cumulative
+    100-line ceiling.
+
+[PW-WORKFLOW-006] Concurrent adoption reconciliation
+  lane-split revision:
+    1695d0d25b3e7ea47cdde63cce2cc2cfcdbd3d14
+  pre-adoption revision:
+    6ca85350daee69e61838043eca7baeb3aae14193
+  The latest sync preserves that split and adds the canonical pinned baseline.
+
+[PW-CI-001] Runner Pool Policy v1.0
+  target: 16.
+  observed active: 3.
+  selector:
+    [self-hosted, linux, x64, rh-spine].
+  provisioning obstruction:
+    host root action required.
+
+[PW-WORKFLOW-007] Sync Main v1.0 — AVAILABLE, NOT EXECUTED
+  direction:
     spine/published-window-direct-v1 -> main.
-
-  Meaning:
-    controlled mathematical integration with selected-branch priority, useful
-    main preservation, superseded-main retirement, and mandatory post-sync
-    integrated audit.
-
-  Canonical specification:
+  specification:
     SYNC_MAIN.txt
 
-[PW-WORKFLOW-003] Reason Sync-Main v1.0 — AVAILABLE
-  Role:
-    non-mutating integration planning using UPSTREAM_FRONTIER,
-    DOWNSTREAM_FRONTIER, CLOSURE_GAP, and explicit emission classes.
-
-  Current state:
-    plan not requested; main not mutated.
-
-  Canonical specification:
+[PW-WORKFLOW-008] Reason Sync-Main v1.0 — AVAILABLE
+  specification:
     REASON_SYNC_MAIN.txt
 
-[PW-WORKFLOW-004] Strengthen Rule v1.0 — AVAILABLE
-  Commands:
+[PW-WORKFLOW-009] Strengthen Rule v1.0 — AVAILABLE
+  commands:
     "strenghten <rule>"
     "strengthen <rule>"
-
-  Invariant:
-    every strengthening creates a newer version, preserves useful guarantees
-    and historical provenance, and forbids silent weakening.
-
-  Canonical specification:
+  specification:
     STRENGTHEN_RULE.txt
 
-[PW-CI-001] Runner Pool Policy v1.0 — ADOPTED
-  target registered Linux workers: 16
-  existing canonical identities preserved: 5
-  generic workers planned: 11
-  local workflow selector:
-    [self-hosted, linux, x64, rh-spine]
-  baseline workload:
-    WARMBASE hot incremental + cutout-first verification
-  scheduling policy:
-    no pre-emptive throttling; strengthen only from retained CI evidence.
-  branch-local specification:
-    RUNNER_POOL_POLICY.txt
-  main-owned provisioning support:
-    .github/workflows/scale-runner-pool-16.yml
-    ops/scale-netcup-runners-16.sh
-
-[PW-CI-002] Runner Pool Live Status — OBSTRUCTED
-  observed running:
-    rh-spine-main, rh-spine-b2, rh-spine-b3
-  observed failed:
-    rh-spine-b0, rh-spine-b1
-  generic workers w05..w15:
-    not yet provisioned
-  observed active capacity:
-    3/16
-  authoritative obstruction:
-    no passwordless sudo and no available NETCUP_ROOT_PASSWORD secret
-  required action:
-    host root intervention
-  startup run with steps=null:
-    infrastructure noise; no mathematical evidence; cleanup-eligible after
-    inspection
-  status source:
-    RUNNER_POOL_STATUS.txt
+[PW-EVIDENCE]
+  No mathematical or A-tier status is promoted by workflow synchronization.
+  Matching native-lane and cutout-lane external receipts remain required.

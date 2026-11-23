@@ -1,5 +1,5 @@
-name: "[LOCAL][SPINE][P0→RH][WARMBASE] Published-window direct"
-run-name: "[LOCAL][CONDITIONAL][SourceBundle→RH][EXACT_AUDIT] ${{ github.sha }}"
+name: "[LOCAL][NATIVE][P0→RH][≤100] Published-window direct"
+run-name: "[LOCAL][NATIVE][SourceBundle→RH][EXACT_AUDIT] ${{ github.sha }}"
 
 on:
   push:
@@ -9,31 +9,34 @@ on:
       - 'Cutouts/**'
       - 'metrics/**'
       - 'ops/measure-lean-cutout.py'
+      - '.github/workflows/published-window-cutout.yml'
       - 'GPT.txt'
       - 'INDEX-WORTHY.txt'
       - 'WORKFLOW_SYNC.txt'
       - 'RUNNER_POOL_*.txt'
       - 'NATIVE_ADMISSION_POLICY.txt'
+      - 'SYNC_WORKFLOW.txt'
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   verify:
-    name: "[P0→RH][LOCAL] Cutout-first closure + endpoint audit"
+    name: "[P0→RH][NATIVE≤100] Cutout-first closure + endpoint audit"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: published-window-direct-v1
+      NATIVE_ADMISSION_INITIAL_BASE_FILE: NATIVE_ADMISSION_BASE.txt
       WARMBASE_SOURCE_REVISION: 7963304b5175be5123ebac43061f3ea7060d5c71
-      WORKFLOW_BASE_SHA: ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+      WORKFLOW_BASE_SHA: ee5c9030dbb92d4d416d1a599606c582da2634a8
       WORKFLOW_SYNC_VERSION: "1.0"
+      NATIVE_ADMISSION_POLICY_VERSION: "1.0"
       RUNNER_POOL_POLICY_VERSION: "1.0"
       RUNNER_POOL_TARGET: "16"
     steps:
-      - name: Checkout exact branch revision
+      - name: Checkout exact native candidate revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -53,17 +56,20 @@ jobs:
           mkdir -p ci-results
           python3 ops/check-native-admission.py \
             --head "$GITHUB_SHA" \
+            --initial-base-file "$NATIVE_ADMISSION_INITIAL_BASE_FILE" \
             --fallback-base "${NATIVE_ADMISSION_FALLBACK_BASE:-}" \
             --out-json ci-results/native-admission.json \
             | tee ci-results/native-admission.log
 
-      - name: Branch, workflow, runner-pool and WARMBASE identity
+      - name: Branch, native lane and WARMBASE identity
         run: |
           set -euo pipefail
           echo "runner=$RUNNER_NAME"
           echo "sha=$GITHUB_SHA"
           echo "workflow_base=$WORKFLOW_BASE_SHA"
           echo "workflow_sync_version=$WORKFLOW_SYNC_VERSION"
+          echo "native_admission_policy=$NATIVE_ADMISSION_POLICY_VERSION"
+          echo "native_initial_base=$(cat "$NATIVE_ADMISSION_INITIAL_BASE_FILE")"
           echo "runner_pool_policy_version=$RUNNER_POOL_POLICY_VERSION"
           echo "runner_pool_target=$RUNNER_POOL_TARGET"
           echo "warmbase_source=$WARMBASE_SOURCE_REVISION"
@@ -72,6 +78,8 @@ jobs:
           df -h "$GITHUB_WORKSPACE"
           cat BRANCH_SCOPE.txt
           cat WORKFLOW_SYNC.txt
+          cat NATIVE_ADMISSION_POLICY.txt
+          cat NATIVE_ADMISSION_BASE.txt
           cat RUNNER_POOL_POLICY.txt
           cat PUBLISHED_WINDOW_SPINE_STATUS.txt
           cat WARMBASE_STATUS.txt
@@ -101,7 +109,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           bash ops/warm-verifier-endpoints.sh
 
-      - name: WARMBASE — cutout-first candidate from Last-Good
+      - name: WARMBASE — compile native candidate from Last-Good
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
@@ -112,6 +120,8 @@ jobs:
             echo "warmbase_cache_root=$RH_VERIFIER_CACHE_ROOT"
             echo "workflow_base_sha=$WORKFLOW_BASE_SHA"
             echo "workflow_sync_version=$WORKFLOW_SYNC_VERSION"
+            echo "native_admission_policy=$NATIVE_ADMISSION_POLICY_VERSION"
+            echo "native_initial_base=$(cat "$NATIVE_ADMISSION_INITIAL_BASE_FILE")"
             echo "runner_pool_target=$RUNNER_POOL_TARGET"
           } | tee ci-results/workflow-identity.txt
           start="$(date +%s)"
@@ -139,22 +149,11 @@ jobs:
           set -euo pipefail
           bash ops/build-verifier-image.sh | tee ci-results/docker.txt
 
-      - name: Sieve superseded cancelled runs
-        if: ${{ always() && !cancelled() }}
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          CI_SIEVE_WORKFLOW_FILE: published-window-spine.yml
-        run: |
-          set -euo pipefail
-          bash ops/sieve-ci-runs.sh | tee ci-results/ci-run-sieve.log
-          cat ci-results/ci-run-sieve.md >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Preserve local-spine workflow evidence
+      - name: Preserve native-lane evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: local-published-window-direct-${{ github.sha }}-${{ github.run_attempt }}
+          name: native-published-window-direct-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90

@@ -10,54 +10,42 @@ BRIDGE_COUNT := 3
 ENTRY_PRODUCER := publishedSourceBundle
 
 SELF_CONTAINMENT:
-- All active node definitions are under PublishedWindowSpine/Nodes.lean.
-- All active source/Bridge candidates are copied into PublishedWindowSpine/.
-- The active library does not import local PNTCertificate or Spine modules.
+- Active node, producer, Bridge, harness, endpoint and cutout code is branch-local.
 - Only the pinned published dependency is imported externally.
-- The WARMBASE and synchronized workflow helpers are branch-local.
-- Runner-pool policy/status are copied branch-locally; root provisioning remains
-  main-owned.
-- Inherited admission files are inert reference material on this branch.
+- Local PNTCertificate and old Spine modules are inert reference material.
+- Workflow policy, initial native baseline, status and metrics are branch-local.
 
-WARMBASE:
-- Source convention: ci/persistent-verifier-cache@7963304b5175be5123ebac43061f3ea7060d5c71.
-- Shared pin-keyed dependency cache.
-- Exact published-window endpoint warmup.
-- Branch-channel-specific last-good project build.
-- Complete-pass promotion; failed-candidate deletion.
-- Push-triggered and manual external workflow uses the shared rh-spine pool.
+SEMANTIC ADMISSION:
+- AdmissionAnchor is not used.
+- No witness or Boolean checker is required by this mathematical route.
 
-RUNNER_POOL:
-- policy version: 1.0.
-- target registered workers: 16.
-- observed active capacity: 3.
-- selector: [self-hosted, linux, x64, rh-spine].
-- no pre-emptive throttling.
-- tune only from retained contention/OOM/timeout/latency evidence.
-- provisioning workflow and root scaler remain canonical on main.
-- automated provisioning is currently blocked: the runner identity has neither
-  passwordless sudo nor an available NETCUP_ROOT_PASSWORD secret.
-- host root action is required before the target pool can become live.
+NATIVE CI LANE:
+- channel: published-window-direct-v1.
+- initial cumulative base: 6ca85350daee69e61838043eca7baeb3aae14193.
+- base file: NATIVE_ADMISSION_BASE.txt.
+- after first PASS: use channel LAST_GOOD_SOURCE_SHA.
+- hard ceiling: 100 changed project-authored Lean lines.
+- in-progress cancellation: disabled.
+
+CUTOUT CI LANE:
+- channel: published-window-direct-v1-cutout.
+- amendment limit: none.
+- superseded cancellation: enabled.
+- cannot advance the native Last-Good source state.
 
 SYNC_WORKFLOW:
 - version: 1.0.
-- canonical main base: 53c9620805221bf9fd9e2ba1612ad299702e9c08.
-- adopted: Sync Main v1.0, Reason Sync-Main v1.0, Strengthen Rule v1.0,
-  Runner Pool Policy v1.0, runner obstruction/evidence classification.
-- cutout-first exact audit: Cutouts/Local/PublishedWindowConditionalClosure.lean.
-- dynamic metric route: local.published-window-direct.conditional.
-- branch mathematics, nodes, Bridges, source producer, route and statuses preserved.
-- explicit adaptations are recorded in WORKFLOW_SYNC.txt.
-- this operational/provenance sync does not require mathematical re-audit.
+- canonical main base: ee5c9030dbb92d4d416d1a599606c582da2634a8.
+- concurrent lane split at 1695d0d25b3e7ea47cdde63cce2cc2cfcdbd3d14 was preserved.
+- latest canonical pinned-initial-base rule was added.
+- mathematical nodes, Bridges, source producer and statuses were preserved.
 
-AVAILABLE_OPERATIONS:
-- Sync Main: branch -> main mathematical integration; not executed.
-- Reason Sync-Main: non-mutating integration plan; not requested.
-- strenghten/strengthen <rule>: strict versioned rule strengthening; not executed.
+RUNNER POOL:
+- selector: [self-hosted, linux, x64, rh-spine].
+- policy target: 16; currently observed active: 3.
+- provisioning remains blocked pending host root action.
 
 EVIDENCE:
 - No local Lean/Lake/kernel execution.
-- Prepared source is not A-tier.
 - Workflow synchronization is not proof promotion.
-- Matching external cutout, endpoint and metric evidence remain independently pending.
-- startup failures with no job steps carry no mathematical evidence.
+- Matching native and cutout external receipts are required.

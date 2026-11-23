@@ -2,7 +2,7 @@ WARMBASE STATUS
 ===============
 DATE := 2026-11-23
 BRANCH := spine/published-window-direct-v1
-STATUS := APPLIED_SOURCE_PENDING_EXTERNAL_RUN
+STATUS := TWO_LANES_APPLIED_PENDING_EXTERNAL_RUNS
 
 SOURCE_CONVENTION:
   branch := ci/persistent-verifier-cache
@@ -12,60 +12,40 @@ PIN_KEY:
   schema := rh-spine-verifier-cache-v1
   inputs := lean-toolchain + lakefile.toml
 
-PERSISTENT_PATHS:
-  dependency_root := $HOME/.cache/rh-spine-verifier/deps/<key>
-  project_root := $HOME/.cache/rh-spine-verifier/project/<key>/published-window-direct-v1
-  mathlib_cache := $HOME/.cache/mathlib-rh-spine-persistent
+SHARED DEPENDENCY PATH:
+  $HOME/.cache/rh-spine-verifier/deps/<key>
 
-WARMED_FRONTIER:
+NATIVE CHANNEL:
+  name := published-window-direct-v1
+  project_path := $HOME/.cache/rh-spine-verifier/project/<key>/published-window-direct-v1
+  initial_source_base := 6ca85350daee69e61838043eca7baeb3aae14193
+  initial_source_base_file := NATIVE_ADMISSION_BASE.txt
+  later_source_base := LAST_GOOD_SOURCE_SHA
+  hard_changed_native_line_max := 100
+  cancel_in_progress := FALSE
+
+CUTOUT CHANNEL:
+  name := published-window-direct-v1-cutout
+  project_path := $HOME/.cache/rh-spine-verifier/project/<key>/published-window-direct-v1-cutout
+  amendment_limit := NONE
+  cancel_in_progress := TRUE
+  native_last_good_mutation := IMPOSSIBLE_BY_CHANNEL_SEPARATION
+
+TRANSACTION:
+  pass := atomically promote candidate to channel Last-Good
+  fail := delete candidate and retain prior Last-Good
+  successful native pass := record exact GITHUB_SHA as LAST_GOOD_SOURCE_SHA
+
+WARMED FRONTIER:
   marker := WARMED-PUBLISHED-WINDOW-DIRECT-v1
   scope := exact external import frontier for PublishedWindowSpine
 
-TRANSACTION:
-  candidate_base := last-good project build
-  pass := atomically promote candidate to last-good
-  fail := delete candidate and retain prior last-good
-
-CUTOUT_FIRST_CANDIDATE:
-  1 := lake build Cutouts.Local.PublishedWindowConditionalClosure
-  2 := lake env lean Cutouts/Local/PublishedWindowConditionalClosure.lean
-  3 := lake build PublishedWindowSpine
-  4 := lake env lean PublishedWindowSpine/EndpointTypes.lean
-  shell_safety := set -euo pipefail
-
-STRUCTURAL_METRIC:
-  tool := ops/measure-lean-cutout.py
-  manifest := metrics/routes/local.published-window-direct.conditional.json
-  status := UNMEASURED_PENDING_EXTERNAL_RUN
-
-CI_RUN_SIEVE:
-  schema := rh-spine-ci-run-sieve-v1
-  rule := cancelled + newer same-workflow same-branch run => SUPERSEDED_CANCELLED
-  superseded_cancelled := excluded from latest meaningful status
-  cancelled_without_newer_replacement := retained as UNRESOLVED_CANCELLED
-  failure_timeout_action_required := always retained
-  outputs := ci-results/ci-run-sieve.json + ci-results/ci-run-sieve.md
-
-RUNNER_POOL:
-  policy_version := 1.0
-  target := 16
-  selector := [self-hosted,linux,x64,rh-spine]
-  observed_active_capacity := 3
-  dedicated_b0_override := RETIRED
-  no_preemptive_throttle := TRUE
-  tune_on_ci_evidence := TRUE
-  automated_provisioning_blocked := TRUE
-  obstruction := NO_PASSWORDLESS_SUDO_AND_NO_NETCUP_ROOT_PASSWORD_SECRET
-  host_root_action_required := TRUE
-  status_source := RUNNER_POOL_STATUS.txt
-
-WORKFLOW_SYNC:
+WORKFLOW SYNC:
   version := 1.0
-  base_sha := 53c9620805221bf9fd9e2ba1612ad299702e9c08
-  record := WORKFLOW_SYNC.txt
-  effect := PROVENANCE_AND_OPERATIONAL_STATUS_ONLY
+  base_sha := ee5c9030dbb92d4d416d1a599606c582da2634a8
+  native_admission_policy := 1.0
 
-DOCKER_SNAPSHOT := OPTIONAL_AFTER_PASS
 LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_RUN
-EXTERNAL_WARMBASE_RUN := PENDING_FOR_PROOF_REVISION
+NATIVE_EXTERNAL_RUN := PENDING
+CUTOUT_EXTERNAL_RUN := PENDING
 A_TIER_PROMOTION := NONE

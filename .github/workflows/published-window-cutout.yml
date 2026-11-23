@@ -9,10 +9,13 @@ on:
       - 'Cutouts/**'
       - 'metrics/**'
       - 'ops/measure-lean-cutout.py'
+      - 'ops/run-with-last-good-build-cache.sh'
+      - '.github/workflows/published-window-cutout.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: published-window-direct-v1-cutout
@@ -25,6 +28,7 @@ jobs:
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: published-window-direct-v1-cutout
+      WORKFLOW_BASE_SHA: ee5c9030dbb92d4d416d1a599606c582da2634a8
     steps:
       - name: Checkout exact cutout revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -37,6 +41,18 @@ jobs:
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
 
+      - name: Cutout lane identity
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          echo "runner=$RUNNER_NAME" | tee ci-results/workflow-identity.txt
+          echo "sha=$GITHUB_SHA" | tee -a ci-results/workflow-identity.txt
+          echo "workflow_base=$WORKFLOW_BASE_SHA" | tee -a ci-results/workflow-identity.txt
+          echo "channel=$RH_VERIFIER_CHANNEL" | tee -a ci-results/workflow-identity.txt
+          cat WORKFLOW_SYNC.txt
+          cat NATIVE_ADMISSION_POLICY.txt
+          cat WARMBASE_STATUS.txt
+
       - name: Install pinned Lean toolchain
         run: |
           set -euo pipefail
@@ -46,6 +62,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
+          python3 --version
 
       - name: WARMBASE — attach hashed dependency base
         run: |
@@ -58,7 +75,6 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          mkdir -p ci-results
           bash ops/run-with-last-good-build-cache.sh \
             bash -lc 'set -euo pipefail; lake build Cutouts.Local.PublishedWindowConditionalClosure 2>&1 | tee ci-results/cutout-build.log; lake env lean Cutouts/Local/PublishedWindowConditionalClosure.lean 2>&1 | tee ci-results/cutout-audit.log'
 
@@ -70,6 +86,17 @@ jobs:
             --route-manifest metrics/routes/local.published-window-direct.conditional.json \
             --out-json ci-results/structural-metric.json \
             --out-comment ci-results/structural-metric-comment.txt
+
+      - name: Sieve superseded cancelled cutout runs
+        if: ${{ always() && !cancelled() }}
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CI_SIEVE_WORKFLOW_FILE: published-window-cutout.yml
+        run: |
+          set -euo pipefail
+          bash ops/sieve-ci-runs.sh | tee ci-results/ci-run-sieve.log
+          cat ci-results/ci-run-sieve.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Preserve cutout evidence
         if: always()

@@ -12,7 +12,7 @@ NODES:
   P2 RightHalfPlaneZeroFree
   P3 _root_.RiemannHypothesis
 
-ENTRY_PRODUCER:
+ENTRY PRODUCER:
   publishedSourceBundle : P0
   status := PREPARED_NOT_EXTERNALLY_VERIFIED
 
@@ -30,63 +30,52 @@ CONDITIONAL_FORMAL_CLOSURE := NOT_EXTERNALLY_VERIFIED
 SPINE_SEALED := FALSE
 SIGNAL_!=! := NOT_EMITTED_FOR_THIS_SPINE
 
-ADMISSION:
+SEMANTIC ADMISSION:
   used := FALSE
   witness := NONE_REQUIRED
   checker := NONE_REQUIRED
 
-WARMBASE:
-  applied := TRUE
-  source_revision := 7963304b5175be5123ebac43061f3ea7060d5c71
-  dependency_cache := PIN_HASHED_SHARED
-  endpoint_frontier := EXACT_BRANCH_FRONTIER
-  project_state := BRANCH_CHANNEL_LAST_GOOD
-  promotion := ATOMIC_ON_COMPLETE_PASS
-  failed_candidate := DISCARDED
-
-WORKFLOW_SYNC:
+WORKFLOW SYNC:
   version := 1.0
-  base_sha := 53c9620805221bf9fd9e2ba1612ad299702e9c08
-  status := CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC
-  adopted_rules := {
-    SYNC_MAIN_1_0,
-    REASON_SYNC_MAIN_1_0,
-    STRENGTHEN_RULE_1_0,
-    RUNNER_POOL_POLICY_1_0,
-    RUNNER_OBSTRUCTION_EVIDENCE_CLASSIFICATION
-  }
-  proof_status_change := NONE
+  base_sha := ee5c9030dbb92d4d416d1a599606c582da2634a8
+  status := APPLIED_MATCHING_EXTERNAL_RUNS_PENDING
   mathematical_route_change := NONE
-  compile_surface_change := NONE
+  proof_status_change := NONE
 
-RUNNER_POOL:
-  policy_target := 16
-  observed_active_capacity := 3
-  automated_provisioning_blocked := TRUE
-  host_root_action_required := TRUE
-  proof_status_effect := NONE
+NATIVE ADMISSION TRANCHE:
+  meaning := CI_CHANGE_BUDGET_ONLY
+  initial_base := 6ca85350daee69e61838043eca7baeb3aae14193
+  initial_base_file := NATIVE_ADMISSION_BASE.txt
+  later_base := WARMBASE_LAST_GOOD_SOURCE_SHA
+  hard_max := 100
+  cancel_in_progress := FALSE
+  status := PENDING_EXTERNAL_RUN
 
-CUTOUT_FIRST:
+CUTOUT LANE:
+  channel := published-window-direct-v1-cutout
+  amendment_limit := NONE
+  cancel_in_progress := TRUE
+  status := PENDING_EXTERNAL_RUN
+
+CUTOUT FIRST:
   cutout := Cutouts/Local/PublishedWindowConditionalClosure.lean
   theorem := PublishedWindowSpine.conditional_spine_closure
   metric_id := local.published-window-direct.conditional
   metric_status := UNMEASURED_PENDING_EXTERNAL_RUN
 
-OPERATIONS:
-  sync_main := NOT_EXECUTED
-  reason_sync_main := NOT_REQUESTED
-  strengthen_rule := NOT_EXECUTED
+RUNNER POOL:
+  selector := [self-hosted,linux,x64,rh-spine]
+  policy_target := 16
+  observed_active_capacity := 3
+  provisioning_obstruction := HOST_ROOT_ACTION_REQUIRED
 
 EVIDENCE:
   local_lean_execution := FORBIDDEN_AND_NOT_RUN
-  conditional_external_ci := PENDING_INDEPENDENTLY
-  exact_type_audit := NOT_YET_PASSED_FOR_CURRENT_PROOF_SURFACE
-  transitive_axiom_audit := NOT_YET_PASSED_FOR_CURRENT_PROOF_SURFACE
+  exact_type_audit := NOT_YET_PASSED_FOR_CURRENT_SYNCED_SURFACE
+  transitive_axiom_audit := NOT_YET_PASSED_FOR_CURRENT_SYNCED_SURFACE
+  native_tranche_receipt := NOT_YET_EMITTED
   structural_metric := NOT_YET_MEASURED
-  startup_infrastructure_failure := NO_MATHEMATICAL_EVIDENCE
 
 NEXT:
-  restore healthy runner capacity, then allow the branch-local WARMBASE workflow
-  to compile the exact conditional cutout, audit the full endpoint surface, and
-  emit the structural metric receipt. Only then classify Main Goal 1 for this
-  spine.
+  obtain matching external native and cutout receipts; then classify the
+  conditional harness and proceed to independent producer/B0/B1/B2 discharge.
