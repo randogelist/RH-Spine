@@ -1,0 +1,36 @@
+WARMBASE STATUS
+===============
+DATE := 2026-11-23
+BRANCH := spine/published-window-direct-v1
+STATUS := APPLIED_SOURCE_PENDING_EXTERNAL_RUN
+
+SOURCE_CONVENTION:
+  branch := ci/persistent-verifier-cache
+  revision := 7963304b5175be5123ebac43061f3ea7060d5c71
+
+PIN_KEY:
+  schema := rh-spine-verifier-cache-v1
+  inputs := lean-toolchain + lakefile.toml
+
+PERSISTENT_PATHS:
+  dependency_root := $HOME/.cache/rh-spine-verifier/deps/<key>
+  project_root := $HOME/.cache/rh-spine-verifier/project/<key>/published-window-direct-v1
+  mathlib_cache := $HOME/.cache/mathlib-rh-spine-persistent
+
+WARMED_FRONTIER:
+  marker := WARMED-PUBLISHED-WINDOW-DIRECT-v1
+  scope := exact external import frontier for PublishedWindowSpine
+
+TRANSACTION:
+  candidate_base := last-good project build
+  pass := atomically promote candidate to last-good
+  fail := delete candidate and retain prior last-good
+
+ACTIVE_CANDIDATE_COMMAND:
+  lake build PublishedWindowSpine
+  lake env lean PublishedWindowSpine/EndpointTypes.lean
+
+DOCKER_SNAPSHOT := OPTIONAL_AFTER_PASS
+LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_RUN
+EXTERNAL_WARMBASE_RUN := PENDING
+A_TIER_PROMOTION := NONE

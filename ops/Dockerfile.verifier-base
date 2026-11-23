@@ -1,0 +1,31 @@
+FROM ubuntu:24.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y \
+    ca-certificates curl git tar gzip zstd unzip xz-utils build-essential \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/rh-spine-verifier
+COPY lean-toolchain lakefile.toml ./
+
+RUN curl --fail --location --retry 3 \
+      https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+      -sSf | sh -s -- -y --default-toolchain none
+
+ENV PATH="/root/.elan/bin:${PATH}"
+
+RUN elan toolchain install "$(cat lean-toolchain)" \
+ && lake update tree \
+ && lake exe cache get \
+ && lake build \
+      Development.AutomorphicArithmetic.CharacterBoxes.EveryCharacter \
+      Development.AutomorphicArithmetic.CharacterBoxes.ZeroFreeAllOfTopG \
+      Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug \
+      Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin \
+      Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses \
+      Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow \
+      Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.RecTExists \
+      Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc \
+      Formalism.GammaFactorNonvanishing.RhOfRight
+
+CMD ["bash"]

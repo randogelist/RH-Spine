@@ -35,12 +35,22 @@ ADMISSION:
   witness := NONE_REQUIRED
   checker := NONE_REQUIRED
 
+WARMBASE:
+  applied := TRUE
+  source_revision := 7963304b5175be5123ebac43061f3ea7060d5c71
+  dependency_cache := PIN_HASHED_SHARED
+  endpoint_frontier := EXACT_BRANCH_FRONTIER
+  project_state := BRANCH_CHANNEL_LAST_GOOD
+  promotion := ATOMIC_ON_COMPLETE_PASS
+  failed_candidate := DISCARDED
+  external_run := PENDING
+
 EVIDENCE:
   local_lean_execution := FORBIDDEN_AND_NOT_RUN
-  external_ci := NOT_RUN_FOR_THIS_BRANCH
+  external_ci := NOT_RUN_FOR_THIS_WARMBASE_REVISION
   exact_type_audit := NOT_RUN
   transitive_axiom_audit := NOT_RUN
 
 NEXT:
-  externally audit the conditional harness, then create self-contained producer
-  and Bridge-discharge branches from the audited spine revision.
+  allow the branch-local WARMBASE workflow to externally compile and audit the
+  conditional harness; only then classify Main Goal 1 for this spine.

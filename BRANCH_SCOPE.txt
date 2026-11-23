@@ -14,9 +14,18 @@ SELF_CONTAINMENT:
 - All active source/Bridge candidates are copied into PublishedWindowSpine/.
 - The active library does not import local PNTCertificate or Spine modules.
 - Only the pinned published dependency is imported externally.
+- The WARMBASE scripts, documentation, status and workflow are branch-local.
 - Inherited admission files are inert reference material on this branch.
+
+WARMBASE:
+- Source convention: ci/persistent-verifier-cache@7963304b5175be5123ebac43061f3ea7060d5c71.
+- Shared pin-keyed dependency cache.
+- Exact published-window endpoint warmup.
+- Branch-channel-specific last-good project build.
+- Complete-pass promotion; failed-candidate deletion.
+- Push-triggered and manual external workflow on the free rh-spine-b0 runner.
 
 EVIDENCE:
 - No local Lean/Lake/kernel execution.
 - Prepared source is not A-tier.
-- External CI workflow is manual-only until Bridge discharge begins.
+- External WARMBASE compilation and audit are required for promotion.
