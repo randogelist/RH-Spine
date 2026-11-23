@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "spine": "S0->S1->S2->AdmissionAnchor->RiemannHypothesis",
+  "seal_branch": "seal/STRUCTURAL-SPINE",
+  "base_main_revision": "6a172acc36e0b1a4ab7cd5148bea09f513671bf6",
+  "historical_suffix_receipt": {
+    "theorem": "RHSpine.rh_of_admission_anchor",
+    "audited_revision": "f33e33af1087297b7b2c797f2ddb92a8a2df608b",
+    "run": 45136037762,
+    "job": 137562421734,
+    "artifact": 14799284191
+  },
+  "current_integrated_suffix": "RHSpine.Structural.admissionAnchor_to_rh",
+  "root": "RHSpine.MainSpine.published_structural_rh"
+}
