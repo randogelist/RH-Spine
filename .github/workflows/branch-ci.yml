@@ -17,8 +17,6 @@ jobs:
   lean:
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 180
-    env:
-      MATHLIB_CACHE_DIR: ${{ runner.temp }}/mathlib-cache
     steps:
       - name: Checkout exact branch revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -51,6 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache"
           mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
