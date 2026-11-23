@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "target_repository": "randogelist/RH-Spine",
+  "target_branch": "admission/w9-sparse-mass-extraction",
+  "target_base_revision": "21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8",
+  "verified_source": {
+    "repository": "randogelist/Smoll-Reemanian",
+    "revision": "d8004021983f45e22c4f1cc45e0bee8e8e665780",
+    "tree": "10c1c769bf4f8cfc9d010fdfeb683b89616e1b52",
+    "external_run": 45016846802,
+    "lean": "4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "files": [
+      {
+        "path": "W9Certificate/Actual.lean",
+        "blob_sha": "064b209d0fbb7987875a17c55ea8b9110ac83931"
+      },
+      {
+        "path": "RH_HilbertLimit/Bernstein.lean",
+        "blob_sha": "eda4f13f71cea08d28492ac7b252c2aa25a7bc0b"
+      },
+      {
+        "path": "RH_HilbertLimit/Growth.lean",
+        "blob_sha": "b146c91471e98f3c29d7e2fd5ab75df6d6587652"
+      },
+      {
+        "path": "RH_HilbertLimit/AnalyticClosure.lean",
+        "blob_sha": "3401a655de545ccf4efdb3552ae6246f77ee2928"
+      },
+      {
+        "path": "SmollReemanian/StrongPNTCofinalSqueeze.lean",
+        "blob_sha": "0856707103967174666af7c1ed99ecdcd9d92d90"
+      },
+      {
+        "path": "SmollReemanian/StrongPNTConePrefix.lean",
+        "blob_sha": "c3a7c0b8b86d2e269fcba9b9847b8f8a054ef8e0"
+      },
+      {
+        "path": "SmollReemanian/StrongPNTDirectSpectralRow.lean",
+        "blob_sha": "39bdf27e96c75c6b04d34d538dbea6ff1d20c9d2"
+      },
+      {
+        "path": "SmollReemanian/StrongPNTRationalDiscreteSchedule.lean",
+        "blob_sha": "f8f094e732d33c8c854a1673174ab63842a789ba"
+      },
+      {
+        "path": "SmollReemanian/StrongPNTRationalMassPacket.lean",
+        "blob_sha": "4c70fde694ec4f793ae3108ab2068785c1f69f38"
+      },
+      {
+        "path": "SmollReemanian/StrongPNTRationalRowPacket.lean",
+        "blob_sha": "827a0ad923653ff1b3600ba026289f557cddb486"
+      }
+    ]
+  },
+  "candidate_sources": [
+    {
+      "repository": "randogelist/Smoll-Reemanian",
+      "revision": "9dd27dc04d3ab7d256d41f0c5cee5dcee14dbde4",
+      "path": "SmollReemanian/StrongPNTDualWindowFit.lean",
+      "evidence_class": "CURRENT_HEAD_SOURCE_ONLY"
+    },
+    {
+      "repository": "randogelist/SMOL-REEMANIAN",
+      "revision": "6ff6129bd3f7d7e7d4ba5392c480bdd0e5cda312",
+      "path": "SMOL/RadiusThreeConstantRoute.lean",
+      "evidence_class": "PREPARED_TARGET_SOURCE_ONLY"
+    }
+  ],
+  "imported_by_spine": false,
+  "local_lean_execution": false
+}

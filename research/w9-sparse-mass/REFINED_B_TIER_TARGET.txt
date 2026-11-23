@@ -1,0 +1,54 @@
+W9 SPARSE-MASS ADMISSION — REFINED B-TIER TARGET
+=================================================
+DATE := 2026-11-23
+BRANCH := admission/w9-sparse-mass-extraction
+
+Let:
+  V(N) := RH_HilbertLimit.actualVariation N
+  N_k := 9 * 4^k
+  E_k := 3 * 2^k
+
+TARGET:
+  exists B : Rat,
+    1 <= B and
+    forall k : Nat,
+      exists (C : SmollReemanian.RationalMassPacket)
+             (s : Finset SmollReemanian.ActualPairIndex),
+        N_k <= C.base.degree
+        and C.check = true
+        and (C.massLower : Real) <=
+              sum i in s, (canonicalNode i).re
+        and C.base.NominalSound s
+        and (C.base.target : Real) <= (B : Real)^E_k.
+
+REUSED EXACT EDGE:
+  RationalMassPacket.actualVariation_le_target_of_check
+    mass soundness
+    -> nominal soundness
+    -> check=true
+    -> actualVariation C.base.degree <= C.base.target.
+
+WHY DEGREE EQUALITY IS NOT REQUIRED:
+  N_k <= C.base.degree is enough because actualVariation is monotone.
+
+SPARSE FILL:
+  choose the first k with n <= N_k.
+  Then n <= N_k <= C_k.base.degree, so
+    V(n) <= V(C_k.base.degree) <= B^E_k.
+  Minimality gives N_k < 4*n, hence E_k = sqrt(N_k) < 2*sqrt(n).
+
+Therefore:
+  V(n) <= exp(2*log(B)*sqrt(n))
+  eventually <= exp(epsilon*n) for every epsilon>0.
+
+CHAIN:
+  W9SparseMassSchedule
+    -> Subexponential actualVariation
+    -> _root_.RiemannHypothesis.
+
+FIRST OPEN EDGE:
+  finite generator/checker
+    -> universal sparse MassSound + NominalSound schedule.
+
+SEALED RH-SPINE:
+  unchanged.

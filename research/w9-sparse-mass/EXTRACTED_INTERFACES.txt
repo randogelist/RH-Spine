@@ -1,0 +1,89 @@
+EXTRACTED INTERFACE REGISTER
+============================
+
+VERIFIED SOURCE PIN
+-------------------
+repository := randogelist/Smoll-Reemanian
+revision := d8004021983f45e22c4f1cc45e0bee8e8e665780
+source_tree := 10c1c769bf4f8cfc9d010fdfeb683b89616e1b52
+external_run := 45016846802
+lean := 4.33.0
+mathlib := db584cd6d46c92f209a44c0f1c829460d327499d
+
+W9 SEED
+-------
+W9Certificate.actualVariation_eq_one
+  N <= 9 -> actualVariation N = 1.
+
+MONOTONICITY / GROWTH
+---------------------
+RH_HilbertLimit.rowVariation_monotone
+  Monotone (rowVariation u).
+
+RH_HilbertLimit.Subexponential.
+
+RH_HilbertLimit.subexponential_of_eventual_exp_upper
+  eventual exp(epsilon*n) upper bounds for every epsilon>0
+  -> Subexponential V.
+
+RH_HilbertLimit.canonical_actual_subexponential_iff_nativeRH
+  Subexponential actualVariation <-> _root_.RiemannHypothesis.
+
+FINITE SPECTRAL SNAPSHOT
+------------------------
+SmollReemanian.coneMomentEnclosure_error
+  exact geometric actual-moment enclosure from a finite canonical set.
+
+SmollReemanian.coneFiniteSpectralRow_eq_directTerms
+  bernsteinWeight finite-prefix approximation N j
+  = finite sum of real spectralTerm values.
+
+RATIONAL ROW PACKET
+-------------------
+SmollReemanian.RationalRowPacket
+RationalRowPacket.check
+RationalRowPacket.NominalSound
+RationalRowPacket.nominalVariation_le_rowUpper
+
+RATIONAL MASS PACKET
+--------------------
+SmollReemanian.RationalMassPacket
+RationalMassPacket.check
+RationalMassPacket.actualVariation_le_target_of_check
+
+Exact useful shape:
+  hMass
+  -> hNominal
+  -> C.check=true
+  -> actualVariation C.base.degree <= C.base.target.
+
+STRONGER EXISTING COUNTABLE SCHEDULE
+------------------------------------
+SmollReemanian.DiscreteSoundRationalMassPackets
+cofinal_actualVariation_of_discreteSoundRationalMassPackets
+nativeRH_of_discreteSoundRationalMassPackets
+
+Existing target asks:
+  C.base.target <= 1 + 1/k.
+
+Our sparse target is weaker:
+  C.base.target <= B^(3*2^k)
+  at cofinal scale N_k = 9*4^k.
+
+COFINAL SQUEEZE
+---------------
+SmollReemanian.CofinalNearOne
+nativeRH_of_cofinal_actualVariation_near_one
+
+LATER CANDIDATE SOURCE
+----------------------
+StrongPNTDualWindowFit.lean at Smoll current head:
+  dualEndpointRadius_cons_le
+  Adding a finite snapshot cannot worsen the dual endpoint radius.
+  Not classified as part of the verified d800 extraction.
+
+SMOL/RadiusThreeConstantRoute.lean:
+  RadiusThreeModulusBounds A delta
+  -> RadiusThreeBoundaryConstant (A/delta).
+  Useful possible producer for explicit moment enclosures.
+  Kept separate from verified d800 extraction.
