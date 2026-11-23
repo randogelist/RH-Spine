@@ -1,4 +1,7 @@
 import SoloSpine.Nodes
+import SoloSpine.LocalChain
+import SoloSpine.LocalConditionalEndpoints
+import SoloSpine.LocalEndpointTypes
 import SoloSpine.BridgeSignatures
 import SoloSpine.ConditionalEndpoints
 import SoloSpine.ConditionalClosure
