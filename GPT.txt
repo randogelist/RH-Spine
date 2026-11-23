@@ -159,3 +159,34 @@ EVIDENCE_POLICY :=
   No prepared/local/conditional route is unconditional merely because it
   composes to PROJECT_GOAL.
 
+CI_OBSERVABILITY_VERSION := 1.0.
+CI_TITLE_GRAMMAR := [SCOPE][STAGE][EDGE][EVIDENCE] concise_target.
+CI_SCOPE ∈ {MAIN, LOCAL, BRIDGE, ADMISSION, AXIOM, REROUTE, CI}.
+CI_STAGE := semantic proof stage or verifier stage.
+CI_EDGE := exact chain edge or prefix being audited, e.g. A0->A3, A4->RH.
+CI_EVIDENCE ∈ {B_TIER, PREPARED, CONDITIONAL, EXACT_AUDIT, WARMBASE, A_TIER}.
+
+CI_OBSERVATION_RULE :=
+  workflow/run/job titles MUST make the chain location and evidence role obvious
+  without opening logs.
+
+CI_SUCCESS_RETENTION :=
+  any completed successful verification run is evidence and MUST_NOT be deleted
+  by routine CI cleanup.
+
+CI_FAILURE_RETENTION :=
+  unsuccessful runs may be deleted only after their cause has been inspected
+  and any unique diagnostic evidence has been recorded elsewhere.
+
+CI_CLEANUP_ELIGIBLE :=
+  conclusion ∈ {failure, cancelled, timed_out, action_required, startup_failure}
+  AND inspected = true
+  AND unique_evidence_retained = true.
+
+CI_CLEANUP_FORBIDDEN :=
+  conclusion = success.
+
+CI_HISTORY_ROLE :=
+  retained successful runs form a chronological external evidence ledger for
+  Spine nodes, Bridges, Local Spines, admissions, reroutes, seals, and WARMBASE.
+

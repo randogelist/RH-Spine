@@ -110,3 +110,23 @@ RH-SPINE ACTIVE INDEX
     - prepared conditional closure != unconditional proof;
     - sealed Spine mutation requires integrated re-audit.
 
+[CI-002] CI OBSERVABILITY + EVIDENCE RETENTION v1.0 — FROZEN
+  Title grammar:
+    [SCOPE][STAGE][EDGE][EVIDENCE] concise_target
+  Purpose:
+    the Actions page should reveal where a job sits in the proof chain and what
+    evidence class it is trying to establish.
+
+  Examples:
+    [MAIN][ADMISSION][AdmissionAnchor→RH][EXTERNAL]
+    [LOCAL][SOLOBOLO][A0→RH][CONDITIONAL]
+    [BRIDGE][A3→A4][EXACT_AUDIT]
+    [CI][WARMBASE][FRONTIER][BOOTSTRAP]
+
+  Retention:
+    - SUCCESS => permanent evidence ledger; routine cleanup MUST NOT delete.
+    - FAILURE/CANCELLED/etc => inspect first, record cause, then cleanup allowed.
+    - unique diagnostic failures may be retained until superseded.
+
+  The CI run history is part of the proof-observation surface.
+

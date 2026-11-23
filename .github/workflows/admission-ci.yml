@@ -1,4 +1,5 @@
-name: RH Spine admission main CI
+name: "[MAIN][ADMISSION][A0→RH][WARMBASE] RH Spine"
+run-name: "[MAIN][ADMISSION][AdmissionAnchor→RH][EXTERNAL] ${{ github.sha }}"
 
 on:
   push:
@@ -15,6 +16,7 @@ concurrency:
 
 jobs:
   lean:
+    name: "[A0→RH][ADMISSION] Compile anchor surface + exact audit"
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 180
     env:
