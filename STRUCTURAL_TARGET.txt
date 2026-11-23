@@ -1,0 +1,49 @@
+RH-SPINE STRUCTURAL TARGET
+=========================
+DATE := 2026-11-23
+
+PROJECT_GOAL:
+  _root_.RiemannHypothesis
+
+ENTRY_MODE:
+  DIRECT_THEOREM_ENTRY / STRUCTURAL_REDUCTION
+
+ACTIVE SPINE:
+  S0 -> S1 -> S2 -> AdmissionAnchor -> RiemannHypothesis
+
+S0:
+  RHSpine.Structural.S0 :=
+    Nonempty UpperTheory.LiteratureTheorems.OpenLiteratureStatements
+    ∧ UpperTheory.Top.VWin
+
+S1:
+  RHSpine.Structural.S1 :=
+    PNTCertificate.ZetaWindowGain
+
+S2:
+  RHSpine.Structural.S2 :=
+    PNTCertificate.DiagonalIntegerWindows
+
+A0 SOCKET:
+  RHSpine.AdmissionAnchor
+
+SEALED SUFFIX:
+  AdmissionAnchor -> _root_.RiemannHypothesis
+
+ACTIVE BRIDGE TARGETS:
+  SB0 := S0 -> S1
+  SB1 := S1 -> S2
+  SB2 := S2 -> AdmissionAnchor
+
+PREPARED CONDITIONAL ROOT:
+  RHSpine.MainSpine.conditional_spine_closure
+
+WITNESS/CHECKER ROUTE:
+  INACTIVE.
+  No witness or Boolean acceptance theorem is required by the active Spine.
+
+EVIDENCE DISCIPLINE:
+  prepared bridge source != A-tier;
+  each structural bridge requires matching external compilation, exact-type
+  audit, transitive axiom audit, and no unresolved mathematical premise;
+  the historical A0->RH seal remains a frozen suffix receipt.
