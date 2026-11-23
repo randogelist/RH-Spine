@@ -1,23 +1,47 @@
 RH-SPINE ACTIVE INDEX
 =====================
 
-[ACTIVE-001] Repository branch state
-  main is the only branch.
-  All former non-main branch tips are archived as lightweight tags:
-    archive-branch/<former-branch-name>.
-  Exact mapping: BRANCH_ARCHIVE.json.
+[ACTIVE-001] Canonical structural Main Spine
+  S0 -> S1 -> S2 -> AdmissionAnchor -> _root_.RiemannHypothesis.
 
-[ACTIVE-002] Admission Anchor
+[ACTIVE-002] S0
+  RHSpine.Structural.S0 :=
+    Nonempty UpperTheory.LiteratureTheorems.OpenLiteratureStatements
+    ∧ UpperTheory.Top.VWin.
+
+[ACTIVE-003] S1
+  RHSpine.Structural.S1 :=
+    PNTCertificate.ZetaWindowGain.
+
+[ACTIVE-004] S2
+  RHSpine.Structural.S2 :=
+    PNTCertificate.DiagonalIntegerWindows.
+
+[ACTIVE-005] Preserved socket
   RHSpine.AdmissionAnchor.
-  Sole active mathematical entry point.
 
-[ACTIVE-003] Admission checker target
-  check(w)=true -> RHSpine.AdmissionAnchor.
+[ACTIVE-006] Prepared structural bridges
+  SB0: S0 -> S1
+    theorem RHSpine.Structural.s0_to_s1
+  SB1: S1 -> S2
+    theorem RHSpine.Structural.s1_to_s2
+  SB2: S2 -> AdmissionAnchor
+    theorem RHSpine.Structural.s2_to_admissionAnchor
+  Status: PREPARED pending matching external exact-type/axiom audit.
 
-[ACTIVE-004] Witness target
-  exists w, check(w)=true.
+[ACTIVE-007] Conditional enlarged-spine closure
+  RHSpine.MainSpine.conditional_spine_closure:
+    (S0->S1)->(S1->S2)->(S2->A0)->(A0->RH)->S0->RH.
+  Status: PREPARED.
 
-[SEAL-001] SPINE_SEALED — A-TIER PASS
+[ACTIVE-008] Prepared direct structural prefix
+  RHSpine.Structural.structural_prefix_to_admissionAnchor :
+    S0 -> AdmissionAnchor.
+  RHSpine.Structural.published_s0 : S0.
+  RHSpine.Structural.published_admissionAnchor : AdmissionAnchor.
+  Status: PREPARED.
+
+[SEAL-001] Frozen downstream suffix — A-TIER historical receipt
   theorem:
     RHSpine.rh_of_admission_anchor :
       AdmissionAnchor -> RiemannHypothesis
@@ -34,21 +58,19 @@ RH-SPINE ACTIVE INDEX
   unresolved mathematical premises:
     NONE
 
-[ARCHIVE-001]
-  archive-branch/archive/expanded-spine-sealed-v1
-  preserves the complete sealed A0->A1->A2->A3->RH construction.
-
-[ARCHIVE-002]
-  archive-branch/archive/pre-admission-clean-main-v1
-  preserves the prior admission-facing main snapshot.
+[ROUTE-001] Witness/checker route
+  Status: INACTIVE.
+  Dummy admission source preserved for provenance only.
+  Not imported by active Spine surface.
 
 [STATUS]
-  structural phase: ADMISSION_CERTIFICATION
-  branch count: 1
+  structural phase: BRIDGE_DISCHARGE
   active branch: main
-  spine sealed: YES
-  !=!: EMITTED
-  admission: UNADMITTED
+  current bridge closure: 1/4
+  structural bridges remaining: 3
+  current Spine sealed: NO
+  current !=!: NOT EMITTED
+  historical A0->RH suffix seal: YES
   !!!!: NOT EMITTED
 
 [CI-001] WARMBASE v1.0 — FROZEN
