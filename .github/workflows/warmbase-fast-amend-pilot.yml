@@ -1,4 +1,4 @@
-name: "[CI][WARMBASE-FAST][SOLOBOLO][PERSISTENT]"
+name: "[CI][WARMBASE-FAST][SOLOBOLO][EXTERNAL-HOST-PILOT]"
 run-name: "[CI][WARMBASE-FAST][${{ contains(github.event.head_commit.message, '[fast]') && 'FAST' || 'PROMOTE' }}] ${{ github.sha }}"
 
 on:
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   verify:
-    name: "[WARMBASE-FAST][AMEND] Persistent changed-module-first verification"
+    name: "[WARMBASE-FAST][AMEND] Persistent external host instance"
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 90
     steps:
@@ -34,7 +34,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Apply amendment in persistent branch container
+      - name: Apply amendment in persistent branch instance
         env:
           FAST_REQUESTED: ${{ contains(github.event.head_commit.message, '[fast]') }}
           DISPATCH_MODE: ${{ inputs.mode }}
@@ -47,13 +47,13 @@ jobs:
             mode=fast
           fi
           echo "WARMBASE_MODE=$mode" >> "$GITHUB_ENV"
-          WARMBASE_MODE="$mode" python3 ops/warmbase-container/transaction-fast.py
+          WARMBASE_MODE="$mode" python3 ops/warmbase-container/transaction-host-fast.py
 
       - name: Preserve structured diagnostics and timing receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: warmbase-fast-${{ github.sha }}-${{ github.run_attempt }}
+          name: warmbase-host-fast-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90
