@@ -1,5 +1,5 @@
 PROJECT := RH-Spine
-STATUS := ADMISSION_CERTIFICATION
+STATUS := BRIDGE_DISCHARGE
 PROJECT_GOAL := _root_.RiemannHypothesis
 
 CRITICAL := NO_LOCAL_LEAN_EXECUTION
@@ -10,16 +10,39 @@ NONMAIN_BRANCH_COUNT := 0.
 ARCHIVE_REF_SCHEME := archive-branch/<former-branch-name> tags.
 ARCHIVE_MANIFEST := BRANCH_ARCHIVE.json.
 
-ACTIVE_SCOPE := ADMISSION_CERTIFICATION.
+ACTIVE_SCOPE := STRUCTURAL_REDUCTION.
+ENTRY_MODE := DIRECT_THEOREM_ENTRY.
 
-ACTIVE_TOP_LEVEL :=
-  check(w)=true
-  -> AdmissionAnchor
-  -> _root_.RiemannHypothesis.
+ACTIVE_SPINE :=
+  S0 -> S1 -> S2 -> AdmissionAnchor -> _root_.RiemannHypothesis.
 
-SPINE_SEALED := TRUE.
-SIGNAL !=! := EMITTED.
+S0 := RHSpine.Structural.S0.
+S1 := RHSpine.Structural.S1.
+S2 := RHSpine.Structural.S2.
+A0 := RHSpine.AdmissionAnchor.
+ROOT := _root_.RiemannHypothesis.
 
+SB0 := S0 -> S1 : PREPARED.
+SB1 := S1 -> S2 : PREPARED.
+SB2 := S2 -> A0 : PREPARED.
+FROZEN_SUFFIX := A0 -> ROOT : FROZEN_A_TIER.
+
+CURRENT_BRIDGE_CLOSURE := 1/4.
+CURRENT_BRIDGES_REMAINING := 3.
+
+CONDITIONAL_SPINE_CLOSURE :=
+  RHSpine.MainSpine.conditional_spine_closure.
+CONDITIONAL_SPINE_CLOSURE_STATUS := PREPARED.
+
+PREPARED_PREFIX := RHSpine.Structural.structural_prefix_to_admissionAnchor.
+PREPARED_SOURCE_ENTRY := RHSpine.Structural.published_s0.
+PREPARED_SOURCE_ANCHOR := RHSpine.Structural.published_admissionAnchor.
+
+SPINE_SEALED := FALSE.
+SIGNAL !=! := NOT_EMITTED_FOR_CURRENT_SPINE.
+
+FROZEN_SUFFIX_SEALED := TRUE.
+HISTORICAL_SIGNAL !=! := EMITTED_FOR_A0_TO_ROOT_SEAL.
 SEALED_ROOT_THEOREM := RHSpine.rh_of_admission_anchor.
 SEALED_ARCHIVE_TAG := archive-branch/seal/RH-SPINE_SEALED.
 SEALED_REVISION := f33e33af1087297b7b2c797f2ddb92a8a2df608b.
@@ -29,19 +52,18 @@ SEALED_ARTIFACT := 14799284191.
 SEALED_AXIOMS := {propext,Classical.choice,Quot.sound}.
 SEALED_UNRESOLVED_PREMISES := NONE.
 
-ADMISSION_ANCHOR := RHSpine.AdmissionAnchor.
-ADMISSION_CHECKER_TARGET := check(w)=true -> AdmissionAnchor.
-WITNESS_TARGET := exists w, check(w)=true.
-ADMISSION_STATUS := UNADMITTED.
-ADMISSION_REACH := UNADMITTED.
+WITNESS_ROUTE := INACTIVE.
+DUMMY_ADMISSION_SOURCE := PRESERVED_PROVENANCE_ONLY.
+ADMISSION_CHECKER_TARGET := RETIRED_FROM_ACTIVE_ROUTE.
+WITNESS_TARGET := RETIRED_FROM_ACTIVE_ROUTE.
 SIGNAL !!!! := NOT_EMITTED.
 
 MAIN_POLICY :=
-  main contains only admission-facing definitions, status, seal receipt,
-  archive manifests, source pins, and admission CI.
+  main contains the canonical structural Spine, preserved sealed suffix receipt,
+  workflow/metric specifications, source pins, and structural verification CI.
 
-WITNESS_SEARCH MUST_NOT_MUTATE SEALED_SPINE_ARCHIVE.
-ADMISSION_CHECKER PROVES ONLY ENTRY INTO AdmissionAnchor.
+SEALED_SUFFIX MUST_NOT_BE_MUTATED without integrated re-audit.
+WITNESS/CHECKER machinery is not required by the active structural Spine.
 
 WARMBASE_VERSION := 1.0.
 WARMBASE := PINNED_VERIFIER_BASE
