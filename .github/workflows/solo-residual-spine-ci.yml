@@ -1,4 +1,5 @@
-name: Local_spine external Lean compile
+name: "[LOCAL][SOLOBOLO][A0→RH][CONDITIONAL] Local_spine"
+run-name: "[LOCAL][SOLOBOLO][A0→RH][EXTERNAL] ${{ github.sha }}"
 
 on:
   push:
@@ -15,6 +16,7 @@ concurrency:
 
 jobs:
   lean:
+    name: "[A0→RH][LOCAL-SPINE] Conditional kernel + exact endpoint audit"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     steps:
