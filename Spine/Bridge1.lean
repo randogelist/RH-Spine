@@ -121,7 +121,11 @@ theorem cofinalCriticalRieszWindows_to_allThetaZetaZeroFree :
     intro y hy
     have hy' :
         y ∈ Set.Icc Y (Y ^ ((4 : ℝ) / 3)) := by
-      simpa [show (1 : ℝ) + 1 / 3 = 4 / 3 by norm_num] using hy
+      constructor
+      · exact hy.1
+      · calc
+          y ≤ Y ^ ((1 : ℝ) + 1 / 3) := hy.2
+          _ = Y ^ ((4 : ℝ) / 3) := by norm_num
     rw [zetaFamily_gm_eq_gz, one_mul]
     exact hbound y hy'
   intro s hs _hs1
