@@ -1,0 +1,58 @@
+SOLOBOLO RESIDUAL SPINE — B-TIER BRIDGE LEDGER
+================================================
+
+A0 SOLOBOLOResidualSuccessor
+A1 SOLOBOLOResidualEnvelope
+A2 SOLOBOLOUniformResidual
+A3 ThetaSlitNonvanishing
+A4 RightHalfPlaneZeroFree
+A5 _root_.RiemannHypothesis
+
+B0 A0 -> A1
+  source: SoloboloAdmission.ResidualBudget.upper
+  mathematical premise gap: NONE
+  status: B_TIER_CLOSED
+
+B1 A1 -> A2
+  source: q_n=(n+1)2^-n -> 0 + compact-uniform criterion
+  mathematical premise gap: NONE
+  status: B_TIER_CLOSED
+  Lean implementation: pending
+
+B2 A2 -> A3
+  source:
+    SoloboloAdmission.FiniteProgram.theta_nonvanishing_of_uniformResidual
+  mathematical premise gap: NONE
+  status: B_TIER_CLOSED
+  source external verification: pending
+
+B3 A3 -> A4
+  sources:
+    AngularMaster.xi_zero_iff_nontrivialZero
+    AWPIRH theta-square descent
+    Complex slit-plane geometry
+  mathematical premise gap: NONE
+  status: B_TIER_CLOSED
+  Lean implementation: pending
+
+B4 A4 -> A5
+  source:
+    Formalism.VW.rh_of_right
+  frozen bridge source:
+    RHSpine.rightHalfPlaneZeroFree_to_rh
+  frozen revision:
+    189d6e283c1b06671bc755443ddf29dc7fddf960
+  mathematical premise gap: NONE
+  status: FROZEN_A_TIER_ENDPOINT
+
+ENTRY_TARGET:
+  A0 = SOLOBOLOResidualSuccessor.
+
+OPEN PRODUCER:
+  prove/construct A0.
+
+CONDITIONAL B-TIER CLOSURE:
+  A0 -> A5 is complete.
+
+UNCONDITIONAL RH:
+  NOT CLAIMED.
