@@ -1,0 +1,122 @@
+name: "[BENCH][LOCAL-SPINE][TIMING][3-ROUND]"
+run-name: "[BENCH][LOCAL-SPINE][FULL→MODULE→READONLY] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'research/solobolo-residual-spine'
+    paths:
+      - '.github/workflows/local-spine-timing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: "[LOCAL-SPINE][TIMING] Three exact-audit strategies"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 180
+    env:
+      RH_VERIFIER_CHANNEL: solobolo-local-spine
+      LOCAL_SPINE_KNOWN_GOOD_SHA: 676f565740c29d9a97c67340bf37289fe33b77b6
+    steps:
+      - name: Checkout exact benchmark revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Configure WARMBASE paths
+        run: |
+          set -euo pipefail
+          echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
+          echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
+
+      - name: Install pinned Lean toolchain only if absent
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          toolchain="$(tr -d '\r\n' < lean-toolchain)"
+          if ! elan toolchain list | sed 's/ (default)//' | grep -Fxq "$toolchain"; then
+            elan toolchain install "$toolchain"
+          fi
+          lean --version
+
+      - name: Attach persistent dependency base
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p "$MATHLIB_CACHE_DIR" ci-results
+          bash ops/attach-verifier-cache.sh | tee ci-results/dependency-cache.log
+
+      - name: Seed known successful source SHA if Last-Good predates source receipts
+        run: |
+          set -euo pipefail
+          key="$(bash ops/verifier-cache-key.sh)"
+          base="$RH_VERIFIER_CACHE_ROOT/project/$key/$RH_VERIFIER_CHANNEL"
+          mkdir -p "$base"
+          if [[ -d "$base/last-good" && ! -f "$base/LAST_GOOD_SOURCE_SHA" ]]; then
+            printf '%s\n' "$LOCAL_SPINE_KNOWN_GOOD_SHA" > "$base/LAST_GOOD_SOURCE_SHA"
+            echo "seeded_last_good_source_sha=$LOCAL_SPINE_KNOWN_GOOD_SHA"
+          fi
+          test -d "$base/last-good"
+          cat "$base/LAST_GOOD_SOURCE_SHA"
+
+      - name: Round 1 — current whole-library transaction
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          start="$(date +%s%N)"
+          bash ops/run-with-last-good-build-cache.sh \
+            bash -lc 'set -euo pipefail; lake build Local_spine > ci-results/r1-build.log 2>&1; lake env lean Local_spine/EndpointTypes.lean > ci-results/r1-audit.log 2>&1'
+          finish="$(date +%s%N)"
+          echo "round1_whole_library_ms=$(( (finish-start)/1000000 ))" | tee ci-results/r1-timing.txt
+          grep -F "depends on axioms: [propext, Classical.choice, Quot.sound]" ci-results/r1-audit.log
+
+      - name: Round 2 — minimal module-target transaction
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          start="$(date +%s%N)"
+          bash ops/run-with-last-good-build-cache.sh \
+            bash -lc 'set -euo pipefail; lake build Local_spine.ConditionalClosure > ci-results/r2-build.log 2>&1; lake env lean Local_spine/EndpointTypes.lean > ci-results/r2-audit.log 2>&1'
+          finish="$(date +%s%N)"
+          echo "round2_module_target_ms=$(( (finish-start)/1000000 ))" | tee ci-results/r2-timing.txt
+          grep -F "depends on axioms: [propext, Classical.choice, Quot.sound]" ci-results/r2-audit.log
+
+      - name: Round 3 — read-only Last-Good endpoint audit
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          key="$(bash ops/verifier-cache-key.sh)"
+          base="$RH_VERIFIER_CACHE_ROOT/project/$key/$RH_VERIFIER_CHANNEL"
+          last="$base/last-good"
+          test -d "$last"
+          rm -rf .lake/build
+          mkdir -p .lake
+          ln -s "$last" .lake/build
+          start="$(date +%s%N)"
+          lake env lean Local_spine/EndpointTypes.lean > ci-results/r3-audit.log 2>&1
+          finish="$(date +%s%N)"
+          echo "round3_readonly_audit_ms=$(( (finish-start)/1000000 ))" | tee ci-results/r3-timing.txt
+          grep -F "depends on axioms: [propext, Classical.choice, Quot.sound]" ci-results/r3-audit.log
+
+      - name: Summarize timing
+        run: |
+          set -euo pipefail
+          cat ci-results/r1-timing.txt ci-results/r2-timing.txt ci-results/r3-timing.txt | tee ci-results/timing-summary.txt
+          echo "## Local_spine timing benchmark" >> "$GITHUB_STEP_SUMMARY"
+          cat ci-results/timing-summary.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: local-spine-timing-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
