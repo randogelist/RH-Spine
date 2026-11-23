@@ -1,0 +1,110 @@
+name: RH Spine no-admission PNT CI
+
+on:
+  push:
+    branches:
+      - 'spine/published-pnt-no-admission-self-contained'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-no-admission-pnt
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact branch revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Record branch identity
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          {
+            echo "runner=$RUNNER_NAME"
+            echo "sha=$GITHUB_SHA"
+            echo "ref=$GITHUB_REF"
+            cat NO_ADMISSION_SPINE_STATUS.txt
+            cat NO_ADMISSION_SPINE_IDENTITY_INDEX.txt
+          } | tee ci-results/identity.log
+
+      - name: Verify indexed source blobs
+        run: |
+          set -euo pipefail
+          while read -r expected path; do
+            actual="$(git hash-object "$path")"
+            echo "$path expected=$expected actual=$actual"
+            test "$actual" = "$expected"
+          done <<'EOF' | tee ci-results/source-blobs.log
+          7808d7452eda7ca302bdcf0b6dda165fc6fcdd58 PNTCertificate/Canonical.lean
+          6b8c08f1474d7133bddb5bfeae3cea942e1bd5a9 PNTCertificate/Arithmetic.lean
+          4edab925772335cd3c180bb1436fba0e30907cde PNTCertificate/PublishedCut.lean
+          82ea14ee7d0e084dd2d3656c0fdf40654cf9a7e0 PNTCertificate/DiagonalWindows.lean
+          8afa377cd6a843650842d0596236966ca4cf5b76 PNTCertificate/Extraction.lean
+          25cc14dd99834155815916777c85624bcd38814f PNTCertificate/PublishedInputs.lean
+          6491a7b8d07d83c2a2b2ddac039671cfb1925dfe PNTCertificate/PublishedLiterature.lean
+          EOF
+
+      - name: Reject admission and shortcut dependencies
+        run: |
+          set -euo pipefail
+          paths=(Spine/NoAdmission.lean Spine/NoAdmission)
+          forbidden_admission='^[[:space:]]*import[[:space:]]+Spine\.(DummyAdmission|Nodes|TopLevel)|RHSpine\.AdmissionAnchor|RHSpine\.DummyAdmission'
+          forbidden_shortcut='^[[:space:]]*(exact|apply)[[:space:]]+PNTCertificate\.(publishedRH_via_diagonalPNT|nativeRH_of_diagonalIntegerWindows|nativeRH_of_zetaWindowGain)'
+          if grep -R -n -E "$forbidden_admission" "${paths[@]}"; then
+            echo 'Forbidden admission dependency found.' >&2
+            exit 1
+          fi
+          if grep -R -n -E "$forbidden_shortcut" "${paths[@]}"; then
+            echo 'Forbidden precomposed RH shortcut found.' >&2
+            exit 1
+          fi
+          echo 'NO_ADMISSION_DEPENDENCY_GUARD=PASS' | tee ci-results/dependency-guard.log
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ci-results/lean-version.log
+
+      - name: Materialize pinned dependency graph
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$HOME/.cache/mathlib-rh-spine-no-admission"
+          mkdir -p "$MATHLIB_CACHE_DIR"
+          lake update tree
+          lake exe cache get
+
+      - name: Compile no-admission spine
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build Spine.NoAdmission 2>&1 | tee ci-results/build.log
+          lake env lean Spine/NoAdmission/EndpointTypes.lean 2>&1 | tee ci-results/types.log
+
+      - name: Enforce standard-only transitive axioms
+        run: |
+          set -euo pipefail
+          python3 ci/verify_no_admission_audit.py ci-results/types.log \
+            | tee ci-results/axiom-audit.log
+
+      - name: Preserve no-admission evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-spine-no-admission-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
