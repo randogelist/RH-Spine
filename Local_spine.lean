@@ -1,4 +1,3 @@
-import Local_spine.Nodes
-import Local_spine.Bridges
+import Local_spine.Core
 import Local_spine.ConditionalEndpoints
 import Local_spine.ConditionalClosure
