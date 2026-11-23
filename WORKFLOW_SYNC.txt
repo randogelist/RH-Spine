@@ -1,0 +1,50 @@
+WORKFLOW SYNC RECORD
+====================
+DATE := 2026-11-23
+BRANCH := admission/w9-sparse-mass-extraction
+WORKFLOW_SYNC_VERSION := 1.0
+WORKFLOW_BASE_SHA := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+STATUS := SYNCED_WORKFLOW_ONLY
+
+CANONICAL_SOURCE := main@ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+BRANCH_ROLE := ADMISSION_RESEARCH
+PROJECT_GOAL := _root_.RiemannHypothesis
+
+ADOPTED_WORKFLOW_FEATURES := {
+  WARMBASE v1.0,
+  SPINE WORKFLOW v2.0,
+  CI OBSERVABILITY v1.0,
+  successful-run retention,
+  STRUCTURAL METRICS / CUTOUT-FIRST v1.1,
+  Sync Workflow v1.0,
+  Sync Main v1.0,
+  Reason Sync-Main v1.0,
+  Strengthen Rule v1.0,
+  runner pool target 16
+}.
+
+PRESERVED_BRANCH_STATE := {
+  all research/w9-sparse-mass theorem and candidate source,
+  W9 finite certificate source,
+  sparse-mass B-tier target,
+  sealed RH-Spine source/evidence,
+  all existing proof/evidence statuses
+}.
+
+BRANCH_ADAPTATIONS := {
+  workflow scope := ADMISSION_RESEARCH,
+  cutout := PENDING_EXACT_BRANCH_TARGET,
+  metric status := UNMEASURED,
+  runner pool := generic rh-spine when a branch verifier is introduced
+}.
+
+UNRESOLVED_WORKFLOW_CONFLICTS := {
+  no exact branch-local W9 promotion cutout is currently indexed;
+  do not invent one during workflow sync
+}.
+
+VERIFICATION_EFFECT :=
+  specs/helper scripts only; no Lean theorem/import/CI compile surface changed;
+  no external re-audit required solely for this sync.
+
+NO LOCAL LEAN EXECUTION.

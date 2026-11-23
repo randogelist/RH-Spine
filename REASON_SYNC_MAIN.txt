@@ -1,0 +1,247 @@
+REASON SYNC-MAIN v1.0
+======================
+STATUS := FROZEN
+DATE := 2026-11-23
+
+PURPOSE
+=======
+Plan a future Sync Main without mutating main.
+
+Reason Sync-Main decides:
+  - what mathematical content should be emitted into canonical main;
+  - what compatible main material should be retained;
+  - what selected-branch material should remain local/archive-only;
+  - what obsolete main material should be retired;
+  - how upstream and downstream proof frontiers should be merged toward closure.
+
+COMMAND
+=======
+COMMAND("Reason Sync-Main") :=
+  analyze current selected branch against main and emit a detailed integration
+  plan only. It MUST NOT mutate main, merge branches, delete source, change
+  theorem status, or alter seals.
+
+COMMAND("Reason Sync-Main", branch) :=
+  perform the same analysis using the named source branch.
+
+RELATION
+========
+Reason Sync-Main precedes Sync Main.
+
+  Reason Sync-Main
+  -> human/model review of integration plan
+  -> Sync Main
+  -> external integrated audit.
+
+Reason Sync-Main is advisory/planning.
+Sync Main is the actual branch -> main mathematical integration event.
+
+FRONTIERS
+=========
+For a target PROJECT_GOAL and a candidate canonical route, identify:
+
+UPSTREAM_FRONTIER :=
+  furthest exact node/reachable theorem obtained from the selected entry side
+  by currently retained branch/main unconditional or conditional structure.
+
+DOWNSTREAM_FRONTIER :=
+  earliest exact node from which the currently retained suffix to PROJECT_GOAL
+  is already available/audited.
+
+CLOSURE_GAP :=
+  the mathematical segment between UPSTREAM_FRONTIER and DOWNSTREAM_FRONTIER.
+
+If the two frontiers meet at the same exact node:
+  CLOSURE_GAP := ZERO.
+
+If an exact Bridge connects them:
+  CLOSURE_GAP := ONE_BRIDGE.
+
+If they overlap by independently proved routes:
+  Reason Sync-Main may propose compression/rerouting to the strongest compatible
+  shared node.
+
+UPSTREAM / DOWNSTREAM MERGING
+=============================
+Reason Sync-Main must not assume integration is one-directional.
+
+It may recommend:
+  - moving the upstream entry/frontier farther downstream using branch results;
+  - moving the downstream closed suffix farther upstream using branch or main
+    theorems;
+  - importing both an upstream producer and a downstream closure theorem from
+    the same branch;
+  - preserving a stronger main downstream suffix while replacing only its
+    upstream producer;
+  - preserving a stronger main upstream producer while replacing only its
+    downstream closure;
+  - joining two independently developed Local Spines at a shared exact node;
+  - replacing a long middle segment by one direct audited Bridge.
+
+The preferred integration is the one that most usefully reduces CLOSURE_GAP
+while preserving exact endpoints, evidence, and reusable structure.
+
+EMISSION CLASSES
+================
+Every relevant item must be assigned one of:
+
+EMIT_MAIN :=
+  include as active canonical main mathematics.
+
+EMIT_MAIN_SUPPORT :=
+  include in main because it is required by an emitted theorem/Bridge/cutout,
+  even if it is not itself a canonical Spine node.
+
+PRESERVE_MAIN :=
+  keep current main material unchanged because it remains compatible/useful.
+
+MERGE_WITH_MAIN :=
+  combine branch and main material into one canonical route or shared support
+  layer without discarding either.
+
+ARCHIVE_ONLY :=
+  preserve for provenance/research reuse but do not keep on active canonical
+  main surface.
+
+BRANCH_LOCAL_ONLY :=
+  leave on source branch because it is experimental, alternative, or not yet
+  useful to canonical closure.
+
+SUPERSEDE_MAIN :=
+  branch result replaces current main material; preserve old provenance, then
+  remove/deactivate old active main material.
+
+DO_NOT_EMIT :=
+  do not integrate because material is redundant, stale, failed, duplicative,
+  weaker without independent value, or irrelevant to current canonical route.
+
+REQUIRES_DECISION :=
+  ambiguity/conflict where automatic integration would risk changing semantics
+  or discarding valuable structure.
+
+EMIT CRITERIA
+=============
+Prefer EMIT_MAIN / MERGE_WITH_MAIN when an item:
+
+  - closes or shortens CLOSURE_GAP;
+  - gives an earlier entry into an already strong downstream suffix;
+  - moves the downstream suffix farther upstream;
+  - closes an exact Bridge;
+  - replaces a conditional edge by an unconditional one;
+  - compresses a verified multi-Bridge segment;
+  - provides a stronger reusable node/socket;
+  - increases useful structural depth U/D without adding hidden premises;
+  - provides a certificate/checker or axiom frontier that materially improves
+    entry into the canonical Spine;
+  - is required support for one of the above.
+
+DO-NOT-EMIT CRITERIA
+====================
+Prefer BRANCH_LOCAL_ONLY / ARCHIVE_ONLY / DO_NOT_EMIT when an item:
+
+  - is speculative and not required by the proposed canonical route;
+  - duplicates stronger existing main mathematics;
+  - changes endpoint semantics merely to make a proof fit;
+  - introduces unresolved premises hidden inside a canonical node;
+  - widens the active surface without improving closure/reuse;
+  - exists only for a failed verifier experiment;
+  - is obsolete CI/metric/cutout support for a discarded route;
+  - would downgrade already stronger main evidence.
+
+MAIN PRIORITY RULE
+==================
+Sync Main has BRANCH_MATH_PRIORITY on overlapping canonical choices.
+
+Reason Sync-Main is more nuanced:
+  branch priority is a tie-breaker for canonical integration,
+  not a reason to discard stronger compatible main structure.
+
+Therefore:
+  if main provides a better upstream or downstream component, PRESERVE_MAIN.
+  if branch provides a better component, EMIT_MAIN / SUPERSEDE_MAIN.
+  if the best closure uses both, MERGE_WITH_MAIN.
+
+CLOSURE-ORIENTED PLAN
+=====================
+The default report must explicitly show:
+
+  CURRENT_MAIN_ROUTE
+  BRANCH_ROUTE
+  BEST_UPSTREAM_FRONTIER
+  BEST_DOWNSTREAM_FRONTIER
+  CLOSURE_GAP
+  PROPOSED_CANONICAL_ROUTE
+  EMIT_MAIN
+  EMIT_MAIN_SUPPORT
+  PRESERVE_MAIN
+  MERGE_WITH_MAIN
+  SUPERSEDE_MAIN
+  ARCHIVE_ONLY
+  BRANCH_LOCAL_ONLY
+  DO_NOT_EMIT
+  REQUIRES_DECISION
+  POST_SYNC_AUDITS
+  EXPECTED_METRIC_EFFECT
+  EXPECTED_WARMBASE_FRONTIER
+
+If possible, include exact Lean declaration names and exact shared endpoint
+declarations, not only mathematical paraphrases.
+
+EVIDENCE-AWARE REASONING
+========================
+For each proposed emitted item record:
+  current evidence status;
+  whether exact source revision remains unchanged;
+  whether imports/transitive axioms change under integration;
+  whether the old receipt can remain valid;
+  whether a new cutout/audit is required.
+
+Never choose a weaker-evidence route solely because it is shorter.
+
+A proposed route may be mathematically preferable but must remain labeled
+PREPARED/B_TIER until externally promoted.
+
+STRUCTURAL METRICS
+==================
+Reason Sync-Main should estimate direction of structural metric change:
+
+  UP_EFFECT := increase / decrease / preserve / unknown.
+  DOWN_EFFECT := increase / decrease / preserve / unknown.
+
+Exact numeric U/D values require CUTOUT-FIRST dynamic measurement and matching
+external evidence.
+
+Closure-gap reduction and structural-metric increase are separate objectives.
+Prefer solutions that improve both when possible; report the tradeoff when not.
+
+OUTPUT / EMIT DISCIPLINE
+========================
+Reason Sync-Main emits a PLAN, not source changes.
+
+It SHOULD emit:
+  - exact integration classifications;
+  - exact candidate canonical route;
+  - exact deletion/deactivation candidates;
+  - exact evidence re-audits required;
+  - exact upstream/downstream closure-gap analysis.
+
+It MUST NOT emit into main:
+  - theorem source;
+  - deleted files;
+  - rewritten Spine nodes;
+  - changed status claims;
+  - seal signals;
+  - A-tier promotions;
+  - branch deletion.
+
+Those actions belong to Sync Main after the plan is accepted/executed.
+
+SIGNALS
+=======
+Reason Sync-Main MUST_NOT emit !=! or !!!! merely because a proposed integration
+would close the route.
+
+Signals require the ordinary sealed/integrated external evidence rules after
+actual Sync Main.
+
+NO LOCAL LEAN EXECUTION.
