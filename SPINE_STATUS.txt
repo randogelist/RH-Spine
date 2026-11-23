@@ -5,8 +5,8 @@ STRUCTURAL_PHASE := SPINE_CONSTRUCTION
 PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 
 MAIN_GOAL_1_B_TIER := ACHIEVED
-MAIN_GOAL_1_A_TIER := NOT_RUN
-CONDITIONAL_FORMAL_CLOSURE := PREPARED_NOT_VERIFIED
+MAIN_GOAL_1_A_TIER := EXTERNAL_AUDIT_RUNNING
+CONDITIONAL_FORMAL_CLOSURE := PREPARED
 MAIN_GOAL_2 := NOT_ACTIVE
 SPINE_SEALED := FALSE
 SIGNAL_!=! := NOT_EMITTED
@@ -28,11 +28,9 @@ BRIDGES:
 
 X := 4
 
-NEXT_STRUCTURAL_ENDPOINT :=
-  externally audit Spine/EndpointTypes.lean and conditional_spine_closure
-  in the pinned published Lean environment when A-tier transition is requested.
+MAIN RUNNER := rh-spine-main
+NEXT := exact external compile + theorem type + axiom audit of conditional harness.
 
 EVIDENCE NOTE :=
   no local Lean/Lake/kernel execution;
-  no external RH-Spine compile has yet been run;
   no Bridge is frozen unconditional in this repository.

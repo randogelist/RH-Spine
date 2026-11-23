@@ -1,7 +1,7 @@
 RH-SPINE INDEX-WORTHY REGISTER
 ==============================
 
-[SPINE-001] Canonical zeta-only Proof Spine
+[SPINE-001] Canonical semantic Proof Spine
   A0 AdmissionAnchor
     -> A1 CofinalCriticalRieszWindows
     -> A2 AllThetaZetaZeroFree
@@ -10,30 +10,23 @@ RH-SPINE INDEX-WORTHY REGISTER
   X=4.
 
 [SPINE-002] Admission Anchor
-  Semantic predicate identical in intended content to the pinned source-only
-  PNTCertificate.DiagonalIntegerWindows:
-    exists shift,start; every stage has an integer critical window and the
-    odd-power Formalism.Gz bound.
-  It is semantic stage data, not a finite witness encoding.
+  Semantic predicate matching the intended content of pinned
+  PNTCertificate.DiagonalIntegerWindows. It is stage data, not a finite witness
+  encoding.
 
-[SPINE-003] Conditional closure target
+[SPINE-003] Semantic A2 refinement
+  AllThetaZetaZeroFree states actual riemannZeta nonvanishing above each
+  theta in (1/2,1). Published Deduction.ZeroFree/zetaFamily types are Bridge-B1
+  implementation machinery and are intentionally hidden from main.
+
+[SPINE-004] Conditional closure target
   (A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4.
   Prepared in Spine/ConditionalClosure.lean.
-  No A-tier status until matching external compile/type/axiom audit.
 
-[BRIDGE-000] diagonal-windows-to-cofinal-riesz
-  Status: B_TIER.
-
-[BRIDGE-001] cofinal-riesz-to-alltheta-zero-free
-  Status: B_TIER; intended use of published Deduction.zeroFree_of_rpow_window.
-
-[BRIDGE-002] alltheta-zero-free-to-rhp-zero-free
-  Status: B_TIER; canonical zeta specialization plus theta choice.
-
-[BRIDGE-003] rhp-zero-free-to-rh
-  Status: B_TIER in this repository.
-  Independent NativeMobius theorem exists externally at its own pin, but this
-  repo has not yet integrated/audited that bridge.
+[BRIDGE-000] diagonal-windows-to-cofinal-riesz : B_TIER.
+[BRIDGE-001] cofinal-riesz-to-alltheta-zero-free : B_TIER.
+[BRIDGE-002] alltheta-zero-free-to-rhp-zero-free : B_TIER.
+[BRIDGE-003] rhp-zero-free-to-rh : B_TIER in RH-Spine.
 
 [SIGNAL]
   !=! only after all Bridges frozen unconditional AND seal integration passes.
