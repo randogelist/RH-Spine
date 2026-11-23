@@ -67,18 +67,22 @@ jobs:
           cd "$SPINAL_WORKTREE"
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
-          { /usr/bin/time -f 'ELAPSED_SECONDS=%e' \
-              lake build Spinal.Spines.Spine_0001.Bottom.ConditionalClosure; } \
+          start="$(date +%s)"
+          lake build Spinal.Spines.Spine_0001.Bottom.ConditionalClosure \
             2>&1 | tee ci-results/build.log
+          finish="$(date +%s)"
+          echo "ELAPSED_SECONDS=$((finish-start))" | tee ci-results/build-timing.txt
 
       - name: Audit exact target and conditional root
         run: |
           set -euo pipefail
           cd "$SPINAL_WORKTREE"
           export PATH="$HOME/.elan/bin:$PATH"
-          { /usr/bin/time -f 'AUDIT_ELAPSED_SECONDS=%e' \
-              lake env lean Spinal/Spines/Spine_0001/Bottom/Audit.lean; } \
+          start="$(date +%s)"
+          lake env lean Spinal/Spines/Spine_0001/Bottom/Audit.lean \
             2>&1 | tee ci-results/audit.log
+          finish="$(date +%s)"
+          echo "AUDIT_ELAPSED_SECONDS=$((finish-start))" | tee ci-results/audit-timing.txt
 
       - name: Preserve SPINAL relay evidence
         if: always()
