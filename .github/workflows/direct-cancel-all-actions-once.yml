@@ -14,7 +14,7 @@ permissions:
 jobs:
   cancel-all:
     name: "Cancel all other queued, pending, waiting, and running Actions"
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b3]
     timeout-minutes: 10
     steps:
       - name: Cancel every other unfinished run across every branch
@@ -62,9 +62,7 @@ jobs:
               result = []
               page = 1
               while True:
-                  code, payload = request(
-                      "GET", f"{runs_url}?per_page=100&page={page}"
-                  )
+                  code, payload = request("GET", f"{runs_url}?per_page=100&page={page}")
                   if code != 200:
                       raise RuntimeError(f"Unable to list runs: HTTP {code}: {payload}")
                   rows = payload.get("workflow_runs", [])
@@ -89,15 +87,12 @@ jobs:
               active = unfinished_runs()
               if not active:
                   break
-
               now = time.monotonic()
               for run in active:
                   run_id = run["id"]
                   age = now - requested_at.get(run_id, 0)
                   endpoint = "cancel" if run_id not in requested_at or age < 30 else "force-cancel"
-                  code, payload = request(
-                      "POST", f"{runs_url}/{run_id}/{endpoint}"
-                  )
+                  code, payload = request("POST", f"{runs_url}/{run_id}/{endpoint}")
                   requested_at.setdefault(run_id, now)
                   report[run_id] = {
                       **run,
@@ -110,7 +105,6 @@ jobs:
                       f"branch={run['branch']} http={code}",
                       flush=True,
                   )
-
               if time.monotonic() >= deadline:
                   remaining = unfinished_runs()
                   print("REMAINING " + json.dumps(remaining), flush=True)
