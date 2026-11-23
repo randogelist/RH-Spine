@@ -1,0 +1,161 @@
+SOLOBOLO RESIDUAL SPINE — IDENTITY INDEX
+==========================================
+DATE := 2026-11-23
+BRANCH := research/solobolo-residual-spine
+PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
+
+SOURCE A — SOLOBOLO / ACTUAL THETA
+  repository := randogelist/Riemann-Hypothesis-Final
+  revision := 8e8828fcb73ad0776024e59fcd586acb5c8ca12d
+  tree := 26fa40f507543a276446df770ead7c4083961bc3
+  evidence_class := SOURCE_ONLY_FOR_SOLOBOLO_MODULES
+  audit := docs/SOLOBOLO_AUDIT.md says no matching native compiler/axiom receipt
+           was located for the recovered SOLOBOLO package.
+
+SOURCE B — FINAL FROZEN RHP->RH BRIDGE
+  repository := randogelist/RH-Spine
+  revision := 189d6e283c1b06671bc755443ddf29dc7fddf960
+  archive_tag := archive-branch/bridge/rhp-zero-free-to-rh_UNCONDITIONAL
+  theorem := RHSpine.rightHalfPlaneZeroFree_to_rh
+  exact_type := RightHalfPlaneZeroFree -> _root_.RiemannHypothesis
+  status := FROZEN A-TIER in sealed spine provenance.
+
+SOURCE C — PUBLISHED RH DEPENDENCY
+  repository := leanprover-community/riemann-hypothesis
+  revision := 40e56bab026552e089d7afcfeff08d2defb9c005
+  theorem := Formalism.VW.rh_of_right
+
+IDENTITIES
+==========
+
+[I01] SoloboloAdmission.FiniteProgram.emit_valid
+  Every emitted finite rational packet has nodes in [0,1] and nonnegative mass.
+
+[I02] SoloboloAdmission.FiniteProgram.emit_check
+  Every emitted packet passes the terminating RationalPacket.check.
+
+[I03] SoloboloAdmission.RationalPacket.all_model_depths_nonnegative
+  Checked positive rational spectra have nonnegative SOLOBOLO kernel moments
+  at every depth.
+
+[I04] SoloboloAdmission.RationalPacket.all_model_depths_monotone
+  Checked positive rational spectra have monotone SOLOBOLO kernel moments.
+
+[I05] SoloboloAdmission.ResidualBudget.upper
+  If
+    e 0 <= 1
+    and e(n+1) <= (1/2)e(n) + (1/2)^(n+1),
+  then
+    e n <= (n+1)*(1/2)^n
+  for every n.
+
+[I06] SoloboloAdmission.FiniteProgram.actualResidual
+  actualResidual G n z :=
+    deriv AWPIRH.theta z +
+      rationalODECoefficient (G.emit n) z * AWPIRH.theta z.
+
+[I07] SoloboloAdmission.rationalODECoefficient_analytic
+  Packet validity implies analytic rational ODE coefficients on Complex.slitPlane.
+
+[I08] SoloboloAdmission.FiniteProgram.coefficient_analytic
+  Finite syntax discharges coefficient analyticity at every emitted depth.
+
+[I09] SoloboloAdmission.ActualUniformResidualCondition
+  TendstoLocallyUniformlyOn G.actualResidual 0 atTop Complex.slitPlane.
+
+[I10] SoloboloAdmission.entire_nonvanishing_of_locallyUniform_residual
+  Locally uniform residual convergence for an entire anchored function excludes
+  zeros on the open domain.
+
+[I11] SoloboloAdmission.FiniteProgram.theta_nonvanishing_of_uniformResidual
+  ActualUniformResidualCondition G
+    -> forall z in Complex.slitPlane, AWPIRH.theta z != 0.
+
+[I12] SoloboloAdmission.FiniteProgram.nativeRH_of_uniformResidual
+  ActualUniformResidualCondition G -> _root_.RiemannHypothesis.
+  Useful direct endpoint; the new spine deliberately factors through A3 instead.
+
+[I13] AngularMaster.native_RH_iff_theta_zeros_nonpositive
+  Literal Mathlib RH <-> actual theta zeros lie on the nonpositive real axis.
+
+[I14] AngularMaster.xi_zero_iff_nontrivialZero
+  Actual completed-xi zero <-> actual nontrivial zeta zero.
+
+[I15] AngularMaster.square_nonpositive_iff_re_zero
+  Squaring converts the imaginary axis to the nonpositive real axis.
+
+[I16] SoloboloAdmission.slitODEAdmission_iff_RH
+  Slit-domain analytic ODE admission <-> literal Mathlib RH.
+  Useful cross-check, but not chosen as the shared spine socket.
+
+[I17] Formalism.VW.rh_of_right
+  Right-half-plane zeta zero-freeness -> literal Mathlib RH.
+
+NEW SPINE NODES
+===============
+
+S0 := FiniteGeneratorAvailable
+      Nonempty SoloboloAdmission.FiniteProgram.
+
+S1 := ResidualSuccessorExists
+      exists G, CompactResidualSuccessor G.
+
+S2 := ResidualEnvelopeExists
+      exists G, CompactResidualEnvelope G,
+      where the envelope is (n+1)*2^(-n) on every compact K subset slitPlane.
+
+S3 := UniformResidualExists
+      exists G, ActualUniformResidualCondition G.
+
+S4 := ThetaSlitNonvanishing
+      forall z in Complex.slitPlane, AWPIRH.theta z != 0.
+
+S5 := RightHalfPlaneZeroFree
+      forall s, 1/2 < s.re -> s != 1 -> riemannZeta s != 0.
+
+S6 := _root_.RiemannHypothesis.
+
+BRIDGES
+=======
+
+B0 : S0 -> S1
+  Meaning: construct SOME finite program with a compact-uniform actual residual
+  majorant obeying the SOLOBOLO successor recurrence.
+  STATUS := OPEN / MAIN ANALYTIC-PRODUCER BRIDGE.
+
+B1 : S1 -> S2
+  Producer identity: ResidualBudget.upper.
+  STATUS := PREPARED B-TIER, external compilation still required.
+
+B2 : S2 -> S3
+  Meaning: explicit compact envelope (n+1)*2^(-n) gives locally uniform
+  convergence of actual residuals to zero.
+  STATUS := OPEN / TOPOLOGICAL LIMIT BRIDGE.
+
+B3 : S3 -> S4
+  Producer identity: FiniteProgram.theta_nonvanishing_of_uniformResidual.
+  STATUS := SOURCE-PREPARED, recovered SOLOBOLO source not yet externally audited.
+
+B4 : S4 -> S5
+  New geometry adapter:
+    zeta zero with Re(s)>1/2
+      -> xi(s)=0
+      -> theta((s-1/2)^2)=0
+      with (s-1/2)^2 in slitPlane,
+    contradiction.
+  STATUS := NEW B-TIER BRIDGE, prepare source and externally verify later.
+
+B5 : S5 -> S6
+  Producer identity: Formalism.VW.rh_of_right.
+  Existing archived RH-Spine bridge is FROZEN A-TIER.
+  STATUS := FROZEN UNCONDITIONAL endpoint reused by exact signature.
+
+CONDITIONAL HARNESS TARGET
+==========================
+
+  B0 -> B1 -> B2 -> B3 -> B4 -> B5 -> S0 -> _root_.RiemannHypothesis.
+
+A concrete inhabitant of S0 is trivial finite syntax; all mathematics is
+therefore exposed in B0 rather than hidden in the generator node.
+
+NO LOCAL LEAN/LAKE/KERNEL EXECUTION.

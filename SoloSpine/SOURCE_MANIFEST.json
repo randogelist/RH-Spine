@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "branch": "research/solobolo-residual-spine",
+  "base_revision": "21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8",
+  "solobolo_source": {
+    "repository": "randogelist/Riemann-Hypothesis-Final",
+    "revision": "8e8828fcb73ad0776024e59fcd586acb5c8ca12d",
+    "tree": "26fa40f507543a276446df770ead7c4083961bc3",
+    "evidence_class": "SOURCE_ONLY",
+    "files": [
+      {
+        "path": "AWPIRH/AnalyticODE.lean",
+        "blob_sha": "b22732a5dc1bd52583edf37b0fa1d659a8f4ea5c"
+      },
+      {
+        "path": "AWPIRH/ThetaEntire.lean",
+        "blob_sha": "48bd5a082cfc495c761f2624b1fffbb75467bfbc"
+      },
+      {
+        "path": "AWPIRH/XiCore.lean",
+        "blob_sha": "f69dd819529f0a50c1fc47965ab1a027854ef307"
+      },
+      {
+        "path": "AngularMaster/ZeroGeometry.lean",
+        "blob_sha": "2ccc9a8626345e7be8de41c1381dd085970b3873"
+      },
+      {
+        "path": "SoloboloAdmission/CayleyKernel.lean",
+        "blob_sha": "6511bf3bc9b05c1504ce40adfd359094236d3c44"
+      },
+      {
+        "path": "SoloboloAdmission/FiniteProgram.lean",
+        "blob_sha": "872e86fd0ffa9bf43516cca88cb221a106d55969"
+      },
+      {
+        "path": "SoloboloAdmission/FiniteProgramEndpoint.lean",
+        "blob_sha": "cea11fda8b54a51e3db1356965c8ccc1c645b6ca"
+      },
+      {
+        "path": "SoloboloAdmission/NativeODE.lean",
+        "blob_sha": "9a2069a3eb6828208ae0d6390c0eb33df2256818"
+      },
+      {
+        "path": "SoloboloAdmission/RationalCheck.lean",
+        "blob_sha": "f5b1d67e05f8d89d95a630c5488c4ea5a9c0191c"
+      },
+      {
+        "path": "SoloboloAdmission/RationalPackets.lean",
+        "blob_sha": "b70bc9866d91acf587f7cf810d33ba0bb4acc7ef"
+      },
+      {
+        "path": "SoloboloAdmission/ResidualBudget.lean",
+        "blob_sha": "67930c9e48d32fe84e9f6aa7b47c62246afb07fd"
+      },
+      {
+        "path": "SoloboloAdmission/ResidualLimits.lean",
+        "blob_sha": "5acb16a805c43b08e2336c1c8a73dbf40041a242"
+      },
+      {
+        "path": "SoloboloAdmission/ResidualNonvanishing.lean",
+        "blob_sha": "7c1b11bc7ec9b5f68efb4ce434c0feb79a9ddb1b"
+      }
+    ]
+  },
+  "frozen_final_bridge": {
+    "repository": "randogelist/RH-Spine",
+    "revision": "189d6e283c1b06671bc755443ddf29dc7fddf960",
+    "archive_tag": "archive-branch/bridge/rhp-zero-free-to-rh_UNCONDITIONAL",
+    "theorem": "RHSpine.rightHalfPlaneZeroFree_to_rh"
+  },
+  "local_lean_execution": false
+}
