@@ -2,8 +2,15 @@
   "schema": "spinal-relay-snapshot-v1",
   "source_repository": "randogelist/SPINAL",
   "source_branch": "spine/Spine_0001/bottom",
-  "source_commit": "e8e2759d6d0ff6ab784d56384a45a197bd66bb20",
+  "source_commit": "db65a318ab3fb02831a9cf36c26da990511851e2",
   "target": "Spinal.Spine_0001.Bottom.T3RegularNonTimeAnalyticUnforcedNSE",
-  "conditional_root": "Spinal.Spine_0001.Bottom.conditional_bottom_closure",
-  "purpose": "Bootstrap source-matched external compilation before a repository-scoped SPINAL runner is registered"
+  "conditional_root": "Spinal.Spine_0001.Bottom.conditional_edge_chain_to_goal",
+  "conditional_inputs": [
+    "UE000101@1",
+    "UE000102@1",
+    "UE000103@1",
+    "UE000104@1",
+    "UE000105@1"
+  ],
+  "purpose": "Externally verify a named A-Tierable conditional edge chain with no anonymous structural gap"
 }
