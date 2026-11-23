@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "archived_at": "2026-11-23",
+  "repository": "randogelist/RH-Spine",
+  "active_branch": "main",
+  "policy": "Each former non-main branch is preserved as a lightweight tag refs/tags/archive-branch/<former-branch-name>, then the branch ref is deleted.",
+  "branches": [
+    {
+      "branch": "archive/expanded-spine-sealed-v1",
+      "sha": "c786463fa57c286ece8a623c9cedacb24dfc49ce",
+      "archive_tag": "archive-branch/archive/expanded-spine-sealed-v1"
+    },
+    {
+      "branch": "archive/expanded-spine-v1",
+      "sha": "6507bda8a6776c4fab1d02ac9c35e69ff9f29e61",
+      "archive_tag": "archive-branch/archive/expanded-spine-v1"
+    },
+    {
+      "branch": "archive/pre-admission-clean-main-v1",
+      "sha": "aba344ebe1986d24e63d1eb267ed444099b783e7",
+      "archive_tag": "archive-branch/archive/pre-admission-clean-main-v1"
+    },
+    {
+      "branch": "bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL",
+      "sha": "54d312121324d9c52ced8875929e4a16aaec5038",
+      "archive_tag": "archive-branch/bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL"
+    },
+    {
+      "branch": "bridge/alltheta-zero-free-to-rhp-zero-free",
+      "sha": "54d312121324d9c52ced8875929e4a16aaec5038",
+      "archive_tag": "archive-branch/bridge/alltheta-zero-free-to-rhp-zero-free"
+    },
+    {
+      "branch": "bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL",
+      "sha": "6bbd5527482cdf7c802622417d4bf631b78292a5",
+      "archive_tag": "archive-branch/bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL"
+    },
+    {
+      "branch": "bridge/cofinal-riesz-to-alltheta-zero-free",
+      "sha": "6bbd5527482cdf7c802622417d4bf631b78292a5",
+      "archive_tag": "archive-branch/bridge/cofinal-riesz-to-alltheta-zero-free"
+    },
+    {
+      "branch": "bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL",
+      "sha": "bac0d1f79a3685f3f9f62fe40e415f07e902c492",
+      "archive_tag": "archive-branch/bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL"
+    },
+    {
+      "branch": "bridge/diagonal-windows-to-cofinal-riesz",
+      "sha": "bac0d1f79a3685f3f9f62fe40e415f07e902c492",
+      "archive_tag": "archive-branch/bridge/diagonal-windows-to-cofinal-riesz"
+    },
+    {
+      "branch": "bridge/rhp-zero-free-to-rh_UNCONDITIONAL",
+      "sha": "189d6e283c1b06671bc755443ddf29dc7fddf960",
+      "archive_tag": "archive-branch/bridge/rhp-zero-free-to-rh_UNCONDITIONAL"
+    },
+    {
+      "branch": "bridge/rhp-zero-free-to-rh",
+      "sha": "189d6e283c1b06671bc755443ddf29dc7fddf960",
+      "archive_tag": "archive-branch/bridge/rhp-zero-free-to-rh"
+    },
+    {
+      "branch": "merge/downstream-a1-to-rh_UNCONDITIONAL",
+      "sha": "796ce60751ae20993517ede3e24c87d31016b163",
+      "archive_tag": "archive-branch/merge/downstream-a1-to-rh_UNCONDITIONAL"
+    },
+    {
+      "branch": "merge/downstream-a1-to-rh",
+      "sha": "796ce60751ae20993517ede3e24c87d31016b163",
+      "archive_tag": "archive-branch/merge/downstream-a1-to-rh"
+    },
+    {
+      "branch": "merge/downstream-a2-to-rh_UNCONDITIONAL",
+      "sha": "f390eceae96e5a238dbb9589b5dadcff2a83c14e",
+      "archive_tag": "archive-branch/merge/downstream-a2-to-rh_UNCONDITIONAL"
+    },
+    {
+      "branch": "merge/downstream-a2-to-rh",
+      "sha": "f390eceae96e5a238dbb9589b5dadcff2a83c14e",
+      "archive_tag": "archive-branch/merge/downstream-a2-to-rh"
+    },
+    {
+      "branch": "seal/RH-SPINE_SEALED",
+      "sha": "f33e33af1087297b7b2c797f2ddb92a8a2df608b",
+      "archive_tag": "archive-branch/seal/RH-SPINE_SEALED"
+    },
+    {
+      "branch": "seal/RH-SPINE",
+      "sha": "f33e33af1087297b7b2c797f2ddb92a8a2df608b",
+      "archive_tag": "archive-branch/seal/RH-SPINE"
+    }
+  ]
+}
