@@ -1,0 +1,76 @@
+name: "[CI][WARMBASE-V2][SOLOBOLO][PERSISTENT]"
+run-name: "[CI][WARMBASE-V2][SOLOBOLO] ${{ github.sha }}"
+
+on:
+  push:
+    branches: ['ci/warmbase-v2-solobolo-pilot']
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: 'Exercise expected Lean failure followed by same-container recovery'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-warmbase-v2-solobolo-pilot
+  cancel-in-progress: false
+
+jobs:
+  attempt:
+    name: "[WARMBASE-V2][AMEND][VERIFY] External persistent container"
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 180
+    outputs:
+      recover: ${{ steps.transaction.outputs.recover }}
+      container_id: ${{ steps.transaction.outputs.container_id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Apply exact revision and return structured exception or audit receipt
+        id: transaction
+        env:
+          SMOKE: ${{ (github.event_name == 'push' && (github.event.before == 'b4bd130f0339f44e29aee8a58550ce6800b37dd6' || github.event.created)) || inputs.smoke == true }}
+        run: |
+          set -euo pipefail
+          phase=verify
+          if [[ "$SMOKE" == true ]]; then phase=probe-fail; fi
+          python3 ops/warmbase-container/transaction.py "$phase"
+      - name: Preserve transaction evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: warmbase-v2-attempt-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
+
+  recovery:
+    name: "[WARMBASE-V2][RECOVER][SAME-CONTAINER] One-line amendment"
+    needs: attempt
+    if: needs.attempt.outputs.recover == 'true'
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Correct failed probe in retained container and audit
+        env:
+          WARMBASE_EXPECTED_CONTAINER: ${{ needs.attempt.outputs.container_id }}
+        run: |
+          set -euo pipefail
+          python3 ops/warmbase-container/transaction.py probe-recover
+      - name: Preserve recovery evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: warmbase-v2-recovery-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
