@@ -85,6 +85,7 @@ def main():
     ap.add_argument("--head", default=os.environ.get("GITHUB_SHA", "HEAD"))
     ap.add_argument("--fallback-base", default="")
     ap.add_argument("--last-good-source-file", default=os.environ.get("NATIVE_LAST_GOOD_SOURCE_FILE", ""))
+    ap.add_argument("--initial-base-file", default=os.environ.get("NATIVE_ADMISSION_INITIAL_BASE_FILE", "NATIVE_ADMISSION_BASE.txt"))
     ap.add_argument("--out-json", required=True)
     args = ap.parse_args()
 
@@ -107,6 +108,13 @@ def main():
         if exists_commit(candidate):
             base = candidate
             base_source = "EXPLICIT_LAST_GOOD" if args.last_good_source_file else "WARMBASE_LAST_GOOD"
+    if not base and args.initial_base_file:
+        initial_file = Path(args.initial_base_file).expanduser()
+        if initial_file.exists():
+            candidate = initial_file.read_text(encoding="utf-8").strip().splitlines()[0].strip()
+            if exists_commit(candidate):
+                base = candidate
+                base_source = "PINNED_INITIAL_BASE"
     if not base and exists_commit(args.fallback_base):
         base = args.fallback_base
         base_source = "PUSH_BEFORE_FALLBACK"
