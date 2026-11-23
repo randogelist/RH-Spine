@@ -91,10 +91,10 @@ theorem exists_diagonal_stage
     nlinarith
   have hsmall :
       1 / (2 * (((2 * RHSpine.stageQ shift stage + 1 : ℕ) : ℝ))) < δ := by
-    exact (div_lt_iff₀
+    apply (div_lt_iff₀
       (by positivity :
         0 < 2 * (((2 * RHSpine.stageQ shift stage + 1 : ℕ) : ℝ)))).2
-      hprod'
+    simpa [mul_comm] using hprod'
   refine ⟨stage, ?_, ?_⟩
   · have : (stage : ℝ) ≤ (((stage + 1 : ℕ) : ℝ)) := by
       exact_mod_cast Nat.le_succ stage
@@ -125,7 +125,6 @@ theorem integerWindow_of_rpow_window
         rw [← Real.rpow_natCast]
         rw [← Real.rpow_mul hM0]
         norm_num
-        rw [Real.rpow_natCast]
 
 /-- Bridge B0 with the exact frozen top-level signature and no extra premise. -/
 theorem admissionAnchor_to_cofinalCriticalRieszWindows :
