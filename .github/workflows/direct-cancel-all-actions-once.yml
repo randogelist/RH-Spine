@@ -1,0 +1,122 @@
+name: "[CI][DIRECT-CANCEL][ALL-BRANCHES][ONCE]"
+run-name: "[CI][DIRECT-CANCEL][ALL-UNFINISHED] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - "ci/direct-cancel-all-actions-20261123"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  cancel-all:
+    name: "Cancel all other queued, pending, waiting, and running Actions"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Cancel every other unfinished run across every branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_API_URL: ${{ github.api_url }}
+          SELF_RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
+          token = os.environ["GH_TOKEN"]
+          repository = os.environ["GH_REPOSITORY"]
+          api = os.environ["GH_API_URL"].rstrip("/")
+          self_run = int(os.environ["SELF_RUN_ID"])
+          runs_url = f"{api}/repos/{repository}/actions/runs"
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "rh-spine-direct-cancel-all",
+          }
+
+          def request(method, url):
+              req = urllib.request.Request(
+                  url,
+                  method=method,
+                  headers=headers,
+                  data=b"" if method == "POST" else None,
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      raw = response.read().decode("utf-8", errors="replace")
+                      return response.status, json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as exc:
+                  raw = exc.read().decode("utf-8", errors="replace")
+                  return exc.code, {"error": raw[:1000]}
+
+          def unfinished_runs():
+              result = []
+              page = 1
+              while True:
+                  code, payload = request(
+                      "GET", f"{runs_url}?per_page=100&page={page}"
+                  )
+                  if code != 200:
+                      raise RuntimeError(f"Unable to list runs: HTTP {code}: {payload}")
+                  rows = payload.get("workflow_runs", [])
+                  for run in rows:
+                      if run["id"] != self_run and run["status"] != "completed":
+                          result.append({
+                              "id": run["id"],
+                              "status": run["status"],
+                              "branch": run.get("head_branch"),
+                              "name": run.get("name"),
+                          })
+                  if len(rows) < 100:
+                      break
+                  page += 1
+              return result
+
+          requested_at = {}
+          report = {}
+          deadline = time.monotonic() + 420
+
+          while True:
+              active = unfinished_runs()
+              if not active:
+                  break
+
+              now = time.monotonic()
+              for run in active:
+                  run_id = run["id"]
+                  age = now - requested_at.get(run_id, 0)
+                  endpoint = "cancel" if run_id not in requested_at or age < 30 else "force-cancel"
+                  code, payload = request(
+                      "POST", f"{runs_url}/{run_id}/{endpoint}"
+                  )
+                  requested_at.setdefault(run_id, now)
+                  report[run_id] = {
+                      **run,
+                      "endpoint": endpoint,
+                      "http": code,
+                      "response": payload,
+                  }
+                  print(
+                      f"{endpoint.upper()} run={run_id} status={run['status']} "
+                      f"branch={run['branch']} http={code}",
+                      flush=True,
+                  )
+
+              if time.monotonic() >= deadline:
+                  remaining = unfinished_runs()
+                  print("REMAINING " + json.dumps(remaining), flush=True)
+                  raise SystemExit(1)
+              time.sleep(5)
+
+          print("CANCELLED_OR_COMPLETED " + json.dumps(list(report.values())), flush=True)
+          print("All other unfinished Actions runs are now completed or cancelled.")
+          PY
