@@ -1,0 +1,41 @@
+RH-SPINE BRIDGE B3 — A3 -> A4 A-TIER UNCONDITIONAL RECEIPT
+================================================================
+BRIDGE := B3
+SOURCE_NODE := A3 RHSpine.RightHalfPlaneZeroFree
+DESTINATION_NODE := A4 _root_.RiemannHypothesis
+
+AUDITED REVISION := 189d6e283c1b06671bc755443ddf29dc7fddf960
+EXTERNAL RUN := 45132349030
+EXTERNAL JOB := 137550605045
+RUNNER := rh-spine-b3
+ARTIFACT := 14798283332
+ARTIFACT DIGEST := sha256:ae557c935e0d11f761abc36ab83cec68cc6c9243a4d25a745bf685869ea5c2a6
+
+LEAN := 4.33.1
+PUBLISHED SOURCE REVISION := 40e56bab026552e089d7afcfeff08d2defb9c005
+MATHLIB := 0df444a360eaa60ab8c11dca51a86af692955474
+
+THEOREM:
+  RHSpine.rightHalfPlaneZeroFree_to_rh :
+    RHSpine.RightHalfPlaneZeroFree -> _root_.RiemannHypothesis
+
+PROOF BODY:
+  fun h => Formalism.VW.rh_of_right h
+
+AXIOMS:
+  [propext, Classical.choice, Quot.sound]
+
+EXTRA UNRESOLVED MATHEMATICAL PREMISES := NONE
+EXACT BRIDGE SIGNATURE := PASS
+SOURCE-MATCHED EXTERNAL COMPILATION := PASS
+EXACT TYPE AUDIT := PASS
+TRANSITIVE AXIOM AUDIT := PASS
+
+FROZEN BRANCH :=
+  bridge/rhp-zero-free-to-rh_UNCONDITIONAL
+
+CLASSIFICATION :=
+  A_TIER_UNCONDITIONAL
+  FROZEN
+
+This closes B3 only. It does not imply SPINE_SEALED and does not emit !=!.

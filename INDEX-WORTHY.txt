@@ -39,11 +39,20 @@ RH-SPINE INDEX-WORTHY REGISTER
   Extra unresolved mathematical premises: NONE.
 
 [BRIDGE-003] A3 -> A4
-  Status: B_TIER.
+  Status: FROZEN_UNCONDITIONAL.
+  Theorem: RHSpine.rightHalfPlaneZeroFree_to_rh.
+  Exact type: RightHalfPlaneZeroFree -> RiemannHypothesis.
+  Audited revision: 189d6e283c1b06671bc755443ddf29dc7fddf960.
+  Run: 45132349030.
+  Job: 137550605045.
+  Artifact: 14798283332.
+  Axioms: [propext, Classical.choice, Quot.sound].
+  Frozen branch: bridge/rhp-zero-free-to-rh_UNCONDITIONAL.
+  Extra unresolved mathematical premises: NONE.
 
 [STATUS]
-  Bridge closure: 1/4.
-  Bridges remaining: 3.
+  Bridge closure: 2/4.
+  Bridges remaining: 2.
   Spine sealed: NO.
   !=!: NOT EMITTED.
   Admission Reach: UNADMITTED.
