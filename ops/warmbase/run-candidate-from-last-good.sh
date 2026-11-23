@@ -24,6 +24,9 @@ mkdir -p "$run"
 
 if [[ -d "$last" ]]; then
   echo "warmbase_last_good=HIT"
+  if [[ -f "$base/LAST_GOOD_SOURCE_SHA" ]]; then
+    echo "warmbase_last_good_source_sha=$(cat "$base/LAST_GOOD_SOURCE_SHA")"
+  fi
   cp -a --reflink=auto "$last/." "$run/"
 else
   echo "warmbase_last_good=MISS"
@@ -79,6 +82,10 @@ if [[ "$status" -eq 0 ]]; then
 
   mkdir -p .lake
   ln -s "$last" .lake/build
+  if [[ -n "${GITHUB_SHA:-}" ]]; then
+    printf '%s\n' "$GITHUB_SHA" > "$base/LAST_GOOD_SOURCE_SHA"
+    echo "warmbase_last_good_source_sha=$GITHUB_SHA"
+  fi
   trap - INT TERM HUP
   echo "warmbase_last_good=PROMOTED"
   cat "$last/WARMBASE-METADATA"

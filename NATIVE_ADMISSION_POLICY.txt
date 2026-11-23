@@ -1,0 +1,124 @@
+NATIVE ADMISSION TRANCHE v1.0
+==============================
+STATUS := FROZEN
+DATE := 2026-11-23
+
+PURPOSE
+=======
+Bound how much project-authored Lean mathematics may be admitted between
+externally verified Last-Good revisions, while allowing unlimited cutout/audit
+iteration.
+
+TWO LANES
+=========
+NATIVE_ADMISSION_LANE :=
+  mathematical .lean source that enlarges or changes a Bridge, node, theorem,
+  helper lemma, certificate theorem, or other project-authored proof source.
+
+CUTOUT_LANE :=
+  audit/cutout/metric instrumentation whose purpose is to expose, compile,
+  measure, or audit existing mathematics without enlarging the mathematical
+  Bridge itself.
+
+CUTOUT RULE
+===========
+CUTOUT_AMENDMENTS := UNLIMITED.
+CUTOUT_LINE_LIMIT := NONE.
+CUTOUT_CANCEL_IN_PROGRESS := TRUE.
+
+Cutout-only work may freely supersede older cutout-only runs.
+
+NATIVE TRANCHE SIZES
+====================
+MICRO_ADMISSION := 0 < changed_native_lines <= 25.
+STANDARD_ADMISSION := 25 < changed_native_lines <= 50.
+LARGE_ADMISSION := 50 < changed_native_lines <= 100.
+OVERSIZE_ADMISSION := changed_native_lines > 100.
+
+DEFAULT_NATIVE_TRANCHE_MAX := 50.
+ABSOLUTE_NATIVE_TRANCHE_MAX := 100.
+
+OVERSIZE_ADMISSION MUST_SPLIT.
+OVERSIZE_ADMISSION MUST_FAIL_BEFORE_LEAN_COMPILATION.
+
+COUNTING BASE
+=============
+The admission delta is measured from the most recent externally successful
+WARMBASE Last-Good source revision for the same verifier channel.
+
+  NATIVE_ADMISSION_BASE := WARMBASE_LAST_GOOD_SOURCE_SHA.
+
+This is intentionally NOT merely the previous Git commit.
+
+If the Last-Good source SHA is unavailable during first adoption:
+  use the push-before revision as a one-time fallback;
+  if no push-before revision exists, use the nearest available parent/merge
+  base only for classification and record FALLBACK_BASE.
+
+Once a successful native run occurs, the WARMBASE channel records its exact
+GITHUB_SHA as LAST_GOOD_SOURCE_SHA.
+
+This prevents bypassing the 100-line cap by stacking several small commits
+while CI is still behind.
+
+COUNTING UNIT
+=============
+changed_native_lines :=
+  added physical Lean lines + deleted physical Lean lines
+  after normalization.
+
+Include:
+  every repository project-authored .lean file participating in the push,
+  regardless of directory, so helper lemmas cannot be moved to another file to
+  evade the cap.
+
+Exclude:
+  Cutouts/**;
+  STRUCTURAL_METRIC_METADATA comment blocks;
+  non-.lean files;
+  generated build/cache artifacts.
+
+A rename into/out of Cutouts is charged on the mathematical side.
+
+NATIVE RUN SEMANTICS
+====================
+NATIVE_CANCEL_IN_PROGRESS := FALSE.
+NATIVE_RUNS_MUST_NOT_BE_CANCELLED_BY_NEWER_NATIVE_COMMITS := TRUE.
+
+A successful native run:
+  - externally compiles/audits the candidate;
+  - promotes WARMBASE Last-Good compiled state;
+  - records LAST_GOOD_SOURCE_SHA := exact successful GITHUB_SHA;
+  - becomes retained CI evidence.
+
+A failed native run:
+  - does not mutate Last-Good;
+  - may be inspected and cleaned under CI failure-retention rules.
+
+If multiple native candidates are submitted before Last-Good advances, each is
+measured cumulatively from the same Last-Good source SHA. Therefore the
+unverified mathematical distance from Last-Good cannot exceed 100 lines.
+
+DEFAULT WORKFLOW
+================
+Native bridge workflows:
+  - run tranche gate before Lean compilation;
+  - do not use cancel-in-progress;
+  - use the branch/channel Last-Good state;
+  - preserve tranche JSON in evidence artifacts.
+
+Cutout-only workflows:
+  - may use cancel-in-progress: true;
+  - use a separate WARMBASE channel so cutout passes do not advance the native
+    mathematical Last-Good source SHA;
+  - have no native line cap.
+
+EVIDENCE
+========
+A tranche pass establishes only that the exact candidate revision passed the
+configured external compile/audit surface.
+
+NATIVE_ADMISSION_PASS ⇏ A_TIER unless the ordinary exact-type, premise, axiom,
+and required endpoint audits for that mathematical object also pass.
+
+NO LOCAL LEAN EXECUTION.

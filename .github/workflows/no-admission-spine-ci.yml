@@ -5,14 +5,20 @@ on:
   push:
     branches:
       - 'spine/published-pnt-no-admission-self-contained'
+    paths-ignore:
+      - 'Cutouts/**'
+      - 'metrics/**'
+      - 'ci/verify_native_cutout_audit.py'
+      - 'ops/measure-lean-cutout.py'
+      - 'GPT.txt'
+      - 'INDEX-WORTHY.txt'
+      - 'WORKFLOW_SYNC.txt'
+      - 'RUNNER_POOL_*.txt'
+      - 'NATIVE_ADMISSION_POLICY.txt'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: rh-spine-no-admission-pnt-warmbase
-  cancel-in-progress: true
 
 jobs:
   lean:
@@ -26,12 +32,28 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Configure WARMBASE paths
         run: |
           set -euo pipefail
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-warmbase" >> "$GITHUB_ENV"
+
+      - name: Native admission tranche gate
+        env:
+          NATIVE_ADMISSION_FALLBACK_BASE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          key="$(bash ops/warmbase/cache-key.sh)"
+          last_good="$RH_VERIFIER_CACHE_ROOT/project/$key/$RH_VERIFIER_CHANNEL/LAST_GOOD_SOURCE_SHA"
+          python3 ops/check-native-admission.py \
+            --head "$GITHUB_SHA" \
+            --fallback-base "${NATIVE_ADMISSION_FALLBACK_BASE:-}" \
+            --last-good-source-file "$last_good" \
+            --out-json ci-results/native-admission.json \
+            | tee ci-results/native-admission.log
 
       - name: Record branch, sync, and WARMBASE identity
         run: |
