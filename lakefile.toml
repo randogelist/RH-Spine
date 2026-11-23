@@ -1,0 +1,15 @@
+name = "rhSpine"
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxHeartbeats = 4000000
+
+[[require]]
+name = "tree"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "40e56bab026552e089d7afcfeff08d2defb9c005"
+
+[[lean_lib]]
+name = "Spine"

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "published_rh": {
+    "repository": "leanprover-community/riemann-hypothesis",
+    "branch": "original",
+    "revision": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "pnt_extraction": {
+    "repository": "randogelist/Riemann-Hypothesis-Final",
+    "branch": "codex/pnt-literature-relative-certificate",
+    "revision": "26ab2f6d1288c58372d2cb069fa471fa405bc8d2",
+    "source_anchor_path": "research/pnt-certificate/PNTCertificate/DiagonalWindows.lean",
+    "source_canonical_path": "research/pnt-certificate/PNTCertificate/Canonical.lean",
+    "source_arithmetic_path": "research/pnt-certificate/PNTCertificate/Arithmetic.lean"
+  },
+  "native_mobius_reference": {
+    "repository": "randogelist/Riemann-Hypothesis-Final",
+    "revision": "20874a324f9e306bcb21b35d93f89d5a14ff7a5d",
+    "run": 44875970839,
+    "note": "Reference evidence for future B3 discharge; not imported or re-audited in RH-Spine."
+  }
+}

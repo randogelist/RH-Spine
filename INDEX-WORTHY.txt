@@ -1,0 +1,40 @@
+RH-SPINE INDEX-WORTHY REGISTER
+==============================
+
+[SPINE-001] Canonical zeta-only Proof Spine
+  A0 AdmissionAnchor
+    -> A1 CofinalCriticalRieszWindows
+    -> A2 AllThetaZetaZeroFree
+    -> A3 RightHalfPlaneZeroFree
+    -> A4 literal Mathlib RiemannHypothesis.
+  X=4.
+
+[SPINE-002] Admission Anchor
+  Semantic predicate identical in intended content to the pinned source-only
+  PNTCertificate.DiagonalIntegerWindows:
+    exists shift,start; every stage has an integer critical window and the
+    odd-power Formalism.Gz bound.
+  It is semantic stage data, not a finite witness encoding.
+
+[SPINE-003] Conditional closure target
+  (A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4.
+  Prepared in Spine/ConditionalClosure.lean.
+  No A-tier status until matching external compile/type/axiom audit.
+
+[BRIDGE-000] diagonal-windows-to-cofinal-riesz
+  Status: B_TIER.
+
+[BRIDGE-001] cofinal-riesz-to-alltheta-zero-free
+  Status: B_TIER; intended use of published Deduction.zeroFree_of_rpow_window.
+
+[BRIDGE-002] alltheta-zero-free-to-rhp-zero-free
+  Status: B_TIER; canonical zeta specialization plus theta choice.
+
+[BRIDGE-003] rhp-zero-free-to-rh
+  Status: B_TIER in this repository.
+  Independent NativeMobius theorem exists externally at its own pin, but this
+  repo has not yet integrated/audited that bridge.
+
+[SIGNAL]
+  !=! only after all Bridges frozen unconditional AND seal integration passes.
+  !!!! only after admitted witness reaches 4/4 and final root audit passes.

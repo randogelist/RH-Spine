@@ -1,0 +1,56 @@
+PROJECT := RH-Spine
+STATUS := SPINE_CONSTRUCTION
+PROJECT_GOAL := _root_.RiemannHypothesis
+
+CRITICAL := NO_LOCAL_LEAN_EXECUTION
+LOCAL_LEAN := STRICTLY_FORBIDDEN
+VERIFICATION := AUTHORIZED_EXTERNAL_ONLY
+PREPARED_CODE ⇏ A_TIER
+
+MAIN_ROLE :=
+  main contains META + SPINE_DEFINITIONS + CONDITIONAL_HARNESS + STATUS only.
+
+PROOF_SPINE :=
+  A0 AdmissionAnchor
+  -> A1 CofinalCriticalRieszWindows
+  -> A2 AllThetaZetaZeroFree
+  -> A3 RightHalfPlaneZeroFree
+  -> A4 _root_.RiemannHypothesis.
+
+X := 4 Bridges.
+ADMISSION_REACH := Y/4.
+UNADMITTED != 0/4.
+
+BRIDGE_0 := A0 -> A1.
+BRIDGE_1 := A1 -> A2.
+BRIDGE_2 := A2 -> A3.
+BRIDGE_3 := A3 -> A4.
+
+MAIN_GOAL_1_B_TIER := ACHIEVED.
+CONDITIONAL_FORMAL_CLOSURE := PREPARED_NOT_VERIFIED.
+SPINE_SEALED := FALSE.
+SIGNAL !=! := NOT_EMITTED.
+ADMISSION_PHASE := INACTIVE.
+
+BRIDGE_BRANCHES :=
+  bridge/diagonal-windows-to-cofinal-riesz
+  bridge/cofinal-riesz-to-alltheta-zero-free
+  bridge/alltheta-zero-free-to-rhp-zero-free
+  bridge/rhp-zero-free-to-rh.
+
+BRIDGE_SIGNATURE := SOURCE_NODE -> DESTINATION_NODE ONLY.
+EXTRA_UNRESOLVED_MATHEMATICAL_PREMISE => BRIDGE_NOT_CLOSED.
+NO hidden premise via typeclass, axiom, or certificate acceptance.
+
+After every Bridge is frozen _UNCONDITIONAL, create seal/<SPINE_NAME>,
+pin exact frozen revisions, compile integrated composition, and audit endpoint
+plus transitive axioms. Every Bridge unconditional alone does not imply seal.
+
+ADMISSION_ANCHOR := A0.
+ADMISSION_CHECKER := check(w)=true -> A0.
+Witness search MUST_NOT_MUTATE sealed Spine/Closed Bridges.
+
+SOURCES:
+  published RH original revision 40e56bab026552e089d7afcfeff08d2defb9c005;
+  source-only PNT extraction revision 26ab2f6d1288c58372d2cb069fa471fa405bc8d2;
+  exact evidence details in SOURCE_PIN.json and B_TIER_PROOF_SPINE.txt.
