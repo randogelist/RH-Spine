@@ -1,4 +1,5 @@
 import SoloSpine.Nodes
 import SoloSpine.BridgeSignatures
+import SoloSpine.ConditionalEndpoints
 import SoloSpine.ConditionalClosure
 import SoloSpine.ReuseIndex
