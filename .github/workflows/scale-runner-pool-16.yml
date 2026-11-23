@@ -1,0 +1,53 @@
+name: "[CI][RUNNER-POOL][5→16][SCALE]"
+run-name: "[CI][RUNNER-POOL][TARGET=16][PROVISION] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'ops/scale-netcup-runners-16.sh'
+      - '.github/workflows/scale-runner-pool-16.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-runner-pool-scale
+  cancel-in-progress: false
+
+jobs:
+  scale:
+    name: "[RUNNER-POOL][16] Preserve existing 5 + add 11 workers"
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact provisioning revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Host capacity snapshot
+        run: |
+          set -euo pipefail
+          echo "runner=$RUNNER_NAME"
+          echo "sha=$GITHUB_SHA"
+          echo "logical_cpus=$(nproc)"
+          free -h
+          df -h /srv/rh-spine-runners || true
+
+      - name: Scale runner pool to sixteen
+        run: |
+          set -euo pipefail
+          if ! sudo -n true; then
+            echo "OBSTRUCTION: existing runner user has no passwordless sudo."
+            exit 30
+          fi
+          sudo -n bash ops/scale-netcup-runners-16.sh
+
+      - name: Observe configured services
+        if: always()
+        run: |
+          set -euo pipefail
+          systemctl list-units --type=service --all 'actions.runner.randogelist-RH-Spine*' || true

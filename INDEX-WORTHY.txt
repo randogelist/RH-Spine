@@ -333,3 +333,14 @@ RH-SPINE ACTIVE INDEX
   Canonical specification:
     STRENGTHEN_RULE.txt
 
+[CI-003] RUNNER POOL POLICY v1.0 — FIXED
+  target registered Linux workers: 16
+  existing preserved: 5
+  added generic workers: 11
+  baseline workload: WARMBASE hot incremental / cutout-first verification
+  policy: no pre-emptive throttling; observe CI evidence first.
+  scaler:
+    ops/scale-netcup-runners-16.sh
+  provisioning workflow:
+    .github/workflows/scale-runner-pool-16.yml
+
