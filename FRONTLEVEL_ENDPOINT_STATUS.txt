@@ -1,0 +1,44 @@
+PROJECT := RH-Spine
+BRANCH := local-spine/pnt-rightzf-actualgp-rh
+REGISTRY := FRONTLEVEL_ENDPOINT_INDEX.json
+POLICY := FRONTLEVEL_ENDPOINT_POLICY.txt
+HUMAN_INDEX := FRONTLEVEL_ENDPOINT_INDEX.md
+
+MODE := FRONTLEVEL_CONTRACTS_WITH_PINNED_BACKSTREAM
+PURPOSE := allow Spine design against exact Lean endpoint signatures while
+  deferring provider proof graphs until final integration.
+
+INDEXED_PROVIDER_ENDPOINTS := 28.
+FROZEN_A_TIER_EXACT := 3.
+EXTERNAL_COMPILED_AXIOM_AUDITED := 11.
+SOURCE_PRESENT_AUDIT_PENDING := 14.
+OPEN_SOCKET_NO_PROVIDER := 2.
+DEFERRED_LANGUAGE_EXTENSION := 1.
+
+IMMEDIATELY_FINAL_MERGE_READY := {
+  RHSPINE-A0-RH,
+  HVR-H00-RH,
+  HVR-H00-IFF-RH
+}.
+
+SPINE_DESIGN_MAY_USE := all indexed provider endpoints at their recorded
+  evidence class, provided every explicit premise remains visible.
+
+FINAL_MERGE_REQUIRES :=
+  provider revision pin
+  + matching external compilation
+  + exact oriented type audit
+  + transitive axiom audit
+  + explicit premise audit
+  + integrated composition audit.
+
+CURRENT_LOCAL_SPINE := G0 -> G1 -> G2 -> G3 -> G4.
+CURRENT_OPEN_BRIDGES := {
+  ACTUALGP-RIGHTZF-REGULAR,
+  ACTUALGP-REGULAR-RH
+}.
+
+MAIN_SPINE_MUTATED := FALSE.
+FROZEN_MAIN_SUFFIX_MUTATED := FALSE.
+EVIDENCE_PROMOTED := FALSE.
+LOCAL_LEAN_EXECUTED := FALSE.

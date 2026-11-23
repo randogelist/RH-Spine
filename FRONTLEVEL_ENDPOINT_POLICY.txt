@@ -1,0 +1,107 @@
+FRONTLEVEL_ENDPOINT_POLICY_VERSION := 1.0
+PROJECT := RH-Spine
+BRANCH_SCOPE := branch-local registry; reusable by future Local Spines and Main-Spine reroutes.
+PROJECT_GOAL := _root_.RiemannHypothesis
+
+PURPOSE :=
+  index large proved theorem contracts only by their exact front-level Lean
+  signatures while retaining proof/source/evidence as separate backstream
+  metadata.
+
+FRONTLEVEL_ENDPOINT :=
+  exact Lean declaration name and exact displayed type
+  + provider repository/revision/path
+  + evidence class
+  + permitted orientation.
+
+UNCONDITIONAL_ENDPOINT :=
+  a provider theorem whose proof has no hidden unresolved mathematical premise
+  beyond the binders and premises displayed in FRONTLEVEL_LEAN.
+
+UNCONDITIONAL_ENDPOINT DOES_NOT_MEAN :=
+  that an explicit source proposition in the signature is inhabited.
+  Example: H00 -> RH is an unconditional theorem contract while H00 itself may
+  remain open.
+
+BACKSTREAM :=
+  the pinned provider proof graph, imports, source construction, compilation
+  receipt, exact-type receipt, transitive axiom audit, and premise audit.
+
+DESIGN_RULE :=
+  a Spine may use FRONTLEVEL_LEAN as a conditional socket without importing the
+  proof backstream into the research branch.
+
+NO_AXIOM_RULE :=
+  this registry never creates an axiom, opaque assumption, theorem stub, or
+  hidden instance. A front-level contract is usable only because an indexed
+  provider declaration exists, or is explicitly marked OPEN_SOCKET_NO_PROVIDER.
+
+PREMISE_VISIBILITY :=
+  every binder and premise displayed by FRONTLEVEL_LEAN remains an explicit
+  Spine node or bridge input. No premise may be erased by aliasing, typeclass
+  search, certificate acceptance, or prose.
+
+IFF_ORIENTATION :=
+  an indexed equivalence may be used in either recorded direction. Final audit
+  must check the exact oriented implication used by the merged Spine.
+
+CLOSED_ENDPOINT :=
+  a provider of type P with no explicit input. It may enter directly at node P
+  only at its pinned evidence level.
+
+EVIDENCE_CLASSES := {
+  FROZEN_A_TIER_EXACT,
+  EXTERNAL_COMPILED_AXIOM_AUDITED,
+  SOURCE_PRESENT_AUDIT_PENDING,
+  OPEN_SOCKET_NO_PROVIDER,
+  DEFERRED_LANGUAGE_EXTENSION
+}.
+
+FROZEN_A_TIER_EXACT :=
+  matching external compilation + exact type audit + transitive axiom audit
+  + no unresolved hidden mathematical premise.
+
+EXTERNAL_COMPILED_AXIOM_AUDITED :=
+  provider revision compiled and declaration appears in the transitive axiom
+  audit, but a dedicated exact front-level type receipt is not yet registered.
+
+SOURCE_PRESENT_AUDIT_PENDING :=
+  exact provider source exists, but matching external compile/exact-type/
+  transitive-axiom evidence is pending.
+
+OPEN_SOCKET_NO_PROVIDER :=
+  exact desired signature is indexed for design, but no provider theorem exists.
+
+DEFERRED_LANGUAGE_EXTENSION :=
+  the target needs a sound checker/certificate-language extension before a
+  provider can be promoted.
+
+SPINE_DESIGN_ELIGIBILITY :=
+  FROZEN_A_TIER_EXACT
+  OR EXTERNAL_COMPILED_AXIOM_AUDITED
+  OR SOURCE_PRESENT_AUDIT_PENDING.
+
+FINAL_MERGE_READY :=
+  FROZEN_A_TIER_EXACT only, unless a later matching receipt promotes the
+  provider revision.
+
+PROVIDER_EVIDENCE_IS_REVISION_SPECIFIC := TRUE.
+ALIASES_DO_NOT_INHERIT_EVIDENCE_AUTOMATICALLY := TRUE.
+WRAPPERS_REQUIRE_THEIR_OWN_EXACT_TYPE_RECEIPT := TRUE.
+CROSS_REPOSITORY_IMPORTS_ARE_DEFERRED_UNTIL_INTEGRATION := TRUE.
+
+FINALIZATION_PROTOCOL :=
+  choose endpoint IDs and orientations
+  -> pin every provider revision
+  -> construct minimal integration cutout
+  -> matching external compile
+  -> exact endpoint/type audit
+  -> transitive axiom audit
+  -> explicit premise audit
+  -> integrated composition audit
+  -> promote eligible bridges
+  -> seal only when every bridge is frozen unconditional.
+
+NO_LOCAL_LEAN_EXECUTION := TRUE.
+MAIN_SPINE_MUTATED := FALSE.
+EVIDENCE_PROMOTED_BY_THIS_INDEX := FALSE.

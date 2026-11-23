@@ -1,0 +1,742 @@
+{
+  "schema": 1,
+  "title": "RH-Spine front-level endpoint registry",
+  "branch": "local-spine/pnt-rightzf-actualgp-rh",
+  "generated_from_branch_head": "bbc5eeb1b513da5931be607bff908757d8163d60",
+  "frontlevel_principle": "Spines may consume exact Lean theorem signatures without importing their proof backstream during design. Every premise in the signature remains an explicit node. Finalization reconnects pinned providers and performs an integrated evidence audit.",
+  "unconditional_endpoint_meaning": "The provider theorem has no hidden unresolved mathematical premise beyond the binders and premises displayed in frontlevel_lean. This does not assert that an open source proposition such as H00 is inhabited.",
+  "evidence_classes": {
+    "FROZEN_A_TIER_EXACT": "Matching external compilation, exact type audit, transitive axiom audit, and no unresolved hidden mathematical premise. Ready for final composition at the pinned provider revision.",
+    "EXTERNAL_COMPILED_AXIOM_AUDITED": "Provider revision compiled and declaration appears in the transitive axiom audit, but this registry has no dedicated exact front-level type receipt for that declaration. Usable for spine design; final merge must add an exact-type cutout.",
+    "SOURCE_PRESENT_AUDIT_PENDING": "Provider source and exact declaration are present, but matching external compile/exact-type/transitive-axiom evidence is pending. Usable as a conditional contract only.",
+    "OPEN_SOCKET_NO_PROVIDER": "Exact desired signature exists only as a design socket; no provider theorem is indexed.",
+    "DEFERRED_LANGUAGE_EXTENSION": "The reduced target requires a checker or certificate-language extension before a sound provider can exist."
+  },
+  "merge_requirements": [
+    "exact endpoint type equality or externally audited definitional equality",
+    "pinned provider repository, revision, file and declaration",
+    "matching external compilation",
+    "dedicated exact-type audit for the chosen orientation",
+    "transitive axiom audit",
+    "explicit premise audit with no hidden typeclass, certificate or existence premise",
+    "integrated composition audit for the merged spine"
+  ],
+  "endpoints": [
+    {
+      "id": "RHSPINE-A0-RH",
+      "family": "RH_SPINE",
+      "frontlevel_lean": "RHSpine.rh_of_admission_anchor : RHSpine.AdmissionAnchor → _root_.RiemannHypothesis",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "f33e33af1087297b7b2c797f2ddb92a8a2df608b",
+        "path": "Spine/TopLevel.lean",
+        "declaration": "RHSpine.rh_of_admission_anchor"
+      },
+      "backstream": "Preserved sealed AdmissionAnchor suffix.",
+      "evidence": {
+        "class": "FROZEN_A_TIER_EXACT",
+        "run": 45136037762,
+        "job": 137562421734,
+        "artifact": 14799284191,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "unresolved_mathematical_premises": []
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": true
+    },
+    {
+      "id": "RHSPINE-S0-S1",
+      "family": "RH_SPINE",
+      "frontlevel_lean": "RHSpine.Structural.s0_to_s1 : RHSpine.Structural.S0 → RHSpine.Structural.S1",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "Spine/StructuralBridges.lean",
+        "declaration": "RHSpine.Structural.s0_to_s1"
+      },
+      "backstream": "Published literature package plus VWin to the zeta-window cut.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "RHSPINE-S1-S2",
+      "family": "RH_SPINE",
+      "frontlevel_lean": "RHSpine.Structural.s1_to_s2 : RHSpine.Structural.S1 → RHSpine.Structural.S2",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "Spine/StructuralBridges.lean",
+        "declaration": "RHSpine.Structural.s1_to_s2"
+      },
+      "backstream": "Diagonal extraction from the zeta-window gain.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "RHSPINE-S2-A0",
+      "family": "RH_SPINE",
+      "frontlevel_lean": "RHSpine.Structural.s2_to_admissionAnchor : RHSpine.Structural.S2 → RHSpine.AdmissionAnchor",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "Spine/StructuralBridges.lean",
+        "declaration": "RHSpine.Structural.s2_to_admissionAnchor"
+      },
+      "backstream": "Definitional transport of the diagonal integer-window stream into the preserved socket.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "RHSPINE-PUBLISHED-S0",
+      "family": "RH_SPINE",
+      "frontlevel_lean": "RHSpine.Structural.published_s0 : RHSpine.Structural.S0",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "Spine/StructuralBridges.lean",
+        "declaration": "RHSpine.Structural.published_s0"
+      },
+      "backstream": "Published row and local-Langlands constructors.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "RHSPINE-PUBLISHED-A0",
+      "family": "RH_SPINE",
+      "frontlevel_lean": "RHSpine.Structural.published_admissionAnchor : RHSpine.AdmissionAnchor",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "Spine/StructuralBridges.lean",
+        "declaration": "RHSpine.Structural.published_admissionAnchor"
+      },
+      "backstream": "Composition of published_s0 with the prepared structural prefix.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "PNT-WINDOW-RIGHTZF",
+      "family": "PNT",
+      "frontlevel_lean": "PNTCertificate.zeta_ne_zero_right_of_windowGain : PNTCertificate.ZetaWindowGain → ∀ s : ℂ, (1 : ℝ) / 2 < s.re → s ≠ 1 → riemannZeta s ≠ 0",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "PNTCertificate/PublishedCut.lean",
+        "declaration": "PNTCertificate.zeta_ne_zero_right_of_windowGain"
+      },
+      "backstream": "Character-box Chebyshev window and zero-free adapters.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "PNT-WINDOW-RH",
+      "family": "PNT",
+      "frontlevel_lean": "PNTCertificate.nativeRH_of_zetaWindowGain : PNTCertificate.ZetaWindowGain → _root_.RiemannHypothesis",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "PNTCertificate/PublishedCut.lean",
+        "declaration": "PNTCertificate.nativeRH_of_zetaWindowGain"
+      },
+      "backstream": "Right-half-plane zero-freeness followed by the published rh_of_right adapter.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "PNT-LITERATURE-VWIN-WINDOW",
+      "family": "PNT",
+      "frontlevel_lean": "PNTCertificate.zetaWindowGain_of_literature_of_vWin : UpperTheory.LiteratureTheorems.OpenLiteratureStatements → UpperTheory.Top.VWin → PNTCertificate.ZetaWindowGain",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "PNTCertificate/PublishedLiterature.lean",
+        "declaration": "PNTCertificate.zetaWindowGain_of_literature_of_vWin"
+      },
+      "backstream": "Published theta, matching, covolume, local-Langlands and VWin source graph.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "PNT-PUBLISHED-WINDOW",
+      "family": "PNT",
+      "frontlevel_lean": "PNTCertificate.publishedZetaWindowGain : PNTCertificate.ZetaWindowGain",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "PNTCertificate/PublishedLiterature.lean",
+        "declaration": "PNTCertificate.publishedZetaWindowGain"
+      },
+      "backstream": "Published row plus RecTExists plus VWin construction.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "PNT-PUBLISHED-DIAGONAL",
+      "family": "PNT",
+      "frontlevel_lean": "PNTCertificate.publishedDiagonalIntegerWindows : PNTCertificate.DiagonalIntegerWindows",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "PNTCertificate/PublishedLiterature.lean",
+        "declaration": "PNTCertificate.publishedDiagonalIntegerWindows"
+      },
+      "backstream": "Published zeta-window gain followed by diagonal integer-window extraction.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "PNT-PUBLISHED-RH",
+      "family": "PNT",
+      "frontlevel_lean": "PNTCertificate.publishedRH_via_diagonalPNT : _root_.RiemannHypothesis",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/RH-Spine",
+        "ref": "main",
+        "path": "PNTCertificate/PublishedLiterature.lean",
+        "declaration": "PNTCertificate.publishedRH_via_diagonalPNT"
+      },
+      "backstream": "Published source graph to zeta windows to diagonal PNT to literal RH.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING",
+        "source_pin_statement": "unconditional_rh_proved=false until matching external compile and axiom audit"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-H00-RH",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_one : RH_HilbertLimit.TwoRoutes.H00 → _root_.RiemannHypothesis",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+        "declaration": "RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_one"
+      },
+      "backstream": "Zero cancellation to constant variation to subexponential actual spectral closure.",
+      "evidence": {
+        "class": "FROZEN_A_TIER_EXACT",
+        "run": 40712534224,
+        "job": 122901815356,
+        "artifact": 12826614540,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "explicit_type_check": "PASS"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": true
+    },
+    {
+      "id": "HVR-H00-IFF-RH",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.TwoRoutes.H00_iff_nativeRH_route_one : RH_HilbertLimit.TwoRoutes.H00 ↔ _root_.RiemannHypothesis",
+      "shape": "iff",
+      "orientation": [
+        "forward",
+        "reverse"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+        "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_nativeRH_route_one"
+      },
+      "backstream": "Route-one H00 closure plus the retained RH-to-zero-budget converse.",
+      "evidence": {
+        "class": "FROZEN_A_TIER_EXACT",
+        "run": 40712534224,
+        "job": 122901815356,
+        "artifact": 12826614540,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "explicit_type_check": "PASS"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": true
+    },
+    {
+      "id": "HVR-H00-CANCELLATION",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.TwoRoutes.H00_iff_all_cancellation_zero : RH_HilbertLimit.TwoRoutes.H00 ↔ ∀ n : ℕ, RH_HilbertLimit.rowCancellation RH_HilbertLimit.actualNormalizedMoment n = 0",
+      "shape": "iff",
+      "orientation": [
+        "forward",
+        "reverse"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+        "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_all_cancellation_zero"
+      },
+      "backstream": "Definitional H00 expansion through zeroBudgetCandidate admissibility.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-H00-VARIATION",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.TwoRoutes.H00_iff_all_variation_one : RH_HilbertLimit.TwoRoutes.H00 ↔ ∀ n : ℕ, RH_HilbertLimit.actualVariation n = 1",
+      "shape": "iff",
+      "orientation": [
+        "forward",
+        "reverse"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+        "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_all_variation_one"
+      },
+      "backstream": "Exact cancellation identity plus degree-zero normalization.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-H00-WEIGHTS",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.TwoRoutes.H00_iff_actual_weights_nonnegative : RH_HilbertLimit.TwoRoutes.H00 ↔ ∀ N j : ℕ, j ≤ N → 0 ≤ RH_HilbertLimit.actualWeight N j",
+      "shape": "iff",
+      "orientation": [
+        "forward",
+        "reverse"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/TwoRoutes/RouteOne.lean",
+        "declaration": "RH_HilbertLimit.TwoRoutes.H00_iff_actual_weights_nonnegative"
+      },
+      "backstream": "Variation-one iff Bernstein row nonnegativity.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-SUBEXP-IFF-RH",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.canonical_actual_subexponential_iff_nativeRH : RH_HilbertLimit.Subexponential RH_HilbertLimit.actualVariation ↔ _root_.RiemannHypothesis",
+      "shape": "iff",
+      "orientation": [
+        "forward",
+        "reverse"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/AnalyticClosure.lean",
+        "declaration": "RH_HilbertLimit.canonical_actual_subexponential_iff_nativeRH"
+      },
+      "backstream": "Constructed canonical actual calibration and dominant extraction.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-BUDGET-IFF-RH",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.exists_admissible_cancellationBudget_iff_nativeRH : (∃ W : RH_HilbertLimit.CancellationBudget, W.Admissible) ↔ _root_.RiemannHypothesis",
+      "shape": "iff",
+      "orientation": [
+        "forward",
+        "reverse"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/ActualCancellationWitness.lean",
+        "declaration": "RH_HilbertLimit.exists_admissible_cancellationBudget_iff_nativeRH"
+      },
+      "backstream": "Cancellation identity to eventual natural growth to subexponential closure.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-EVENTUAL-CANCELLATION-RH",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.nativeRH_of_exists_eventual_cancellation_bound : (∃ N K : ℕ, ∀ n : ℕ, N ≤ n → RH_HilbertLimit.rowCancellation RH_HilbertLimit.actualNormalizedMoment n ≤ (K : ℝ) * RH_HilbertLimit.actualVariation n) → _root_.RiemannHypothesis",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/ActualCancellationWitness.lean",
+        "declaration": "RH_HilbertLimit.nativeRH_of_exists_eventual_cancellation_bound"
+      },
+      "backstream": "Expanded cancellation-budget endpoint.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-ROOTONE-IFF-RH",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.canonical_actual_root_one_iff_nativeRH : Tendsto (RH_HilbertLimit.rootScale RH_HilbertLimit.actualVariation) atTop (𝓝 1) ↔ _root_.RiemannHypothesis",
+      "shape": "iff",
+      "orientation": [
+        "forward",
+        "reverse"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/AnalyticClosure.lean",
+        "declaration": "RH_HilbertLimit.canonical_actual_root_one_iff_nativeRH"
+      },
+      "backstream": "Actual canonical spectral radius and dominant extraction.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-CANCELLATION-IDENTITY",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.rowCancellation_eq : ∀ (u : ℕ → ℝ) (n : ℕ), RH_HilbertLimit.rowCancellation u n = ((n : ℝ) + 1) * (RH_HilbertLimit.rowVariation u (n + 1) - RH_HilbertLimit.rowVariation u n)",
+      "shape": "universal_identity",
+      "orientation": [
+        "rewrite_both"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/Cancellation.lean",
+        "declaration": "RH_HilbertLimit.rowCancellation_eq"
+      },
+      "backstream": "Finite Bernstein coarsening and exact triangle-defect summation.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-CANONICAL-POWER-SUMS",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.canonicalPowerSums : RH_HilbertLimit.CanonicalPowerSums",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/CanonicalPowerSums.lean",
+        "declaration": "RH_HilbertLimit.canonicalPowerSums"
+      },
+      "backstream": "Actual theta canonical product and all-order normalized power sums.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-ACTUAL-CALIBRATION",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.actualCanonicalCalibration : RH_HilbertLimit.ActualSpectralCalibration AngularMaster.ActualPairIndex",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/AnalyticClosure.lean",
+        "declaration": "RH_HilbertLimit.actualCanonicalCalibration"
+      },
+      "backstream": "canonicalCalibration applied to canonicalPowerSums.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "HVR-ROOT-LIMIT",
+      "family": "HVR",
+      "frontlevel_lean": "RH_HilbertLimit.canonical_actual_root_tendsto_constructed : Tendsto (RH_HilbertLimit.rootScale RH_HilbertLimit.actualVariation) atTop (𝓝 (RH_HilbertLimit.spectralRadius RH_HilbertLimit.canonicalNode))",
+      "shape": "closed",
+      "orientation": [
+        "direct"
+      ],
+      "provider": {
+        "repo": "randogelist/Hilber-Vector-Resolvent-Theory",
+        "ref": "c6b95fd9e3d792270026da083bddddbc72bacb22",
+        "path": "RH_HilbertLimit/AnalyticClosure.lean",
+        "declaration": "RH_HilbertLimit.canonical_actual_root_tendsto_constructed"
+      },
+      "backstream": "Actual canonical calibration plus dominant extraction.",
+      "evidence": {
+        "class": "EXTERNAL_COMPILED_AXIOM_AUDITED",
+        "run": 40712534224,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "GP-NOTRH-INTERIOR-POLE",
+      "family": "GP",
+      "frontlevel_lean": "NativeSolobolo.Derivations.Geometry.NOT_RH_IMPLIES_INTERIOR_CAYLEY_POLE : ∀ T : NativeSolobolo.CenteredThetaData, (¬ NativeSolobolo.RiemannHypothesis T.geometry) → ∃ a r : ℝ, NativeSolobolo.PositiveAnchor a ∧ NativeSolobolo.InteriorRadius r ∧ (NativeSolobolo.actualThetaCayleyObservable T).eval a r = none",
+      "shape": "implication",
+      "orientation": [
+        "forward",
+        "contrapositive"
+      ],
+      "provider": {
+        "repo": "randogelist/Riemann-Hypothesis-Final",
+        "ref": "main",
+        "path": "Derivations/Geometry/InteriorPole.lean",
+        "declaration": "NativeSolobolo.Derivations.Geometry.NOT_RH_IMPLIES_INTERIOR_CAYLEY_POLE"
+      },
+      "backstream": "Actual centered-theta zero geometry to the literal Cayley pole.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "GP-SUBEXP-POLEGROWTH-CENTERED-RH",
+      "family": "GP",
+      "frontlevel_lean": "KQGPBKQRHilbert.AllDepth.subexponential_excludes_offline_zero : ∀ (X : NativeSolobolo.CenteredXiGeometry) (W : ℝ → ℕ → ℝ), KQGPBKQRHilbert.AllDepth.Subexponential W → KQGPBKQRHilbert.AllDepth.CanonicalPoleGrowth X W → NativeSolobolo.RiemannHypothesis X",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/Riemann-Hypothesis-Final",
+        "ref": "main",
+        "path": "AllDepth/SubexpEnvelope.lean",
+        "declaration": "KQGPBKQRHilbert.AllDepth.subexponential_excludes_offline_zero"
+      },
+      "backstream": "Canonical off-line pole growth contradicts every-base subexponential control.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    },
+    {
+      "id": "GP-ACTUAL-SUBEXP-POLEGROWTH-RH",
+      "family": "GP",
+      "frontlevel_lean": "KQGPBKQRHilbert.AllDepth.actual_subexponential_and_pole_growth_imply_RH : ∀ X : NativeSolobolo.CenteredXiGeometry, KQGPBKQRHilbert.AllDepth.ActualXiZeroCoverage X → KQGPBKQRHilbert.AllDepth.CanonicalPoleGrowth X NativeSoloboloNegativity.xiWidderMoment → KQGPBKQRHilbert.AllDepth.ActualXiSubexponential → _root_.RiemannHypothesis",
+      "shape": "implication",
+      "orientation": [
+        "forward"
+      ],
+      "provider": {
+        "repo": "randogelist/Riemann-Hypothesis-Final",
+        "ref": "main",
+        "path": "AllDepth/SubexpEnvelope.lean",
+        "declaration": "KQGPBKQRHilbert.AllDepth.actual_subexponential_and_pole_growth_imply_RH"
+      },
+      "backstream": "Centered closure plus explicit actual-zero coverage.",
+      "evidence": {
+        "class": "SOURCE_PRESENT_AUDIT_PENDING"
+      },
+      "spine_design_eligible": true,
+      "final_merge_ready": false
+    }
+  ],
+  "open_sockets": [
+    {
+      "id": "ACTUALGP-RIGHTZF-REGULAR",
+      "frontlevel_lean": "RHSpine.Local.ActualGP.B2 : RHSpine.Local.ActualGP.RightZeroFree → RHSpine.Local.ActualGP.ActualMathlibGPRegular",
+      "status": "OPEN_SOCKET_NO_PROVIDER",
+      "first_obstruction": "Prove nonvanishing of both literal Mathlib-xi slit-theta denominators on every positive-anchor strict-interior Cayley pair from right-half-plane zeta zero-freeness."
+    },
+    {
+      "id": "ACTUALGP-REGULAR-RH",
+      "frontlevel_lean": "RHSpine.Local.ActualGP.B3 : RHSpine.Local.ActualGP.ActualMathlibGPRegular → _root_.RiemannHypothesis",
+      "status": "OPEN_SOCKET_NO_PROVIDER",
+      "first_obstruction": "Bind all actual nontrivial xi zeros into the literal Cayley pole geometry and apply the interior-pole theorem contrapositively."
+    },
+    {
+      "id": "DUAL-ADMISSION-PLUS-RH",
+      "frontlevel_lean_target": "nativeRH_of_dualCandidateAdmissionPlus : DualCandidateAdmissionPlus → _root_.RiemannHypothesis",
+      "status": "DEFERRED_LANGUAGE_EXTENSION",
+      "first_obstruction": "The present strict checker lacks the signed next-defect transport rule; a sound transport-aware checker and accepted payload for candidate 9747 or 10229 are required."
+    }
+  ],
+  "status_effect": {
+    "main_spine_mutated": false,
+    "local_spine_status_changed": false,
+    "evidence_promoted": false,
+    "local_lean_executed": false
+  }
+}
