@@ -1,0 +1,184 @@
+STRENGTHEN RULE v1.0
+====================
+STATUS := FROZEN
+DATE := 2026-11-23
+
+PURPOSE
+=======
+Allow any named frozen workflow/rule specification to be made stricter or more
+capable when its current formulation is judged insufficient.
+
+CANONICAL COMMAND
+=================
+COMMAND("strenghten <rule>") :=
+  strengthen the named rule under this protocol.
+
+Alias:
+  COMMAND("strengthen <rule>") := COMMAND("strenghten <rule>").
+
+The misspelled form "strenghten" is intentionally accepted as a frozen command.
+
+TARGET RESOLUTION
+=================
+<rule> may identify a frozen rule/specification by:
+  - canonical name, e.g. WARMBASE;
+  - indexed name, e.g. CI OBSERVABILITY;
+  - spec file, e.g. SYNC_MAIN.txt;
+  - unambiguous shorthand used in project context.
+
+If multiple rules match materially different targets:
+  report ambiguity before mutation.
+
+STRENGTHENING PRINCIPLE
+=======================
+A strengthening must make the rule at least as demanding, protective, precise,
+observable, or capable as before.
+
+The new rule should preserve all still-useful guarantees of the old version.
+
+STRICT_STRENGTHENING :=
+  NEW_REQUIREMENTS ⊇ OLD_REQUIREMENTS
+  OR
+  an explicitly documented replacement that provides a stronger guarantee.
+
+A change that merely relaxes/removes a requirement is NOT a strengthening.
+
+NO_SILENT_WEAKENING := TRUE.
+
+VERSIONING
+==========
+Every strengthening creates a new rule version.
+
+Example:
+  WARMBASE v1.0
+  -> strenghten WARMBASE
+  -> WARMBASE v1.1 or v2.0 depending on scope.
+
+Version guidance:
+  PATCH/MINOR:
+    stricter detail, added observability, added invariant, compatible extension.
+  MAJOR:
+    changes the operating model or invalidates assumptions made by older
+    branches/workflows.
+
+The previous version remains historical provenance and MUST NOT be erased.
+
+STRENGTHENING PROCEDURE
+=======================
+1. Resolve the exact target rule and current version.
+2. Read its canonical spec, GPT entry, index entry, and dependent rules.
+3. Identify why the rule is insufficient.
+4. Derive the stronger invariant/requirements.
+5. Check that useful prior protections are preserved.
+6. Classify compatibility:
+     BACKWARD_COMPATIBLE
+     REQUIRES_SYNC_WORKFLOW
+     REQUIRES_CI_REFRESH
+     REQUIRES_METRIC_RECOMPUTE
+     REQUIRES_EVIDENCE_REAUDIT
+     BREAKING_WORKFLOW_CHANGE.
+7. Write the new canonical rule version.
+8. Record a STRENGTHENING_DELTA:
+     old version,
+     new version,
+     added requirements,
+     replaced requirements,
+     preserved guarantees,
+     affected branches/surfaces,
+     required follow-up.
+9. Update GPT.txt and INDEX-WORTHY.txt.
+10. Mark dependent branch workflow baselines stale where applicable.
+11. Use Sync Workflow to propagate workflow-only strengthening.
+12. If mathematical/evidence acceptance rules changed, re-audit affected current
+    claims before treating them as compliant with the stronger version.
+
+EVIDENCE SEMANTICS
+==================
+Strengthening a rule does NOT rewrite history.
+
+A successful receipt under an older rule remains historical evidence for what
+that older rule checked.
+
+If the stronger rule adds new checks:
+  OLD_RECEIPT := HISTORICALLY_VALID
+  CURRENT_COMPLIANCE := PENDING_REAUDIT
+until the stronger checks pass.
+
+A strengthening MUST NOT retroactively claim an older receipt checked something
+it did not check.
+
+BRANCH SEMANTICS
+================
+For workflow-only rules:
+  strenghten <rule>
+  -> update main canonical workflow
+  -> affected long-lived branches become WORKFLOW_SYNC_STALE
+  -> Sync Workflow propagates/adapts the stronger rule.
+
+For branch-local rules:
+  strengthening may be performed on that branch first;
+  it becomes canonical main policy only after an appropriate Sync Main or
+  explicit main rule update.
+
+For mathematical proof rules:
+  strengthening may change what is required for future promotion/sealing, but
+  does not itself change theorem truth, Bridge closure, or project goal.
+
+INTERACTION WITH SYNC WORKFLOW
+==============================
+If a strengthened rule is part of the inherited workflow surface:
+  Sync Workflow must adopt/adapt its newest version.
+
+A branch may record an explicit override only when the stronger rule permits it.
+Overrides must never silently weaken a mandatory safety/evidence invariant.
+
+INTERACTION WITH SYNC MAIN
+==========================
+Reason Sync-Main must consider whether the source branch satisfies the current
+strengthened main rules.
+
+Sync Main should not downgrade main from a stronger rule version to an older
+branch rule version.
+
+RULE_VERSION_PRIORITY :=
+  canonical newer main workflow rule wins for workflow semantics,
+  while branch mathematical priority remains governed by SYNC_MAIN.
+
+INTERACTION WITH EVIDENCE / SEALS
+=================================
+If strengthening affects:
+  exact-type requirements,
+  axiom requirements,
+  hidden-premise rules,
+  integrated-composition requirements,
+  cutout requirements,
+  metric methodology,
+  CI evidence retention,
+then current active claims may require refreshed evidence under the new rule.
+
+Historical seals remain historical.
+Current seal/compliance may become STALE_PENDING_REAUDIT if the stronger rule
+introduces checks not present in the original receipt.
+
+OUTPUT
+======
+After "strenghten <rule>", report concisely:
+  TARGET_RULE
+  OLD_VERSION
+  NEW_VERSION
+  STRENGTHENING_DELTA
+  COMPATIBILITY_CLASS
+  AFFECTED_SURFACES
+  REQUIRED_FOLLOW_UP
+  NEW_MAIN_SHA if main was mutated.
+
+PROHIBITIONS
+============
+STRENGTHEN_RULE ⇏ PROJECT_GOAL_CHANGE.
+STRENGTHEN_RULE ⇏ THEOREM_PROOF.
+STRENGTHEN_RULE ⇏ A_TIER.
+STRENGTHEN_RULE ⇏ SPINE_SEALED.
+STRENGTHEN_RULE ⇏ !=!.
+STRENGTHEN_RULE ⇏ !!!!.
+
+NO LOCAL LEAN EXECUTION.

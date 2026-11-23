@@ -1,0 +1,47 @@
+RUNNER POOL POLICY v1.0
+=======================
+STATUS := FIXED
+TARGET_POOL_SIZE := 16
+HOST := custom RH-Spine verifier server
+DATE := 2026-11-23
+
+POLICY
+======
+- Maintain sixteen registered Linux self-hosted runner services on the custom host.
+- Existing five runner identities are preserved.
+- Add eleven generic rh-spine workers.
+- Do not pre-emptively throttle concurrency.
+- Observe contention, OOM, timeout, or latency problems through retained CI runs.
+- Tune worker classes/thread budgets only after empirical CI evidence shows a problem.
+- WARMBASE/cutout-first remains the normal verifier workload; cold dependency builds are not the planning baseline.
+
+EXPECTED RUNNERS
+================
+Existing:
+  rh-spine-main
+  rh-spine-b0
+  rh-spine-b1
+  rh-spine-b2
+  rh-spine-b3
+
+Added:
+  rh-spine-w05
+  rh-spine-w06
+  rh-spine-w07
+  rh-spine-w08
+  rh-spine-w09
+  rh-spine-w10
+  rh-spine-w11
+  rh-spine-w12
+  rh-spine-w13
+  rh-spine-w14
+  rh-spine-w15
+
+All added workers carry:
+  self-hosted, linux, x64, rh-spine, rh-spine-worker
+
+OBSERVATION RULE
+================
+RUNNER_POOL_TARGET := 16.
+If resource pressure occurs, treat CI evidence as the trigger for strengthening
+the runner-pool scheduling rule rather than reducing capacity pre-emptively.

@@ -50,3 +50,11 @@ RH-SPINE ACTIVE INDEX
   !=!: EMITTED
   admission: UNADMITTED
   !!!!: NOT EMITTED
+
+[WORKFLOW-SYNC] SYNCED TO MAIN
+  base: ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+  role: CI_EXPERIMENT
+  verifier helpers: already byte-identical to main
+  adopted: metrics/sync/strengthen/runner-pool policy
+  branch mathematics changed: NO
+

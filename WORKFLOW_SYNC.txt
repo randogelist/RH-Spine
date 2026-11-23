@@ -1,0 +1,48 @@
+WORKFLOW SYNC RECORD
+====================
+DATE := 2026-11-23
+BRANCH := ci/persistent-verifier-cache
+WORKFLOW_SYNC_VERSION := 1.0
+WORKFLOW_BASE_SHA := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+STATUS := SYNCED_CURRENT_VERIFIER_HELPERS
+
+CANONICAL_SOURCE := main@ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+BRANCH_ROLE := CI_EXPERIMENT
+
+ADOPTED_WORKFLOW_FEATURES := {
+  WARMBASE v1.0,
+  SPINE WORKFLOW v2.0,
+  CI OBSERVABILITY v1.0,
+  successful-run retention,
+  STRUCTURAL METRICS / CUTOUT-FIRST v1.1,
+  Sync Workflow v1.0,
+  Sync Main v1.0,
+  Reason Sync-Main v1.0,
+  Strengthen Rule v1.0,
+  runner pool target 16
+}.
+
+PRESERVED_BRANCH_STATE := {
+  persistent-verifier-cache experiment,
+  Docker snapshot probe,
+  WARMBASE channel,
+  existing external CI evidence
+}.
+
+BRANCH_ADAPTATIONS := {
+  scope := CI_EXPERIMENT,
+  runner selection := generic rh-spine pool,
+  structural cutout := NOT_APPLICABLE_TO_CACHE_EXPERIMENT_ITSELF
+}.
+
+VERIFIER_HELPER_STATUS :=
+  attach-verifier-cache.sh,
+  run-with-last-good-build-cache.sh,
+  verifier-cache-key.sh,
+  warm-verifier-endpoints.sh
+  are byte-identical to main at sync time.
+
+UNRESOLVED_WORKFLOW_CONFLICTS := NONE.
+VERIFICATION_EFFECT := no executable verifier helper changed during this sync.
+
+NO LOCAL LEAN EXECUTION.
