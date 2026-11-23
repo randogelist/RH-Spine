@@ -3,10 +3,10 @@ WORKFLOW SYNC RECORD
 DATE := 2026-11-23
 BRANCH := research/solobolo-residual-spine
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := 346cf4441245d15bd4b1561bcaef8a792c18c27d
+WORKFLOW_BASE_SHA := ee5c9030dbb92d4d416d1a599606c582da2634a8
 STATUS := SYNCED_REQUIRES_EXTERNAL_VERIFICATION
 
-CANONICAL_SOURCE := main@346cf4441245d15bd4b1561bcaef8a792c18c27d
+CANONICAL_SOURCE := main@ee5c9030dbb92d4d416d1a599606c582da2634a8
 BRANCH_ROLE := LOCAL_SPINE
 PROJECT_GOAL := _root_.RiemannHypothesis
 LOCAL_ROUTE := SOLOBOLO residual Local_spine conditional A0 -> RH.
@@ -92,3 +92,10 @@ native cancel-in-progress := FALSE
 cutout amendments := UNLIMITED
 dedicated cutout lane := PENDING until a branch cutout exists
 mathematical source changed by sync := NO
+
+
+PINNED INITIAL NATIVE BASE
+--------------------------
+NATIVE_ADMISSION_BASE.txt := eb461568708079d457fa587eecb20d7c27ce4ac2
+meaning := cumulative native delta is measured from the pre-policy branch math
+head until the first successful Last-Good source SHA exists.
