@@ -60,7 +60,8 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
           lake build Spine 2>&1 | tee ci-results/spine-build.log
-          lake env lean Bridges/RHPZeroFreeToRH.lean 2>&1 | tee ci-results/b3-endpoint-types.log
+          lake build Bridges 2>&1 | tee ci-results/bridge-build.log
+          lake env lean Bridges/B3EndpointTypes.lean 2>&1 | tee ci-results/b3-endpoint-types.log
 
       - name: Preserve B3 evidence
         if: always()
