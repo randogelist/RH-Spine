@@ -1,4 +1,4 @@
-import Mathlib
+import Formalism.StatementOC
 
 /-!
 # Local chain spine kernel
