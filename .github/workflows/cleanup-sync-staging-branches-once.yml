@@ -10,11 +10,11 @@ permissions:
 
 concurrency:
   group: rh-spine-sync-staging-cleanup-once
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   cleanup:
-    runs-on: [self-hosted, linux, x64, rh-spine]
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b3]
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ github.token }}
