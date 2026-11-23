@@ -1,5 +1,5 @@
 NO-ADMISSION PUBLISHED-PNT SPINE STATUS
-VERSION: 0.2.0
+VERSION: 0.3.0
 BRANCH: spine/published-pnt-no-admission-self-contained
 BASE: main@21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
 MODE: SOURCE_ONLY / EXTERNAL CI REQUIRED
@@ -20,13 +20,29 @@ A3  RHNoAdmissionSpine.RightHalfPlaneZeroFreeNode
 B3  RHNoAdmissionSpine.bridge_rightHalfPlaneZeroFree_to_nativeRH
 A4  _root_.RiemannHypothesis
 
-UNCONDITIONAL SEED
-------------------
-RHNoAdmissionSpine.publishedLiteratureInputs : A0
+UNCONDITIONAL NATIVE PREFIX
+---------------------------
+A0  RHNoAdmissionSpine.publishedLiteratureInputs
+A1  RHNoAdmissionSpine.publishedWindowGain
+A2  RHNoAdmissionSpine.publishedDiagonalWindows
+A3  RHNoAdmissionSpine.publishedRightHalfPlaneZeroFree
+A4  RHNoAdmissionSpine.nativeRH
 
-INTEGRATED ENDPOINT
+NATIVE MODULE ORDER
 -------------------
-RHNoAdmissionSpine.nativeRH : _root_.RiemannHypothesis
+Spine/NoAdmission/Seed.lean
+Spine/NoAdmission/Native/PublishedWindowGain.lean
+Spine/NoAdmission/Native/PublishedDiagonalWindows.lean
+Spine/NoAdmission/Native/PublishedRightHalfPlaneZeroFree.lean
+Spine/NoAdmission/Native/NativeRH.lean
+
+NATIVE CUTOUT ORDER
+-------------------
+Cutouts/NoAdmission/PublishedLiteratureInputs.lean
+Cutouts/NoAdmission/PublishedWindowGain.lean
+Cutouts/NoAdmission/PublishedDiagonalWindows.lean
+Cutouts/NoAdmission/PublishedRightHalfPlaneZeroFree.lean
+Cutouts/NoAdmission/NativeRH.lean
 
 SEPARATION
 ----------
@@ -49,22 +65,37 @@ WORKFLOW FEATURES
 -----------------
 WARMBASE: BRANCH-ADAPTED / PREPARED
 CI OBSERVABILITY: SYNCED
-CUTOUT-FIRST: SYNCED
-EXACT CUTOUT: Cutouts/NoAdmission/NativeRH.lean
+CUTOUT-FIRST: NATIVE PREFIX LADDER PREPARED
+NATIVE CUTOUT COUNT: 5
+TERMINAL METRIC CUTOUT: Cutouts/NoAdmission/NativeRH.lean
 STRUCTURAL METRIC: UNMEASURED
 ROUTE MANIFEST: metrics/routes/local.no_admission_published_pnt.nativeRH.json
+
+CI ORDER
+--------
+A0 native cutout
+-> A1 native cutout
+-> A2 native cutout
+-> A3 native cutout
+-> A4 nativeRH cutout
+-> native cutout axiom gate
+-> terminal structural metric
+-> broad Local Spine integration build
+-> complete multi-theorem axiom gate.
 
 EVIDENCE STATUS
 ---------------
 Identity index: COMPLETE
-Source cutout: COMPLETE
+Native module extraction: PREPARED
+Native cutout ladder: PREPARED
 Conditional endpoint register: COMPLETE
 Generic endpoint composition: PREPARED
 Exact bridge signatures: PREPARED
 Integrated composition: PREPARED
 Matching external compilation: PENDING
-Exact-type audit: PENDING
-Transitive axiom audit: PENDING
+Native exact-type/axiom audit: PENDING
+Integrated exact-type audit: PENDING
+Integrated transitive axiom audit: PENDING
 Structural metric receipt: PENDING
 
 No A_TIER_UNCONDITIONAL, SPINE_SEALED, or root-closure claim is made before the

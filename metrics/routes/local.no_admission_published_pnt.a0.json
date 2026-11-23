@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "metric_id": "local.no_admission_published_pnt.a0",
+  "route": "LOCAL/NO_ADMISSION_PUBLISHED_PNT/A0",
+  "theorem": "RHNoAdmissionSpine.publishedLiteratureInputs",
+  "cutout": "Cutouts/NoAdmission/PublishedLiteratureInputs.lean",
+  "project_prefixes": [
+    "PNTCertificate/",
+    "Spine/NoAdmission/"
+  ],
+  "project_exclude_prefixes": [
+    "Cutouts/",
+    "vendor/",
+    "third_party/"
+  ],
+  "toolchain_baseline_excluded": true,
+  "line_unit": "physical_source_lines"
+}

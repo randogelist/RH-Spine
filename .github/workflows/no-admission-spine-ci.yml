@@ -1,5 +1,5 @@
-name: "[LOCAL][PUBLISHED_PNT][A0→RH][WARMBASE] No-admission spine"
-run-name: "[LOCAL][PUBLISHED_PNT][A0→RH][EXACT_AUDIT] ${{ github.sha }}"
+name: "[LOCAL][PUBLISHED_PNT][NATIVE_PREFIX→RH][WARMBASE] No-admission spine"
+run-name: "[LOCAL][PUBLISHED_PNT][A0→A4][EXACT_AUDIT] ${{ github.sha }}"
 
 on:
   push:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   lean:
-    name: "[A0→RH][LOCAL_SPINE] Cutout + composition + axiom audit"
+    name: "[A0→A4][NATIVE_CUTOUTS] Prefix cutouts + composition audit"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
@@ -112,13 +112,42 @@ jobs:
           bash ops/warmbase/report-state.sh \
             | tee ci-results/warmbase-before.log
 
-      - name: CUTOUT-FIRST — verify, measure, then compile integration
+      - name: NATIVE-CUTOUT-FIRST — verify prefix, then composition
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           start="$(date +%s)"
           bash ops/warmbase/run-candidate-from-last-good.sh \
-            bash -lc 'set -euo pipefail; lake build Cutouts.NoAdmission.NativeRH 2>&1 | tee ci-results/cutout-build.log; lake env lean Cutouts/NoAdmission/NativeRH.lean 2>&1 | tee ci-results/cutout-audit.log; python3 ops/measure-lean-cutout.py --cutout Cutouts/NoAdmission/NativeRH.lean --route-manifest metrics/routes/local.no_admission_published_pnt.nativeRH.json --out-json ci-results/structural-metric.json --out-comment ci-results/structural-metric-comment.txt; lake build Spine.NoAdmission 2>&1 | tee ci-results/build.log; lake env lean Spine/NoAdmission/EndpointTypes.lean 2>&1 | tee ci-results/types.log; python3 ci/verify_no_admission_audit.py ci-results/types.log 2>&1 | tee ci-results/axiom-audit.log'
+            bash -lc '
+              set -euo pipefail
+              : > ci-results/native-cutouts.log
+              for spec in \
+                "Cutouts.NoAdmission.PublishedLiteratureInputs|Cutouts/NoAdmission/PublishedLiteratureInputs.lean|a0" \
+                "Cutouts.NoAdmission.PublishedWindowGain|Cutouts/NoAdmission/PublishedWindowGain.lean|a1" \
+                "Cutouts.NoAdmission.PublishedDiagonalWindows|Cutouts/NoAdmission/PublishedDiagonalWindows.lean|a2" \
+                "Cutouts.NoAdmission.PublishedRightHalfPlaneZeroFree|Cutouts/NoAdmission/PublishedRightHalfPlaneZeroFree.lean|a3" \
+                "Cutouts.NoAdmission.NativeRH|Cutouts/NoAdmission/NativeRH.lean|a4"
+              do
+                IFS="|" read -r module file label <<< "$spec"
+                echo "NATIVE_CUTOUT_START=$label module=$module file=$file"
+                lake build "$module" 2>&1 | tee "ci-results/cutout-$label-build.log"
+                lake env lean "$file" 2>&1 \
+                  | tee "ci-results/cutout-$label-audit.log" \
+                  | tee -a ci-results/native-cutouts.log
+                echo "NATIVE_CUTOUT_PASS=$label"
+              done
+              python3 ci/verify_native_cutout_audit.py ci-results/native-cutouts.log \
+                | tee ci-results/native-cutouts-axiom-audit.log
+              python3 ops/measure-lean-cutout.py \
+                --cutout Cutouts/NoAdmission/NativeRH.lean \
+                --route-manifest metrics/routes/local.no_admission_published_pnt.nativeRH.json \
+                --out-json ci-results/structural-metric.json \
+                --out-comment ci-results/structural-metric-comment.txt
+              lake build Spine.NoAdmission 2>&1 | tee ci-results/build.log
+              lake env lean Spine/NoAdmission/EndpointTypes.lean 2>&1 | tee ci-results/types.log
+              python3 ci/verify_no_admission_audit.py ci-results/types.log 2>&1 \
+                | tee ci-results/axiom-audit.log
+            '
           finish="$(date +%s)"
           echo "candidate_seconds=$((finish-start))" | tee ci-results/timing.txt
 
@@ -133,7 +162,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rh-spine-local-published-pnt-a0-rh-${{ github.sha }}-${{ github.run_attempt }}
+          name: rh-spine-local-published-pnt-native-cutouts-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90

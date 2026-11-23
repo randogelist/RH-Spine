@@ -1,9 +1,10 @@
-import Spine.NoAdmission.TopLevel
+import Spine.NoAdmission.Native.NativeRH
 
 /-!
-# Cutout: no-admission published-PNT native RH endpoint
+# Native cutout A4: no-admission published-PNT RH endpoint
 
-Minimal audit root for the exact Local Spine terminal theorem.
+Minimal audit root for the terminal premise-free native theorem.  Earlier
+native nodes have their own cutouts and are compiled first by CI.
 
 STRUCTURAL_METRIC_METADATA
 metric_version: 1.1

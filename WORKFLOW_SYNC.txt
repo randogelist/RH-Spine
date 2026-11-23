@@ -24,10 +24,17 @@ ADOPTED_WORKFLOW_FEATURES := {
 BRANCH_ADAPTATIONS := {
   workflow scope := LOCAL,
   semantic stage := PUBLISHED_PNT,
-  audited edge := A0->RH,
-  exact cutout := Cutouts/NoAdmission/NativeRH.lean,
-  exact theorem := RHNoAdmissionSpine.nativeRH,
-  route manifest := metrics/routes/local.no_admission_published_pnt.nativeRH.json,
+  audited edge := A0->A4,
+  verification order := native premise-free prefix before broad composition,
+  native cutouts := {
+    Cutouts/NoAdmission/PublishedLiteratureInputs.lean,
+    Cutouts/NoAdmission/PublishedWindowGain.lean,
+    Cutouts/NoAdmission/PublishedDiagonalWindows.lean,
+    Cutouts/NoAdmission/PublishedRightHalfPlaneZeroFree.lean,
+    Cutouts/NoAdmission/NativeRH.lean
+  },
+  terminal exact theorem := RHNoAdmissionSpine.nativeRH,
+  terminal route manifest := metrics/routes/local.no_admission_published_pnt.nativeRH.json,
   WARMBASE channel := no-admission-published-pnt
 }.
 
@@ -35,7 +42,9 @@ WORKFLOW_OVERRIDES := {
   retain branch-owned self-contained WARMBASE implementation under ops/warmbase/;
   extend the cache key with SOURCE_PIN.json and the branch frontier manifest;
   retain indexed source-blob and no-admission shortcut guards;
-  retain the branch-specific multi-theorem standard-axiom gate
+  retain the branch-specific multi-theorem standard-axiom gate;
+  run a dedicated standard-axiom gate over all five native cutouts before the
+  broad Local Spine integration build
 }.
 
 PRESERVED_BRANCH_STATE := {
@@ -46,20 +55,29 @@ PRESERVED_BRANCH_STATE := {
   all four Bridge signatures and theorem bodies,
   publishedLiteratureInputs seed,
   conditional endpoint harness,
-  nativeRH composition,
+  nativeRH theorem,
   no-admission route choice,
   PREPARED evidence status
+}.
+
+SOURCE_REORGANIZATION := {
+  premise-free native node theorems moved from one broad TopLevel module into
+  ordered prefix modules under Spine/NoAdmission/Native/;
+  theorem names, exact types, proofs, Bridge route, and mathematical content are
+  preserved;
+  TopLevel now re-exports Composition + Native surfaces
 }.
 
 UNRESOLVED_WORKFLOW_CONFLICTS := NONE.
 
 METRIC_STATUS := UNMEASURED.
-METRIC_STALE_REASON := new cutout/route manifest introduced by workflow sync.
+METRIC_STALE_REASON := native source modules and cutout ladder introduced; a new
+matching external terminal cutout measurement is required.
 
 VERIFICATION_EFFECT :=
   workflow and compilation/audit surfaces changed;
   matching authorized external CI is required;
-  no Bridge, theorem, or A-tier status is promoted by this sync.
+  no Bridge, theorem, or A-tier status is promoted by this sync or cutout split.
 
 SYNC_WORKFLOW_DOES_NOT_IMPLY := {
   GOAL_CHANGE,
