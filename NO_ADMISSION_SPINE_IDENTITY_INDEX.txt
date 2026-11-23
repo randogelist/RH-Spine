@@ -1,0 +1,164 @@
+NO-ADMISSION PUBLISHED-PNT SPINE IDENTITY INDEX
+VERSION: 0.1.0
+BRANCH: spine/published-pnt-no-admission-self-contained
+BASE_COMMIT: 21c4b61ea5ef152b1e67adadbdcf9b6e4c6bfde8
+MODE: SOURCE_ONLY / NO LOCAL LEAN EXECUTION
+
+SCOPE
+-----
+Construct a new explicit RH spine from the published quantitative zeta-window
+route. The new spine must not import or use Spine.DummyAdmission, an admission
+checker, a witness tag, or RHSpine.AdmissionAnchor.
+
+SOURCE FILE IDENTITIES
+----------------------
+PNTCertificate/Canonical.lean
+  blob: 7808d7452eda7ca302bdcf0b6dda165fc6fcdd58
+  - PNTCertificate.zetaFamily
+  - PNTCertificate.zetaFamily_gm_eq_gz
+  - PNTCertificate.zetaLevel_kept
+  - PNTCertificate.zetaLevel_gm_eq_gz
+  - PNTCertificate.zeta_ne_zero_of_family_zeroFree
+
+PNTCertificate/Arithmetic.lean
+  blob: 6b8c08f1474d7133bddb5bfeae3cea942e1bd5a9
+  - PNTCertificate.stageQ
+  - PNTCertificate.oddExponent
+  - PNTCertificate.oddIndex
+  - PNTCertificate.oddExponent_eq_half_add
+  - PNTCertificate.rpow_pow_oddExponent
+  - PNTCertificate.oddPower_le_iff_le_rpow
+  - PNTCertificate.exists_diagonal_stage
+
+PNTCertificate/PublishedCut.lean
+  blob: 4edab925772335cd3c180bb1436fba0e30907cde
+  - PNTCertificate.ZetaWindowGain
+  - PNTCertificate.zeta_ne_zero_right_of_windowGain
+  - PNTCertificate.nativeRH_of_zetaWindowGain
+
+PNTCertificate/DiagonalWindows.lean
+  blob: 82ea14ee7d0e084dd2d3656c0fdf40654cf9a7e0
+  - PNTCertificate.IntegerWindow
+  - PNTCertificate.DiagonalIntegerWindowsAt
+  - PNTCertificate.DiagonalIntegerWindows
+  - PNTCertificate.integerWindow_of_rpow_window
+  - PNTCertificate.zeta_ne_zero_right_of_diagonalIntegerWindowsAt
+  - PNTCertificate.nativeRH_of_diagonalIntegerWindowsAt
+  - PNTCertificate.nativeRH_of_diagonalIntegerWindows
+
+PNTCertificate/Extraction.lean
+  blob: 8afa377cd6a843650842d0596236966ca4cf5b76
+  - PNTCertificate.hasWindows_gz_oddExponent_of_zetaWindowGain
+  - PNTCertificate.ceil_integerWindow_mem_threeHalves
+  - PNTCertificate.diagonalIntegerWindows_of_zetaWindowGain
+  - PNTCertificate.nativeRH_of_zetaWindowGain_via_diagonal
+
+PNTCertificate/PublishedInputs.lean
+  blob: 25cc14dd99834155815916777c85624bcd38814f
+  - PNTCertificate.zetaWindowGain_of_topG
+  - PNTCertificate.zetaWindowGain_of_plugInputs
+  - PNTCertificate.zetaWindowGain_of_altPlugInputs
+  - PNTCertificate.diagonalIntegerWindows_of_plugInputs
+  - PNTCertificate.diagonalIntegerWindows_of_altPlugInputs
+
+PNTCertificate/PublishedLiterature.lean
+  blob: 6491a7b8d07d83c2a2b2ddac039671cfb1925dfe
+  - PNTCertificate.zetaWindowGain_of_thetaInputs
+  - PNTCertificate.zetaWindowGain_of_literature_of_vWin
+  - PNTCertificate.publishedZetaWindowGain
+  - PNTCertificate.publishedDiagonalIntegerWindows
+  - PNTCertificate.publishedRH_via_diagonalPNT
+
+EXACT REUSABLE TYPES
+--------------------
+PNTCertificate.zetaWindowGain_of_literature_of_vWin
+  (O : UpperTheory.LiteratureTheorems.OpenLiteratureStatements)
+  (hV : UpperTheory.Top.VWin) :
+  PNTCertificate.ZetaWindowGain
+
+PNTCertificate.diagonalIntegerWindows_of_zetaWindowGain
+  PNTCertificate.ZetaWindowGain ->
+  PNTCertificate.DiagonalIntegerWindows
+
+PNTCertificate.zeta_ne_zero_right_of_diagonalIntegerWindowsAt
+  PNTCertificate.DiagonalIntegerWindowsAt shift start ->
+  forall s : Complex,
+    (1 : Real) / 2 < s.re -> s != 1 -> riemannZeta s != 0
+
+Formalism.VW.rh_of_right
+  (forall s : Complex,
+    (1 : Real) / 2 < s.re -> s != 1 -> riemannZeta s != 0) ->
+  _root_.RiemannHypothesis
+
+NEW SPINE NODES
+---------------
+A0 := PublishedLiteratureInputs
+      Exists O : UpperTheory.LiteratureTheorems.OpenLiteratureStatements,
+        UpperTheory.Top.VWin
+
+A1 := WindowGainNode
+      PNTCertificate.ZetaWindowGain
+
+A2 := DiagonalWindowsNode
+      PNTCertificate.DiagonalIntegerWindows
+
+A3 := RightHalfPlaneZeroFreeNode
+      forall s : Complex,
+        (1 : Real) / 2 < s.re -> s != 1 -> riemannZeta s != 0
+
+A4 := TerminalRH
+      _root_.RiemannHypothesis
+
+NEW BRIDGE SIGNATURES
+---------------------
+B0 : A0 -> A1
+  Source identity:
+    PNTCertificate.zetaWindowGain_of_literature_of_vWin
+
+B1 : A1 -> A2
+  Source identity:
+    PNTCertificate.diagonalIntegerWindows_of_zetaWindowGain
+
+B2 : A2 -> A3
+  Source identity:
+    PNTCertificate.zeta_ne_zero_right_of_diagonalIntegerWindowsAt
+  Required operation:
+    unpack the existential shift/start stream, then apply the At theorem.
+
+B3 : A3 -> A4
+  Source identity:
+    Formalism.VW.rh_of_right
+
+UNCONDITIONAL SEED
+------------------
+Construct A0 from the same exact source terms used by
+PNTCertificate.publishedZetaWindowGain:
+
+  hrow := UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter
+  O := <hrow, UpperTheory.Zero.LLC.recTExists, hrow>
+  hV := UpperTheory.One.vwin_of_row hrow
+
+TARGET COMPOSITION
+------------------
+publishedLiteratureInputs : A0
+bridge0 : A0 -> A1
+bridge1 : A1 -> A2
+bridge2 : A2 -> A3
+bridge3 : A3 -> A4
+
+publishedWindowGain        := bridge0 publishedLiteratureInputs
+publishedDiagonalWindows   := bridge1 publishedWindowGain
+publishedRightZeroFree     := bridge2 publishedDiagonalWindows
+nativeRH                   := bridge3 publishedRightZeroFree
+
+INITIAL STATUS
+--------------
+A0 seed: PREPARED
+B0: PREPARED
+B1: PREPARED
+B2: PREPARED
+B3: PREPARED
+Integrated composition: PREPARED
+
+No bridge is A_TIER_UNCONDITIONAL until a matching external source compile,
+exact-type audit, and transitive axiom audit complete for this branch revision.
