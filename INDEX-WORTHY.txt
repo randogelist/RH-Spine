@@ -48,7 +48,7 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
 
 [PW-WORKFLOW-001] Sync Workflow v1.0 — CURRENT
   WORKFLOW_BASE_SHA:
-    0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
+    ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
 
   Adopted workflow surfaces:
     WARMBASE v1.0
@@ -58,6 +58,7 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
     Sync Main v1.0 semantics
     Reason Sync-Main v1.0 semantics
     Strengthen Rule v1.0
+    Runner Pool Policy v1.0
     successful-evidence retention
     inspected-failure cleanup
 
@@ -68,15 +69,16 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
     local.published-window-direct.conditional
     LOCAL/PUBLISHED_WINDOW_DIRECT/P0_TO_RH_CONDITIONAL
 
-  Branch overrides:
-    runner rh-spine-b0
+  Branch adaptations:
+    shared runner selector [self-hosted, linux, x64, rh-spine]
     branch-local WARMBASE frontier
     cancelled-run sieve
     no-admission route
+    main-owned runner provisioning workflow/scaler
 
   Status:
     CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC.
-    No theorem, cutout, metric route, workflow YAML, Bridge or evidence status
+    No theorem, cutout, metric route, Bridge, audit command or evidence status
     changed in this synchronization.
 
 [PW-WORKFLOW-002] Sync Main v1.0 — AVAILABLE, NOT EXECUTED
@@ -113,3 +115,19 @@ PUBLISHED WINDOW DIRECT SPINE — INDEX-WORTHY REGISTER
 
   Canonical specification:
     STRENGTHEN_RULE.txt
+
+[PW-CI-001] Runner Pool Policy v1.0 — ADOPTED
+  target registered Linux workers: 16
+  existing canonical identities preserved: 5
+  generic workers added: 11
+  local workflow selector:
+    [self-hosted, linux, x64, rh-spine]
+  baseline workload:
+    WARMBASE hot incremental + cutout-first verification
+  scheduling policy:
+    no pre-emptive throttling; strengthen only from retained CI evidence.
+  branch-local specification:
+    RUNNER_POOL_POLICY.txt
+  main-owned provisioning support:
+    .github/workflows/scale-runner-pool-16.yml
+    ops/scale-netcup-runners-16.sh

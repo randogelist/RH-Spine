@@ -46,12 +46,20 @@ CI_RUN_SIEVE:
   failure_timeout_action_required := always retained
   outputs := ci-results/ci-run-sieve.json + ci-results/ci-run-sieve.md
 
+RUNNER_POOL:
+  policy_version := 1.0
+  target := 16
+  selector := [self-hosted,linux,x64,rh-spine]
+  dedicated_b0_override := RETIRED
+  no_preemptive_throttle := TRUE
+  tune_on_ci_evidence := TRUE
+
 WORKFLOW_SYNC:
   version := 1.0
-  base_sha := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+  base_sha := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
   record := WORKFLOW_SYNC.txt
 
 DOCKER_SNAPSHOT := OPTIONAL_AFTER_PASS
 LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_RUN
-EXTERNAL_WARMBASE_RUN := PENDING_FOR_SYNCED_REVISION
+EXTERNAL_WARMBASE_RUN := PENDING_FOR_PROOF_REVISION
 A_TIER_PROMOTION := NONE

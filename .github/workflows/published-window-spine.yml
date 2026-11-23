@@ -18,13 +18,15 @@ concurrency:
 jobs:
   verify:
     name: "[P0→RH][LOCAL] Cutout-first closure + endpoint audit"
-    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b0]
+    runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: published-window-direct-v1
       WARMBASE_SOURCE_REVISION: 7963304b5175be5123ebac43061f3ea7060d5c71
-      WORKFLOW_BASE_SHA: 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
+      WORKFLOW_BASE_SHA: ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
       WORKFLOW_SYNC_VERSION: "1.0"
+      RUNNER_POOL_POLICY_VERSION: "1.0"
+      RUNNER_POOL_TARGET: "16"
     steps:
       - name: Checkout exact branch revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -37,19 +39,22 @@ jobs:
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
 
-      - name: Branch, workflow and WARMBASE identity
+      - name: Branch, workflow, runner-pool and WARMBASE identity
         run: |
           set -euo pipefail
           echo "runner=$RUNNER_NAME"
           echo "sha=$GITHUB_SHA"
           echo "workflow_base=$WORKFLOW_BASE_SHA"
           echo "workflow_sync_version=$WORKFLOW_SYNC_VERSION"
+          echo "runner_pool_policy_version=$RUNNER_POOL_POLICY_VERSION"
+          echo "runner_pool_target=$RUNNER_POOL_TARGET"
           echo "warmbase_source=$WARMBASE_SOURCE_REVISION"
           echo "channel=$RH_VERIFIER_CHANNEL"
           uname -a
           df -h "$GITHUB_WORKSPACE"
           cat BRANCH_SCOPE.txt
           cat WORKFLOW_SYNC.txt
+          cat RUNNER_POOL_POLICY.txt
           cat PUBLISHED_WINDOW_SPINE_STATUS.txt
           cat WARMBASE_STATUS.txt
           cat SOURCE_CUT_MANIFEST.json
@@ -89,6 +94,7 @@ jobs:
             echo "warmbase_cache_root=$RH_VERIFIER_CACHE_ROOT"
             echo "workflow_base_sha=$WORKFLOW_BASE_SHA"
             echo "workflow_sync_version=$WORKFLOW_SYNC_VERSION"
+            echo "runner_pool_target=$RUNNER_POOL_TARGET"
           } | tee ci-results/workflow-identity.txt
           start="$(date +%s)"
           bash ops/run-with-last-good-build-cache.sh \

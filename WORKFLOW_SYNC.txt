@@ -3,29 +3,29 @@ WORKFLOW SYNC RECORD
 DATE := 2026-11-23
 BRANCH := spine/published-window-direct-v1
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
+WORKFLOW_BASE_SHA := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
 STATUS := CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC
 
 CANONICAL_SOURCE
 ----------------
-main@0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
+main@ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
 SYNC_WORKFLOW.txt := FROZEN v1.0
 
 DELTA_FROM_PREVIOUS_BASE
 ------------------------
-previous_base := 7913ba8623f7a7e1602bc051c1d39e3a1dce08e8
-new_base := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
-main_delta_commits := 5
+previous_base := 0bb1ee26c950f4a8faf29c1ca3844d3b19bd3ec2
+new_base := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+main_delta_commits := 3
 
 SAFE_GENERIC_ADOPTIONS
 ----------------------
-- updated canonical Sync Workflow wording for the distinct Sync Main operation;
-- Sync Main v1.0 mathematical-integration operating rule;
-- Reason Sync-Main v1.0 non-mutating integration-planning rule;
-- Strengthen Rule v1.0, including the frozen "strenghten" spelling and alias;
-- rule-version priority: newer canonical main workflow rules govern workflow
-  semantics while branch mathematics remains protected;
-- old receipts remain historical evidence when stronger future rules add checks.
+- Runner Pool Policy v1.0 with fixed target size 16;
+- preservation of the existing five canonical runner identities;
+- eleven additional generic workers carrying the shared rh-spine label;
+- WARMBASE hot incremental and cutout-first verification as the capacity-planning baseline;
+- no pre-emptive concurrency throttling;
+- contention, OOM, timeout and latency evidence as the trigger for future runner-policy strengthening;
+- branch verifier routing through the shared rh-spine pool rather than a dedicated b0-only selector.
 
 PREVIOUSLY_ADOPTED_SURFACES_RETAINED
 ------------------------------------
@@ -33,23 +33,35 @@ PREVIOUSLY_ADOPTED_SURFACES_RETAINED
 - SPINE WORKFLOW v2.0;
 - CI observability and evidence retention;
 - CUTOUT-FIRST / STRUCTURAL METRICS v1.1;
+- Sync Main v1.0;
+- Reason Sync-Main v1.0;
+- Strengthen Rule v1.0;
 - dynamic metric helper;
 - exact local conditional cutout and metric route;
 - branch-local cancelled-run sieve.
 
 NEEDS_BRANCH_ADAPTATION
 -----------------------
-- Sync Main direction is fixed to:
-    spine/published-window-direct-v1 -> main.
-- Reason Sync-Main, when requested here, must analyze the no-admission
-  SourceBundle -> ZetaWindowGain -> RightHalfPlaneZeroFree -> RH Local Spine
-  against the then-current canonical main route.
-- Strengthen Rule may strengthen branch-local rules here, but only explicit
-  main rule updates or Sync Main can make branch-local rule changes canonical.
+- The local verifier job now requests:
+    [self-hosted, linux, x64, rh-spine]
+  so any compatible existing or generic worker may execute it.
+- The old dedicated rh-spine-b0 route is retired as a branch override.
+- The global provisioning workflow and root-only scaler remain main-owned
+  infrastructure; they are not duplicated as an active branch provisioning job.
+- The fixed policy specification is copied branch-locally for self-contained
+  workflow provenance.
+
+MAIN_ONLY_GLOBAL_INFRASTRUCTURE
+-------------------------------
+- .github/workflows/scale-runner-pool-16.yml
+- ops/scale-netcup-runners-16.sh
+
+Canonical revisions:
+  workflow/script source := main@ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
 
 WORKFLOW_OVERRIDES
 ------------------
-- runner := [self-hosted, linux, x64, rh-spine, rh-spine-b0]
+- runner := [self-hosted, linux, x64, rh-spine]
 - workflow_file := .github/workflows/published-window-spine.yml
 - warmbase_channel := published-window-direct-v1
 - cancellation_sieve := ops/sieve-ci-runs.sh
@@ -84,18 +96,22 @@ OPERATIONAL_STATE
 SYNC_MAIN_OPERATION := NOT_EXECUTED.
 REASON_SYNC_MAIN_PLAN := NOT_REQUESTED.
 STRENGTHEN_RULE_OPERATION := NOT_EXECUTED.
+RUNNER_POOL_POLICY := ADOPTED.
+RUNNER_POOL_TARGET := 16.
 
 VERIFICATION_EFFECT
 -------------------
 NONE_REQUIRED_FOR_THIS_SYNC_RECORD.
 
 Reason:
-  this sync changed only operating-rule specifications and provenance text.
-  It did not change Lean theorem source, imports, cutout, route manifest,
-  workflow YAML, WARMBASE frontier, exact audit command, or metric methodology.
+  this sync changes runner selection and workflow provenance only. It does not
+  change Lean theorem source, imports, cutout, route manifest, WARMBASE frontier,
+  exact audit commands, or metric methodology.
 
-The already queued branch verification remains an independent proof/evidence
-operation and is neither promoted nor invalidated by this sync record.
+The already queued verification at revision
+  6359f7b01ba5ed381155db2be48a9f5fb57ddcc8
+remains independent historical work under the prior dedicated-runner selector.
+Future runs use the shared runner pool.
 
 SYNC_WORKFLOW ⇏ GOAL_CHANGE.
 SYNC_WORKFLOW ⇏ BRIDGE_CLOSURE.
