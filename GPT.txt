@@ -60,3 +60,102 @@ WARMBASE_FAILURE := FAIL => retain diagnostics, discard candidate compiled state
 WARMBASE_DOCKER := OPTIONAL transport/snapshot layer; not required by the definition.
 COMMAND("apply WARMBASE") := enable this architecture for the active branch without changing its mathematical goal.
 
+SPINE_WORKFLOW_VERSION := 2.0.
+SPINE_WORKFLOW_STATUS := FROZEN_OPERATING_MODEL.
+
+MAIN_SPINE_ROLE :=
+  canonical adjustable proof backbone from an explicit entry/frontier
+  to PROJECT_GOAL.
+MAIN_SPINE_ADJUSTMENT MUST_NOT_CHANGE PROJECT_GOAL unless COMMAND("CHANGE", G).
+
+ENTRY_MODES := {CERTIFICATE_ADMISSION, AXIOM_FRONTIER, DIRECT_THEOREM_ENTRY}.
+
+CERTIFICATE_ADMISSION :=
+  finite/terminating or otherwise explicit witness object
+  + checker/acceptance theorem
+  + sound entry into a Spine node.
+
+AXIOM_FRONTIER :=
+  reduce a difficult upstream theorem to an explicit finite/listed family of
+  mathematical premises or axioms;
+  conditional closure may be built above them;
+  every premise remains visible and must be discharged separately before
+  unconditional promotion.
+
+DIRECT_THEOREM_ENTRY :=
+  an already proved theorem may enter at the earliest exactly matching Spine
+  node without being re-encoded as a certificate or lower anchor.
+
+BRIDGE_PARALLELISM :=
+  different Bridge_i may be researched, formalized, compiled, and audited on
+  independent branches in parallel, provided endpoint declarations are pinned.
+
+BRIDGE_COMPRESSION :=
+  if a consecutive subchain
+    A_i -> A_(i+1) -> ... -> A_j
+  has an audited unconditional composite or a stronger audited direct theorem,
+  it may be replaced by the shorter exact bridge A_i -> A_j.
+  Compression preserves provenance of every removed node/bridge.
+  Compression alone does not mutate a sealed Spine without integrated audit.
+
+SPINE_TRUNCATION :=
+  repeated BRIDGE_COMPRESSION that reduces node count while preserving the
+  same root target and exact logical reach.
+
+LOCAL_SPINE :=
+  branch-local self-contained chain with its own nodes, Bridge signatures,
+  conditional endpoints, and explicit terminal socket/target.
+  A LOCAL_SPINE is research infrastructure, not MAIN_SPINE, until integrated.
+
+LOCAL_SPINE_USES := {
+  prove a difficult subchain independently,
+  test alternate intermediate targets,
+  construct side-entry routes into an existing MAIN_SPINE node,
+  compare competing decompositions of the same logical route,
+  prepare a candidate reroute of MAIN_SPINE
+}.
+
+SPINE_REROUTE :=
+  replace a segment of MAIN_SPINE by an audited LOCAL_SPINE segment or direct
+  theorem with exactly matching boundary endpoints.
+  Reroute requires endpoint match + bridge evidence + integrated composition audit.
+  Reroute MUST_NOT silently weaken or strengthen hidden premises.
+
+TARGET_FLEXIBILITY :=
+  branches may choose different MESO/local targets, entry sockets, and local
+  terminal nodes while PROJECT_GOAL remains fixed.
+  MAIN_SPINE may be adjusted toward the most useful intermediate target/socket;
+  changing PROJECT_GOAL still requires explicit CHANGE.
+
+PROOF_ROUTING_LOOP :=
+  DEFINE_OR_RECOVER_MAIN_SPINE
+  -> SELECT {CERTIFICATE_ADMISSION, AXIOM_FRONTIER, BRIDGE_DISCHARGE,
+             BRIDGE_COMPRESSION, LOCAL_SPINE, SPINE_REROUTE}
+  -> WORK_IN_PARALLEL
+  -> EXTERNAL_VERIFY
+  -> PROMOTE_ONLY_AUDITED_RESULTS
+  -> REASSESS_SHORTEST/STRONGEST_SPINE
+  -> CONTINUE.
+
+BRANCH_ROLES := {
+  bridge/<source>-to-<destination>,
+  admission/<name>,
+  local-spine/<name>,
+  axiom-frontier/<name>,
+  reroute/<name>,
+  seal/<name>,
+  ci/<name>
+}.
+
+WARMBASE_POLICY :=
+  apply WARMBASE to active proof/research branches whenever repeated external
+  compilation benefits from a stable pinned dependency frontier.
+  WARMBASE changes verification staging only; it never changes mathematical status.
+
+EVIDENCE_POLICY :=
+  conditional composition may be prepared early;
+  mathematical Bridge closure, external compilation, exact-type audit, and
+  transitive axiom audit remain distinct evidence layers.
+  No prepared/local/conditional route is unconditional merely because it
+  composes to PROJECT_GOAL.
+
