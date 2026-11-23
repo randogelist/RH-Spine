@@ -7,6 +7,13 @@ import Spine.NoAdmission.TopLevel
 #check RHNoAdmissionSpine.TerminalRH
 #check RHNoAdmissionSpine.NoAdmissionSpineContract
 
+#check RHNoAdmissionSpine.Bridge0Endpoint
+#check RHNoAdmissionSpine.Bridge1Endpoint
+#check RHNoAdmissionSpine.Bridge2Endpoint
+#check RHNoAdmissionSpine.Bridge3Endpoint
+#check RHNoAdmissionSpine.ConditionalEndpointClosure
+#check RHNoAdmissionSpine.conditional_endpoints_compose
+
 #check RHNoAdmissionSpine.publishedLiteratureInputs
 #check RHNoAdmissionSpine.bridge_publishedInputs_to_windowGain
 #check RHNoAdmissionSpine.bridge_windowGain_to_diagonalWindows
@@ -18,6 +25,7 @@ import Spine.NoAdmission.TopLevel
 #check RHNoAdmissionSpine.publishedRightHalfPlaneZeroFree
 #check RHNoAdmissionSpine.nativeRH
 
+#print RHNoAdmissionSpine.conditional_endpoints_compose
 #print RHNoAdmissionSpine.publishedLiteratureInputs
 #print RHNoAdmissionSpine.bridge_publishedInputs_to_windowGain
 #print RHNoAdmissionSpine.bridge_windowGain_to_diagonalWindows
@@ -26,6 +34,7 @@ import Spine.NoAdmission.TopLevel
 #print RHNoAdmissionSpine.conditional_spine_closure
 #print RHNoAdmissionSpine.nativeRH
 
+#print axioms RHNoAdmissionSpine.conditional_endpoints_compose
 #print axioms RHNoAdmissionSpine.publishedLiteratureInputs
 #print axioms RHNoAdmissionSpine.bridge_publishedInputs_to_windowGain
 #print axioms RHNoAdmissionSpine.bridge_windowGain_to_diagonalWindows
@@ -36,6 +45,9 @@ import Spine.NoAdmission.TopLevel
 #print axioms RHNoAdmissionSpine.publishedDiagonalWindows
 #print axioms RHNoAdmissionSpine.publishedRightHalfPlaneZeroFree
 #print axioms RHNoAdmissionSpine.nativeRH
+
+example : RHNoAdmissionSpine.ConditionalEndpointClosure :=
+  RHNoAdmissionSpine.conditional_endpoints_compose
 
 example :
     RHNoAdmissionSpine.PublishedLiteratureInputs →
