@@ -6,6 +6,7 @@ import Local_spine.Core
 Each theorem composes only a consecutive prefix of exact local bridge types.
 -/
 
+-- WARMBASE_FAST_BENCHMARK_v1: one-line source amendment.
 set_option autoImplicit false
 
 namespace Local_spine
