@@ -5,6 +5,11 @@ PROJECT_GOAL := _root_.RiemannHypothesis
 CRITICAL := NO_LOCAL_LEAN_EXECUTION
 VERIFICATION := AUTHORIZED_EXTERNAL_ONLY
 
+ACTIVE_BRANCH := main.
+NONMAIN_BRANCH_COUNT := 0.
+ARCHIVE_REF_SCHEME := archive-branch/<former-branch-name> tags.
+ARCHIVE_MANIFEST := BRANCH_ARCHIVE.json.
+
 ACTIVE_SCOPE := ADMISSION_CERTIFICATION.
 
 ACTIVE_TOP_LEVEL :=
@@ -16,7 +21,7 @@ SPINE_SEALED := TRUE.
 SIGNAL !=! := EMITTED.
 
 SEALED_ROOT_THEOREM := RHSpine.rh_of_admission_anchor.
-SEALED_BRANCH := seal/RH-SPINE_SEALED.
+SEALED_ARCHIVE_TAG := archive-branch/seal/RH-SPINE_SEALED.
 SEALED_REVISION := f33e33af1087297b7b2c797f2ddb92a8a2df608b.
 SEALED_RUN := 45136037762.
 SEALED_JOB := 137562421734.
@@ -33,7 +38,7 @@ SIGNAL !!!! := NOT_EMITTED.
 
 MAIN_POLICY :=
   main contains only admission-facing definitions, status, seal receipt,
-  archive pointers, source pins, and admission CI.
+  archive manifests, source pins, and admission CI.
 
-WITNESS_SEARCH MUST_NOT_MUTATE SEALED_SPINE_OR_FROZEN_BRIDGES.
+WITNESS_SEARCH MUST_NOT_MUTATE SEALED_SPINE_ARCHIVE.
 ADMISSION_CHECKER PROVES ONLY ENTRY INTO AdmissionAnchor.

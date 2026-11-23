@@ -3,6 +3,12 @@ RH-SPINE STATUS
 DATE := 2026-11-23
 PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 
+REPOSITORY:
+  active_branch := main
+  branch_count := 1
+  former_branch_archive := lightweight tags under archive-branch/
+  archive_manifest := BRANCH_ARCHIVE.json
+
 STRUCTURAL_PHASE := ADMISSION_CERTIFICATION
 
 ACTIVE_TOP_LEVEL:
@@ -14,7 +20,7 @@ SIGNAL_!=! := EMITTED
 SEALED_ROOT:
   theorem := RHSpine.rh_of_admission_anchor
   exact_type := AdmissionAnchor -> RiemannHypothesis
-  branch := seal/RH-SPINE_SEALED
+  archive_tag := archive-branch/seal/RH-SPINE_SEALED
   audited_revision := f33e33af1087297b7b2c797f2ddb92a8a2df608b
   run := 45136037762
   job := 137562421734
@@ -27,9 +33,5 @@ ADMISSION:
   reach := UNADMITTED
   checker_target := check(w)=true -> AdmissionAnchor
   witness_target := exists w, check(w)=true
-
-ACTIVE_MAIN_POLICY:
-  admission-facing files only;
-  sealed internal proof remains on frozen/archive branches.
 
 SIGNAL_!!!! := NOT_EMITTED

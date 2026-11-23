@@ -1,29 +1,34 @@
-RH-SPINE ARCHIVE / FROZEN POINTERS
-==================================
+RH-SPINE ARCHIVE TAG POINTERS
+==============================
+
+All former non-main branches were archived as lightweight tags and the branch
+refs were deleted. The repository now has only branch main.
+
+Exact machine-readable mapping:
+  BRANCH_ARCHIVE.json
+
+KEY ARCHIVE TAGS:
 
 FULL EXPANDED SEALED SPINE:
-  archive/expanded-spine-sealed-v1
-  snapshot revision c786463fa57c286ece8a623c9cedacb24dfc49ce
+  archive-branch/archive/expanded-spine-sealed-v1
+  commit c786463fa57c286ece8a623c9cedacb24dfc49ce
 
-PRE-FINAL-CLEANUP MAIN:
-  archive/pre-admission-clean-main-v1
-  snapshot revision aba344ebe1986d24e63d1eb267ed444099b783e7
-
-EARLIER EXPANDED SNAPSHOT:
-  archive/expanded-spine-v1
+PRE-ADMISSION CLEAN MAIN:
+  archive-branch/archive/pre-admission-clean-main-v1
+  commit aba344ebe1986d24e63d1eb267ed444099b783e7
 
 FINAL SEALED PROOF:
-  seal/RH-SPINE_SEALED
-  audited revision f33e33af1087297b7b2c797f2ddb92a8a2df608b
+  archive-branch/seal/RH-SPINE_SEALED
+  commit f33e33af1087297b7b2c797f2ddb92a8a2df608b
 
-FROZEN BRIDGES:
-  bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL
-  bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
-  bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
-  bridge/rhp-zero-free-to-rh_UNCONDITIONAL
+FROZEN BRIDGE TAGS:
+  archive-branch/bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL
+  archive-branch/bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
+  archive-branch/bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
+  archive-branch/bridge/rhp-zero-free-to-rh_UNCONDITIONAL
 
-FROZEN DOWNSTREAM COMPOSITIONS:
-  merge/downstream-a2-to-rh_UNCONDITIONAL
-  merge/downstream-a1-to-rh_UNCONDITIONAL
+FROZEN DOWNSTREAM TAGS:
+  archive-branch/merge/downstream-a2-to-rh_UNCONDITIONAL
+  archive-branch/merge/downstream-a1-to-rh_UNCONDITIONAL
 
-Active main deliberately omits their implementation payloads.
+These are tags, not branches.

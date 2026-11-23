@@ -3,7 +3,7 @@ RH-SPINE FINAL SEAL — A-TIER RECEIPT
 STATUS := SPINE_SEALED
 SIGNAL := !=!
 
-SEALED BRANCH := seal/RH-SPINE_SEALED
+ARCHIVED SEAL TAG := archive-branch/seal/RH-SPINE_SEALED
 AUDITED REVISION := f33e33af1087297b7b2c797f2ddb92a8a2df608b
 EXTERNAL RUN := 45136037762
 EXTERNAL JOB := 137562421734
@@ -19,11 +19,6 @@ EXACT ROOT THEOREM:
   RHSpine.rh_of_admission_anchor :
     RHSpine.AdmissionAnchor -> _root_.RiemannHypothesis
 
-PROOF:
-  B0 AdmissionAnchor -> CofinalCriticalRieszWindows
-  composed with frozen downstream
-  CofinalCriticalRieszWindows -> RiemannHypothesis.
-
 AXIOMS:
   [propext, Classical.choice, Quot.sound]
 
@@ -38,5 +33,6 @@ EXTRA UNRESOLVED MATHEMATICAL PREMISES := NONE
 INTEGRATED SPINE COMPOSITION := PASS
 TRANSITIVE AXIOM AUDIT := PASS
 
-The proof spine is sealed. This receipt does NOT assert that any finite witness
-has been admitted into AdmissionAnchor.
+The proof spine is sealed. Former proof branches are preserved as archive tags
+listed in BRANCH_ARCHIVE.json. This receipt does NOT assert that any finite
+witness has been admitted into AdmissionAnchor.

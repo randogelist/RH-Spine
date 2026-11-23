@@ -1,22 +1,28 @@
 RH-SPINE ACTIVE INDEX
 =====================
 
-[ACTIVE-001] Admission Anchor
+[ACTIVE-001] Repository branch state
+  main is the only branch.
+  All former non-main branch tips are archived as lightweight tags:
+    archive-branch/<former-branch-name>.
+  Exact mapping: BRANCH_ARCHIVE.json.
+
+[ACTIVE-002] Admission Anchor
   RHSpine.AdmissionAnchor.
   Sole active mathematical entry point.
 
-[ACTIVE-002] Admission checker target
+[ACTIVE-003] Admission checker target
   check(w)=true -> RHSpine.AdmissionAnchor.
 
-[ACTIVE-003] Witness target
+[ACTIVE-004] Witness target
   exists w, check(w)=true.
 
 [SEAL-001] SPINE_SEALED — A-TIER PASS
   theorem:
     RHSpine.rh_of_admission_anchor :
       AdmissionAnchor -> RiemannHypothesis
-  branch:
-    seal/RH-SPINE_SEALED
+  archive tag:
+    archive-branch/seal/RH-SPINE_SEALED
   audited revision:
     f33e33af1087297b7b2c797f2ddb92a8a2df608b
   run/job:
@@ -29,15 +35,17 @@ RH-SPINE ACTIVE INDEX
     NONE
 
 [ARCHIVE-001]
-  archive/expanded-spine-sealed-v1
+  archive-branch/archive/expanded-spine-sealed-v1
   preserves the complete sealed A0->A1->A2->A3->RH construction.
 
 [ARCHIVE-002]
-  archive/pre-admission-clean-main-v1
-  preserves the previous admission-facing main before final cleanup.
+  archive-branch/archive/pre-admission-clean-main-v1
+  preserves the prior admission-facing main snapshot.
 
 [STATUS]
   structural phase: ADMISSION_CERTIFICATION
+  branch count: 1
+  active branch: main
   spine sealed: YES
   !=!: EMITTED
   admission: UNADMITTED
