@@ -22,12 +22,12 @@ SPINE:
 
 BRIDGES:
   B0 A0 -> A1 : B_TIER
-  B1 A1 -> A2 : B_TIER
+  B1 A1 -> A2 : FROZEN_UNCONDITIONAL
   B2 A2 -> A3 : FROZEN_UNCONDITIONAL
   B3 A3 -> A4 : FROZEN_UNCONDITIONAL
 
-BRIDGE_CLOSURE := 2/4
-BRIDGES_REMAINING := 2
+BRIDGE_CLOSURE := 3/4
+BRIDGES_REMAINING := 1
 X := 4
 
 DOWNSTREAM_PARTIAL_CLOSURE:
@@ -64,10 +64,20 @@ MAIN_A_TIER_RECEIPT:
   job := 137545126977
   artifact := 14797103306
 
+B1_FROZEN:
+  branch := bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
+  audited_revision := 6bbd5527482cdf7c802622417d4bf631b78292a5
+  run := 45133565886
+  job := 137554380987
+  artifact := 14799525521
+  exact_type := CofinalCriticalRieszWindows -> AllThetaZetaZeroFree
+  axiom_audit := [propext, Classical.choice, Quot.sound]
+  unresolved_mathematical_premises := NONE
+
 NEXT_STRUCTURAL_ENDPOINT :=
-  discharge B0 and B1 independently.
+  discharge B0.
 
 EVIDENCE NOTE :=
   no local Lean/Lake/kernel execution;
-  downstream A2->RH closure is verified but does not imply SPINE_SEALED;
+  B1, B2, B3 are frozen unconditional; only B0 remains before seal integration;
   nonconsecutive Bridge closure does not increase ADMISSION_REACH.
