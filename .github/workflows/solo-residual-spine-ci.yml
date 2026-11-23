@@ -19,11 +19,19 @@ jobs:
     name: "[A0→RH][LOCAL-SPINE] Conditional kernel + exact endpoint audit"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
+    env:
+      RH_VERIFIER_CHANNEL: solobolo-local-spine
     steps:
       - name: Checkout exact branch revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+
+      - name: Configure WARMBASE paths
+        run: |
+          set -euo pipefail
+          echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
+          echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
 
       - name: Identify Local_spine source
         run: |
@@ -42,22 +50,25 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
 
-      - name: Materialize pinned dependency graph
+      - name: WARMBASE — attach hashed dependency base
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-local-spine"
           mkdir -p "$MATHLIB_CACHE_DIR"
-          lake update tree
-          lake exe cache get
+          bash ops/attach-verifier-cache.sh
 
-      - name: Compile Local_spine and exact endpoint audit
+      - name: WARMBASE — compile Local_spine candidate from Last-Good
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
-          lake build Local_spine 2>&1 | tee ci-results/local-spine-build.log
-          lake env lean Local_spine/EndpointTypes.lean 2>&1 | tee ci-results/local-spine-types.log
+          {
+            echo "warmbase_key=$(bash ops/verifier-cache-key.sh)"
+            echo "warmbase_channel=$RH_VERIFIER_CHANNEL"
+            echo "workflow_base_sha=ef95b2b50dda0014f2e13f3a832d11c729d4b2a7"
+          } | tee ci-results/workflow-identity.txt
+          bash ops/run-with-last-good-build-cache.sh \
+            bash -lc 'set -euo pipefail; lake build Local_spine 2>&1 | tee ci-results/local-spine-build.log; lake env lean Local_spine/EndpointTypes.lean 2>&1 | tee ci-results/local-spine-types.log'
 
       - name: Preserve Local_spine evidence
         if: always()

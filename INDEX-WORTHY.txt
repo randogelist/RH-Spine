@@ -50,3 +50,15 @@ RH-SPINE ACTIVE INDEX
   !=!: EMITTED
   admission: UNADMITTED
   !!!!: NOT EMITTED
+
+[WORKFLOW-SYNC] SYNCED TO MAIN
+  base: ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+  role: LOCAL_SPINE / SOLOBOLO
+  CI adaptation:
+    cold per-run dependency materialization -> persistent hashed WARMBASE base
+    project build -> Last-Good candidate transaction
+    runner -> generic rh-spine pool
+  branch mathematics changed: NO
+  dedicated CUTOUT-FIRST root: PENDING
+  matching external CI: REQUIRED
+
