@@ -5,6 +5,13 @@ on:
   push:
     branches:
       - 'seal/STRUCTURAL-SPINE'
+    paths:
+      - 'Spine/**/*.lean'
+      - 'PNTCertificate/**/*.lean'
+      - 'Cutouts/Seal/**/*.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'CI_TRIGGER_STRUCTURAL_SEAL.txt'
   workflow_dispatch:
 
 permissions:
@@ -12,11 +19,12 @@ permissions:
 
 jobs:
   fast-seal:
-    name: "[S0→RH][FAST-NATIVE≤100] Exact seal compile"
+    name: "[S0→RH][FAST-NATIVE≤100] Exact cutout seal"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
-      RH_VERIFIER_CHANNEL: structural-seal-fast
+      RH_VERIFIER_CHANNEL: structural-seal-native
+      RH_VERIFIER_SEED_CHANNELS: "structural-main admission-main structural-seal structural-seal-shared structural-seal-fast"
     steps:
       - name: Checkout exact revision with history
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -58,12 +66,15 @@ jobs:
           mkdir -p "$MATHLIB_CACHE_DIR"
           bash ops/attach-verifier-cache.sh
 
-      - name: Compile exact structural seal from Last-Good
+      - name: Compile exact structural seal cutout from seeded Last-Good
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
+          start="$(date +%s)"
           bash ops/run-with-last-good-build-cache.sh \
-            bash -lc 'lake build Spine.StructuralSeal 2>&1 | tee ci-results/seal-build.log && lake env lean Cutouts/Seal/StructuralSpineSeal.lean 2>&1 | tee ci-results/root-audit.log'
+            bash -lc 'lake build Cutouts.Seal.StructuralSpineSeal 2>&1 | tee ci-results/cutout-build.log && lake env lean Cutouts/Seal/StructuralSpineSeal.lean 2>&1 | tee ci-results/root-audit.log'
+          finish="$(date +%s)"
+          echo "seal_seconds=$((finish-start))" | tee ci-results/timing.txt
 
       - name: Preserve exact seal evidence
         if: always()
