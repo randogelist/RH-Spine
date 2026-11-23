@@ -3,12 +3,14 @@ STATUS := ADMISSION_CERTIFICATION
 PROJECT_GOAL := _root_.RiemannHypothesis
 
 CRITICAL := NO_LOCAL_LEAN_EXECUTION
-LOCAL_LEAN := STRICTLY_FORBIDDEN
 VERIFICATION := AUTHORIZED_EXTERNAL_ONLY
-PREPARED_CODE ⇏ A_TIER
+
+ACTIVE_SCOPE := ADMISSION_CERTIFICATION.
 
 ACTIVE_TOP_LEVEL :=
-  AdmissionAnchor -> _root_.RiemannHypothesis.
+  check(w)=true
+  -> AdmissionAnchor
+  -> _root_.RiemannHypothesis.
 
 SPINE_SEALED := TRUE.
 SIGNAL !=! := EMITTED.
@@ -22,22 +24,16 @@ SEALED_ARTIFACT := 14799284191.
 SEALED_AXIOMS := {propext,Classical.choice,Quot.sound}.
 SEALED_UNRESOLVED_PREMISES := NONE.
 
-SEALED_INTERNAL_SPINE :=
-  A0 AdmissionAnchor
-  -> A1 CofinalCriticalRieszWindows
-  -> A2 AllThetaZetaZeroFree
-  -> A3 RightHalfPlaneZeroFree
-  -> A4 _root_.RiemannHypothesis.
-
-SEALED_INTERNAL_X := 4.
-SEALED_INTERNAL_ARCHIVE := archive/expanded-spine-sealed-v1.
-
-STRUCTURAL_PHASE := ADMISSION_CERTIFICATION.
-ADMISSION_ANCHOR := AdmissionAnchor.
-ADMISSION_CHECKER := check(w)=true -> AdmissionAnchor.
+ADMISSION_ANCHOR := RHSpine.AdmissionAnchor.
+ADMISSION_CHECKER_TARGET := check(w)=true -> AdmissionAnchor.
+WITNESS_TARGET := exists w, check(w)=true.
 ADMISSION_STATUS := UNADMITTED.
 ADMISSION_REACH := UNADMITTED.
-WITNESS_OBJECTIVE := exists w, check(w)=true.
+SIGNAL !!!! := NOT_EMITTED.
+
+MAIN_POLICY :=
+  main contains only admission-facing definitions, status, seal receipt,
+  archive pointers, source pins, and admission CI.
 
 WITNESS_SEARCH MUST_NOT_MUTATE SEALED_SPINE_OR_FROZEN_BRIDGES.
-ADMISSION_CHECKER proves only entry into AdmissionAnchor.
+ADMISSION_CHECKER PROVES ONLY ENTRY INTO AdmissionAnchor.

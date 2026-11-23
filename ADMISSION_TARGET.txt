@@ -1,0 +1,30 @@
+RH-SPINE ADMISSION TARGET
+========================
+
+ACTIVE SEMANTIC ANCHOR:
+
+  RHSpine.AdmissionAnchor :=
+    exists shift : Nat, exists start : Nat -> Nat,
+      forall stage : Nat,
+        max (stage + 1) 5 <= start stage
+        and
+        forall y : Real,
+          RHSpine.IntegerWindow (start stage) y ->
+          Formalism.Gz y ^ (2 * RHSpine.stageQ shift stage + 1)
+            <= y ^ (RHSpine.stageQ shift stage + 1).
+
+ACTIVE CERTIFICATION CONTRACT:
+
+  check(w)=true -> RHSpine.AdmissionAnchor.
+
+ACTIVE WITNESS OBJECTIVE:
+
+  exists w, check(w)=true.
+
+SEALED DOWNSTREAM CONTRACT:
+
+  RHSpine.AdmissionAnchor -> _root_.RiemannHypothesis.
+
+SEPARATION:
+  The checker proves only entry into AdmissionAnchor.
+  Witness search/checker development must not modify the sealed proof.

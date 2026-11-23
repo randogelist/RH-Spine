@@ -3,48 +3,42 @@ RH-SPINE ACTIVE INDEX
 
 [ACTIVE-001] Admission Anchor
   RHSpine.AdmissionAnchor.
-  This is the sole active mathematical entry point for witness certification.
+  Sole active mathematical entry point.
 
-[ACTIVE-002] Sealed top-level contract
-  AdmissionAnchor -> literal Mathlib RiemannHypothesis.
+[ACTIVE-002] Admission checker target
+  check(w)=true -> RHSpine.AdmissionAnchor.
+
+[ACTIVE-003] Witness target
+  exists w, check(w)=true.
 
 [SEAL-001] SPINE_SEALED — A-TIER PASS
-  Theorem:
+  theorem:
     RHSpine.rh_of_admission_anchor :
-      AdmissionAnchor -> RiemannHypothesis.
-  Frozen branch:
-    seal/RH-SPINE_SEALED.
-  Audited revision:
-    f33e33af1087297b7b2c797f2ddb92a8a2df608b.
-  External run:
-    45136037762.
-  Job:
-    137562421734.
-  Artifact:
-    14799284191.
-  Digest:
-    sha256:a276bea934628ce11bcc2cdfdfd070dcce73364a361ba744a38d54501d45532a.
-  Axioms:
-    [propext, Classical.choice, Quot.sound].
-  Extra unresolved mathematical premises:
-    NONE.
+      AdmissionAnchor -> RiemannHypothesis
+  branch:
+    seal/RH-SPINE_SEALED
+  audited revision:
+    f33e33af1087297b7b2c797f2ddb92a8a2df608b
+  run/job:
+    45136037762 / 137562421734
+  artifact:
+    14799284191
+  axioms:
+    [propext, Classical.choice, Quot.sound]
+  unresolved mathematical premises:
+    NONE
 
-[ARCHIVE-001] Expanded sealed spine
+[ARCHIVE-001]
   archive/expanded-spine-sealed-v1
-  preserves A0->A1->A2->A3->RH, all four Bridge statuses, and pre-truncation
-  main metadata.
+  preserves the complete sealed A0->A1->A2->A3->RH construction.
 
-[ARCHIVE-002] Frozen proof components
-  Individual _UNCONDITIONAL Bridge branches and downstream merged branches are
-  retained; see ARCHIVE_POINTERS.txt.
+[ARCHIVE-002]
+  archive/pre-admission-clean-main-v1
+  preserves the previous admission-facing main before final cleanup.
 
-[ADMISSION-001]
-  Structural phase: ADMISSION_CERTIFICATION.
-  Admission status: UNADMITTED.
-  Admission Reach: UNADMITTED.
-  Checker target: check(w)=true -> AdmissionAnchor.
-  Witness target: exists w, check(w)=true.
-
-[SIGNAL]
-  !=! := EMITTED because SPINE_SEALED.
-  !!!! := NOT EMITTED; no admitted witness exists yet.
+[STATUS]
+  structural phase: ADMISSION_CERTIFICATION
+  spine sealed: YES
+  !=!: EMITTED
+  admission: UNADMITTED
+  !!!!: NOT EMITTED

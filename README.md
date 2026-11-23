@@ -1,79 +1,58 @@
 # RH-Spine
 
-Minimal admission-facing facade for the sealed Riemann Hypothesis proof spine.
+Clean admission-certification surface for the sealed Riemann Hypothesis spine.
 
-## Active top level
+## Active objective
 
-The active top-level contract is now only
-
-[
-oxed{	exttt{AdmissionAnchor} longrightarrow _root_.	exttt{RiemannHypothesis}}
-]
-
-The complete internal spine
-
-[
-A_0 	o A_1 	o A_2 	o A_3 	o RH
-]
-
-has been externally audited, sealed, frozen, and archived. It is no longer part
-of the active top-level research surface.
-
-## Seal receipt
-
-Frozen seal branch:
-
-`seal/RH-SPINE_SEALED`
-
-Audited revision:
-
-`f33e33af1087297b7b2c797f2ddb92a8a2df608b`
-
-External netcup audit:
-
-- run `45136037762`
-- job `137562421734`
-- artifact `14799284191`
-- artifact digest `sha256:a276bea934628ce11bcc2cdfdfd070dcce73364a361ba744a38d54501d45532a`
-
-Exact root theorem:
-
-`RHSpine.rh_of_admission_anchor : AdmissionAnchor -> RiemannHypothesis`
-
-Axioms:
-
-`[propext, Classical.choice, Quot.sound]`
-
-Therefore the original four-Bridge spine is **SEALED**.
-
-## Active phase
-
-`ADMISSION_CERTIFICATION`
-
-The remaining objective is independent of the sealed proof:
+The proof spine is sealed. Main now has exactly one research frontier:
 
 [
 exists w,quad check(w)=true
 ]
 
-with checker soundness
+with a sound checker theorem
 
 [
-check(w)=true 	o AdmissionAnchor.
+check(w)=true 	o RHSpine.AdmissionAnchor.
 ]
 
-No witness is admitted yet.
+The sealed proof then supplies
 
-## Archive
+[
+AdmissionAnchor 	o RiemannHypothesis.
+]
 
-The completed expanded top-level repository state is preserved at:
+## Sealed proof
 
-`archive/expanded-spine-sealed-v1`
+Frozen seal branch: seal/RH-SPINE_SEALED
 
-All individual frozen Bridge branches and downstream merge branches are also
-retained. See `ARCHIVE_POINTERS.txt`.
+Audited revision: f33e33af1087297b7b2c797f2ddb92a8a2df608b
 
-## Evidence discipline
+External receipt:
+- run 45136037762
+- job 137562421734
+- artifact 14799284191
+- axioms [propext, Classical.choice, Quot.sound]
 
-No local Lean/Lake/kernel execution. The seal was verified on the external
-netcup `rh-spine-main` runner.
+Exact theorem:
+RHSpine.rh_of_admission_anchor : AdmissionAnchor -> RiemannHypothesis
+
+The expanded internal proof is archived and must not be modified by admission work.
+
+## Active main contents
+
+- Spine/Nodes.lean — exact Admission Anchor.
+- Spine/TopLevel.lean — sealed top-level contract type.
+- Spine/EndpointTypes.lean — minimal compile surface.
+- ADMISSION_TARGET.txt — current certification target.
+- evidence/SPINE_SEAL_A_TIER.txt — immutable seal receipt.
+- ARCHIVE_POINTERS.txt — frozen/archive provenance.
+- metadata + source/toolchain pins + admission CI.
+
+No bridge research, downstream merge implementation, old B-tier proof narrative,
+runner bootstrap script, or server metadata lives on active main.
+
+## Verification discipline
+
+No local Lean/Lake/kernel execution. New admission claims require the authorized
+external verifier.

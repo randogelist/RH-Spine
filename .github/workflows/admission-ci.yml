@@ -1,4 +1,4 @@
-name: RH Spine admission facade CI
+name: RH Spine admission main CI
 
 on:
   push:
@@ -23,13 +23,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Active facade identity
+      - name: Admission project identity
         run: |
           set -euo pipefail
           echo "runner=$RUNNER_NAME"
           echo "sha=$GITHUB_SHA"
           cat SPINE_STATUS.txt
-          cat evidence/SPINE_SEAL_A_TIER.txt
+          cat ADMISSION_TARGET.txt
 
       - name: Install pinned Lean toolchain
         run: |
@@ -45,24 +45,24 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-facade"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-admission"
           mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
 
-      - name: Compile minimal admission facade
+      - name: Compile clean admission surface
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
-          lake build Spine 2>&1 | tee ci-results/facade-build.log
-          lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/facade-types.log
+          lake build Spine 2>&1 | tee ci-results/build.log
+          lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/types.log
 
-      - name: Preserve facade evidence
+      - name: Preserve admission-main evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rh-spine-admission-facade-${{ github.sha }}-${{ github.run_attempt }}
+          name: rh-spine-admission-main-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90

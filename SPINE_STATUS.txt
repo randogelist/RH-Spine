@@ -6,7 +6,7 @@ PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 STRUCTURAL_PHASE := ADMISSION_CERTIFICATION
 
 ACTIVE_TOP_LEVEL:
-  A0 AdmissionAnchor -> A4 _root_.RiemannHypothesis
+  check(w)=true -> AdmissionAnchor -> RiemannHypothesis
 
 SPINE_SEALED := TRUE
 SIGNAL_!=! := EMITTED
@@ -19,18 +19,8 @@ SEALED_ROOT:
   run := 45136037762
   job := 137562421734
   artifact := 14799284191
-  artifact_digest := sha256:a276bea934628ce11bcc2cdfdfd070dcce73364a361ba744a38d54501d45532a
   axiom_audit := [propext, Classical.choice, Quot.sound]
   unresolved_mathematical_premises := NONE
-
-SEALED_INTERNAL_SPINE:
-  A0 AdmissionAnchor
-  -> A1 CofinalCriticalRieszWindows
-  -> A2 AllThetaZetaZeroFree
-  -> A3 RightHalfPlaneZeroFree
-  -> A4 RiemannHypothesis
-  X := 4
-  archive := archive/expanded-spine-sealed-v1
 
 ADMISSION:
   status := UNADMITTED
@@ -38,8 +28,8 @@ ADMISSION:
   checker_target := check(w)=true -> AdmissionAnchor
   witness_target := exists w, check(w)=true
 
-SIGNAL_!!!! := NOT_EMITTED
+ACTIVE_MAIN_POLICY:
+  admission-facing files only;
+  sealed internal proof remains on frozen/archive branches.
 
-NEXT_STRUCTURAL_ENDPOINT :=
-  build and externally verify the Admission Checker without modifying the
-  sealed proof spine.
+SIGNAL_!!!! := NOT_EMITTED
