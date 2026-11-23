@@ -5,14 +5,18 @@ on:
   push:
     branches:
       - 'research/solobolo-residual-spine'
+    paths-ignore:
+      - 'Cutouts/**'
+      - 'metrics/**'
+      - 'GPT.txt'
+      - 'INDEX-WORTHY.txt'
+      - 'WORKFLOW_SYNC.txt'
+      - 'RUNNER_POOL_*.txt'
+      - 'NATIVE_ADMISSION_POLICY.txt'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: local-spine-compile
-  cancel-in-progress: true
 
 jobs:
   lean:
@@ -26,12 +30,25 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Configure WARMBASE paths
         run: |
           set -euo pipefail
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
+
+      - name: Native admission tranche gate
+        env:
+          NATIVE_ADMISSION_FALLBACK_BASE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          python3 ops/check-native-admission.py \
+            --head "$GITHUB_SHA" \
+            --fallback-base "${NATIVE_ADMISSION_FALLBACK_BASE:-}" \
+            --out-json ci-results/native-admission.json \
+            | tee ci-results/native-admission.log
 
       - name: Identify Local_spine source
         run: |
