@@ -44,6 +44,7 @@ Sync Workflow may adopt/adapt:
   - SPINE WORKFLOW operating-model rules;
   - CI observability/title/retention rules;
   - STRUCTURAL METRICS and CUTOUT-FIRST rules;
+  - NATIVE ADMISSION TRANCHE line limits and native/cutout lane semantics;
   - metric/cutout/verifier helper scripts;
   - generic CI workflow improvements;
   - branch-role conventions;
@@ -99,6 +100,7 @@ SYNC PROCEDURE
      CI OBSERVABILITY,
      STRUCTURAL METRICS,
      CUTOUT-FIRST,
+     NATIVE ADMISSION TRANCHE,
      SYNC WORKFLOW,
      and their referenced canonical files/scripts.
 3. Read branch WORKFLOW_SYNC.txt if present.
@@ -152,3 +154,19 @@ New branches should initialize:
 unless an explicit exception is required.
 
 NO LOCAL LEAN EXECUTION.
+
+
+NATIVE ADMISSION RELATION
+=========================
+Sync Workflow must adapt NATIVE ADMISSION TRANCHE v1.0 to every branch that
+contains project-authored mathematical Lean verification.
+
+Native mathematical workflows:
+  - use the branch/channel Last-Good source SHA;
+  - enforce the 100-line hard ceiling before Lean;
+  - do not cancel in-progress native runs.
+
+Cutout-only workflows:
+  - remain unlimited in amendment size;
+  - may cancel superseded runs;
+  - must use a separate WARMBASE channel from the native mathematical lane.
