@@ -366,3 +366,19 @@ RH-SPINE ACTIVE INDEX
   provisioning workflow:
     .github/workflows/scale-runner-pool-16.yml
 
+
+[CI-004] NATIVE ADMISSION TRANCHE v1.0 — SYNCED
+  Mathematical Lean verification lanes:
+    structural-seal
+    structural-seal-shared
+  Requirements:
+    - changed project-authored native Lean <= 100 lines from channel Last-Good;
+    - gate runs before Lean compilation;
+    - native runs do not cancel newer/older native runs;
+    - successful runs record exact LAST_GOOD_SOURCE_SHA.
+  Cutout-only hosted diagnostics:
+    unlimited amendment size;
+    separate diagnostic lane;
+    no A-tier authority.
+  Canonical policy:
+    NATIVE_ADMISSION_POLICY.txt
