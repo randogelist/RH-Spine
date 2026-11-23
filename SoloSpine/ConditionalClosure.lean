@@ -1,22 +1,19 @@
-import SoloSpine.BridgeSignatures
+import SoloSpine.ConditionalEndpoints
 
 /-!
-# Conditional SOLOBOLO residual-spine closure
-
-This file composes exact bridge signatures only. It proves none of the bridges.
+# Canonical conditional SOLOBOLO residual-spine harness
 -/
 
 namespace SoloSpine
 
+/-- Exact conditional closure of the B-tier spine A0 -> ... -> A5. -/
 theorem conditional_solobolo_spine_closure
-    (h01 : B0_FiniteGenerator_to_ResidualSuccessor)
-    (h12 : B1_ResidualSuccessor_to_Envelope)
-    (h23 : B2_Envelope_to_UniformResidual)
-    (h34 : B3_UniformResidual_to_ThetaSlitNonvanishing)
-    (h45 : B4_ThetaSlitNonvanishing_to_RightHalfPlaneZeroFree)
-    (h56 : B5_RightHalfPlaneZeroFree_to_RH) :
-    FiniteGeneratorAvailable → _root_.RiemannHypothesis := by
-  intro h0
-  exact h56 (h45 (h34 (h23 (h12 (h01 h0)))))
+    (h01 : B0_ResidualSuccessor_to_Envelope)
+    (h12 : B1_Envelope_to_UniformResidual)
+    (h23 : B2_UniformResidual_to_ThetaSlitNonvanishing)
+    (h34 : B3_ThetaSlitNonvanishing_to_RightHalfPlaneZeroFree)
+    (h45 : B4_RightHalfPlaneZeroFree_to_RH) :
+    SOLOBOLOResidualSuccessor → _root_.RiemannHypothesis :=
+  conditional_rh_of_residualSuccessor h01 h12 h23 h34 h45
 
 end SoloSpine
