@@ -1,5 +1,5 @@
-name: "[MAIN][ADMISSION][A0→RH][WARMBASE] RH Spine"
-run-name: "[MAIN][ADMISSION][AdmissionAnchor→RH][EXTERNAL] ${{ github.sha }}"
+name: "[MAIN][STRUCTURAL][S0→A0][WARMBASE] RH Spine"
+run-name: "[MAIN][STRUCTURAL][S0→S1→S2→A0][EXTERNAL] ${{ github.sha }}"
 
 on:
   push:
@@ -16,11 +16,11 @@ concurrency:
 
 jobs:
   lean:
-    name: "[A0→RH][ADMISSION] Compile anchor surface + exact audit"
+    name: "[S0→A0][STRUCTURAL] Compile bridges + exact audit"
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 180
     env:
-      RH_VERIFIER_CHANNEL: admission-main
+      RH_VERIFIER_CHANNEL: structural-main
     steps:
       - name: Checkout exact main revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -33,14 +33,14 @@ jobs:
           echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
           echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
 
-      - name: Admission project identity
+      - name: Structural project identity
         run: |
           set -euo pipefail
           echo "runner=$RUNNER_NAME"
           echo "sha=$GITHUB_SHA"
           echo "warmbase_key=$(bash ops/verifier-cache-key.sh)"
           cat SPINE_STATUS.txt
-          cat ADMISSION_TARGET.txt
+          cat STRUCTURAL_TARGET.txt
 
       - name: Install pinned Lean toolchain
         run: |
@@ -65,7 +65,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           bash ops/warm-verifier-endpoints.sh
 
-      - name: WARMBASE — compile candidate from Last-Good
+      - name: WARMBASE — compile structural candidate from Last-Good
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
@@ -77,31 +77,31 @@ jobs:
           } | tee ci-results/warmbase.txt
           start="$(date +%s)"
           bash ops/run-with-last-good-build-cache.sh \
-            bash -lc 'lake build Spine 2>&1 | tee ci-results/build.log && lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/types.log'
+            bash -lc 'lake build Spine 2>&1 | tee ci-results/build.log && lake env lean Spine/StructuralEndpointTypes.lean 2>&1 | tee ci-results/structural-types.log && lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/types.log'
           finish="$(date +%s)"
           echo "candidate_seconds=$((finish-start))" | tee ci-results/timing.txt
 
-      - name: Cutout — compile exact published RH endpoint
+      - name: Cutout — compile canonical structural Spine
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build Cutouts.Main.PublishedRHViaDiagonalPNT 2>&1 | tee ci-results/cutout-build.log
-          lake env lean Cutouts/Main/PublishedRHViaDiagonalPNT.lean 2>&1 | tee ci-results/cutout-audit.log
+          lake build Cutouts.Main.StructuralSpine 2>&1 | tee ci-results/cutout-build.log
+          lake env lean Cutouts/Main/StructuralSpine.lean 2>&1 | tee ci-results/cutout-audit.log
 
-      - name: Structural metric — dynamic U/D from exact cutout
+      - name: Structural metric — dynamic U/D from structural prefix cutout
         run: |
           set -euo pipefail
           python3 ops/measure-lean-cutout.py \
-            --cutout Cutouts/Main/PublishedRHViaDiagonalPNT.lean \
-            --route-manifest metrics/routes/main.publishedRH_via_diagonalPNT.json \
+            --cutout Cutouts/Main/StructuralSpine.lean \
+            --route-manifest metrics/routes/main.structural_spine_prefix.json \
             --out-json ci-results/structural-metric.json \
             --out-comment ci-results/structural-metric-comment.txt
 
-      - name: Preserve admission-main evidence
+      - name: Preserve structural-main evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: rh-spine-admission-main-${{ github.sha }}-${{ github.run_attempt }}
+          name: rh-spine-structural-main-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/
           if-no-files-found: warn
           retention-days: 90
