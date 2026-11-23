@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 REQUIRED = [
+    "RHNoAdmissionSpine.conditional_endpoints_compose",
     "RHNoAdmissionSpine.publishedLiteratureInputs",
     "RHNoAdmissionSpine.bridge_publishedInputs_to_windowGain",
     "RHNoAdmissionSpine.bridge_windowGain_to_diagonalWindows",
