@@ -1,4 +1,5 @@
-name: Local_spine hosted kernel compile
+name: "[LOCAL][SOLOBOLO][A0→RH][HOSTED-FALLBACK]"
+run-name: "[LOCAL][SOLOBOLO][A0→RH][HOSTED-FALLBACK] ${{ github.sha }}"
 
 on:
   workflow_dispatch:
@@ -12,6 +13,7 @@ concurrency:
 
 jobs:
   lean:
+    name: "[A0→RH][FALLBACK] Hosted conditional-kernel compile"
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
