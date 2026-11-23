@@ -6,35 +6,45 @@ PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 
 STRUCTURAL_PHASE := SPINE_CONSTRUCTION
 B_TIER_SPINE := DEFINED
+CANONICAL_VIEW := LOCAL_CHAIN
 
-SPINE:
+LOCAL CHAIN:
   A0 SOLOBOLOResidualSuccessor
   -> A1 SOLOBOLOResidualEnvelope
   -> A2 SOLOBOLOUniformResidual
   -> A3 ThetaSlitNonvanishing
   -> A4 RightHalfPlaneZeroFree
-  -> A5 RiemannHypothesis
+  -> A5 _root_.RiemannHypothesis
+
+LOCAL BRIDGES:
+  Bridge01 := A0 -> A1
+  Bridge12 := A1 -> A2
+  Bridge23 := A2 -> A3
+  Bridge34 := A3 -> A4
+  Bridge45 := A4 -> A5
+
+LOCAL CONDITIONAL ENDPOINTS:
+  conditional_A1 : Bridge01 -> A0 -> A1
+  conditional_A2 : Bridge01 -> Bridge12 -> A0 -> A2
+  conditional_A3 : Bridge01 -> Bridge12 -> Bridge23 -> A0 -> A3
+  conditional_A4 : Bridge01 -> Bridge12 -> Bridge23 -> Bridge34 -> A0 -> A4
+  conditional_A5 : Bridge01 -> Bridge12 -> Bridge23 -> Bridge34 -> Bridge45
+                   -> A0 -> A5
+  conditional_RH : same bridge prefix -> A0 -> _root_.RiemannHypothesis
 
 ENTRY_PRODUCER_FRONTIER:
   prove/construct A0.
-  Bare finite syntax is not a spine node.
+  Bare finite syntax is not a local-chain node.
 
-BRIDGES:
-  B0 A0 -> A1 := B_TIER_CLOSED / LEAN_PREPARATION_PENDING
-  B1 A1 -> A2 := B_TIER_CLOSED / LEAN_PREPARATION_PENDING
-  B2 A2 -> A3 := B_TIER_CLOSED / SOURCE_IDENTITY_PRESENT
-  B3 A3 -> A4 := B_TIER_CLOSED / LEAN_PREPARATION_PENDING
-  B4 A4 -> A5 := FROZEN_A_TIER_ENDPOINT_AVAILABLE
+BRIDGE MATHEMATICS:
+  Bridge01 := B_TIER_CLOSED / LEAN_DISCHARGE_PENDING
+  Bridge12 := B_TIER_CLOSED / LEAN_DISCHARGE_PENDING
+  Bridge23 := B_TIER_CLOSED / SOURCE_IDENTITY_PRESENT
+  Bridge34 := B_TIER_CLOSED / LEAN_DISCHARGE_PENDING
+  Bridge45 := FROZEN_DOWNSTREAM_THEOREM_AVAILABLE
 
-CONDITIONAL_ENDPOINTS:
-  A0 -> RH prepared
-  A1 -> RH prepared
-  A2 -> RH prepared
-  A3 -> RH prepared
-  A4 -> RH prepared
-
-CONDITIONAL_COMPOSITION := PREPARED_SOURCE
-EXTERNAL_COMPILE := NOT_YET_MATCHING_AFTER_B_TIER_REALIGNMENT
+LOCAL CONDITIONAL COMPOSITION := PREPARED_SOURCE
+EXTERNAL_COMPILE := NOT_YET_MATCHING_AFTER_LOCAL_CHAIN_PREPARATION
 SPINE_SEALED := FALSE
 SIGNAL_!=! := NOT_EMITTED
 SIGNAL_!!!! := NOT_EMITTED
