@@ -45,3 +45,8 @@ OBSERVATION RULE
 RUNNER_POOL_TARGET := 16.
 If resource pressure occurs, treat CI evidence as the trigger for strengthening
 the runner-pool scheduling rule rather than reducing capacity pre-emptively.
+
+LIVE STATUS POINTER
+===================
+Current observed host state is recorded separately in RUNNER_POOL_STATUS.txt.
+The fixed policy target remains 16 even if current live capacity is lower.

@@ -1,0 +1,65 @@
+RUNNER POOL LIVE STATUS
+=======================
+DATE := 2026-11-23
+POLICY_TARGET := 16
+OBSERVATION_SOURCE_RUN := 45162466177
+OBSERVATION_JOB := 137651129940
+
+OBSERVED_SYSTEMD_SERVICES
+=========================
+RUNNING := {
+  rh-spine-main,
+  rh-spine-b2,
+  rh-spine-b3
+}.
+
+FAILED := {
+  rh-spine-b0,
+  rh-spine-b1
+}.
+
+NOT_YET_PROVISIONED_GENERIC := {
+  rh-spine-w05,
+  rh-spine-w06,
+  rh-spine-w07,
+  rh-spine-w08,
+  rh-spine-w09,
+  rh-spine-w10,
+  rh-spine-w11,
+  rh-spine-w12,
+  rh-spine-w13,
+  rh-spine-w14,
+  rh-spine-w15
+}.
+
+OBSERVED_ACTIVE_CAPACITY := 3.
+TARGET_CAPACITY := 16.
+
+PROVISIONING_OBSTRUCTION
+========================
+Run 45162466177 reached the existing self-hosted runner and failed only at the
+host privilege boundary:
+
+  sudo: a password is required
+  OBSTRUCTION: existing runner user has no passwordless sudo.
+
+Therefore:
+  RUNNER_POOL_POLICY := VALID.
+  RUNNER_POOL_16_LIVE := FALSE.
+  HOST_ROOT_ACTION_REQUIRED := TRUE.
+
+The repository scaler remains:
+  ops/scale-netcup-runners-16.sh
+
+No Lean theorem/proof status is affected.
+
+SCHEDULING RESPONSE
+===================
+Canonical main and active branch verifier workflows should prefer:
+  [self-hosted, linux, x64, rh-spine]
+rather than dedicated b0/b1/main labels unless a dedicated runner is
+semantically required.
+
+This permits any healthy current or future worker in the pool to execute jobs.
+
+NO LOCAL LEAN EXECUTION.
