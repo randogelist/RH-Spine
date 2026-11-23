@@ -29,16 +29,16 @@ ACTIVE_WORKFLOW :=
   .github/workflows/admission-ci.yml
 
 ACTIVE_CI_ROLE :=
-  [MAIN][ADMISSION][AdmissionAnchor->RH][EXTERNAL]
+  [MAIN][STRUCTURAL][S0->S1->S2->A0][EXTERNAL]
 
 WARMBASE_CHANNEL :=
-  admission-main
+  structural-main
 
 CURRENT_CUTOUT :=
-  Cutouts/Main/PublishedRHViaDiagonalPNT.lean
+  Cutouts/Main/StructuralSpine.lean
 
 CURRENT_ROUTE_MANIFEST :=
-  metrics/routes/main.publishedRH_via_diagonalPNT.json
+  metrics/routes/main.structural_spine_prefix.json
 
 SYNC_MAIN_OPERATION := NOT_EXECUTED
 REASON_SYNC_MAIN_OPERATION := NOT_EXECUTED
@@ -53,10 +53,10 @@ PRESERVED_MATHEMATICS := {
   SPINE_SEALED = TRUE,
   sealed_root_revision = f33e33af1087297b7b2c797f2ddb92a8a2df608b,
   AdmissionAnchor,
-  DummyAdmission witness/checker source,
-  published PNT admission source,
-  ADMISSION_STATUS = UNADMITTED,
-  ADMISSION_REACH = UNADMITTED,
+  canonical structural S0/S1/S2 nodes,
+  prepared structural bridge source,
+  frozen AdmissionAnchor -> RH suffix receipt,
+  witness route = INACTIVE,
   SIGNAL_!!!! = NOT_EMITTED
 }
 
