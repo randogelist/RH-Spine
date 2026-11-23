@@ -53,6 +53,11 @@ recorded in every receipt and Last-Good record.
 
 ## Measured results
 
+### Historical cold run
+
+Run `45164032347` required approximately `26m03s` end to end. Its retained
+external dependency cache is `9.7 GB`; its project build frontier is `36 MB`.
+
 ### Initial optimized promotion
 
 Run `45265887457`, revision
@@ -78,5 +83,19 @@ Run `45266052554`, revision
 - result: `FAST_PASS`
 - Last-Good promoted: no
 
-The next run promotes the same one-line Lean amendment through the integrated
-root and axiom audit, measuring the hot promotion path.
+### Hot integrated promotion of the same amendment
+
+Run `45266217924`, revision
+`4c87a33aeb78f964712b963db25849d40611b9b7`:
+
+- instance reused: yes
+- changed-module compilation: `1.727 s`
+- integrated `Local_spine`: `6.278 s`
+- exact type and transitive axiom audit: `3.088 s`
+- total verifier transaction: `11.230 s`
+- exact transitive axioms: `[propext, Classical.choice, Quot.sound]`
+- result: `PASS`
+- Last-Good promoted: yes
+
+The successful promotion remains a conditional Local Spine receipt. It does not
+promote any bridge to unconditional status and does not seal the Main Spine.
