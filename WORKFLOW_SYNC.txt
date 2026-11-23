@@ -3,12 +3,12 @@ WORKFLOW SYNC RECORD
 DATE := 2026-11-23
 BRANCH := spine/published-window-direct-v1
 WORKFLOW_SYNC_VERSION := 1.0
-WORKFLOW_BASE_SHA := 346cf4441245d15bd4b1561bcaef8a792c18c27d
+WORKFLOW_BASE_SHA := ee5c9030dbb92d4d416d1a599606c582da2634a8
 STATUS := CURRENT_NO_REAUDIT_REQUIRED_FOR_THIS_SYNC
 
 CANONICAL_SOURCE
 ----------------
-main@346cf4441245d15bd4b1561bcaef8a792c18c27d
+main@ee5c9030dbb92d4d416d1a599606c582da2634a8
 SYNC_WORKFLOW.txt := FROZEN v1.0
 
 DELTA_FROM_PREVIOUS_BASE
@@ -149,3 +149,10 @@ cutout cancel-in-progress := TRUE
 cutout channel := published-window-direct-v1-cutout
 cancellation sieve := retained for historical observation only; it does not delete runs
 mathematical source changed by sync := NO
+
+
+PINNED INITIAL NATIVE BASE
+--------------------------
+NATIVE_ADMISSION_BASE.txt := 6ca85350daee69e61838043eca7baeb3aae14193
+meaning := cumulative native delta is measured from the pre-policy branch math
+head until the first successful Last-Good source SHA exists.
