@@ -19,6 +19,21 @@ mkdir -p "$base"
 exec 8>"$lock"
 flock 8
 
+# Optional cross-channel seed. This is build-state reuse only: a seed never
+# imports the other channel's evidence status or LAST_GOOD_SOURCE_SHA.
+if [[ ! -d "$last" && -n "${RH_VERIFIER_SEED_CHANNELS:-}" ]]; then
+  for seed_channel in $RH_VERIFIER_SEED_CHANNELS; do
+    seed_safe="$(printf '%s' "$seed_channel" | tr '/: @' '____' | tr -cd 'A-Za-z0-9._-')"
+    seed_last="$root/project/$key/$seed_safe/last-good"
+    if [[ -d "$seed_last" ]]; then
+      echo "project_seed_channel=$seed_channel"
+      mkdir -p "$last"
+      cp -a --reflink=auto "$seed_last/." "$last/"
+      break
+    fi
+  done
+fi
+
 rm -rf "$run"
 mkdir -p "$run"
 
