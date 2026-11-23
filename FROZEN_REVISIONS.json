@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "spine": "RH-SPINE",
+  "b0": {
+    "branch": "bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL",
+    "audited_revision": "bac0d1f79a3685f3f9f62fe40e415f07e902c492",
+    "run": 45135265299,
+    "job": 137559936042,
+    "artifact": 14800135587
+  },
+  "b1": {
+    "branch": "bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL",
+    "audited_revision": "6bbd5527482cdf7c802622417d4bf631b78292a5",
+    "run": 45133565886,
+    "job": 137554380987,
+    "artifact": 14799525521
+  },
+  "b2": {
+    "branch": "bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL",
+    "audited_revision": "28484b8eee847448609ad4d5bd7a65745dba130a",
+    "run": 45131844810,
+    "job": 137548896371,
+    "artifact": 14798800291
+  },
+  "b3": {
+    "branch": "bridge/rhp-zero-free-to-rh_UNCONDITIONAL",
+    "audited_revision": "189d6e283c1b06671bc755443ddf29dc7fddf960",
+    "run": 45132349030,
+    "job": 137550605045,
+    "artifact": 14798283332
+  },
+  "downstream_a1_to_rh": {
+    "branch": "merge/downstream-a1-to-rh_UNCONDITIONAL",
+    "audited_revision": "796ce60751ae20993517ede3e24c87d31016b163",
+    "run": 45134650641,
+    "job": 137557915674,
+    "artifact": 14798993464
+  }
+}

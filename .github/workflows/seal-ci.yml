@@ -1,0 +1,72 @@
+name: RH Spine final seal audit
+
+on:
+  push:
+    branches:
+      - 'seal/RH-SPINE'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rh-spine-final-seal
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    timeout-minutes: 180
+    steps:
+      - name: Checkout exact seal revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Runner identity and frozen revisions
+        run: |
+          set -euo pipefail
+          echo "branch=seal/RH-SPINE"
+          echo "runner=$RUNNER_NAME"
+          echo "sha=$GITHUB_SHA"
+          cat FROZEN_REVISIONS.json
+          cat lean-toolchain
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null 2>&1; then
+            curl --fail --location --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+
+      - name: Materialize pinned dependency graph
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-seal"
+          mkdir -p "$MATHLIB_CACHE_DIR"
+          lake update tree
+          lake exe cache get
+
+      - name: Compile integrated seal and audit root
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p ci-results
+          lake build Spine 2>&1 | tee ci-results/spine-build.log
+          lake build Bridges 2>&1 | tee ci-results/bridges-build.log
+          lake build Downstream 2>&1 | tee ci-results/downstream-build.log
+          lake build Seal 2>&1 | tee ci-results/seal-build.log
+          lake env lean Seal/EndpointTypes.lean 2>&1 | tee ci-results/root-endpoint-types.log
+
+      - name: Preserve seal evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-spine-seal-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90

@@ -19,3 +19,6 @@ name = "Bridges"
 
 [[lean_lib]]
 name = "Downstream"
+
+[[lean_lib]]
+name = "Seal"
