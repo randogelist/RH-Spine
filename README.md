@@ -52,6 +52,20 @@ unresolved mathematical premise before freezing as `<name>_UNCONDITIONAL`.
 Only after all frozen Bridges are integrated and audited on `seal/<SPINE_NAME>`
 may `SPINE_SEALED` and `!=!` be emitted.
 
+## Bridge discharge status
+
+- `B0: A0 -> A1` — B-tier
+- `B1: A1 -> A2` — **FROZEN_UNCONDITIONAL**
+- `B2: A2 -> A3` — **FROZEN_UNCONDITIONAL**
+- `B3: A3 -> A4` — **FROZEN_UNCONDITIONAL**
+
+Bridge closure: **3/4**. Only B0 remains before the final seal integration.
+
+Bridge 1 was externally verified on `rh-spine-b1` at revision
+`6bbd5527482cdf7c802622417d4bf631b78292a5`, run `45133565886`, with exact
+type `CofinalCriticalRieszWindows -> AllThetaZetaZeroFree` and axioms
+`[propext, Classical.choice, Quot.sound]`.
+
 ## Evidence discipline
 
 No local Lean/Lake/kernel execution. Prepared code is never A-tier.
