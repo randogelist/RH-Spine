@@ -17,7 +17,7 @@ concurrency:
 jobs:
   lean:
     name: "[A0→A4][NATIVE_CUTOUTS] Prefix cutouts + composition audit"
-    runs-on: [self-hosted, linux, x64, rh-spine]
+    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-b2]
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: no-admission-published-pnt
