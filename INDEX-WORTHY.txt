@@ -179,3 +179,44 @@ RH-SPINE ACTIVE INDEX
   Tool:
     ops/measure-lean-cutout.py
 
+[WORKFLOW-002] SYNC WORKFLOW v1.0 — FROZEN
+  Command:
+    "Sync Workflow"
+
+  Meaning:
+    adopt/adapt the latest workflow-only conventions from main while preserving
+    the branch's mathematics, targets, proof route, candidates, statuses, and
+    evidence.
+
+  Inherits/adapts:
+    WARMBASE
+    SPINE WORKFLOW
+    CI observability/retention
+    structural metrics / CUTOUT-FIRST
+    verifier/metric helper scripts
+    generic CI/evidence conventions
+
+  Must preserve:
+    PROJECT_GOAL
+    local/meso target
+    mathematical nodes/Bridges
+    theorem/proof/candidate source
+    certificates/witnesses
+    Local Spine content
+    axiom-frontier premises
+    admission mathematics
+    evidence status and frozen receipts
+
+  Provenance:
+    each synced branch records WORKFLOW_BASE_SHA and WORKFLOW_SYNC_VERSION in
+    WORKFLOW_SYNC.txt.
+
+  "Sync Main" is a separate mathematical/source synchronization operation.
+
+  Conflict rule:
+    report the conflict, preserve branch mathematics, and adapt workflow around
+    the branch; never silently override branch mathematics from main.
+
+  Canonical specification:
+    SYNC_WORKFLOW.txt
+

@@ -247,3 +247,59 @@ METRIC_COMMENT_FIELDS := {
 METRIC_STALE_ON_SOURCE_OR_ROUTE_CHANGE := TRUE.
 METRIC_TOOL := ops/measure-lean-cutout.py.
 
+SYNC_WORKFLOW_VERSION := 1.0.
+SYNC_WORKFLOW_STATUS := FROZEN.
+
+COMMAND("Sync Workflow") :=
+  inherit/adapt the latest workflow-only conventions from main into the current
+  branch while preserving branch-owned mathematics, targets, routes, statuses,
+  candidates, and evidence.
+
+COMMAND("Sync Workflow across active branches") :=
+  execute Sync Workflow independently for each active branch.
+
+COMMAND("Sync Main") :=
+  distinct mathematical/source synchronization; never implied by Sync Workflow.
+
+WORKFLOW_BASE_SHA :=
+  exact main revision whose workflow model the branch has adopted.
+
+WORKFLOW_SYNC_RECORD := WORKFLOW_SYNC.txt.
+
+SYNC_WORKFLOW_INHERITS := {
+  WARMBASE,
+  SPINE_WORKFLOW,
+  CI_OBSERVABILITY,
+  STRUCTURAL_METRICS,
+  CUTOUT_FIRST,
+  verifier/metric helper scripts,
+  generic CI conventions,
+  evidence/cleanup conventions
+}.
+
+SYNC_WORKFLOW_PRESERVES := {
+  PROJECT_GOAL,
+  MESO/local target,
+  branch nodes,
+  Bridge signatures,
+  theorem/proof/candidate source,
+  certificate/witness payloads,
+  Local Spine mathematics,
+  axiom-frontier premises,
+  admission anchors/checkers,
+  proof/evidence statuses,
+  frozen revisions/receipts,
+  route choice
+}.
+
+SYNC_WORKFLOW_CONFLICT :=
+  REPORT + PRESERVE_BRANCH_MATHEMATICS + ADAPT_WORKFLOW_AROUND_BRANCH
+  + NO_SILENT_MAIN_OVERRIDE.
+
+SYNC_WORKFLOW ⇏ GOAL_CHANGE.
+SYNC_WORKFLOW ⇏ BRIDGE_CLOSURE.
+SYNC_WORKFLOW ⇏ A_TIER_PROMOTION.
+SYNC_WORKFLOW ⇏ SPINE_REROUTE.
+
+SYNC_WORKFLOW_SPEC := SYNC_WORKFLOW.txt.
+
