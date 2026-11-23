@@ -1,0 +1,35 @@
+LOCAL_SPINE STATUS
+==================
+DATE := 2026-11-23
+BRANCH := research/solobolo-residual-spine
+PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
+
+LOCAL_CHAIN:
+  A0 -> A1 -> A2 -> A3 -> A4 -> A5
+  A5 := _root_.RiemannHypothesis
+
+BRIDGES:
+  Bridge01 := A0 -> A1
+  Bridge12 := A1 -> A2
+  Bridge23 := A2 -> A3
+  Bridge34 := A3 -> A4
+  Bridge45 := A4 -> A5
+
+CONDITIONAL_ENDPOINTS:
+  conditional_A1
+  conditional_A2
+  conditional_A3
+  conditional_A4
+  conditional_A5
+  conditional_RH
+  conditional_local_spine_closure
+
+MATHEMATICAL_STATUS:
+  conditional composition prepared.
+  no Bridge is claimed discharged by Local_spine itself.
+
+LEAN_STATUS:
+  external compile requested after creation.
+  no local Lean/Lake/kernel execution.
+
+SEALED_GLOBAL_SPINE_MUTATED := FALSE
