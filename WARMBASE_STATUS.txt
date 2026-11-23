@@ -30,6 +30,14 @@ ACTIVE_CANDIDATE_COMMAND:
   lake build PublishedWindowSpine
   lake env lean PublishedWindowSpine/EndpointTypes.lean
 
+CI_RUN_SIEVE:
+  schema := rh-spine-ci-run-sieve-v1
+  rule := cancelled + newer same-workflow same-branch run => SUPERSEDED_CANCELLED
+  superseded_cancelled := excluded from latest meaningful status
+  cancelled_without_newer_replacement := retained as UNRESOLVED_CANCELLED
+  failure_timeout_action_required := always retained
+  outputs := ci-results/ci-run-sieve.json + ci-results/ci-run-sieve.md
+
 DOCKER_SNAPSHOT := OPTIONAL_AFTER_PASS
 LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_RUN
 EXTERNAL_WARMBASE_RUN := PENDING
