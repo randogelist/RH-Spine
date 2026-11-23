@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "metric_id": "main.publishedRH_via_diagonalPNT",
+  "route": "MAIN/PUBLISHED_DIAGONAL_PNT",
+  "theorem": "PNTCertificate.publishedRH_via_diagonalPNT",
+  "cutout": "Cutouts/Main/PublishedRHViaDiagonalPNT.lean",
+  "project_prefixes": [
+    "PNTCertificate/"
+  ],
+  "project_exclude_prefixes": [
+    "Cutouts/",
+    "vendor/",
+    "third_party/"
+  ],
+  "toolchain_baseline_excluded": true,
+  "line_unit": "physical_source_lines"
+}

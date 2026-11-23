@@ -81,6 +81,22 @@ jobs:
           finish="$(date +%s)"
           echo "candidate_seconds=$((finish-start))" | tee ci-results/timing.txt
 
+      - name: Cutout — compile exact published RH endpoint
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build Cutouts.Main.PublishedRHViaDiagonalPNT 2>&1 | tee ci-results/cutout-build.log
+          lake env lean Cutouts/Main/PublishedRHViaDiagonalPNT.lean 2>&1 | tee ci-results/cutout-audit.log
+
+      - name: Structural metric — dynamic U/D from exact cutout
+        run: |
+          set -euo pipefail
+          python3 ops/measure-lean-cutout.py \
+            --cutout Cutouts/Main/PublishedRHViaDiagonalPNT.lean \
+            --route-manifest metrics/routes/main.publishedRH_via_diagonalPNT.json \
+            --out-json ci-results/structural-metric.json \
+            --out-comment ci-results/structural-metric-comment.txt
+
       - name: Preserve admission-main evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

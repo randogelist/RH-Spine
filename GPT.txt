@@ -218,3 +218,32 @@ METRIC_PRINCIPLE :=
 
 METRIC_SPEC := STRUCTURAL_METRICS.txt.
 
+CUTOUT_METRICS_VERSION := 1.1.
+CUTOUT_FIRST := TRUE.
+CUTOUT(T) :=
+  minimal Lean audit root exposing exact theorem/Bridge T and its exact
+  type/axiom surface.
+
+CUTOUT_PATH := Cutouts/<scope>/<target>.lean.
+CUTOUT_COMPILE_PRECEDES_BROAD_BUILD := TRUE.
+CUTOUT_HARNESS_COUNTS_IN_METRIC := FALSE.
+
+DYNAMIC_METRIC_RULE :=
+  external verifier compiles CUTOUT(T)
+  -> resolves exact transitive Lean import cone
+  -> counts physical source lines
+  -> computes route-relative UP and cutout-relative DOWN
+  -> emits metric JSON + comment block
+  -> successful metric receipt is written into Lean source comments.
+
+METRIC_COMMENT_REQUIRED := TRUE.
+METRIC_COMMENT_SCHEMA := STRUCTURAL_METRIC_METADATA.
+METRIC_COMMENT_FIELDS := {
+  metric_version, metric_id, route, cutout,
+  upstream_lines, downstream_lines, metric_evidence,
+  measured_revision, measured_run, route_manifest
+}.
+
+METRIC_STALE_ON_SOURCE_OR_ROUTE_CHANGE := TRUE.
+METRIC_TOOL := ops/measure-lean-cutout.py.
+

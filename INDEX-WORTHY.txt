@@ -154,3 +154,28 @@ RH-SPINE ACTIVE INDEX
   Canonical specification:
     STRUCTURAL_METRICS.txt
 
+[METRIC-002] CUTOUT-FIRST DYNAMIC METRICS v1.1 — FROZEN
+  Every theorem/Bridge verification gets a minimal Lean cutout:
+    Cutouts/<scope>/<target>.lean
+
+  Order:
+    cutout compile
+    -> exact endpoint/axiom audit
+    -> dynamic import-cone measurement
+    -> U/D receipt artifact
+    -> amend STRUCTURAL_METRIC_METADATA comment in Lean source.
+
+  Metric source:
+    DOWN = unique physical Lean lines in resolved transitive cutout import cone,
+           excluding the cutout harness and toolchain baseline.
+    UP   = project-authored subset of that cone assigned to the indexed route.
+
+  Anti-inflation:
+    cutout/audit boilerplate never counts.
+
+  Any relevant source/import/route change invalidates the prior metric until the
+  next matching successful external cutout run.
+
+  Tool:
+    ops/measure-lean-cutout.py
+

@@ -6,6 +6,20 @@ import Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.Integ
 import PNTCertificate.PublishedInputs
 
 /-!
+STRUCTURAL_METRIC_METADATA
+metric_version: 1.1
+metric_id: main.publishedRH_via_diagonalPNT
+route: MAIN/PUBLISHED_DIAGONAL_PNT
+cutout: Cutouts/Main/PublishedRHViaDiagonalPNT.lean
+upstream_lines: AUTO
+downstream_lines: AUTO
+metric_evidence: UNMEASURED
+measured_revision: UNMEASURED
+measured_run: UNMEASURED
+route_manifest: metrics/routes/main.publishedRH_via_diagonalPNT.json
+-/
+
+/-!
 # Unconditional published source input for the PNT cut
 
 SOURCE_ONLY candidate. No local Lean, Lake, kernel, or checker execution was

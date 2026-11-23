@@ -1,100 +1,165 @@
-STRUCTURAL METRICS v1.0
-========================
+CUTOUT-FIRST STRUCTURAL METRICS v1.1
+=====================================
 STATUS := FROZEN
 DATE := 2026-11-23
 
 PURPOSE
 =======
-Measure how much formal Lean structure supports an unconditional theorem and
-how far our own formal development extends away from the project target.
+Every externally checked theorem/Bridge endpoint should be represented by a
+minimal Lean CUTOUT. The cutout is the compile/audit root used both for
+verification and for dynamic structural-metric measurement.
 
-These are STRUCTURAL metrics, not truth/proof-status metrics.
-A larger metric does not make a theorem "more true".
-It means the formal scaffold is deeper/larger under the frozen counting rules.
+A cutout prevents broad repository size from contaminating theorem metrics and
+makes the measured source cone reproducible.
 
-COORDINATE
+CUTOUT RULE
+===========
+For every promoted theorem or Bridge endpoint T:
+
+  CUTOUT(T) := minimal .lean audit root that imports only the source module(s)
+               required to expose T and performs exact endpoint checks/audits.
+
+Preferred path:
+  Cutouts/<scope>/<target>.lean
+
+The cutout should contain only:
+  - minimal imports;
+  - #check of the exact theorem/endpoint;
+  - #print of the theorem when useful;
+  - #print axioms of the theorem;
+  - exact-type example/alias when needed for signature audit;
+  - STRUCTURAL_METRIC_METADATA comment.
+
+Compile policy:
+  1. compile the CUTOUT first;
+  2. broader library/integration builds are additional evidence, not a
+     replacement for the cutout;
+  3. seal/integration jobs may compile larger surfaces after cutout success.
+
+ANTI-INFLATION
+==============
+The cutout/audit harness itself is excluded from UP and DOWN.
+Adding comments, #check lines, duplicated wrappers, or audit boilerplate cannot
+increase the structural coordinate.
+
+LINE UNIT
+=========
+One line means one physical line in a .lean source file.
+Blank/comment lines inside imported theorem source count because the metric is
+a source-size structural metric, not logical-token complexity.
+
+Toolchain/compiler source is a fixed baseline and is excluded.
+Repository source and pinned Lake dependency .lean source count according to
+the rules below.
+
+DYNAMIC DOWNSTREAM METRIC
+=========================
+For exact theorem T with cutout C:
+
+  DOWN_C(T) :=
+    unique physical .lean source-line count in the resolved transitive import
+    cone of C, excluding C itself and excluding Lean toolchain/compiler source.
+
+Rules:
+  - local project Lean source counts;
+  - pinned external/Lake dependency Lean source counts;
+  - each resolved source file counts once;
+  - generated .olean/.ilean/cache files do not count;
+  - unresolved imports make the measurement INCOMPLETE;
+  - the dynamic counter runs on the same external verifier checkout that
+    compiles the cutout.
+
+For an unconditional theorem, DOWN becomes authoritative only when the exact
+cutout has matching successful external compilation evidence. A raw source
+count without compile evidence is descriptive only.
+
+DYNAMIC UPSTREAM METRIC
+=======================
+For theorem T on indexed route S and cutout C:
+
+  UP_S,C(T) :=
+    unique physical .lean source-line count among project-authored source files
+    in the resolved cutout import cone that are assigned to route S.
+
+Route assignment is provided by a versioned metric route manifest.
+
+Rules:
+  - project-authored/derived Lean source counts;
+  - copied/vendored third-party source does not count toward UP;
+  - cutout harness does not count;
+  - each source file counts once;
+  - unrelated branches/files do not count;
+  - Local Spine metrics remain local until integration/reroute.
+
+ROUTE MANIFEST
+==============
+Preferred path:
+  metrics/routes/<metric-id>.json
+
+Minimum fields:
+  metric_id
+  route
+  theorem
+  cutout
+  project_prefixes
+  project_exclude_prefixes
+
+The route manifest is part of metric provenance and must be pinned by revision.
+
+LEAN COMMENT METADATA
+=====================
+The theorem source file and its cutout carry a comment block of the form:
+
+/-!
+STRUCTURAL_METRIC_METADATA
+metric_version: 1.1
+metric_id: <stable-id>
+route: <indexed-route>
+cutout: <path>
+upstream_lines: <AUTO|integer>
+downstream_lines: <AUTO|integer>
+metric_evidence: <UNMEASURED|COMPILED|A_TIER>
+measured_revision: <UNMEASURED|git-sha>
+measured_run: <UNMEASURED|run-id>
+route_manifest: <path>
+-/
+
+Before measurement, AUTO/UNMEASURED is correct.
+After a successful external cutout run, CI emits:
+  - structural-metric.json
+  - structural-metric-comment.txt
+
+The source comment is then amended to the measured values and exact receipt.
+A metadata-only comment update must preserve the measured_revision field rather
+than pretending the comment-update commit was the compiled revision.
+
+STALE RULE
 ==========
-For an indexed theorem T on a specified Spine/route S:
+Any semantic/source/import/route-manifest change affecting the cutout cone
+invalidates prior measured values:
+  upstream_lines := AUTO
+  downstream_lines := AUTO
+  metric_evidence := UNMEASURED
+until the next successful external cutout measurement.
 
-  STRUCTURAL_COORD_S(T) := (UP_S(T), DOWN(T)).
+CI ARTIFACTS
+============
+Every cutout verification should preserve:
+  cutout path
+  theorem name
+  route manifest
+  resolved source-file list
+  unresolved import list
+  UP line count
+  DOWN line count
+  exact git revision
+  workflow run/job
+  compile result
+  theorem axiom output
 
-DOWNSTREAM METRIC
-=================
-DOWN(T) is defined only for an exact unconditional theorem T with matching
-external compilation evidence.
-
-DOWN(T) :=
-  number of unique Lean source lines in the exact transitive source/import cone
-  required to build T under the pinned toolchain and dependency revisions.
-
-Counting rules:
-  - count .lean source only;
-  - count each source line/file once in the transitive union;
-  - exclude generated .olean/.ilean artifacts, caches, workflow YAML, docs;
-  - use the source revisions actually matched by the external verifier;
-  - vendored/external Lean source DOES count in DOWN(T), because it is part of
-    the theorem's build cone;
-  - a theorem without matching external build evidence has DOWN := UNKNOWN,
-    never an estimated A-tier value.
-
-Interpretation:
-  larger DOWN means the unconditional theorem sits on a larger formally built
-  Lean dependency foundation.
-
-UPSTREAM METRIC
-===============
-UP_S(T) :=
-  number of unique Lean source lines authored/derived by this project on the
-  indexed upstream route S extending away from PROJECT_GOAL toward the selected
-  entry/frontier and supporting T.
-
-Counting rules:
-  - count only project-authored/derived .lean source;
-  - exclude copied/vendored third-party source;
-  - count a source line once even if imported multiple times;
-  - count only files/declarations assigned to the indexed route S;
-  - unrelated experimental branches do not inflate UP_S(T);
-  - a Local Spine has its own UP metric until integrated/rerouted into Main;
-  - after a reroute, recompute the Main-Spine UP metric from the new indexed route.
-
-Interpretation:
-  larger UP means we have formalized more of our own structure upstream/away
-  from the target rather than merely depending on an external endpoint.
-
-ORDER
-=====
-Do not collapse (UP, DOWN) into one weighted scalar by default.
-
-Structural dominance:
-  T1 DOMINATES T2 on the same target/route context iff
-    UP(T1) >= UP(T2)
-    and DOWN(T1) >= DOWN(T2)
-    and at least one inequality is strict.
-
-Higher values in either coordinate are assessed positively as structural depth,
-subject to proof quality, exactness, and no hidden-premise rules.
-
-STATUS LABELS
-=============
-Metrics must carry evidence status:
-
-  DOWN=UNKNOWN    source not externally source-matched compiled.
-  DOWN=MEASURED   exact unconditional theorem externally compiled; cone counted.
-  UP=PREPARED     project route exists but contains uncompiled prepared source.
-  UP=VERIFIED     all counted route source is externally compiled/audited as required.
-
-Suggested display:
-  theorem_name  [U=<lines>:VERIFIED] [D=<lines>:MEASURED]
-
-RELATION TO SPINE WORKFLOW
-==========================
-- Bridge compression may reduce Lean line count on the canonical route, so keep
-  pre-compression metrics in provenance.
-- Local Spines are measured separately until integration.
-- Certificate/checker routes can increase UP even when DOWN is inherited from
-  an existing downstream theorem.
-- Direct theorem entry can give large DOWN with small UP.
-- Axiom-frontier work can increase UP while the root theorem remains conditional.
-- WARMBASE affects compile time only; it does not change UP or DOWN.
+WARMBASE
+========
+WARMBASE may accelerate compilation but MUST NOT alter the resolved source cone
+or metric counts.
 
 NO LOCAL LEAN EXECUTION.
