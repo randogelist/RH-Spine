@@ -1,5 +1,5 @@
-name: "[LOCAL][PUBLISHED_PNT][NATIVE_PREFIX→RH][WARMBASE] No-admission spine"
-run-name: "[LOCAL][PUBLISHED_PNT][A0→A4][EXACT_AUDIT] ${{ github.sha }}"
+name: "[LOCAL][PUBLISHED_PNT][NATIVE_PREFIX→RH][CUTOUT_FIRST] No-admission spine"
+run-name: "[LOCAL][PUBLISHED_PNT][A0→A4][NATIVE_CUTOUT_AUDIT] ${{ github.sha }}"
 
 on:
   push:
@@ -99,18 +99,13 @@ jobs:
           bash ops/warmbase/attach-dependency-cache.sh \
             | tee ci-results/warmbase-dependencies.log
 
-      - name: WARMBASE — warm expensive endpoint frontier
-        run: |
-          set -euo pipefail
-          export PATH="$HOME/.elan/bin:$PATH"
-          bash ops/warmbase/warm-endpoint-frontier.sh \
-            | tee ci-results/warmbase-frontier.log
-
       - name: Record pre-candidate WARMBASE state
         run: |
           set -euo pipefail
-          bash ops/warmbase/report-state.sh \
-            | tee ci-results/warmbase-before.log
+          {
+            echo "broad_frontier_warm=DEFERRED_OFF_CRITICAL_PATH"
+            bash ops/warmbase/report-state.sh
+          } | tee ci-results/warmbase-before.log
 
       - name: NATIVE-CUTOUT-FIRST — verify prefix, then composition
         run: |
