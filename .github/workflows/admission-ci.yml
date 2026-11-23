@@ -17,7 +17,7 @@ concurrency:
 jobs:
   lean:
     name: "[S0→A0][STRUCTURAL] Compile bridges + exact audit"
-    runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
+    runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 180
     env:
       RH_VERIFIER_CHANNEL: structural-main
