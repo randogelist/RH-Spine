@@ -21,13 +21,13 @@ SPINE:
   A4 _root_.RiemannHypothesis
 
 BRIDGES:
-  B0 A0 -> A1 : B_TIER
+  B0 A0 -> A1 : FROZEN_UNCONDITIONAL
   B1 A1 -> A2 : FROZEN_UNCONDITIONAL
   B2 A2 -> A3 : FROZEN_UNCONDITIONAL
   B3 A3 -> A4 : FROZEN_UNCONDITIONAL
 
-BRIDGE_CLOSURE := 3/4
-BRIDGES_REMAINING := 1
+BRIDGE_CLOSURE := 4/4
+BRIDGES_REMAINING := 0
 X := 4
 
 DOWNSTREAM_PARTIAL_CLOSURE:
@@ -70,12 +70,24 @@ B3_FROZEN:
   job := 137550605045
   artifact := 14798283332
 
+B0_FROZEN:
+  branch := bridge/diagonal-windows-to-cofinal-riesz_UNCONDITIONAL
+  audited_revision := bac0d1f79a3685f3f9f62fe40e415f07e902c492
+  run := 45135265299
+  job := 137559936042
+  artifact := 14800135587
+  exact_type := AdmissionAnchor -> CofinalCriticalRieszWindows
+  axiom_audit := [propext, Classical.choice, Quot.sound]
+  unresolved_mathematical_premises := NONE
+
+ALL_BRIDGES_FROZEN_UNCONDITIONAL := TRUE
+
 NEXT_STRUCTURAL_ENDPOINT :=
-  discharge B0.
+  create seal/RH-SPINE and run integrated spine composition audit.
 
 EVIDENCE NOTE :=
   no local Lean/Lake/kernel execution;
-  B1+B2+B3 are integrated and externally audited as A1 -> RH;
-  B0 remains open;
+  B0+B1+B2+B3 are individually frozen unconditional;
+  integrated seal audit remains pending;
   SPINE_SEALED remains false;
   nonconsecutive Bridge closure does not increase ADMISSION_REACH.
