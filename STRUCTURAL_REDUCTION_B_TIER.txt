@@ -1,0 +1,99 @@
+RH-SPINE STRUCTURAL REDUCTION — B-TIER
+========================================
+DATE := 2026-11-23
+PROJECT_GOAL := _root_.RiemannHypothesis
+MODE := B_TIER_DERIVATION
+ENTRY_MODE := DIRECT_THEOREM_ENTRY / STRUCTURAL_REDUCTION
+WITNESS_ROUTE := INACTIVE
+LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_PERFORMED
+
+CANONICAL STRUCTURAL PREFIX
+===========================
+
+S0 := RHSpine.Structural.S0
+
+  Nonempty UpperTheory.LiteratureTheorems.OpenLiteratureStatements
+  ∧ UpperTheory.Top.VWin
+
+S1 := RHSpine.Structural.S1
+
+  PNTCertificate.ZetaWindowGain
+
+S2 := RHSpine.Structural.S2
+
+  PNTCertificate.DiagonalIntegerWindows
+
+A0 := RHSpine.AdmissionAnchor
+
+ROOT := _root_.RiemannHypothesis
+
+CHAIN
+=====
+
+  S0
+  -> S1
+  -> S2
+  -> A0
+  -> ROOT
+
+BRIDGE SIGNATURES
+=================
+
+SB0 := S0 -> S1
+SB1 := S1 -> S2
+SB2 := S2 -> A0
+
+SEALED_SUFFIX :=
+  A0 -> ROOT
+
+CONDITIONAL PREFIX CLOSURE
+==========================
+
+RHSpine.Structural.conditional_anchor_closure :
+  (S0 -> S1)
+  -> (S1 -> S2)
+  -> (S2 -> A0)
+  -> S0
+  -> A0
+
+CONDITIONAL ROOT CLOSURE
+========================
+
+RHSpine.Structural.conditional_rh_closure :
+  (S0 -> S1)
+  -> (S1 -> S2)
+  -> (S2 -> A0)
+  -> RHSpine.SealedTopLevelContract
+  -> S0
+  -> _root_.RiemannHypothesis
+
+ARCHITECTURE PRESERVATION
+=========================
+
+- PROJECT_GOAL unchanged.
+- RHSpine.AdmissionAnchor preserved as the sealed entry socket.
+- Existing sealed A0 -> RH suffix preserved unchanged.
+- No witness/checker premise occurs in the structural prefix.
+- Former dummy/witness route remains provenance only and is not required by
+  the structural chain.
+- Structural bridge proofs remain subject to exact source/destination signatures,
+  external compilation, exact-type audit, transitive axiom audit, and no hidden
+  unresolved mathematical premise before A-tier promotion.
+
+CURRENT STATUS
+==============
+
+S0/S1/S2 := DEFINED
+CONDITIONAL_PREFIX_CLOSURE := PREPARED
+CONDITIONAL_ROOT_CLOSURE := PREPARED
+
+SB0 := B_TIER / source theorem candidate available
+SB1 := B_TIER / source theorem candidate available
+SB2 := B_TIER / definitional semantic adapter candidate available
+
+SEALED_SUFFIX := FROZEN_A_TIER (historical sealed receipt)
+
+STRUCTURAL_PREFIX_SEALED := FALSE
+STRUCTURAL_ROOT_CLOSURE_A_TIER := FALSE
+
+No new unconditional RH claim is made by this B-tier structural prefix.
