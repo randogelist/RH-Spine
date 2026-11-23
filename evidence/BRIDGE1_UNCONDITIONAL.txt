@@ -1,0 +1,54 @@
+RH-SPINE BRIDGE 1 — A-TIER UNCONDITIONAL RECEIPT
+==================================================
+BRIDGE := B1
+SOURCE_NODE := RHSpine.CofinalCriticalRieszWindows
+DESTINATION_NODE := RHSpine.AllThetaZetaZeroFree
+
+AUDITED_REVISION := 6bbd5527482cdf7c802622417d4bf631b78292a5
+EXTERNAL_RUN := 45133565886
+EXTERNAL_JOB := 137554380987
+RUNNER := rh-spine-b1
+LEAN := 4.33.1
+
+EXACT THEOREM :=
+  RHSpine.Bridge1.cofinalCriticalRieszWindows_to_allThetaZetaZeroFree
+
+EXACT TYPE :=
+  RHSpine.CofinalCriticalRieszWindows ->
+  RHSpine.AllThetaZetaZeroFree
+
+BUILD RESULT := PASS
+AUDIT RESULT := PASS
+BUILD := lake build Spine.Bridge1
+AUDIT := lake env lean Spine/Bridge1Audit.lean
+
+TRANSITIVE AXIOMS :=
+  [propext, Classical.choice, Quot.sound]
+
+UNRESOLVED MATHEMATICAL PREMISES := NONE
+
+PROOF ROUTE :=
+  CofinalCriticalRieszWindows
+    -> singleton modulus-one CharFamily
+    -> direct finite-sum identity Formalism.Gz = Deduction.G
+    -> published Deduction.zeroFree_of_rpow_window
+    -> singleton LFunction = actual riemannZeta
+    -> AllThetaZetaZeroFree.
+
+DEPENDENCY CLEANUP :=
+  The final audited proof does NOT import PrimitiveCosets.GzEq.
+  The scalar Formalism.Gz = Deduction.G adapter is proved directly from
+  definitions and finite-sum support inside Spine/Bridge1.lean.
+
+ARTIFACT :=
+  id := 14799525521
+  name := rh-spine-b1-6bbd5527482cdf7c802622417d4bf631b78292a5-1
+  digest := sha256:477646c196d993d77ea347c0abe0e251eed76e5ee750aac8c2532ec1347bf31b
+  retention := 90 days
+
+FROZEN_BRANCH :=
+  bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
+
+CLASSIFICATION :=
+  B1 := FROZEN_UNCONDITIONAL
+  BRIDGE_SIGNATURE := A1 -> A2
