@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "metric_id": "main.structural_spine_prefix",
+  "route": "MAIN/STRUCTURAL_S0_S1_S2_A0",
+  "theorem": "RHSpine.Structural.published_admissionAnchor",
+  "cutout": "Cutouts/Main/StructuralSpine.lean",
+  "project_prefixes": [
+    "Spine/",
+    "PNTCertificate/"
+  ],
+  "project_exclude_prefixes": [
+    "Cutouts/",
+    "vendor/",
+    "third_party/"
+  ],
+  "toolchain_baseline_excluded": true,
+  "line_unit": "physical_source_lines"
+}
