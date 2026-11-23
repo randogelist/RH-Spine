@@ -1,30 +1,29 @@
 RH-SPINE DOWNSTREAM PARTIAL MERGE
 ================================
-BRANCH := merge/downstream-a2-to-rh
+BRANCH := merge/downstream-a1-to-rh
 STATUS := PREPARED_EXTERNAL_AUDIT_PENDING
 
-SOURCE_NODE := A2 AllThetaZetaZeroFree
+SOURCE_NODE := A1 CofinalCriticalRieszWindows
 DESTINATION_NODE := A4 _root_.RiemannHypothesis
 
-FROZEN_INPUT_B2:
-  branch := bridge/alltheta-zero-free-to-rhp-zero-free_UNCONDITIONAL
-  audited_revision := 28484b8eee847448609ad4d5bd7a65745dba130a
-  frozen_evidence_revision := 54d312121324d9c52ced8875929e4a16aaec5038
-  theorem := RHSpine.allThetaZetaZeroFree_to_rightHalfPlaneZeroFree
+FROZEN_INPUT_B1:
+  branch := bridge/cofinal-riesz-to-alltheta-zero-free_UNCONDITIONAL
+  audited_revision := 6bbd5527482cdf7c802622417d4bf631b78292a5
+  theorem := RHSpine.Bridge1.cofinalCriticalRieszWindows_to_allThetaZetaZeroFree
 
-FROZEN_INPUT_B3:
-  branch := bridge/rhp-zero-free-to-rh_UNCONDITIONAL
-  audited_revision := 189d6e283c1b06671bc755443ddf29dc7fddf960
-  theorem := RHSpine.rightHalfPlaneZeroFree_to_rh
+FROZEN_INPUT_DOWNSTREAM_A2_RH:
+  branch := merge/downstream-a2-to-rh_UNCONDITIONAL
+  audited_revision := f390eceae96e5a238dbb9589b5dadcff2a83c14e
+  theorem := RHSpine.allThetaZetaZeroFree_to_rh
 
 MERGED_TARGET :=
-  RHSpine.AllThetaZetaZeroFree -> _root_.RiemannHypothesis
+  RHSpine.CofinalCriticalRieszWindows -> _root_.RiemannHypothesis
 
 THEOREM :=
-  RHSpine.allThetaZetaZeroFree_to_rh
+  RHSpine.cofinalCriticalRieszWindows_to_rh
 
 EXTRA_UNRESOLVED_MATHEMATICAL_PREMISES := NONE
 SPINE_SEALED := FALSE
 SIGNAL_!=! := NOT_EMITTED
 
-This is a downstream partial composition only. B0 and B1 remain open.
+This is a downstream partial composition only. B0 remains open.
