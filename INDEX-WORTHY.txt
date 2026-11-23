@@ -67,3 +67,46 @@ RH-SPINE ACTIVE INDEX
   means enable this architecture for the active branch without changing its
   mathematical target.
 
+[WORKFLOW-001] SPINE WORKFLOW v2.0 — FROZEN
+  RH-Spine is operated as a proof-routing system, not a single linear proof attempt.
+
+  Canonical capabilities:
+    1. MAIN SPINE:
+       adjustable canonical backbone to PROJECT_GOAL.
+    2. CERTIFICATE ADMISSION:
+       witness/checker/soundness may enter a chosen Spine node.
+    3. AXIOM FRONTIER:
+       difficult upstream mathematics may be reduced to explicit visible
+       premises, with conditional closure above them.
+    4. PARALLEL BRIDGE DISCHARGE:
+       independent Bridge segments may be attacked concurrently.
+    5. BRIDGE COMPRESSION / SPINE TRUNCATION:
+       audited consecutive segments may be replaced by shorter direct Bridges,
+       reducing Spine length while preserving provenance.
+    6. LOCAL SPINES:
+       branch-local self-contained chains may explore alternate subchains,
+       intermediate targets, or side-entry sockets.
+    7. SPINE REROUTING:
+       an audited Local Spine or direct theorem may replace a matching Main
+       Spine segment after boundary match and integrated composition audit.
+    8. TARGET FLEXIBILITY:
+       local/meso targets and sockets may change freely; PROJECT_GOAL changes
+       only by explicit CHANGE.
+    9. WARMBASE:
+       reusable verifier staging for fast repeated external compile/audit loops.
+
+  Operating loop:
+    recover Main Spine
+    -> select admission / axiom frontier / bridge / compression / Local Spine
+    -> work in parallel
+    -> external verification
+    -> promote audited results
+    -> reassess shortest/strongest Spine
+    -> continue.
+
+  Safety:
+    - no hidden premises introduced by compression/reroute;
+    - Local Spine != Main Spine until integrated;
+    - prepared conditional closure != unconditional proof;
+    - sealed Spine mutation requires integrated re-audit.
+
