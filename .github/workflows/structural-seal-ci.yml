@@ -2,9 +2,6 @@ name: "[SEAL][STRUCTURAL][S0→RH][A_TIER] RH Spine"
 run-name: "[SEAL][STRUCTURAL][S0→S1→S2→A0→RH][EXTERNAL] ${{ github.sha }}"
 
 on:
-  push:
-    branches:
-      - 'seal/STRUCTURAL-SPINE'
   workflow_dispatch:
 
 permissions:
