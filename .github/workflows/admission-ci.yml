@@ -17,17 +17,26 @@ jobs:
   lean:
     runs-on: [self-hosted, linux, x64, rh-spine, rh-spine-main]
     timeout-minutes: 180
+    env:
+      RH_VERIFIER_CHANNEL: admission-main
     steps:
       - name: Checkout exact main revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
+      - name: Configure WARMBASE paths
+        run: |
+          set -euo pipefail
+          echo "RH_VERIFIER_CACHE_ROOT=$HOME/.cache/rh-spine-verifier" >> "$GITHUB_ENV"
+          echo "MATHLIB_CACHE_DIR=$HOME/.cache/mathlib-rh-spine-persistent" >> "$GITHUB_ENV"
+
       - name: Admission project identity
         run: |
           set -euo pipefail
           echo "runner=$RUNNER_NAME"
           echo "sha=$GITHUB_SHA"
+          echo "warmbase_key=$(bash ops/verifier-cache-key.sh)"
           cat SPINE_STATUS.txt
           cat ADMISSION_TARGET.txt
 
@@ -41,22 +50,34 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
 
-      - name: Materialize pinned dependency graph
+      - name: WARMBASE — attach hashed dependency base
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          export MATHLIB_CACHE_DIR="$HOME/.cache/mathlib-rh-spine-admission"
           mkdir -p "$MATHLIB_CACHE_DIR"
-          lake update tree
-          lake exe cache get
+          bash ops/attach-verifier-cache.sh
 
-      - name: Compile clean admission surface
+      - name: WARMBASE — warm published endpoint frontier
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          bash ops/warm-verifier-endpoints.sh
+
+      - name: WARMBASE — compile candidate from Last-Good
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           mkdir -p ci-results
-          lake build Spine 2>&1 | tee ci-results/build.log
-          lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/types.log
+          {
+            echo "warmbase_key=$(bash ops/verifier-cache-key.sh)"
+            echo "warmbase_channel=$RH_VERIFIER_CHANNEL"
+            echo "warmbase_cache_root=$RH_VERIFIER_CACHE_ROOT"
+          } | tee ci-results/warmbase.txt
+          start="$(date +%s)"
+          bash ops/run-with-last-good-build-cache.sh \
+            bash -lc 'lake build Spine 2>&1 | tee ci-results/build.log && lake env lean Spine/EndpointTypes.lean 2>&1 | tee ci-results/types.log'
+          finish="$(date +%s)"
+          echo "candidate_seconds=$((finish-start))" | tee ci-results/timing.txt
 
       - name: Preserve admission-main evidence
         if: always()
