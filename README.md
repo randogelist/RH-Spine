@@ -2,56 +2,58 @@
 
 Thin repository for the Riemann Hypothesis **Proof Spine**.
 
-## Structural role
-
-`main` contains only metadata, semantic Spine Node definitions, the conditional
-top-level harness, source pins, and status. Active Bridge research and certificate
-payloads do **not** belong on `main`.
-
 ## Canonical spine
 
 [
 A_0 \to A_1 \to A_2 \to A_3 \to A_4
 ]
 
-- `A₀` — **AdmissionAnchor**: diagonal integer critical windows.
-- `A₁` — **CofinalCriticalRieszWindows**.
-- `A₂` — **AllThetaZetaZeroFree**: actual zeta nonvanishing above every `θ>1/2`.
-- `A₃` — **RightHalfPlaneZeroFree**.
-- `A₄` — literal Mathlib `_root_.RiemannHypothesis`.
+- `A₀` — **AdmissionAnchor**
+- `A₁` — **CofinalCriticalRieszWindows**
+- `A₂` — **AllThetaZetaZeroFree**
+- `A₃` — **RightHalfPlaneZeroFree**
+- `A₄` — literal Mathlib `_root_.RiemannHypothesis`
 
-There are `X = 4` Bridges. Admission Reach is therefore `Y/4`.
+There are `X=4` Bridges; Admission Reach is `Y/4`.
 
-The published Landau/family implementation is deliberately not a Spine Node:
-it belongs inside Bridge `A₁ -> A₂`.
+## Main Goal 1 — closed
 
-## Evidence discipline
+The conditional top-level harness was externally compiled on the dedicated
+netcup `rh-spine-main` runner at revision
+`6dfeae6864e0e69d0db00ed7c58208165bb04254`, run `45130614840`.
 
-No local Lean, Lake, or kernel execution is permitted. Prepared Lean code is not
-A-tier. Only source-matched authorized external CI or external native Windows
-verification may promote formal status.
+Exact audited theorem:
 
-The dedicated `rh-spine-main` netcup runner verifies Main Goal 1. Each Bridge
-branch has its own runner label.
+`(A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4`
 
-## Bridge branches
+Axiom audit:
+
+`[propext, Classical.choice, Quot.sound]`
+
+Therefore **CONDITIONAL_FORMAL_CLOSURE is achieved**.
+
+This does not prove any Bridge and does not seal the Spine.
+
+## Current structural phase
+
+`BRIDGE_DISCHARGE`
+
+Bridge branches:
 
 - `bridge/diagonal-windows-to-cofinal-riesz`
 - `bridge/cofinal-riesz-to-alltheta-zero-free`
 - `bridge/alltheta-zero-free-to-rhp-zero-free`
 - `bridge/rhp-zero-free-to-rh`
 
-A Bridge may be frozen as `<name>_UNCONDITIONAL` only after exact
-source-matched external compilation, exact endpoint audit, transitive axiom
-audit, and removal of all unresolved mathematical premises.
+Each Bridge must independently reach exact type `A_i -> A_(i+1)`, source-matched
+external compilation, exact endpoint audit, transitive axiom audit, and no
+unresolved mathematical premise before freezing as `<name>_UNCONDITIONAL`.
 
-A final `seal/<SPINE_NAME>` integration branch is required before
-`SPINE_SEALED` and the signal `!=!`.
+Only after all frozen Bridges are integrated and audited on `seal/<SPINE_NAME>`
+may `SPINE_SEALED` and `!=!` be emitted.
 
-## Admission
+## Evidence discipline
 
-The future checker proves only
-
-`check(w)=true -> AdmissionAnchor`.
-
-The witness representation is independent of the downstream proof spine.
+No local Lean/Lake/kernel execution. Prepared code is never A-tier.
+The recorded Main Goal 1 receipt is in
+`evidence/MAIN_CONDITIONAL_CLOSURE_A_TIER.txt`.

@@ -1,5 +1,5 @@
 PROJECT := RH-Spine
-STATUS := SPINE_CONSTRUCTION
+STATUS := BRIDGE_DISCHARGE
 PROJECT_GOAL := _root_.RiemannHypothesis
 
 CRITICAL := NO_LOCAL_LEAN_EXECUTION
@@ -30,7 +30,14 @@ BRIDGE_2 := A2 -> A3.
 BRIDGE_3 := A3 -> A4.
 
 MAIN_GOAL_1_B_TIER := ACHIEVED.
-CONDITIONAL_FORMAL_CLOSURE := EXTERNAL_AUDIT_PENDING.
+MAIN_GOAL_1_A_TIER := ACHIEVED.
+CONDITIONAL_FORMAL_CLOSURE := ACHIEVED.
+MAIN_AUDIT_REVISION := 6dfeae6864e0e69d0db00ed7c58208165bb04254.
+MAIN_AUDIT_RUN := 45130614840.
+MAIN_AUDIT_ARTIFACT := 14797103306.
+MAIN_AUDIT_AXIOMS := {propext,Classical.choice,Quot.sound}.
+
+MAIN_GOAL_2 := ACTIVE.
 SPINE_SEALED := FALSE.
 SIGNAL !=! := NOT_EMITTED.
 ADMISSION_PHASE := INACTIVE.
@@ -38,6 +45,11 @@ ADMISSION_PHASE := INACTIVE.
 BRIDGE_SIGNATURE := SOURCE_NODE -> DESTINATION_NODE ONLY.
 EXTRA_UNRESOLVED_MATHEMATICAL_PREMISE => BRIDGE_NOT_CLOSED.
 NO hidden premise via typeclass, axiom, or certificate acceptance.
+
+After every Bridge is externally verified exact-type unconditional, freeze its
+branch as <name>_UNCONDITIONAL. Then create seal/<SPINE_NAME>, pin exact frozen
+revisions, compile integrated composition, and audit endpoint+transitive axioms.
+EVERY_BRIDGE_UNCONDITIONAL alone does not imply SPINE_SEALED.
 
 ADMISSION_ANCHOR := A0.
 ADMISSION_CHECKER := check(w)=true -> A0.

@@ -14,20 +14,32 @@ RH-SPINE INDEX-WORTHY REGISTER
   PNTCertificate.DiagonalIntegerWindows. It is stage data, not a finite witness
   encoding.
 
-[SPINE-003] Semantic A2 refinement
+[SPINE-003] Semantic A2
   AllThetaZetaZeroFree states actual riemannZeta nonvanishing above each
   theta in (1/2,1). Published Deduction.ZeroFree/zetaFamily types are Bridge-B1
-  implementation machinery and are intentionally hidden from main.
+  implementation machinery and are hidden from main.
 
-[SPINE-004] Conditional closure target
-  (A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4.
-  Prepared in Spine/ConditionalClosure.lean.
+[SPINE-004] Conditional Formal Closure — A-TIER PASS
+  Audited revision: 6dfeae6864e0e69d0db00ed7c58208165bb04254
+  External run: 45130614840
+  Job: 137545126977
+  Artifact: 14797103306
+  Exact type:
+    (A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4.
+  Axioms:
+    [propext, Classical.choice, Quot.sound].
+  Status: MAIN_GOAL_1 CLOSED.
 
 [BRIDGE-000] diagonal-windows-to-cofinal-riesz : B_TIER.
 [BRIDGE-001] cofinal-riesz-to-alltheta-zero-free : B_TIER.
 [BRIDGE-002] alltheta-zero-free-to-rhp-zero-free : B_TIER.
 [BRIDGE-003] rhp-zero-free-to-rh : B_TIER in RH-Spine.
 
+[PHASE]
+  STRUCTURAL_PHASE := BRIDGE_DISCHARGE.
+  MAIN_GOAL_2 := ACTIVE.
+
 [SIGNAL]
-  !=! only after all Bridges frozen unconditional AND seal integration passes.
-  !!!! only after admitted witness reaches 4/4 and final root audit passes.
+  !=! NOT EMITTED.
+  It requires all Bridges frozen unconditional plus seal integration.
+  !!!! requires admitted witness reach 4/4 plus final root audit.
