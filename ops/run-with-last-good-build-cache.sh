@@ -24,6 +24,9 @@ mkdir -p "$run"
 
 if [[ -d "$last" ]]; then
   echo "project_last_good_cache=HIT"
+  if [[ -f "$base/LAST_GOOD_SOURCE_SHA" ]]; then
+    echo "project_last_good_source_sha=$(cat "$base/LAST_GOOD_SOURCE_SHA")"
+  fi
   cp -a --reflink=auto "$last/." "$run/"
 else
   echo "project_last_good_cache=MISS"
@@ -53,6 +56,10 @@ if [[ "$status" -eq 0 ]]; then
   rm -rf "$previous"
 
   ln -s "$last" .lake/build
+  if [[ -n "${GITHUB_SHA:-}" ]]; then
+    printf '%s\n' "$GITHUB_SHA" > "$base/LAST_GOOD_SOURCE_SHA"
+    echo "project_last_good_source_sha=$GITHUB_SHA"
+  fi
   echo "project_last_good_cache=PROMOTED"
   du -sh "$last" || true
 else
