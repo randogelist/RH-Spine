@@ -1,0 +1,28 @@
+STRUCTURAL SPINE SEAL
+=====================
+STATUS := EXTERNAL_AUDIT_REQUESTED
+DATE := 2026-11-23
+
+SPINE :=
+  S0 -> S1 -> S2 -> AdmissionAnchor -> _root_.RiemannHypothesis
+
+BRIDGES :=
+  RHSpine.Structural.s0_to_s1
+  RHSpine.Structural.s1_to_s2
+  RHSpine.Structural.s2_to_admissionAnchor
+  RHSpine.Structural.admissionAnchor_to_rh
+
+INTEGRATED :=
+  RHSpine.MainSpine.structural_spine_to_rh
+
+ROOT :=
+  RHSpine.MainSpine.published_structural_rh
+
+A_TIER_REQUIREMENTS :=
+  matching external compilation
+  + exact type audit
+  + transitive axiom audit
+  + no unresolved mathematical premises
+  + integrated composition pass
+
+LOCAL_LEAN_EXECUTION := FORBIDDEN_AND_NOT_PERFORMED
