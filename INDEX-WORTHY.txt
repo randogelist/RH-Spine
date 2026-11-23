@@ -75,3 +75,13 @@ RH-SPINE LOCAL BRANCH INDEX
   B0/B1/B2/B3: PREPARED.
   A-tier promotions from workflow sync: NONE.
   Sync Main: NOT PERFORMED.
+
+[WORKFLOW-SYNC-LATEST] SYNCED TO MAIN
+  base: ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+  role: LOCAL_SPINE / PUBLISHED_PNT
+  branch mathematics changed: NO
+  newly created native prefix/cutout ladder preserved
+  generic rh-spine runner routing retained
+  runner pool target 16 adopted
+  latest Sync Main / Reason Sync-Main / Strengthen Rule adopted
+

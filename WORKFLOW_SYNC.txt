@@ -1,7 +1,7 @@
 WORKFLOW SYNC RECORD
 ====================
 BRANCH := spine/published-pnt-no-admission-self-contained
-WORKFLOW_BASE_SHA := 75c8fba408c169d3ba6bbbbc0bb9679f7cb32799
+WORKFLOW_BASE_SHA := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
 WORKFLOW_SYNC_VERSION := 1.0
 SYNC_SOURCE := main
 SYNC_DATE := 2026-11-23
@@ -11,6 +11,10 @@ PROJECT_GOAL := _root_.RiemannHypothesis
 LOCAL_ROUTE := PUBLISHED_LITERATURE_INPUTS -> ZETA_WINDOW_GAIN -> DIAGONAL_WINDOWS -> RIGHT_HALF_PLANE_ZERO_FREE -> RH
 
 ADOPTED_WORKFLOW_FEATURES := {
+  Sync Main v1.0,
+  Reason Sync-Main v1.0,
+  Strengthen Rule v1.0,
+  runner pool target 16,
   WARMBASE v1.0 semantics,
   SPINE WORKFLOW v2.0 Local-Spine conventions,
   CI OBSERVABILITY v1.0 title/run/job grammar,
@@ -86,3 +90,18 @@ SYNC_WORKFLOW_DOES_NOT_IMPLY := {
   SPINE_REROUTE,
   SYNC_MAIN
 }.
+
+
+LATEST_SYNC_DELTA
+-----------------
+previous workflow base := 75c8fba408c169d3ba6bbbbc0bb9679f7cb32799
+current workflow base := ef95b2b50dda0014f2e13f3a832d11c729d4b2a7
+adopted now := {
+  Sync Main v1.0,
+  Reason Sync-Main v1.0,
+  Strengthen Rule v1.0,
+  Runner Pool Policy v1.0 target 16
+}.
+preserved concurrent branch change := premise-free native prefix + five native cutouts.
+runner routing := generic rh-spine pool.
+mathematical source changed by this workflow sync := NO.
