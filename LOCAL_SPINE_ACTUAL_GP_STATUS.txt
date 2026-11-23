@@ -1,0 +1,40 @@
+PROJECT := RH-Spine
+BRANCH := local-spine/pnt-rightzf-actualgp-rh
+ROLE := LOCAL_SPINE
+PROJECT_GOAL := _root_.RiemannHypothesis
+STRUCTURAL_PHASE := SPINE_CONSTRUCTION
+VERIFICATION := AUTHORIZED_EXTERNAL_ONLY
+LOCAL_LEAN := FORBIDDEN_NOT_RUN
+WORKFLOW_BASE_SHA := ee5c9030dbb92d4d416d1a599606c582da2634a8
+
+LOCAL_SPINE :=
+  G0 -> G1 -> G2 -> G3 -> G4.
+
+G0 := RHSpine.Structural.S0.
+G1 := PNTCertificate.ZetaWindowGain.
+G2 := RHSpine.Local.ActualGP.RightZeroFree.
+G3 := RHSpine.Local.ActualGP.ActualMathlibGPRegular.
+G4 := _root_.RiemannHypothesis.
+
+B0 := G0 -> G1 : PREPARED_SOURCE.
+B1 := G1 -> G2 : PREPARED_SOURCE.
+B2 := G2 -> G3 : B_TIER_OPEN.
+B3 := G3 -> G4 : B_TIER_OPEN.
+
+CONDITIONAL_CLOSURE :=
+  RHSpine.Local.ActualGP.conditional_spine_closure.
+CONDITIONAL_PUBLISHED_ENDPOINT :=
+  RHSpine.Local.ActualGP.conditional_published_rh.
+
+CURRENT_PREPARED_REACH := G2.
+FIRST_DERIVATION_OBSTRUCTION := B2.
+UNRESOLVED_REQUIREMENT :=
+  prove that right-half-plane zeta zero-freeness makes the literal
+  Mathlib-xi GP Cayley observable finite at every positive anchor and strict
+  interior radius.
+
+SPINE_SEALED := FALSE.
+SIGNAL !=! := NOT_EMITTED.
+SIGNAL !!!! := NOT_EMITTED.
+MAIN_SPINE_MUTATED := FALSE.
+FROZEN_MAIN_SUFFIX_MUTATED := FALSE.

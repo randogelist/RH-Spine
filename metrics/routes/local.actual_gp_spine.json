@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "metric_id": "local.actual_gp_spine",
+  "route": "LOCAL/PNT_RIGHTZF_ACTUALGP_RH",
+  "theorem": "RHSpine.Local.ActualGP.conditional_published_rh",
+  "cutout": "Cutouts/Local/ActualGPSpine.lean",
+  "project_prefixes": [
+    "Spine/",
+    "PNTCertificate/"
+  ],
+  "project_exclude_prefixes": [
+    "Cutouts/",
+    "vendor/",
+    "third_party/"
+  ],
+  "toolchain_baseline_excluded": true,
+  "line_unit": "physical_source_lines"
+}
