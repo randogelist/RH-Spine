@@ -1,0 +1,23 @@
+RH-SPINE BRIDGE 2 STATUS
+========================
+BRANCH := bridge/alltheta-zero-free-to-rhp-zero-free
+SOURCE_NODE := A2 AllThetaZetaZeroFree
+DESTINATION_NODE := A3 RightHalfPlaneZeroFree
+
+TARGET :=
+  RHSpine.AllThetaZetaZeroFree ->
+  RHSpine.RightHalfPlaneZeroFree
+
+B_TIER_DERIVATION := COMPLETE
+PREPARED := YES
+A_TIER_STATUS := EXTERNAL_AUDIT_PENDING
+FROZEN := NO
+
+MATHEMATICAL IDEA :=
+  Given s with Re(s)>1/2:
+  - if Re(s)<1, choose theta=(1/2+Re(s))/2;
+  - if Re(s)>=1, choose theta=3/4.
+  In either case 1/2<theta<1 and theta<Re(s), so A2 yields zeta(s)!=0.
+
+EXTRA_UNRESOLVED_MATHEMATICAL_PREMISES := NONE
+LOCAL_LEAN_EXECUTION := NONE
