@@ -63,3 +63,30 @@ semantically required.
 This permits any healthy current or future worker in the pool to execute jobs.
 
 NO LOCAL LEAN EXECUTION.
+
+
+SECOND_PROVISIONING_ATTEMPT
+===========================
+SECOND_PROVISIONING_RUN := 45165574889.
+SECOND_PROVISIONING_JOB := 137661528071.
+RESULT := FAILURE_BEFORE_PROVISIONING.
+
+OBSERVED:
+  passwordless sudo := unavailable.
+  NETCUP_ROOT_PASSWORD workflow secret := unavailable/empty in this workflow.
+  no new runner registration was attempted.
+
+AUTHORITATIVE_OBSTRUCTION :=
+  current CI identity cannot elevate to root and cannot access a protected root
+  password secret.
+
+AUTOMATED_PROVISIONING_BLOCKED := TRUE.
+HOST_ROOT_ACTION_REQUIRED := TRUE.
+
+HOSTED_SEAL_STARTUP_NOISE
+=========================
+run 45165751134 / job 137662150275:
+  steps := null.
+CLASSIFICATION := STARTUP_INFRASTRUCTURE_FAILURE.
+MATHEMATICAL_EVIDENCE := NONE.
+CLEANUP_ELIGIBLE_AFTER_INSPECTION := TRUE.
