@@ -1,0 +1,20 @@
+RH-SPINE BRIDGE STATUS
+======================
+BRIDGE := B3
+BRANCH := bridge/rhp-zero-free-to-rh
+SOURCE_NODE := A3 RightHalfPlaneZeroFree
+DESTINATION_NODE := A4 _root_.RiemannHypothesis
+
+TARGET_SIGNATURE :=
+  RHSpine.RightHalfPlaneZeroFree -> _root_.RiemannHypothesis
+
+B_TIER_SOURCE :=
+  published Formalism.VW.rh_of_right at
+  leanprover-community/riemann-hypothesis
+  revision 40e56bab026552e089d7afcfeff08d2defb9c005.
+
+MATHEMATICAL_EXTRA_PREMISES := NONE.
+IMPLEMENTATION := prepared wrapper in Bridges/RHPZeroFreeToRH.lean.
+STATUS := PREPARED.
+A_TIER := PENDING_EXTERNAL_B3_RUN.
+FROZEN := NO.

@@ -1,0 +1,42 @@
+RH-SPINE MAIN — CONDITIONAL FORMAL CLOSURE A-TIER RECEIPT
+==========================================================
+AUDITED REVISION := 6dfeae6864e0e69d0db00ed7c58208165bb04254
+EXTERNAL RUN := 45130614840
+EXTERNAL JOB := 137545126977
+RUNNER := rh-spine-main
+RUNNER HOST := v2202607376101477840
+LEAN := 4.33.1
+PUBLISHED RH SOURCE := 40e56bab026552e089d7afcfeff08d2defb9c005
+MATHLIB := 0df444a360eaa60ab8c11dca51a86af692955474
+
+RESULT := PASS
+BUILD := lake build Spine
+BUILD RESULT := Build completed successfully (8712 jobs)
+ENDPOINT AUDIT := lake env lean Spine/EndpointTypes.lean
+
+EXACT TYPE:
+RHSpine.conditional_spine_closure :
+  (AdmissionAnchor -> CofinalCriticalRieszWindows) ->
+  (CofinalCriticalRieszWindows -> AllThetaZetaZeroFree) ->
+  (AllThetaZetaZeroFree -> RightHalfPlaneZeroFree) ->
+  (RightHalfPlaneZeroFree -> RiemannHypothesis) ->
+  AdmissionAnchor ->
+  RiemannHypothesis
+
+AXIOMS:
+  [propext, Classical.choice, Quot.sound]
+
+ARTIFACT:
+  id := 14797103306
+  name := rh-spine-main-6dfeae6864e0e69d0db00ed7c58208165bb04254-1
+  digest := sha256:b97cf7b6748714ee65f512df2a8b67dd4be2ee6a1cda676129869b509f26c579
+  retention := 90 days
+
+CLASSIFICATION:
+  MAIN_GOAL_1_B_TIER := ACHIEVED
+  MAIN_GOAL_1_A_TIER := ACHIEVED
+  CONDITIONAL_FORMAL_CLOSURE := ACHIEVED
+  SPINE_SEALED := FALSE
+
+This receipt proves only conditional composition of the declared Bridge
+signatures. It does not prove any Bridge and does not justify !=!.

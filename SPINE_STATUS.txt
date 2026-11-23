@@ -1,13 +1,13 @@
 RH-SPINE STATUS
 ===============
 DATE := 2026-11-23
-STRUCTURAL_PHASE := SPINE_CONSTRUCTION
+STRUCTURAL_PHASE := BRIDGE_DISCHARGE
 PROJECT_GOAL := literal Mathlib _root_.RiemannHypothesis
 
 MAIN_GOAL_1_B_TIER := ACHIEVED
-MAIN_GOAL_1_A_TIER := NOT_RUN
-CONDITIONAL_FORMAL_CLOSURE := PREPARED_NOT_VERIFIED
-MAIN_GOAL_2 := NOT_ACTIVE
+MAIN_GOAL_1_A_TIER := ACHIEVED
+CONDITIONAL_FORMAL_CLOSURE := ACHIEVED
+MAIN_GOAL_2 := ACTIVE
 SPINE_SEALED := FALSE
 SIGNAL_!=! := NOT_EMITTED
 ADMISSION_PHASE := INACTIVE
@@ -28,11 +28,19 @@ BRIDGES:
 
 X := 4
 
+MAIN_A_TIER_RECEIPT:
+  revision := 6dfeae6864e0e69d0db00ed7c58208165bb04254
+  run := 45130614840
+  job := 137545126977
+  artifact := 14797103306
+  exact_type := PASS
+  axiom_audit := [propext, Classical.choice, Quot.sound]
+  source_matched_external_compile := PASS
+
 NEXT_STRUCTURAL_ENDPOINT :=
-  externally audit Spine/EndpointTypes.lean and conditional_spine_closure
-  in the pinned published Lean environment when A-tier transition is requested.
+  discharge B0, B1, B2, B3 independently on their Bridge branches.
 
 EVIDENCE NOTE :=
   no local Lean/Lake/kernel execution;
-  no external RH-Spine compile has yet been run;
-  no Bridge is frozen unconditional in this repository.
+  no Bridge is frozen unconditional;
+  conditional formal closure does not imply SPINE_SEALED.

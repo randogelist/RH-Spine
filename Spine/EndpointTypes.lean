@@ -13,6 +13,8 @@ open RHSpine
 #check RHSpine.AllThetaZetaZeroFree
 #check RHSpine.RightHalfPlaneZeroFree
 #check RHSpine.conditional_spine_closure
+#print RHSpine.conditional_spine_closure
+#print axioms RHSpine.conditional_spine_closure
 
 example :
     (RHSpine.AdmissionAnchor → RHSpine.CofinalCriticalRieszWindows) →

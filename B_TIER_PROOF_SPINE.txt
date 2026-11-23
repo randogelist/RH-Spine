@@ -1,12 +1,13 @@
-RH-SPINE — B-TIER PROOF SPINE v0.1.0
+RH-SPINE — B-TIER PROOF SPINE v0.2.0
 ==========================================
 Date: 2026-11-23
-No local Lean/Lake/kernel execution. No A-tier claim.
+No local Lean/Lake/kernel execution. No A-tier claim unless backed by the
+source-matched external rh-spine-main verifier.
 
 CANONICAL SPINE
 ---------------
 A0 := AdmissionAnchor
-      exact semantic content of pinned PNTCertificate.DiagonalIntegerWindows.
+      semantic content of pinned PNTCertificate.DiagonalIntegerWindows.
 
 A1 := CofinalCriticalRieszWindows
       for every theta with 1/2<theta<1 and every Y0, there exists Y>=Y0
@@ -14,11 +15,11 @@ A1 := CofinalCriticalRieszWindows
         Formalism.Gz y <= y^theta.
 
 A2 := AllThetaZetaZeroFree
-      for every theta with 1/2<theta<1:
-        Deduction.ZeroFree zetaFamily theta.
+      for every theta with 1/2<theta<1 and every complex s:
+        theta < Re(s) -> s != 1 -> riemannZeta(s) != 0.
 
 A3 := RightHalfPlaneZeroFree
-      forall s, 1/2 < Re(s) -> s != 1 -> riemannZeta s != 0.
+      forall s, 1/2 < Re(s) -> s != 1 -> riemannZeta(s) != 0.
 
 A4 := literal Mathlib _root_.RiemannHypothesis.
 
@@ -35,41 +36,44 @@ Status: B_TIER exact.
 
 B1: A1 -> A2
 -------------
-For each theta use published Deduction.zeroFree_of_rpow_window with
-  F=zetaFamily, delta=1/3, C=1.
+Fix theta. Instantiate the published Deduction.zeroFree_of_rpow_window theorem
+with the singleton zeta family, delta=1/3 and C=1. The canonical identity
+Deduction.Gm zetaFamily y = Formalism.Gz y supplies the window input; the
+singleton-family zero-free conclusion then yields actual riemannZeta
+nonvanishing for every s with theta<Re(s), s!=1.
+The published Landau/family machinery is INTERNAL TO THIS BRIDGE and is not a
+Spine Node.
 Status: B_TIER, published theorem-backed.
 
 B2: A2 -> A3
 -------------
 Given Re(s)>1/2, choose theta with
   1/2 < theta < min(1,Re(s)).
-A2 excludes an actual zeta zero at s through the canonical modulus-one family.
-Status: B_TIER exact/source-faithful specialization.
+A2 immediately yields riemannZeta(s) != 0.
+Status: B_TIER exact elementary implication.
 
 B3: A3 -> A4
 -------------
-Intended exact endpoint is the right-half-plane reflection theorem.
+Exact endpoint is right-half-plane zeta nonvanishing -> literal Mathlib RH.
 NativeMobius.nativeRH_of_rightHalfPlaneZeroFree is externally verified at its
-own pin, but RH-Spine has not yet ported/integrated/audited that theorem.
+own pin, but RH-Spine still requires its own exact Bridge integration/audit.
 Status in RH-Spine: B_TIER.
 
 OPTIONAL UPSTREAM PRODUCER
 --------------------------
-Published/source route:
-  published geometry/theta producer
-    -> ZetaWindowGain
-    -> PNTCertificate.DiagonalIntegerWindows = A0.
+published geometry/theta producer
+  -> ZetaWindowGain
+  -> PNTCertificate.DiagonalIntegerWindows = A0.
 
-This route is outside X. A future finite checker may establish A0 directly.
+This producer is outside X. A future finite checker may establish A0 directly.
 Witness encoding/search must remain outside the Proof Spine.
 
 CONDITIONAL HARNESS
 -------------------
-Target:
-  (A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4.
+(A0->A1)->(A1->A2)->(A2->A3)->(A3->A4)->A0->A4.
 
-The Lean source is prepared in Spine/ConditionalClosure.lean.
-This does not discharge any Bridge and is not A-tier until externally audited.
+Spine/ConditionalClosure.lean composes exactly these signatures.
+No Bridge is discharged by Main Goal 1.
 
 ADMISSION REACH
 ---------------

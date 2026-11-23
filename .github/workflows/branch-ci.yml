@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: rh-spine-b3
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   lean:
@@ -23,14 +23,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Runner identity
+      - name: Runner identity and pins
         run: |
           set -euo pipefail
           echo "branch=bridge/rhp-zero-free-to-rh"
           echo "runner=$RUNNER_NAME"
+          echo "sha=$GITHUB_SHA"
           uname -a
           nproc
           free -h
+          cat lean-toolchain
+          cat SOURCE_PIN.json
 
       - name: Install pinned Lean toolchain
         run: |
@@ -42,16 +45,28 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
 
-      - name: Materialize pinned dependency graph
+      - name: Materialize pinned dependency graph in isolated cache
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
+          export MATHLIB_CACHE_DIR="$RUNNER_TEMP/mathlib-cache-b3"
+          mkdir -p "$MATHLIB_CACHE_DIR"
           lake update tree
           lake exe cache get
 
-      - name: Build spine surface
+      - name: Compile exact B3 bridge and audit endpoint
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build Spine
-          lake env lean Spine/EndpointTypes.lean
+          mkdir -p ci-results
+          lake build Spine 2>&1 | tee ci-results/spine-build.log
+          lake env lean Bridges/B3EndpointTypes.lean 2>&1 | tee ci-results/b3-endpoint-types.log
+
+      - name: Preserve B3 evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rh-spine-b3-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
