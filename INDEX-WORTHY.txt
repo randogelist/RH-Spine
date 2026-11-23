@@ -385,3 +385,38 @@ RH-SPINE ACTIVE INDEX
   status file:
     RUNNER_POOL_STATUS.txt
 
+[CI-005] NATIVE ADMISSION TRANCHE v1.0 — FROZEN
+  Native mathematical Lean is admitted in bounded tranches:
+    MICRO:    <=25 changed Lean lines
+    STANDARD: <=50 changed Lean lines (default)
+    LARGE:    <=100 changed Lean lines
+    >100:     MUST_SPLIT / reject before Lean compilation
+
+  Count:
+    added + deleted project-authored .lean lines since the same channel's
+    externally promoted WARMBASE Last-Good source SHA.
+
+  Anti-bypass:
+    the base is Last-Good, not merely the previous commit, so stacked unverified
+    commits are measured cumulatively.
+
+  Excluded:
+    Cutouts/**
+    STRUCTURAL_METRIC_METADATA blocks
+    non-Lean workflow/metric/docs surfaces.
+
+  Native lane:
+    no cancel-in-progress;
+    successful run advances Last-Good source SHA.
+
+  Cutout lane:
+    unlimited amendments;
+    cancel-in-progress allowed;
+    separate WARMBASE channel, so cutout passes do not advance mathematical
+    Last-Good.
+
+  Gate:
+    ops/check-native-admission.py
+  Spec:
+    NATIVE_ADMISSION_POLICY.txt
+
