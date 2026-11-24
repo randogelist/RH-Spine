@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "endpoint": "RHSpine.PublishedProvider.publishedRightZeroFree",
+  "endpoint_type": "forall s : Complex, 1 / 2 < s.re -> s != 1 -> riemannZeta s != 0",
+  "status": "A_TIER_UNCONDITIONAL_CACHED",
+  "provider": {
+    "repository": "leanprover-community/riemann-hypothesis",
+    "revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+    "lean_toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "cutout": {
+    "repository": "randogelist/RH-Spine",
+    "branch": "measure/published-rightzf-premise-free",
+    "compiled_revision": "0df1fa38c0159b426953136f521cf2574966c41e",
+    "path": "provider-cutouts/PublishedRightZeroFreePremiseFree.lean",
+    "lines": 23,
+    "bytes": 737
+  },
+  "external_run": {
+    "run_id": 45289836405,
+    "job_id": 138095459895,
+    "artifact_id": 14878153658,
+    "artifact_sha256": "239cc925331a72d1aaa901e6ac9501a41bd8fb9befa7b17f52ecf4921187d652",
+    "conclusion": "success"
+  },
+  "audit": {
+    "matching_cached_compile": "pass",
+    "exact_type": "pass",
+    "transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unresolved_endpoint_premises": []
+  },
+  "runtime": {
+    "cache_restore_wall_seconds": 792.678579361178,
+    "cache_restore_max_rss_kib": 1178308,
+    "cutout_compile_wall_seconds": 3740.556466293987,
+    "cutout_compile_max_rss_kib": 10360664,
+    "combined_measured_wall_seconds": 4533.235045655165
+  },
+  "footprint": {
+    "dependency_packages_bytes": 7593997814,
+    "project_build_bytes": 95368188029,
+    "mathlib_build_bytes": 6558254161,
+    "project_olean_count": 164464,
+    "mathlib_olean_count": 8322,
+    "live_provider_tree_approx_gib": 105,
+    "static_project_closure_modules": 164457,
+    "full_project_modules": 164465
+  },
+  "qualification": "Authorized cached-only external verification; not an independent clean rebuild of the full upstream source tree."
+}
