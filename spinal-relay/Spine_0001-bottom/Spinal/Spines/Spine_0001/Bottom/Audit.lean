@@ -35,6 +35,15 @@ open Spinal.Spine_0001.Bottom
 #check conditional_edge_chain_to_goal
 
 example
+    (e000 : E000)
+    (e001 : E001)
+    (e002 : E002)
+    (e003 : E003)
+    (e004 : E004) :
+    A0 → A5 :=
+  conditional_bottom_closure e000 e001 e002 e003 e004
+
+example
     (ue000101 : UE000101Input)
     (ue000102 : UE000102Input)
     (ue000103 : UE000103Input)

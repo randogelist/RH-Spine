@@ -3,6 +3,8 @@ import Spinal.Spines.Spine_0001.Bottom.ConditionalEdgeInputs
 
 namespace Spinal.Spine_0001.Bottom
 
+/-- The Bottom chain has no anonymous structural gap: each adjacent edge is
+supplied by one named, explicit A-Tierable endpoint input. -/
 theorem conditional_edge_chain_to_goal
     (ue000101 : UE000101Input)
     (ue000102 : UE000102Input)

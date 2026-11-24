@@ -1,0 +1,20 @@
+{
+  "schema": "spinal-source-blob-manifest-v1",
+  "source_repository": "randogelist/SPINAL",
+  "source_branch": "spine/Spine_0001/bottom",
+  "source_commit": "46b0d13ebf0b62d7e21fecaef062d7a11940374b",
+  "source_root_tree": "7b06b64279c88c9bc895655fcdc1e0f360639cd4",
+  "files": {
+    "lakefile.toml": "291115e2bc52b83b5ff13de2e263e985ebf13f4f",
+    "lean-toolchain": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+    "Spinal/Spines/Spine_0001/Bottom/MathlibCutout.lean": "b91667907454ad55f9bb8f387e5ef2c131a0462d",
+    "Spinal/Spines/Spine_0001/Bottom/MATHLIB_CUTOUT.json": "8747b40bf8f696065e1da827c8ea598600abe152",
+    "Spinal/Spines/Spine_0001/Bottom/Target.lean": "e1d93c9025bfd0825265377336d8a9267d50fd45",
+    "Spinal/Spines/Spine_0001/Bottom/Nodes.lean": "b727ac3cec7682407456f882a055311f4e81c213",
+    "Spinal/Spines/Spine_0001/Bottom/BridgeSignatures.lean": "130596c4bf7ffcbeb2b5c72a35cb25b8cab14cfb",
+    "Spinal/Spines/Spine_0001/Bottom/ConditionalClosure.lean": "57623285139269ee62994674bcb5dc635a310219",
+    "Spinal/Spines/Spine_0001/Bottom/ConditionalEdgeInputs.lean": "c9f6c95619f1d3cf630ef3015465482c2a5b5b70",
+    "Spinal/Spines/Spine_0001/Bottom/ClickedChain.lean": "0fe96e59d2ac9b07f5fa651aaa0a281d04cae472",
+    "Spinal/Spines/Spine_0001/Bottom/Audit.lean": "bbbc8bb586fe64472d047cccd6237c4a869ce825"
+  }
+}

@@ -1,8 +1,10 @@
 {
-  "schema": "spinal-relay-snapshot-v1",
+  "schema": "spinal-relay-snapshot-v2",
   "source_repository": "randogelist/SPINAL",
   "source_branch": "spine/Spine_0001/bottom",
-  "source_commit": "db65a318ab3fb02831a9cf36c26da990511851e2",
+  "source_commit": "46b0d13ebf0b62d7e21fecaef062d7a11940374b",
+  "source_root_tree": "7b06b64279c88c9bc895655fcdc1e0f360639cd4",
+  "source_blob_manifest": "SOURCE_BLOBS.json",
   "target": "Spinal.Spine_0001.Bottom.T3RegularNonTimeAnalyticUnforcedNSE",
   "conditional_root": "Spinal.Spine_0001.Bottom.conditional_edge_chain_to_goal",
   "conditional_inputs": [
@@ -12,5 +14,10 @@
     "UE000104@1",
     "UE000105@1"
   ],
-  "purpose": "Externally verify a named A-Tierable conditional edge chain with no anonymous structural gap"
+  "mathlib_cutout": {
+    "boundary": "Spinal.Spines.Spine_0001.Bottom.MathlibCutout",
+    "direct_import_count": 3,
+    "umbrella_import_forbidden": true
+  },
+  "purpose": "Externally compile the exact SPINAL Mathlib-cutout source and re-audit the named conditional chain"
 }

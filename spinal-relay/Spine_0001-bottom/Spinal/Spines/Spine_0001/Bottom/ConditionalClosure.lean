@@ -2,6 +2,8 @@ import Spinal.Spines.Spine_0001.Bottom.BridgeSignatures
 
 namespace Spinal.Spine_0001.Bottom
 
+/-- Pure structural closure of the Bottom Spine. Every unresolved mathematical
+edge remains an explicit argument with exactly its adjacent bridge signature. -/
 theorem conditional_bottom_closure
     (e000 : E000)
     (e001 : E001)

@@ -1,4 +1,4 @@
-import Mathlib
+import Spinal.Spines.Spine_0001.Bottom.MathlibCutout
 
 noncomputable section
 
@@ -7,6 +7,7 @@ open scoped BigOperators ContDiff
 
 namespace Spinal.Spine_0001.Bottom
 
+/-- Source-compatible cover of `T³ = ℝ³ / ℤ³`. Periodic fields descend to the torus. -/
 abbrev T3Cover := Fin 3 → ℝ
 abbrev T3Vector := Fin 3 → ℝ
 abbrev T3Initial := T3Cover → T3Vector
@@ -53,6 +54,7 @@ def CInfinityPressureOnT3ClosedHalfSpace (p : T3Pressure) : Prop :=
     (fun z : T3Cover × ℝ => p z.1 z.2)
     {z : T3Cover × ℝ | 0 ≤ z.2}
 
+/-- Unforced incompressible NSE on the torus for every strictly positive time. -/
 def PositiveTimeUnforcedNSEOnT3
     (ν : PositiveViscosity) (u : T3Velocity) (p : T3Pressure) : Prop :=
   (∀ x : T3Cover, ∀ t : ℝ, 0 < t →
@@ -67,6 +69,7 @@ def PositiveTimeUnforcedNSEOnT3
             (fun y => spatialDerivative j (fun z => u z t i) y) x) -
       spatialDerivative i (fun y => p y t) x)
 
+/-- Fully witnessed target object. -/
 structure T3RegularNonTimeAnalyticNSEWitness
     (ν : PositiveViscosity) where
   initial : T3Initial
@@ -74,18 +77,22 @@ structure T3RegularNonTimeAnalyticNSEWitness
   pressure : T3Pressure
   nonanalyticPoint : T3Cover
   nonanalyticComponent : Fin 3
+
   initial_is_admissible : InitialAdmissible initial
   velocity_is_periodic : VelocityPeriodic velocity
   pressure_is_periodic : PressurePeriodic pressure
   initial_trace : ∀ x : T3Cover, velocity x 0 = initial x
+
   velocity_is_cInfinity : CInfinityVelocityOnT3ClosedHalfSpace velocity
   pressure_is_cInfinity : CInfinityPressureOnT3ClosedHalfSpace pressure
   solves_positive_time_nse : PositiveTimeUnforcedNSEOnT3 ν velocity pressure
+
   not_time_analytic_at_initial_boundary :
     ¬ AnalyticWithinAt ℝ
       (fun t => velocity nonanalyticPoint t nonanalyticComponent)
       (Ici 0) 0
 
+/-- Exact theorem target of `Spine_0001`. -/
 def T3RegularNonTimeAnalyticUnforcedNSE : Prop :=
   ∀ ν : PositiveViscosity,
     Nonempty (T3RegularNonTimeAnalyticNSEWitness ν)
