@@ -1,0 +1,44 @@
+name: "[NETCUP][TRANSPORT] GRH re-entry and exact staging"
+run-name: "[NETCUP][TRANSPORT][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'adapter/grh-published-netcup-stage'
+    paths:
+      - '.github/workflows/netcup-grh-reentry.yml'
+      - 'ops/netcup-grh-reentry.sh'
+      - 'NETCUP_GRH_STAGE_REQUEST.json'
+      - 'GRHAdapter/**'
+      - 'WORKFLOW_PROVIDER.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  netcup-reentry:
+    name: "Transport-only Netcup host re-entry"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact transport revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Re-enter Netcup and stage exact GRH request
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ops/netcup-grh-reentry.sh
+
+      - name: Preserve transport and staging evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-grh-reentry-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-grh-reentry/
+          if-no-files-found: error
+          retention-days: 30
