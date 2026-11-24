@@ -1,0 +1,56 @@
+{
+  "schema": "netcup-grh-stage-request-v1",
+  "request_id": "grh-published-20261124-v1",
+  "status": "SOURCE_CANDIDATE",
+  "workspace_id": "grh-published-20261124",
+  "workflow_provider": {
+    "repository": "randogelist/workflows-paradise",
+    "commit": "911540d4d2909ed1a99291b609a07e242167a61a"
+  },
+  "transport": {
+    "repository": "randogelist/RH-Spine",
+    "branch": "adapter/grh-published-netcup-stage",
+    "base_commit": "ee5c9030dbb92d4d416d1a599606c582da2634a8",
+    "role": "NETCUP_STAGE_TRANSPORT_ONLY"
+  },
+  "published_source": {
+    "repository": "leanprover-community/riemann-hypothesis",
+    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "module": "Main",
+    "declaration": "LFunction_eq_zero_re",
+    "declaration_type": "DirichletLZerosOnLine"
+  },
+  "target": {
+    "repository": "randogelist/Generalized-Dirichlet-L-Function-Hypothesis",
+    "commit": "c399936b0b1bba945db1e745dfc03801589d2ba1",
+    "tree": "dab165ee43d6fcfe2d6722b220393d85c359bac6",
+    "module": "TextbookDirichletGRH",
+    "namespace": "CayleyGRHStrong",
+    "endpoint": "TextbookGeneralizedRiemannHypothesis",
+    "candidate_theorem": "publishedTextbookGRH"
+  },
+  "candidate": {
+    "path": "GRHAdapter/PublishedTextbookGRH.lean",
+    "classification": "PREPARED_CODE_NOT_VERIFIED_PROOF",
+    "known_risks": [
+      "cross-project import assembly is not yet fixed",
+      "target baseline uses Lean 4.33.0 while the published source is pinned to Lean 4.33.1",
+      "exact transitive axiom surface has not yet been audited"
+    ]
+  },
+  "requested_operations": [
+    "reenter_authorized_netcup_host",
+    "measure_current_download_throughput",
+    "stage_exact_provider_source_and_target_checkouts",
+    "locate_persistent_netcup_work_queue",
+    "prepare_netccup_work_pass_without_local_fallback"
+  ],
+  "forbidden_operations": [
+    "local_lean_execution",
+    "local_lake_execution",
+    "github_actions_lean_compilation",
+    "evidence_promotion_without_matching_receipt"
+  ]
+}
