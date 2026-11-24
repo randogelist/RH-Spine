@@ -1,0 +1,6 @@
+# Admission-free, zeta-specialized provider build order.
+# Paths omit .lean.
+PNTCertificate/ZetaOnlyCore
+PNTCertificate/ZetaOnlyInputs
+PNTCertificate/ZetaOnlyPublished
+provider-cutouts/PublishedRightZeroFreeZetaMinimal
