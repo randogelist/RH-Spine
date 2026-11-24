@@ -5,23 +5,40 @@ This route contains no admission checker, finite witness search, or certificate 
 ## Public theorem graph
 
 ```text
-publishedRightZeroFreeZetaDirect : RightZeroFree
-H00_of_rightZeroFree             : RightZeroFree → H00
-nativeRH_of_H00_route_one        : H00 → RiemannHypothesis
+PNTCertificate.ZetaOnly.publishedRightZeroFree : RightZeroFree
+RHSpine.MinimalZetaHVR.H00_of_rightZeroFree    : RightZeroFree → H00
+RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_one : H00 → RiemannHypothesis
 ```
 
 The final seal is only
 
 ```lean
-theorem publishedRH_via_minimalHVR : _root_.RiemannHypothesis :=
+theorem RHSpine.MinimalZetaHVR.publishedRH_via_minimalHVR :
+    _root_.RiemannHypothesis :=
   RH_HilbertLimit.TwoRoutes.nativeRH_of_H00_route_one
-    (H00_of_rightZeroFree
-      RHSpine.PublishedProvider.publishedRightZeroFreeZetaDirect)
+    (RHSpine.MinimalZetaHVR.H00_of_rightZeroFree
+      PNTCertificate.ZetaOnly.publishedRightZeroFree)
+```
+
+## Source layout
+
+```text
+PNTCertificate/ZetaOnlyCore.lean
+PNTCertificate/ZetaOnlyInputs.lean
+PNTCertificate/ZetaOnlyPublished.lean
+Spine/MinimalZetaHVR/RightZeroFreeToH00.lean
+Spine/MinimalZetaHVR/Seal.lean
+```
+
+The matching build order is recorded in:
+
+```text
+minimal-zeta-hvr-seal-modules.txt
 ```
 
 ## Sole new bridge
 
-The only new mathematical theorem should be
+The only new mathematical theorem is
 
 ```lean
 theorem H00_of_rightZeroFree
@@ -29,8 +46,7 @@ theorem H00_of_rightZeroFree
     RH_HilbertLimit.TwoRoutes.H00
 ```
 
-Its internal proof may use the canonical actual nodes, but no intermediate node
-needs to be exposed in the final interface:
+Its proof remains inside one module:
 
 ```text
 RightZeroFree
@@ -42,14 +58,16 @@ RightZeroFree
   → H00
 ```
 
+No intermediate proposition is required by the public interface.
+
 ## Minimal imports on the HVR side
 
-The seal should use the route-one suffix, not the measure/resolvent suffix:
+The bridge imports only:
 
 ```text
+RH_HilbertLimit.CanonicalPowerSums
+RH_HilbertLimit.Spectral
 RH_HilbertLimit.TwoRoutes.RouteOne
-+ the smallest actual canonical-node/weight HasSum provider
-+ the neutral RightZeroFree interface
 ```
 
 The following are deliberately outside this build plan:
@@ -72,19 +90,33 @@ cross-check, not part of the smallest final seal.
 The published provider specializes to zeta before zero-freeness:
 
 ```lean
-publishedRightZeroFreeZetaDirect :=
-  zeta_ne_zero_right_of_windowGain publishedZetaWindowGain
+publishedRightZeroFree :=
+  rightZeroFree_of_windowGain publishedWindowGain
 ```
 
-It must not pass through `EveryCharacter` or the published RH theorem.
+It does not pass through `EveryCharacter`, the published RH theorem, or the
+diagonal-PNT extraction layer.
+
+## Pin obstruction
+
+The published provider is pinned to Lean 4.33.1 / Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`.
+The current HVR source is pinned to Lean 4.33.0 / Mathlib
+`db584cd6d46c92f209a44c0f1c829460d327499d`.
+
+Therefore the prepared source is not A-tier until the three imported HVR
+modules and the bridge are compiled in the published provider environment,
+followed by exact-type and transitive axiom audits.
 
 ## Exact frontier
 
-After the provider is externally verified, only this edge remains to construct
-and audit:
+The provider and bridge sources are now explicit.  The remaining evidence task is:
 
 ```text
-RightZeroFree → H00
+compile the five-module seal at one common pin
++ audit publishedRightZeroFree
++ audit H00_of_rightZeroFree
++ audit publishedRH_via_minimalHVR
 ```
 
-No additional mathematical premise is permitted in that bridge signature.
+No additional mathematical premise is permitted in the bridge signature.
