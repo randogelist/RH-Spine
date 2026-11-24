@@ -1,0 +1,7 @@
+# Premise-free zeta → H00 → RH build order.
+# No admission, checker, witness-search, diagonal-PNT, or measure/resolvent module.
+PNTCertificate/ZetaOnlyCore
+PNTCertificate/ZetaOnlyInputs
+PNTCertificate/ZetaOnlyPublished
+Spine/MinimalZetaHVR/RightZeroFreeToH00
+Spine/MinimalZetaHVR/Seal
