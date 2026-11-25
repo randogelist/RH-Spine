@@ -1,0 +1,73 @@
+{
+  "active_request": null,
+  "authenticated_get_verified": true,
+  "classification_ceiling": "INFRASTRUCTURE_HEALTH_ONLY",
+  "docker_execution": "NONE",
+  "evidence_promotion": "NONE",
+  "existing_request": {
+    "id": "NSEB-ENDPOINTS-WORK-0001",
+    "status": "PASS"
+  },
+  "expected_mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "expected_provider_revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+  "github_run_id": "45534267794",
+  "hostname": "v2202607376101477840",
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "legacy_api_strict_no_update": false,
+  "legacy_cache_key": "565e38532788c77b5b05edc45a10181b4c61f32524f36196f5eb1b101df266fa",
+  "legacy_cache_minimum_checks_pass": false,
+  "legacy_cache_present": false,
+  "legacy_mathlib_revision": null,
+  "legacy_mathlib_root_olean_present": false,
+  "legacy_provider": {
+    "mathlib_build_present": false,
+    "mathlib_revision": null,
+    "path": "/home/ghrunner/netcup-gpt-endpoint/cache/565e38532788c77b5b05edc45a10181b4c61f32524f36196f5eb1b101df266fa/packages/tree",
+    "present": false,
+    "revision": null,
+    "revision_matches": false,
+    "statements_olean_present": false,
+    "statements_source_blob": null,
+    "statements_source_matches": false
+  },
+  "other_provider_caches": [
+    {
+      "mathlib_build_present": true,
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis",
+      "present": true,
+      "revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+      "revision_matches": false,
+      "statements_olean_present": true,
+      "statements_source_blob": "f96f4326954c6289f6c335da71078d0b7f98d950",
+      "statements_source_matches": false
+    },
+    {
+      "mathlib_build_present": true,
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "path": "/home/ghrunner/.cache/rh-published-rightzf-zeta-direct/riemann-hypothesis",
+      "present": true,
+      "revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+      "revision_matches": false,
+      "statements_olean_present": true,
+      "statements_source_blob": "f96f4326954c6289f6c335da71078d0b7f98d950",
+      "statements_source_matches": false
+    }
+  ],
+  "proof_request_submitted": false,
+  "queue_depth": 0,
+  "relay_commit": "5aa2cb33571692729972dfe3af170944662df8d7",
+  "schema": "netcup-relay-health-preflight-v1",
+  "service_pid": 3056205,
+  "service_version": "0.2.0",
+  "status": "NETCUP_RELAY_HEALTH_PASS",
+  "test_id": "TEST000001",
+  "github_job_id": 138936884848,
+  "github_artifact_id": 14986401213,
+  "github_artifact_digest": "sha256:d6fd13246da721ae8c37d38f8bb8df26dfeb93e2e29bf4d32f5481f875a9d241",
+  "github_artifact_bytes": 1043,
+  "workflow_result": "success",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false
+}

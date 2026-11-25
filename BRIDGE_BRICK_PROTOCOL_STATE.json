@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "RELAY_PROTOCOL_PATCH_PREPARED_ACTIVATION_BLOCKED",
+  "status": "READ_ONLY_RELAY_VERIFIED_WORK_ACTIVATION_BLOCKED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -16,7 +16,7 @@
     ],
     "push_triggered_ci_during_assembly": false,
     "github_ci_lean_compilation": false,
-    "direct_transport_status": "DIRECT_SSH_BLOCKED_RELAY_HISTORICALLY_VERIFIED",
+    "direct_transport_status": "SSH_BLOCKED_GITHUB_READ_ONLY_RELAY_VERIFIED",
     "existing_loopback_client": "ops/bridge-brick/netcup-client.py",
     "github_runner_courier_during_assembly": "PROPOSED_AFTER_PROVIDER_SYNC",
     "proposed_transports": [
@@ -28,8 +28,9 @@
     "relay_activation": "DISABLED_PENDING_PROVIDER_ADOPTION_AND_SYNC",
     "relay_template": "templates/workflows/netcup-work-relay.yml",
     "relay_client": "ops/bridge-brick/netcup-work-relay.py",
-    "relay_live_test": "NOT_RUN",
-    "provider_amendment": "provider-proposals/NETCUP_RELAY_V1.md"
+    "relay_live_test": "NETCUP_RELAY_HEALTH_PASS",
+    "provider_amendment": "provider-proposals/NETCUP_RELAY_V1.md",
+    "relay_health_receipt": "evidence/infrastructure/NETCUP_RELAY_HEALTH_45534267794.json"
   },
   "release_lane": {
     "requires_netcup_final_pass": true,
@@ -74,10 +75,11 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Pinned provider 1.0.0 enumerates no work/final relay role; amendment proposed only.",
-    "Existing v0.2 API is a full-project bootstrap compatibility lane; incremental operations are not deployed.",
-    "Exact-source finalizer, independent receipt signer, OCI control and publication/mirror gates not validated.",
-    "FD-FC-PGRH TEST000001 source retained as conditional overlay; no Netcup result; upstream witness not admitted."
+    "Pinned provider 1.0.0 enumerates no work/final relay role; amendment proposed only, explicit adoption/sync pending.",
+    "TEST000001 exact legacy cache key absent; existing 105 GiB provider caches have mismatching revision and Statements blob despite matching Mathlib revision.",
+    "Existing v0.2 API invokes lake update; pinned read-only cache attachment/changed-module worker not deployed.",
+    "Exact-source finalizer, receipt signer, OCI control and publication/mirror gates not validated.",
+    "No new mathematical work pass or published witness admission."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -85,8 +87,17 @@
     "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
     "packet": "relay-candidates/FD-FC-PGRH/TEST000001",
     "request_id": "FD-FC-PGRH-WORK-0001",
-    "status": "SOURCE_CANDIDATE_NOT_SUBMITTED",
+    "status": "SOURCE_CANDIDATE_BLOCKED_CACHE_PROFILE_MISMATCH",
     "goal_change": false,
-    "evidence_promotion": false
+    "evidence_promotion": false,
+    "cache_preflight": {
+      "legacy_cache_key": "565e38532788c77b5b05edc45a10181b4c61f32524f36196f5eb1b101df266fa",
+      "legacy_cache_present": false,
+      "pinned_provider_revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+      "existing_provider_revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+      "mathlib_revision_matches": true,
+      "statements_source_matches": false,
+      "strict_no_update_supported": false
+    }
   }
 }
