@@ -1,23 +1,20 @@
 {
   "schema": "netcup-sealed-root-maintenance-request-v1",
-  "enabled": true,
+  "enabled": false,
   "operation": "GUARDED_SYSTEM_PRUNE",
   "hostname": "v2202607376101477840",
   "key_id": "e5e7b5146f6d847534f99171872c5b0f8311672e",
   "public_key_fingerprint_sha256": "af9707f010ca19434b706d3e6a4fcedde7a11aef3be584eedde7cd53d91cdba4",
-  "ciphertext_sha256": "87a2bc81e7ee5b4923c0a7f1e0ec3ce1f2a6d7d127cf5d8bd7495abab05f614e",
-  "ciphertext_base64": "TOM0uzRMit8Xu+RaW8mxBoVpsaaBgfkLBuTxSQWQ1fHdMvYVHqfQvviETRNQNpSnXfAA3Zlu9lx/zrffXrVzyzv8sHFY5bDKgq3UuobwPA7Gxf2q+DO0d+GNyrYwRT6YidGwaSH3FVnbqXx1V5GXCZu59oIPs62yejOQFBYG5lydDVIX87jQMujQewsl11ssrkErHQ6VrYJpmFmF6tNX1MccIKxECQGC4Oapy37cqGJUXplADJXCBTJHtwhxFh59R/vjIIt0dsvGzDciZxVRKwoVmyVB3LESOAjI13oQ+ia2gfOfI1rOm4tiR8uZ+R9xLS25HRQWqe16RTncwfE0Kb7jQoV95JZu6LINQOI53H/4FVjwCR6ckpgV/WKM/4DzuMTp25mH6GpNrxYE8I5IWhZizfhVtUmIWBsEyurv7s/92vGcYK7zK+kHxqr2PkeVnqdXsjmpyTRY8LgyHlcFbOiqNkM3QNrN5Np2Gr6/gIpL2JB++6XEYSScqB2NiNTa",
+  "ciphertext_retained": false,
   "script_path": "ops/netcup-maintenance/prune-system.sh",
   "script_git_blob_sha": "f05a4d4d0f588b6b5cc68025dc25a66922e2553b",
-  "scope": {
-    "remove_stopped_unprotected_containers_older_than_hours": 24,
-    "prune_dangling_images_older_than_hours": 168,
-    "prune_dangling_builder_cache_older_than_hours": 168,
-    "verifier_cache_policy": "KEEP_NEWEST_THREE_AND_ANY_ACTIVE_KEYS",
-    "preserve_published_rightzf_caches": true,
-    "preserve_persistent_nseb_workbench": true,
-    "remove_volumes": false,
-    "broad_docker_system_prune": false
+  "attempt": {
+    "workflow_run_id": 45526038170,
+    "status": "CREDENTIAL_REJECTED",
+    "root_changes": "NONE",
+    "docker_changes": "NONE",
+    "server_private_key_destroyed": true,
+    "credential_value_logged": false
   },
   "single_use": true,
   "lean_execution": "NONE",
