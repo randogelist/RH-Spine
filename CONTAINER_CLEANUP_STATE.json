@@ -1,0 +1,52 @@
+{
+  "schema": "netcup-container-cleanup-state-v1",
+  "repository": "randogelist/RH-Spine",
+  "branch": "patch/netcup-stale-container-cleanup",
+  "host": "v2202607376101477840",
+  "requested_action": "Remove stale Docker containers without interrupting the persistent Lean workbench.",
+  "inventory_probe": {
+    "workflow_run_id": 45524867979,
+    "commit": "acb465dfeca7be9e0f3dc511df435fb48a1f47bb",
+    "status": "PRIVILEGE_ROUTE_BLOCKED",
+    "netcup_root_password_present": false,
+    "deletion_performed": false
+  },
+  "alternate_route_probe": {
+    "workflow_run_id": 45524955272,
+    "commit": "089798d6e04191e178fe0000ee511f4a04a0874e",
+    "status": "NO_ROUTE",
+    "routes_checked": [
+      "direct Docker socket",
+      "passwordless sudo",
+      "command-specific sudo docker",
+      "local Docker TCP 2375",
+      "local Docker TCP 2376",
+      "rootless Docker socket"
+    ],
+    "deletion_performed": false
+  },
+  "cleanup_policy": {
+    "minimum_age_hours": 24,
+    "allowed_states": ["exited", "dead", "created"],
+    "protected_name_patterns": [
+      "netcup-lean-workbench",
+      "netcup-gpt",
+      "rh-spine",
+      "actions-runner",
+      "github-runner"
+    ],
+    "protected_label": "netcup.preserve=true",
+    "remove_running_containers": false,
+    "remove_images": false,
+    "remove_volumes": false,
+    "remove_networks": false,
+    "broad_docker_prune": false
+  },
+  "required_to_continue": [
+    "Rotate the root password previously disclosed in chat.",
+    "Store the rotated value as the RH-Spine Actions repository secret NETCUP_ROOT_PASSWORD, or install a narrowly scoped passwordless sudo rule for the cleanup helper.",
+    "Rerun the inventory and authorize the exact candidate container IDs."
+  ],
+  "lean_execution": "NONE",
+  "status": "BLOCKED_RETAINED_NO_LOCAL_FALLBACK"
+}
