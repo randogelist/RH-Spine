@@ -1,0 +1,69 @@
+name: "[NETCUP][RIGHTZF-CACHE][BOOTSTRAP][NO-LEAN]"
+run-name: "[NETCUP][RIGHTZF-CACHE][BOOTSTRAP][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-published-rightzf-cache-recheckout'
+    paths:
+      - '.github/workflows/netcup-rightzf-cache-recheckout-bootstrap.yml'
+      - 'ops/netcup-rightzf-cache-recheckout/server.py'
+      - 'ops/netcup-rightzf-cache-recheckout/install.sh'
+      - 'NETCUP_RIGHTZF_CACHE_PROFILE.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-rightzf-cache-recheckout-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    name: "Install persistent cached-provider re-checkout service"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact bootstrap revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Install service without Lean execution
+        run: |
+          set -euo pipefail
+          bash ops/netcup-rightzf-cache-recheckout/install.sh
+
+      - name: Verify bootstrap receipt
+        run: |
+          set -euo pipefail
+          result=ci-results/netcup-rightzf-cache-recheckout-bootstrap/result.json
+          health=ci-results/netcup-rightzf-cache-recheckout-bootstrap/health.json
+          test -s "$result"
+          test -s "$health"
+          python3 - "$result" "$health" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1]))
+          health = json.load(open(sys.argv[2]))
+          assert result["status"] == "PASS", result
+          assert result["persistence_mode"] == "USER_WATCHDOG_CRONTAB", result
+          assert result["public_exposure"] == "NONE_LOOPBACK_ONLY", result
+          assert health["status"] == "OK", health
+          assert health["provider"]["compiled_build_present"] is True, health
+          assert health["execution_policy"]["github_transport_invokes_lean"] is False, health
+          print("CACHE_RECHECKOUT_SERVICE_BOOTSTRAP=PASS")
+          print("LEAN_EXECUTION=NONE")
+          PY
+
+      - name: Preserve bootstrap evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-rightzf-cache-recheckout-bootstrap-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-rightzf-cache-recheckout-bootstrap/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

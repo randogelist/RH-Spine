@@ -1,0 +1,25 @@
+{
+  "schema": "netcup-fixed-cached-provider-profile-v1",
+  "profile_id": "PUBLISHED_RIGHTZF_PREMISE_FREE",
+  "repository": "leanprover-community/riemann-hypothesis",
+  "revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "provider_root": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis",
+  "compiled_cache": {
+    "lake_root": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake",
+    "reuse_mode": "FRESH_SHARED_SOURCE_CHECKOUT_PLUS_EXISTING_LAKE_SYMLINK",
+    "lake_update": false,
+    "cache_get": false,
+    "lake_build": false,
+    "docker": false
+  },
+  "service": {
+    "listen": "127.0.0.1:19436",
+    "public_exposure": "NONE_LOOPBACK_ONLY",
+    "token_file": "/home/ghrunner/.config/netcup-gpt-endpoint/token",
+    "install_root": "/home/ghrunner/netcup-rightzf-cache-recheckout",
+    "persistence": "USER_WATCHDOG_CRONTAB"
+  },
+  "evidence_ceiling": "NETCUP_WORK_PASS",
+  "secret_values_committed": false
+}
