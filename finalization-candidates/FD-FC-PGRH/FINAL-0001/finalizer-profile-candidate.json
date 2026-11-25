@@ -1,0 +1,153 @@
+{
+  "schema": "netcup-finalizer-profile-candidate-v1",
+  "request_id": "FD-FC-PGRH-FINAL-0001",
+  "enabled": false,
+  "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "source": {
+    "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+    "branch": "spine/Spine_0001/top",
+    "commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+    "tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+    "staged_checkout": "/home/ghrunner/netcup-spines/preflight/FD-FC-PGRH/FINAL-0001/33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+    "tracked_file_sha256": {
+      ".gitignore": "911e1fd09f96df71d41af1ccdeb2eca82da6664472846996a07c4448da6481d9",
+      "Audit.lean": "0495c8b832808c5b063b709e6bd297a043ab180bce31c31ba2cf3c9ddc3dc714",
+      "BRANCH_STATE.json": "1fedd2004c1c7575dfe7ad7ed4a6fdf1824b083f37dc734837868ec4ce92ded6",
+      "CURRENT_STATE.json": "f81afecf690a904120e7f54ff3b4d58faea780e3876c4c68225f61011b5b62b9",
+      "ConditionalSpine.lean": "d9dd34c9103baafac1f74a8fc2388d9975153be962683558d5dd593fb48a743f",
+      "DEPENDENCY_PINS.json": "aada1f730d378cde56fddccad9a55ff5bb9d3880c6820f4f3a1dccd9b8084efe",
+      "GPT.txt": "e2b5147b163ebdc1fc6750a18360e479f23c4d0e16e0925e76bdb6a53d90a0d6",
+      "INDEX-WORTHY.txt": "6e757ad0becd3caa87bf3bc42cb50ab42c1f6b88205d1095df7732dec78c1652",
+      "PROJECT_STATE.json": "2d6dd78bfe7013ff8b4fd6ee1ebf92b41efb1b96b73bcbc3eb1d60e15aebf143",
+      "README.md": "4c52728fe6a631245c18008b621060da12abf65f0f57125e4a8a923c63078997",
+      "REGISTRY.json": "ae71d511fcadfb6f8d55824ed4cfdbeb32fda6e5aff9d4b55f6062e286c6b324",
+      "Statements.lean": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+      "WORKFLOW_PROVIDER.json": "5cfb4de521c4e0da018832c8d06c635455af8634a4c27ec66df28bc163a92a3e",
+      "docs/BUILD.md": "95578f64237a5c7aeb498c966ba5553b37c7d0fffa09c9d67675242f72668aee",
+      "docs/FRONTIER.md": "0cb3427c46c1217e57cfc30cfdb4bd1f8fbec5ff2983be65564ae0ff1683aa5b",
+      "docs/SPINE_0001.md": "75db12d7f5a55558e3379b831bc2a70179ec2a405e5cb977e23ac90721749dab",
+      "evidence/work/EXACT_SOURCE_PROVENANCE.json": "547ca9079a86002d4b5a94255614f87f449e866e8aa94c58d35c9d8c7256d5aa",
+      "evidence/work/NETCUP_WORK_PASS_45540466620.json": "d85f4a3d824404eb1c05219d1bf172fb970fcdd08bdad51df5965848ea7d6403",
+      "evidence/workflow/PROVIDER_SYNC_1_1_0.json": "0120c56d65797ae77d91ad4cc8780c965be80750e61543831d43b4ea398bb670",
+      "lake-manifest.json": "30ce4236c920016fd14fe7f7debbc09b8c0019cd09b5f774c173692ea6384bd1",
+      "lakefile.lean": "706c8442e286a2708bab8dd57eb03cc54bbc807813c5e6b88341b775c4e59a1d",
+      "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    },
+    "lake_manifest_sha256": "30ce4236c920016fd14fe7f7debbc09b8c0019cd09b5f774c173692ea6384bd1"
+  },
+  "prior_work": {
+    "request_id": "FD-FC-PGRH-WORK-0002",
+    "result_sha256": "d1efd2375f6c1864ab5ab373ae6d53f79cb4a2af20a5f6499f7350fc8b326271",
+    "source_staging_receipt_git_blob": "086b2e6953d21ea70bdceefc5fdea9818883c6ec"
+  },
+  "environment": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "observed_toolchain_root": "/home/ghrunner/.elan/toolchains/leanprover--lean4---v4.33.1",
+    "observed_packages_root": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages",
+    "packages": [
+      {
+        "name": "mathlib",
+        "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/mathlib/.lake/build/lib/lean",
+        "minimum_olean_count": 8322
+      },
+      {
+        "name": "plausible",
+        "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/plausible/.lake/build/lib/lean",
+        "minimum_olean_count": 13
+      },
+      {
+        "name": "LeanSearchClient",
+        "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+        "minimum_olean_count": 4
+      },
+      {
+        "name": "importGraph",
+        "revision": "16f02aa7642864af59f1ff0e384a015994db9118",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/importGraph/.lake/build/lib/lean",
+        "minimum_olean_count": 10
+      },
+      {
+        "name": "proofwidgets",
+        "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/proofwidgets/.lake/build/lib/lean",
+        "minimum_olean_count": 13
+      },
+      {
+        "name": "aesop",
+        "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/aesop/.lake/build/lib/lean",
+        "minimum_olean_count": 132
+      },
+      {
+        "name": "Qq",
+        "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/Qq/.lake/build/lib/lean",
+        "minimum_olean_count": 14
+      },
+      {
+        "name": "batteries",
+        "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/batteries/.lake/build/lib/lean",
+        "minimum_olean_count": 192
+      },
+      {
+        "name": "Cli",
+        "revision": "6130a47896ce867c6a4a55373441e59e565bad0f",
+        "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/Cli/.lake/build/lib/lean",
+        "minimum_olean_count": 0
+      }
+    ],
+    "accepted_dependency_content_attestation": null
+  },
+  "target": {
+    "module": "ConditionalSpine",
+    "theorem": "FiniteDirichletFactorizationClosure.conditionalSpine",
+    "exact_type": "FiniteDirichletFactorizationClosure.FRONTIER_PUBLISHED → FiniteDirichletFactorizationClosure.FiniteDirichletFactorizationGRH",
+    "source_endpoint": "FiniteDirichletFactorizationClosure.FRONTIER_PUBLISHED",
+    "destination_endpoint": "FiniteDirichletFactorizationClosure.FiniteDirichletFactorizationGRH",
+    "modules": [
+      "Statements",
+      "ConditionalSpine",
+      "Audit"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "explicit_grh_hypothesis": true,
+    "upstream_witness_admitted": false
+  },
+  "isolation": {
+    "approved_worker_account": "netcup-spine-finalizer",
+    "administrator_profile_root": "/srv/netcup-spine-finalizer/FINAL-0001",
+    "administrator_activation": "/etc/netcup-spine-finalizer/FINAL-0001.json",
+    "administrator_attestation": "/etc/netcup-spine-finalizer/FINAL-0001-dependencies.json",
+    "worker_output_root": "/var/lib/netcup-spine-finalizer/FINAL-0001",
+    "root_controlled_profile_required": true,
+    "signing_key_outside_compiler_namespace": true,
+    "no_work_binary_reuse": true,
+    "warning_as_error": true,
+    "network": "NONE",
+    "independent_service_required": true
+  },
+  "envelope": {
+    "schema": "netcup-final-pass-receipt-v1",
+    "protocol": "SPINAL_COMPOSABLE_BINARY_V1",
+    "signing": "HMAC_SHA256_RAW_RECEIPT_BYTES",
+    "trusted_key_id": null,
+    "publication_authorized": false,
+    "final_pass": false
+  },
+  "new_provider_preview": {
+    "observed_commit": "49381ba0c5068b59d37baec8ca1940f28d1f1c6e",
+    "observed_version": "1.2.2",
+    "adopted": false,
+    "replay_receipt_required_if_adopted": true,
+    "quarantined_artifact_not_certified": true
+  }
+}
