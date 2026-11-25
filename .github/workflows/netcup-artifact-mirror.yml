@@ -1,0 +1,90 @@
+name: "[NETCUP][GITHUB-ARTIFACT-MIRROR][NO-LEAN][NO-DOCKER]"
+run-name: "[NETCUP][GITHUB-ARTIFACT-MIRROR][NO-LEAN][NO-DOCKER] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-github-artifact-mirror'
+    paths:
+      - '.github/workflows/netcup-artifact-mirror.yml'
+      - 'ops/netcup-github-artifact-mirror/**'
+      - 'artifact-links/**'
+      - 'NETCUP_GITHUB_ARTIFACT_MIRROR_PROFILE.json'
+      - 'PATCH_STATE.json'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: netcup-github-artifact-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: "Mirror exact GitHub artifacts into immutable Netcup storage"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact mirror revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Mirror declarative artifact links without Lean or Docker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          mapfile -t requests < <(find artifact-links -maxdepth 1 -type f -name '*.json' -print | sort)
+          (( ${#requests[@]} > 0 )) || { echo 'NO_ARTIFACT_LINK_REQUESTS'; exit 20; }
+          for request in "${requests[@]}"; do
+            bash ops/netcup-github-artifact-mirror/mirror-artifact.sh "$request"
+          done
+          echo 'MIRROR_WORKFLOW_LEAN_EXECUTION=NONE'
+          echo 'MIRROR_WORKFLOW_DOCKER_EXECUTION=NONE'
+
+      - name: Materialize the seed artifact from the Netcup mirror
+        shell: bash
+        run: |
+          set -euo pipefail
+          destination="$GITHUB_WORKSPACE/ci-results/netcup-artifact-materialization/seed"
+          bash ops/netcup-github-artifact-mirror/materialize-artifact.sh \
+            nseb-endpoints-work-0001-v3 "$destination"
+          test -s "$destination/.netcup-mirror-receipt.json"
+          test -s "$destination/.netcup-materialization.json"
+          find "$destination" -maxdepth 3 -type f -print | sort \
+            > "$GITHUB_WORKSPACE/ci-results/netcup-artifact-materialization/files.txt"
+          echo 'ARTIFACT_MATERIALIZATION_TEST=PASS'
+          echo 'LEAN_EXECUTION=NONE'
+          echo 'DOCKER_EXECUTION=NONE'
+
+      - name: Remove materialized payload before evidence upload
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=ci-results/netcup-artifact-materialization/seed
+          if [[ -d "$root" ]]; then
+            find "$root" -mindepth 1 -maxdepth 1 \
+              ! -name '.netcup-mirror-receipt.json' \
+              ! -name '.netcup-materialization.json' \
+              -exec rm -rf -- {} +
+          fi
+
+      - name: Preserve mirror and materialization receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-github-artifact-mirror-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ci-results/netcup-github-artifact-mirror/
+            ci-results/netcup-artifact-materialization/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

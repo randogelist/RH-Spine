@@ -1,0 +1,16 @@
+{
+  "schema": "netcup-github-artifact-link-v1",
+  "repository": "randogelist/RH-Spine",
+  "artifact_id": 14981557657,
+  "expected_name": "netcup-lean-endpoint-package-9ab0df6044ed3b08f5abcb4c14e8cbd432ad1860-2",
+  "expected_digest": "sha256:6b197a572c9bde9ca9a26281d189dcb9e90fee6584865aa365a129c336f84f3c",
+  "expected_run_id": 45523845865,
+  "alias": "nseb-endpoints-work-0001-v3",
+  "netcup_request_id": "NSEB-ENDPOINTS-WORK-0001",
+  "netcup_package_id": "NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e",
+  "storage_policy": "AUTO_FULL_OR_POINTER",
+  "max_full_copy_bytes": 536870912,
+  "min_free_reserve_bytes": 2147483648,
+  "materialize_test": true,
+  "notes": "Exact GitHub wrapper artifact for the immutable v3 Netcup endpoint package."
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "netcup-github-artifact-mirror-profile-v1",
+  "profile_id": "NETCUP_GITHUB_ARTIFACT_MIRROR_PRIMARY",
+  "repository": "randogelist/RH-Spine",
+  "patch_branch": "patch/netcup-github-artifact-mirror",
+  "host": "v2202607376101477840",
+  "mirror_root": "/home/ghrunner/netcup-github-artifacts",
+  "link_registry_root": "/home/ghrunner/netcup-lean-workbench/github-artifact-links",
+  "transport": {
+    "kind": "GITHUB_ACTIONS_API_FROM_NETCUP_SELF_HOSTED_RUNNER",
+    "runner_labels": ["self-hosted", "linux", "x64", "rh-spine"],
+    "required_permissions": ["actions:read", "contents:read"],
+    "secret_storage": "EPHEMERAL_GITHUB_TOKEN_ONLY"
+  },
+  "storage_policy": {
+    "default_max_full_copy_bytes": 536870912,
+    "default_min_free_reserve_bytes": 2147483648,
+    "small_artifact": "STORE_EXACT_GITHUB_ZIP_AND_METADATA_ON_NETCUP",
+    "oversize_or_low_space": "STORE_IMMUTABLE_POINTER_METADATA_ONLY",
+    "overwrite": false,
+    "deduplication_keys": ["artifact_id", "sha256_digest"]
+  },
+  "indexes": {
+    "by_id": "/home/ghrunner/netcup-github-artifacts/by-id",
+    "by_digest": "/home/ghrunner/netcup-github-artifacts/by-digest/sha256",
+    "aliases": "/home/ghrunner/netcup-github-artifacts/aliases"
+  },
+  "execution_policy": {
+    "lean_execution": false,
+    "docker_execution": false,
+    "local_assistant_execution": false,
+    "classification": "ARTIFACT_MIRROR_RECEIPT_ONLY",
+    "evidence_promotion": false
+  }
+}
