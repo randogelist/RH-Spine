@@ -1,0 +1,20 @@
+{
+  "schema": "netcup-gpt-work-request-v1",
+  "request_id": "NSEB-ENDPOINTS-WORK-0001",
+  "operation": "LEAN_PROJECT_WORK_PASS",
+  "payload_relative_path": "gpt-requests/NSEB-ENDPOINTS-WORK-0001/project",
+  "source_repository": "randogelist/Navier-Stokes-Fefferman-B",
+  "source_commit": "4fd56bd7425a8fc3e1327ca1c18b12aaa3ba7f6f",
+  "source_mode": "BASE_COMMIT_PLUS_EXACT_OVERLAY",
+  "expected_toolchain": "leanprover/lean4:v4.33.1",
+  "expected_mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "build_targets": [
+    "NavierStokesFeffermanB"
+  ],
+  "audit_files": [
+    "NavierStokesFeffermanB/IdentityRegister/Audit.lean"
+  ],
+  "run_mathlib_cache_get": true,
+  "timeout_seconds": 10800,
+  "evidence_limit": "A successful mutable Netcup work pass is not a Netcup final pass, CI-published binary, frozen endpoint, or sealed Spine."
+}
