@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/netcup-rightzf-cache-recheckout-bootstrap.yml'
       - 'ops/netcup-rightzf-cache-recheckout/server.py'
+      - 'ops/netcup-rightzf-cache-recheckout/patch-worktree-recheckout.py'
       - 'ops/netcup-rightzf-cache-recheckout/install.sh'
       - 'NETCUP_RIGHTZF_CACHE_PROFILE.json'
   workflow_dispatch:
@@ -32,6 +33,18 @@ jobs:
           clean: true
           fetch-depth: 1
 
+      - name: Apply promisor-safe worktree patch
+        run: |
+          set -euo pipefail
+          python3 \
+            ops/netcup-rightzf-cache-recheckout/patch-worktree-recheckout.py \
+            ops/netcup-rightzf-cache-recheckout/server.py \
+            | tee ci-results-rightzf-patch.txt
+          grep -F 'RIGHTZF_CACHE_RECHECKOUT_SERVER_PATCH=PASS' \
+            ci-results-rightzf-patch.txt
+          grep -F 'CHECKOUT_MODE=GIT_WORKTREE' \
+            ci-results-rightzf-patch.txt
+
       - name: Install service without Lean execution
         run: |
           set -euo pipefail
@@ -44,6 +57,8 @@ jobs:
           health=ci-results/netcup-rightzf-cache-recheckout-bootstrap/health.json
           test -s "$result"
           test -s "$health"
+          cp ci-results-rightzf-patch.txt \
+            ci-results/netcup-rightzf-cache-recheckout-bootstrap/server-patch.txt
           python3 - "$result" "$health" <<'PY'
           import json, sys
           result = json.load(open(sys.argv[1]))
@@ -52,9 +67,11 @@ jobs:
           assert result["persistence_mode"] == "USER_WATCHDOG_CRONTAB", result
           assert result["public_exposure"] == "NONE_LOOPBACK_ONLY", result
           assert health["status"] == "OK", health
+          assert health["service_version"] == "0.1.1", health
           assert health["provider"]["compiled_build_present"] is True, health
           assert health["execution_policy"]["github_transport_invokes_lean"] is False, health
           print("CACHE_RECHECKOUT_SERVICE_BOOTSTRAP=PASS")
+          print("CHECKOUT_MODE=GIT_WORKTREE")
           print("LEAN_EXECUTION=NONE")
           PY
 
