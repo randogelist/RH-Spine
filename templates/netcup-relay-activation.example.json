@@ -1,0 +1,12 @@
+{
+  "schema": "netcup-relay-activation-v1",
+  "enabled": false,
+  "adopted_provider_commit": null,
+  "downstream_provider_commit": null,
+  "approved_packet_commit": null,
+  "approved_request_id": null,
+  "approved_payload_sha256": null,
+  "worker_isolation_reviewed": false,
+  "dependency_pins_reviewed": false,
+  "reason": "Provider v1.0.0 remains pinned; new relay roles proposed but not adopted. No actual request authorized for this disabled template."
+}

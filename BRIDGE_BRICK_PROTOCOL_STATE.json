@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "PROTOCOL_SOURCE_FROZEN_CANDIDATE_ACTIVATION_BLOCKED",
+  "status": "RELAY_PROTOCOL_PATCH_PREPARED_ACTIVATION_BLOCKED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -16,9 +16,16 @@
     ],
     "push_triggered_ci_during_assembly": false,
     "github_ci_lean_compilation": false,
-    "direct_transport_status": "NOT_VERIFIED_DIRECTLY",
+    "direct_transport_status": "DIRECT_SSH_BLOCKED_RELAY_HISTORICALLY_VERIFIED",
     "existing_loopback_client": "ops/bridge-brick/netcup-client.py",
-    "github_runner_courier_during_assembly": false
+    "github_runner_courier_during_assembly": "PROPOSED_AFTER_PROVIDER_SYNC",
+    "proposed_transports": [
+      "PERSISTENT_NETCUP_HTTP_PROTOCOL",
+      "RESTRICTED_SSH_TUNNEL",
+      "GITHUB_ACTIONS_TRANSPORT_RELAY",
+      "PRIVATE_DATA_MAILBOX"
+    ],
+    "relay_activation": "DISABLED_PENDING_PROVIDER_ADOPTION_AND_SYNC"
   },
   "release_lane": {
     "requires_netcup_final_pass": true,
@@ -63,9 +70,19 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "No verified direct external SSH/HTTP connector; no routine Actions fallback authorized.",
-    "Existing API requires server-staged paths and runs full-project work passes; direct upload and incremental workspace operation remain unimplemented.",
-    "Netcup finalizer, signing convention, OCI access and corrected CI mirror/promotion wiring must be validated before activation.",
-    "Observer node and bridge registries are empty; no exact bridge release is eligible."
-  ]
+    "Pinned provider 1.0.0 enumerates no work/final relay role; amendment proposed only.",
+    "Existing v0.2 API is a full-project bootstrap compatibility lane; incremental operations are not deployed.",
+    "Exact-source finalizer, independent receipt signer, OCI control and publication/mirror gates not validated.",
+    "FD-FC-PGRH TEST000001 source retained as conditional overlay; no Netcup result; upstream witness not admitted."
+  ],
+  "first_relay_test": {
+    "project": "FD-FC-PGRH",
+    "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+    "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+    "packet": "relay-candidates/FD-FC-PGRH/TEST000001",
+    "request_id": "FD-FC-PGRH-WORK-0001",
+    "status": "SOURCE_CANDIDATE_NOT_SUBMITTED",
+    "goal_change": false,
+    "evidence_promotion": false
+  }
 }
