@@ -1,0 +1,22 @@
+[Unit]
+Description=Fixed Netcup TEST000001 work relay (no finalizer)
+Requires=netcup-test000001-relay.socket
+After=netcup-test000001-relay.socket
+
+[Service]
+Type=simple
+User=netcup-spine-worker
+Group=netcup-spine-worker
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/netcup-spine-worker/test000001-relay.py
+Environment=HOME=/nonexistent
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ReadWritePaths=/var/lib/netcup-spine-worker/TEST000001
+KillMode=control-group
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5

@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "ADMIN_BOOTSTRAP_PREPARED_PROVISIONING_BLOCKED",
+  "status": "FIXED_RELAY_BOOTSTRAP_V2_PREPARED_NOT_DEPLOYED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -75,12 +75,11 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Authorized administrator console needed to run the prepared inactive bootstrap; no direct root session available.",
-    "Provider relay amendment not adopted; downstream exact pin remains v1.0.0.",
-    "Dedicated worker, read-only mounts and synthetic smoke not yet deployed/tested; mounts not automatically restored on reboot.",
-    "Persistent independent request launcher and scoped result export not yet installed.",
-    "Exact-source finalizer, signer, OCI and publication/mirror gates not validated.",
-    "No new mathematical work pass or published witness admission."
+    "One-time authorized administrator execution of reviewed bootstrap v2 required; no direct root session available.",
+    "Provider amendment adoption and exact downstream sync pending.",
+    "Actual isolated service smoke and read-only mount verification not run; mounts need restoration on reboot.",
+    "Fixed relay source prepared; generalized incremental API and finalizer/publication not implemented.",
+    "No new Netcup work/final pass, published proof or evidence promotion."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -128,7 +127,19 @@
       "bootstrap": "ops/bridge-brick/provision-test000001-admin.py",
       "bootstrap_instructions": "ops/bridge-brick/TEST000001_ADMIN_BOOTSTRAP.md",
       "mount_profile": "/srv/netcup-spine-worker/TEST000001",
-      "activation": "DISABLED"
+      "activation": "DISABLED",
+      "fixed_relay": {
+        "status": "SOURCE_CANDIDATE_NOT_DEPLOYED",
+        "bootstrap": "ops/bridge-brick/provision-test000001-admin-v2.py",
+        "broker": "ops/bridge-brick/test000001-relay.py",
+        "client": "ops/bridge-brick/test000001-relay-client.py",
+        "socket": "/run/netcup-test000001-relay.sock",
+        "workflow": "templates/workflows/netcup-fixed-test000001-relay.yml",
+        "scope": "EXACT_FIXED_TEST000001_ONLY",
+        "activation": "DISABLED",
+        "service_smoke": "NOT_RUN",
+        "compile_request": "NOT_SUBMITTED"
+      }
     }
   }
 }

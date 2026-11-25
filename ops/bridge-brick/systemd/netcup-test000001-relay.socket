@@ -1,0 +1,13 @@
+[Unit]
+Description=Netcup TEST000001 local request socket
+
+[Socket]
+ListenStream=/run/netcup-test000001-relay.sock
+SocketUser=ghrunner
+SocketGroup=ghrunner
+SocketMode=0600
+Accept=no
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
