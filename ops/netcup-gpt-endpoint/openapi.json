@@ -1,0 +1,217 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Netcup Lean Work-Pass Gateway",
+    "version": "0.1.0",
+    "description": "A Netcup-only mutable Lean work-pass endpoint. A successful response is not a final pass, publication, frozen endpoint, or sealed Spine."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:19433"
+    }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Gateway health"
+          }
+        }
+      }
+    },
+    "/v1/work-passes": {
+      "post": {
+        "operationId": "createWorkPass",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Queued"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "409": {
+            "description": "Request id reuse"
+          }
+        }
+      }
+    },
+    "/v1/work-passes/{request_id}": {
+      "get": {
+        "operationId": "getWorkPass",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "State and result"
+          }
+        }
+      }
+    },
+    "/v1/work-passes/{request_id}/result": {
+      "get": {
+        "operationId": "getWorkPassResult",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result receipt"
+          }
+        }
+      }
+    },
+    "/v1/work-passes/{request_id}/log": {
+      "get": {
+        "operationId": "getWorkPassLog",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Combined compiler log"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "WorkRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "request_id",
+          "operation",
+          "payload_path",
+          "source_repository",
+          "source_commit",
+          "expected_toolchain",
+          "expected_mathlib_commit",
+          "build_targets",
+          "audit_files"
+        ],
+        "properties": {
+          "schema": {
+            "const": "netcup-gpt-work-request-v1"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "operation": {
+            "const": "LEAN_PROJECT_WORK_PASS"
+          },
+          "payload_path": {
+            "type": "string"
+          },
+          "source_repository": {
+            "type": "string"
+          },
+          "source_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "expected_toolchain": {
+            "type": "string"
+          },
+          "expected_mathlib_commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "build_targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "audit_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "run_mathlib_cache_get": {
+            "type": "boolean",
+            "default": true
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 14400
+          },
+          "evidence_limit": {
+            "type": "string"
+          },
+          "source_mode": {
+            "type": "string",
+            "enum": [
+              "EXACT_COMMIT",
+              "BASE_COMMIT_PLUS_EXACT_OVERLAY"
+            ],
+            "default": "EXACT_COMMIT"
+          }
+        }
+      }
+    }
+  }
+}

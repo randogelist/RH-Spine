@@ -1,0 +1,13 @@
+{
+  "schema": "operational-branch-authorization-v1",
+  "authorization_source": "explicit user request in ChatGPT",
+  "repository": "randogelist/RH-Spine",
+  "branch": "ops/netcup-gpt-endpoint",
+  "base_branch": "main",
+  "base_commit": "ee5c9030dbb92d4d416d1a599606c582da2634a8",
+  "role": "NETCUP_TRANSPORT_BOOTSTRAP",
+  "target": "Install a persistent loopback GPT-facing work-pass service on the authorized Netcup host using the existing self-hosted runner as transport only.",
+  "lean_execution_in_github_job": false,
+  "goal_change": false,
+  "evidence_promotion": false
+}

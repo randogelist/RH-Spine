@@ -1,0 +1,50 @@
+name: "[NETCUP][GPT-ENDPOINT][BOOTSTRAP][NO-LEAN]"
+run-name: "[NETCUP][GPT-ENDPOINT][BOOTSTRAP][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'ops/netcup-gpt-endpoint'
+    paths:
+      - '.github/workflows/netcup-gpt-endpoint-bootstrap.yml'
+      - 'ops/netcup-gpt-endpoint/server.py'
+      - 'ops/netcup-gpt-endpoint/openapi.json'
+      - 'ops/netcup-gpt-endpoint/install.sh'
+      - 'GPT_ENDPOINT_PROTOCOL.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-gpt-endpoint-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    name: "Install loopback GPT transport endpoint on Netcup"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact bootstrap revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Bootstrap endpoint without Lean execution
+        env:
+          NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          bash ops/netcup-gpt-endpoint/install.sh
+
+      - name: Preserve bootstrap evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-gpt-endpoint-bootstrap-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-gpt-endpoint-bootstrap/
+          if-no-files-found: error
+          retention-days: 30

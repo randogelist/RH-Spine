@@ -1,0 +1,46 @@
+name: "[NETCUP][GPT-ENDPOINT][TRANSPORT][NO-LEAN]"
+run-name: "[NETCUP][GPT-ENDPOINT][TRANSPORT][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'ops/netcup-gpt-endpoint'
+    paths:
+      - 'gpt-requests/**'
+      - '.github/workflows/netcup-gpt-endpoint-transport.yml'
+      - 'ops/netcup-gpt-endpoint/submit-from-workflow.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-gpt-endpoint-transport
+  cancel-in-progress: false
+
+jobs:
+  transport:
+    name: "Stage request and retrieve Netcup service result"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 190
+    steps:
+      - name: Checkout exact request revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Submit to persistent Netcup endpoint
+        run: |
+          set -euo pipefail
+          bash ops/netcup-gpt-endpoint/submit-from-workflow.sh
+
+      - name: Preserve work-pass result and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-gpt-work-pass-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-gpt-endpoint-requests/
+          if-no-files-found: error
+          retention-days: 30
