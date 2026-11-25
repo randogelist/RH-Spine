@@ -1,0 +1,111 @@
+{
+  "schema": "netcup-cached-work-plan-v1",
+  "enabled": false,
+  "status": "STAGED_NOT_EXECUTED",
+  "request_id": "FD-FC-PGRH-WORK-0001",
+  "test_id": "TEST000001",
+  "project": "FD-FC-PGRH",
+  "source_repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+  "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+  "source_mode": "BASE_COMMIT_PLUS_EXACT_OVERLAY",
+  "static_preflight_receipt": "evidence/infrastructure/NETCUP_PINNED_CACHE_ATTACHMENT_45534510001.json",
+  "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+  "source_root": "/home/ghrunner/netcup-spines/preflight/FD-FC-PGRH/TEST000001/f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+  "source_inventory_sha256": {
+    "Audit.lean": "0495c8b832808c5b063b709e6bd297a043ab180bce31c31ba2cf3c9ddc3dc714",
+    "ConditionalSpine.lean": "3ea6e67f09100d161a30c0525ca0403a2fdd23851a6ea6b833607eb380a3b4c5",
+    "Statements.lean": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+    "cache-profile.json": "27fe408cb6487eeb0acb46d204dc7b8935de2a55e8775f4c2b81f976a754d5c9",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "upstream-lake-manifest.json": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "toolchain_root": "/home/ghrunner/.elan/toolchains/leanprover--lean4---v4.33.1",
+  "lean_executable_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "packages_root": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages",
+  "packages": [
+    {
+      "name": "mathlib",
+      "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/mathlib/.lake/build/lib/lean",
+      "minimum_olean_count": 8322
+    },
+    {
+      "name": "plausible",
+      "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/plausible/.lake/build/lib/lean",
+      "minimum_olean_count": 13
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "minimum_olean_count": 4
+    },
+    {
+      "name": "importGraph",
+      "revision": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/importGraph/.lake/build/lib/lean",
+      "minimum_olean_count": 10
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "minimum_olean_count": 13
+    },
+    {
+      "name": "aesop",
+      "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/aesop/.lake/build/lib/lean",
+      "minimum_olean_count": 132
+    },
+    {
+      "name": "Qq",
+      "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/Qq/.lake/build/lib/lean",
+      "minimum_olean_count": 14
+    },
+    {
+      "name": "batteries",
+      "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/batteries/.lake/build/lib/lean",
+      "minimum_olean_count": 192
+    },
+    {
+      "name": "Cli",
+      "revision": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "build_path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages/Cli/.lake/build/lib/lean",
+      "minimum_olean_count": 0
+    }
+  ],
+  "modules": [
+    "Statements",
+    "ConditionalSpine",
+    "Audit"
+  ],
+  "isolation": {
+    "required": true,
+    "kind": "rootless_bubblewrap_or_reviewed_equivalent",
+    "network": "NONE",
+    "dependency_mounts": "READ_ONLY",
+    "runner_credentials": "NOT_MOUNTED",
+    "receipt_signing_key": "NOT_MOUNTED",
+    "fresh_output": true,
+    "availability": "NOT_VERIFIED"
+  },
+  "forbidden": [
+    "lake update",
+    "lake build",
+    "lake exe cache get",
+    "upstream provider build",
+    "Main import",
+    "GitHub job Lean invocation"
+  ],
+  "provider_pin": "911540d4d2909ed1a99291b609a07e242167a61a",
+  "provider_adoption": "PENDING",
+  "explicit_execution_authorization": "PENDING",
+  "classification_ceiling": "NETCUP_WORK_PASS",
+  "finalize": false,
+  "publish": false
+}

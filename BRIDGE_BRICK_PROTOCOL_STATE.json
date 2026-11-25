@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "READ_ONLY_RELAY_VERIFIED_WORK_ACTIVATION_BLOCKED",
+  "status": "PINNED_CACHE_STATIC_PASS_WORK_EXECUTION_BLOCKED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -75,10 +75,10 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Pinned provider 1.0.0 enumerates no work/final relay role; amendment proposed only, explicit adoption/sync pending.",
-    "TEST000001 exact legacy cache key absent; existing 105 GiB provider caches have mismatching revision and Statements blob despite matching Mathlib revision.",
-    "Existing v0.2 API invokes lake update; pinned read-only cache attachment/changed-module worker not deployed.",
-    "Exact-source finalizer, receipt signer, OCI control and publication/mirror gates not validated.",
+    "Provider relay amendment not adopted; downstream exact pin remains v1.0.0.",
+    "Static dependency pins and presence pass; no full binary content validation, compiler import smoke test or actual isolated read-only mount yet.",
+    "Independent cached-only worker must be activated; legacy API runs lake update and is not the chosen lane.",
+    "Exact-source finalizer, receipt signer, OCI and publication/mirror gates not validated.",
     "No new mathematical work pass or published witness admission."
   ],
   "first_relay_test": {
@@ -87,7 +87,7 @@
     "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
     "packet": "relay-candidates/FD-FC-PGRH/TEST000001",
     "request_id": "FD-FC-PGRH-WORK-0001",
-    "status": "SOURCE_CANDIDATE_BLOCKED_CACHE_PROFILE_MISMATCH",
+    "status": "EXACT_SOURCE_STAGED_CACHE_STATIC_PASS_NOT_COMPILED",
     "goal_change": false,
     "evidence_promotion": false,
     "cache_preflight": {
@@ -98,6 +98,21 @@
       "mathlib_revision_matches": true,
       "statements_source_matches": false,
       "strict_no_update_supported": false
+    },
+    "cache_attachment": {
+      "status": "NETCUP_PINNED_CACHE_ATTACHMENT_STATIC_PASS",
+      "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+      "staged_source_path": "/home/ghrunner/netcup-spines/preflight/FD-FC-PGRH/TEST000001/f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+      "staged_source_bytes": 10449,
+      "all_nine_dependency_revisions_match": true,
+      "mathlib_olean_count": 8322,
+      "selected_packages_root": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages",
+      "upstream_provider_build_excluded": true,
+      "dependency_binary_bytes_copied": 0,
+      "receipt": "evidence/infrastructure/NETCUP_PINNED_CACHE_ATTACHMENT_45534510001.json",
+      "work_plan": "relay-candidates/FD-FC-PGRH/TEST000001/cached-work-plan.json",
+      "read_only_mount_established": false,
+      "compiler_import_test_run": false
     }
   }
 }
