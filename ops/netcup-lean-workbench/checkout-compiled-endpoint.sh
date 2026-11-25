@@ -29,9 +29,10 @@ sha_file="$bundle.sha256"
 python3 - "$manifest" "$REQUEST_ID" <<'PY'
 import json, sys
 manifest = json.load(open(sys.argv[1]))
-assert manifest["schema"] == "netcup-lean-endpoint-package-v1", manifest
+assert manifest["schema"] == "netcup-lean-endpoint-package-v2", manifest
 assert manifest["request_id"] == sys.argv[2], manifest
 assert manifest["classification"] == "NETCUP_WORK_PASS_PACKAGE", manifest
+assert manifest["reproducibility"]["package_id_is_immutable"] is True, manifest
 PY
 
 listing="$(mktemp)"
@@ -52,6 +53,12 @@ cleanup() { rm -rf "$tmp"; }
 trap cleanup EXIT
 zstd -dc "$bundle" | tar -xf - -C "$tmp"
 
+# Verify the package-internal file inventory after extraction.
+(
+  cd "$tmp"
+  sha256sum -c files.sha256
+)
+
 rm -rf "$DESTINATION"
 mv "$tmp" "$DESTINATION"
 trap - EXIT
@@ -62,18 +69,22 @@ export LEAN_PATH=$(printf '%q' "$DESTINATION/lib/lean")\${LEAN_PATH:+:\$LEAN_PAT
 EOF
 chmod 0640 "$DESTINATION/endpoint-env.sh"
 
-python3 - "$DESTINATION/checkout.json" "$REQUEST_ID" "$package_root" "$bundle" "$DESTINATION" <<'PY'
+python3 - "$DESTINATION/checkout.json" "$REQUEST_ID" "$package_root" "$bundle" \
+    "$DESTINATION" "$manifest" <<'PY'
 import datetime, hashlib, json, pathlib, sys
-out, request_id, package_root, bundle, destination = sys.argv[1:]
+out, request_id, package_root, bundle, destination, manifest_path = sys.argv[1:]
 h = hashlib.sha256(pathlib.Path(bundle).read_bytes()).hexdigest()
+manifest = json.load(open(manifest_path))
 payload = {
-    "schema": "netcup-compiled-endpoint-checkout-v1",
+    "schema": "netcup-compiled-endpoint-checkout-v2",
     "request_id": request_id,
+    "package_id": manifest["package_id"],
     "source_package_root": package_root,
     "bundle": bundle,
     "bundle_sha256": h,
     "destination": destination,
     "lean_path": str(pathlib.Path(destination) / "lib" / "lean"),
+    "verified_internal_file_inventory": True,
     "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00', 'Z'),
     "lean_execution": "NONE_CHECKOUT_ONLY",
 }
