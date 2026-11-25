@@ -79,14 +79,22 @@
     "small_package_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_GITHUB_ARTIFACT",
     "latest": {
       "request_id": "NSEB-ENDPOINTS-WORK-0001",
-      "package_id": "NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e",
-      "bundle_size_bytes": 35360,
-      "bundle_sha256": "f69fa261bea4fafceb62c019a04f7dee524a756e292de302ee6f38f3ea600f0e",
-      "netcup_local_path": "/home/ghrunner/netcup-lean-workbench/endpoints/NSEB-ENDPOINTS-WORK-0001/NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e/NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e.thin.tar.zst",
+      "package_schema": "netcup-lean-endpoint-package-v3",
+      "package_id": "NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e",
+      "package_action_on_repeat": "REUSED_IMMUTABLE_PACKAGE",
+      "bundle_size_bytes": 35494,
+      "bundle_sha256": "32941a06298f531a72eacdf3f77f47a3f48833f7fded3cba8a6376541d7e1505",
+      "netcup_local_path": "/home/ghrunner/netcup-lean-workbench/endpoints/NSEB-ENDPOINTS-WORK-0001/NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e/NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e.thin.tar.zst",
       "publish_mode": "GITHUB_ARTIFACT_AND_NETCUP_LOCAL",
-      "github_run_id": 45523172478,
-      "github_artifact_id": 14981870353,
-      "github_artifact_digest": "sha256:2d1ca1ca64ecf3b28aecef637df3ce745728bb11c93fdf9b6384873e0f5ab8ab"
+      "github_run_id": 45523845865,
+      "github_artifact_id": 14981557657,
+      "github_artifact_digest": "sha256:6b197a572c9bde9ca9a26281d189dcb9e90fee6584865aa365a129c336f84f3c",
+      "checkout_run_id": 45523872004,
+      "checkout_artifact_id": 14981612558,
+      "checkout_artifact_digest": "sha256:9b2325c09394b01398527b8689727550844aa21923cf864c1ef4c0ec32cc7907",
+      "checkout_verifies_internal_file_inventory": true,
+      "checkout_creates_new_container": false,
+      "checkout_executes_lean": false
     }
   },
   "execution_policy": {
