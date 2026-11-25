@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "EXPLICIT_AUTHORIZED_WORK_RELAY_REQUESTED",
+  "status": "NETCUP_WORK_FAILED_FIRST_COMPILER_OBSTRUCTION",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -91,8 +91,9 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Host-managed release registered; actual independent cron startup and explicit submit/result not yet observed.",
-    "Actual Lean build/audit not verified; no mathematical evidence promoted."
+    "First genuine Netcup work attempt returned FAILED: ConditionalSpine.lean:41 style.haveILetI linter treated as error; Statements compiled successfully; Audit not reached.",
+    "Minimal linter-directed repair candidate prepared as a new immutable request. Exact request 0001 remains terminal and must not be retried with changed bytes; request 0002 needs explicit authorization.",
+    "No Netcup work pass for integrated Spine, no theorem axiom audit, no final receipt or publication."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -100,7 +101,7 @@
     "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
     "packet": "relay-candidates/FD-FC-PGRH/TEST000001",
     "request_id": "FD-FC-PGRH-WORK-0001",
-    "status": "EXACT_SOURCE_STAGED_CACHE_STATIC_PASS_NOT_COMPILED",
+    "status": "STATEMENTS_COMPILED_CONDITIONAL_SPINE_STYLE_LINTER_FAILED",
     "goal_change": false,
     "evidence_promotion": false,
     "cache_preflight": {
@@ -213,7 +214,7 @@
         },
         "same_pid_as_install": true,
         "authorized_release": {
-          "status": "HOST_MANAGEMENT_REGISTRATION_STAGED",
+          "status": "TERMINAL_WORK_FAILED",
           "source": "ops/bridge-brick/rootless-cached-work-authorized-v1.py",
           "worker_git_blob": "466a481f1dd07785bdaf7fef422c077f5750fe7a",
           "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/authorization-v1.json",
@@ -223,10 +224,14 @@
           "host_management": "INDEPENDENT_USER_CRON_PENDING",
           "request_id": "FD-FC-PGRH-WORK-0001",
           "enabled_in_release": true,
-          "real_request_submitted": false,
+          "real_request_submitted": true,
           "classification_ceiling": "NETCUP_WORK_PASS",
           "staging_receipt": "evidence/infrastructure/NETCUP_AUTHORIZED_RELEASE_STAGE_45539727819.json",
-          "dispatch": "relay-candidates/FD-FC-PGRH/TEST000001/dispatch-authorized-work-0001.json"
+          "dispatch": "relay-candidates/FD-FC-PGRH/TEST000001/dispatch-authorized-work-0001.json",
+          "work_receipt": "evidence/work/NETCUP_WORK_FAILED_45539872419.json",
+          "actual_compilation_executed": true,
+          "result_sha256": "744030574b68a019d42430d3655ba0f33ee2052daf91041e2f69bc6b3627d538",
+          "host_manager_ancestry_verified": true
         }
       }
     },
@@ -241,7 +246,14 @@
       "requires_binary_inventory": true,
       "requires_axiom_report": true,
       "status": "NOT_REACHED",
-      "publication_required_for_this_checkpoint": false
+      "publication_required_for_this_checkpoint": false,
+      "first_obstruction": {
+        "module": "ConditionalSpine",
+        "line": 41,
+        "kind": "STYLE_LINTER_TREATED_AS_ERROR",
+        "diagnosis": "The goal is a proposition, so `let` is preferred over `letI`.",
+        "warning_as_error_retained": true
+      }
     },
     "provider_sync": {
       "status": "ADOPTED_AND_SYNCED",
@@ -250,6 +262,13 @@
       "mathematical_base_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
       "goal_change": false,
       "evidence_promotion": false
+    },
+    "repair_candidate": {
+      "request_id": "FD-FC-PGRH-WORK-0002",
+      "manifest": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/repair-candidate.json",
+      "status": "PREPARED_NOT_AUTHORIZED",
+      "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+      "statement_module_reuse_candidate": true
     }
   }
 }
