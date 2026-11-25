@@ -113,6 +113,14 @@
       "work_plan": "relay-candidates/FD-FC-PGRH/TEST000001/cached-work-plan.json",
       "read_only_mount_established": false,
       "compiler_import_test_run": false
+    },
+    "cached_worker": {
+      "source": "ops/bridge-brick/cached-test000001-worker.py",
+      "activation_example": "templates/netcup-cached-work-activation.example.json",
+      "status": "PREPARED_NOT_DEPLOYED",
+      "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+      "isolation": "UNVERIFIED",
+      "actual_execution": "NONE"
     }
   }
 }

@@ -1,0 +1,14 @@
+{
+  "schema": "netcup-cached-work-activation-v1",
+  "enabled": false,
+  "worker_account": "netcup-spine-worker",
+  "worker_uid": null,
+  "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+  "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+  "adopted_provider_commit": null,
+  "downstream_provider_commit": null,
+  "provider_sync_reviewed": false,
+  "isolation_reviewed": false,
+  "work_request_authorized": false,
+  "installation_path": "/etc/netcup-spine-worker/TEST000001.json"
+}
