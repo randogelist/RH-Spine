@@ -1,0 +1,19 @@
+{
+  "schema": "netcup-fixed-cached-work-authorization-v1",
+  "request_id": "FD-FC-PGRH-WORK-0001",
+  "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+  "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+  "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "downstream_provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+  "downstream_repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+  "downstream_branch": "spine/Spine_0001/top",
+  "source_base_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+  "worker_git_blob": "466a481f1dd07785bdaf7fef422c077f5750fe7a",
+  "explicit_compile_authorized": true,
+  "provider_sync_reviewed": true,
+  "fixed_source_reviewed": true,
+  "authorization_record": "User: Adopt provider v1.1.0. Sync Workflow. Compile FD-FC-PGRH-WORK-0001 on Netcup.",
+  "finalize": false,
+  "publish": false
+}

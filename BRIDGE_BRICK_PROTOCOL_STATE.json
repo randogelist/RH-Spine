@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "ROOTLESS_CACHED_WORK_DISPATCH_INACTIVE_PASS",
+  "status": "AUTHORIZED_FIXED_RELEASE_PREPARED_HOST_MANAGEMENT_PENDING",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -91,11 +91,8 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Rootless cached-work dispatch installed and synthetic checks passed; actual compile is release-disabled. New service post-job liveness and reboot recovery remain unverified; prior v3 post-job liveness verified.",
-    "Adopt the reviewed provider v1.1.0 amendment, explicitly synchronize the exact downstream pin, and authorize compilation of the fixed request. Do not change provider or authorization flags solely to pass a gate.",
-    "The actual three-module build/import and theorem audit are untested. Synthetic fixture objects are not compiled Lean evidence.",
-    "Same-UID service/runner share the outer trust boundary; the synthetic sandbox is not a general security certification, nor an independent signed finalizer.",
-    "Generalized incremental batches, reusable Last-Good, exact finalizer and immutable binary publication remain pending. No new mathematical work pass."
+    "Provider adopted and downstream synchronized; exact fixed compile authorized. Independent host-managed release launch and separate authenticated request submission pending.",
+    "Actual Lean build/audit not executed. Same-UID work trust boundary; no final receipt or publication."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -214,7 +211,21 @@
           "post_job_liveness_verified": false,
           "reboot_persistence_verified": false
         },
-        "same_pid_as_install": true
+        "same_pid_as_install": true,
+        "authorized_release": {
+          "status": "PREPARED_NOT_STARTED",
+          "source": "ops/bridge-brick/rootless-cached-work-authorized-v1.py",
+          "worker_git_blob": "466a481f1dd07785bdaf7fef422c077f5750fe7a",
+          "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/authorization-v1.json",
+          "authorization_git_blob": "46cdfc89aaed9f0546be262e2ec0fb21992e3345",
+          "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+          "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+          "host_management": "INDEPENDENT_USER_CRON_PENDING",
+          "request_id": "FD-FC-PGRH-WORK-0001",
+          "enabled_in_release": true,
+          "real_request_submitted": false,
+          "classification_ceiling": "NETCUP_WORK_PASS"
+        }
       }
     },
     "checkpoint": {
@@ -229,6 +240,14 @@
       "requires_axiom_report": true,
       "status": "NOT_REACHED",
       "publication_required_for_this_checkpoint": false
+    },
+    "provider_sync": {
+      "status": "ADOPTED_AND_SYNCED",
+      "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+      "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+      "mathematical_base_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+      "goal_change": false,
+      "evidence_promotion": false
     }
   }
 }
