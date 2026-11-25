@@ -1,52 +1,76 @@
 {
-  "schema": "netcup-container-cleanup-state-v1",
+  "schema": "netcup-container-cleanup-state-v2",
   "repository": "randogelist/RH-Spine",
   "branch": "patch/netcup-stale-container-cleanup",
   "host": "v2202607376101477840",
-  "requested_action": "Remove stale Docker containers without interrupting the persistent Lean workbench.",
-  "inventory_probe": {
-    "workflow_run_id": 45524867979,
-    "commit": "acb465dfeca7be9e0f3dc511df435fb48a1f47bb",
-    "status": "PRIVILEGE_ROUTE_BLOCKED",
-    "netcup_root_password_present": false,
-    "deletion_performed": false
+  "requested_action": "Prune stale system state without interrupting the persistent Lean workbench.",
+  "direct_ssh_probe": {
+    "ipv4": "159.195.58.17",
+    "port": 22,
+    "status": "CONNECTION_REFUSED",
+    "root_login_performed": false
   },
-  "alternate_route_probe": {
-    "workflow_run_id": 45524955272,
-    "commit": "089798d6e04191e178fe0000ee511f4a04a0874e",
-    "status": "NO_ROUTE",
+  "sealed_root_attempt": {
+    "workflow_run_id": 45526038170,
+    "request_commit": "77e57cabbff149e4595b2b9ec7bbec8f4ac2b8d8",
+    "status": "CREDENTIAL_REJECTED",
+    "credential_value_logged": false,
+    "server_private_key_destroyed": true,
+    "root_changes": "NONE",
+    "docker_changes": "NONE"
+  },
+  "rootless_prune": {
+    "workflow_run_id": 45526142688,
+    "commit": "9e1d2d4e463b038feffec066190b969c80725ee0",
+    "status": "PASS",
+    "removed_verifier_cache_count": 3,
+    "removed_verifier_cache_bytes_reported": 194477194552,
+    "root_space_reclaimed_bytes": 197513621504,
+    "filesystem_before": "503G total, 479G used, 3.3G available, 100%",
+    "filesystem_after": "503G total, 295G used, 188G available, 62%",
+    "removed_cache_keys": [
+      "29e975bde5a3618f0a7941a7601babc17918d890b4beedec2b86ac5e40711983",
+      "9105cd0b2ca73e26a6581ccfbfa29479da6960aa0b532ec0e890256d0cf665dc",
+      "b17778ba31f3af046aea9bc5fd37d4a077cb9f5b1576c9006740260367eaefb2"
+    ],
+    "preserved": [
+      "three newest verifier dependency caches",
+      "all cache keys referenced by open processes",
+      "/home/ghrunner/netcup-gpt-endpoint",
+      "/home/ghrunner/netcup-lean-workbench",
+      "/home/ghrunner/netcup-github-artifacts",
+      "/home/ghrunner/.cache/rh-published-rightzf-premise-free",
+      "/home/ghrunner/.cache/rh-published-rightzf-zeta-direct"
+    ],
+    "lean_gateway_health_before": "HEALTHY_IDLE",
+    "lean_gateway_health_after": "HEALTHY",
+    "docker_changes": "NONE",
+    "root_changes": "NONE",
+    "lean_execution": "NONE",
+    "receipt_artifact_id": 14982765936,
+    "receipt_artifact_digest": "sha256:2e2ddb7bb68119e4c52b1750d6d883accfd1ff1156d4178ce1ed9164701fcb2d"
+  },
+  "docker_cleanup": {
+    "status": "BLOCKED_NO_AUTHORIZED_CONTROL_ROUTE",
+    "containers_deleted": 0,
     "routes_checked": [
       "direct Docker socket",
       "passwordless sudo",
       "command-specific sudo docker",
       "local Docker TCP 2375",
       "local Docker TCP 2376",
-      "rootless Docker socket"
+      "rootless Docker socket",
+      "single-use sealed sudo credential"
     ],
-    "deletion_performed": false
-  },
-  "cleanup_policy": {
-    "minimum_age_hours": 24,
-    "allowed_states": ["exited", "dead", "created"],
-    "protected_name_patterns": [
-      "netcup-lean-workbench",
-      "netcup-gpt",
-      "rh-spine",
-      "actions-runner",
-      "github-runner"
-    ],
-    "protected_label": "netcup.preserve=true",
+    "cleanup_request_enabled": false,
     "remove_running_containers": false,
-    "remove_images": false,
     "remove_volumes": false,
-    "remove_networks": false,
-    "broad_docker_prune": false
+    "broad_docker_system_prune": false
   },
-  "required_to_continue": [
-    "Rotate the root password previously disclosed in chat.",
-    "Store the rotated value as the RH-Spine Actions repository secret NETCUP_ROOT_PASSWORD, or install a narrowly scoped passwordless sudo rule for the cleanup helper.",
-    "Rerun the inventory and authorize the exact candidate container IDs."
+  "required_for_docker_cleanup": [
+    "Provide a valid rotated root credential through the RH-Spine Actions secret NETCUP_ROOT_PASSWORD, or restore an SSH listener and valid key-based root/maintenance login.",
+    "Rerun Docker inventory and remove only exact stopped, unprotected candidate IDs."
   ],
-  "lean_execution": "NONE",
-  "status": "BLOCKED_RETAINED_NO_LOCAL_FALLBACK"
+  "evidence_promotion": false,
+  "status": "USER_STATE_PRUNED_DOCKER_CLEANUP_BLOCKED"
 }
