@@ -40,5 +40,19 @@
   "final_pass": false,
   "publish": false,
   "frozen": false,
-  "sealed": false
+  "sealed": false,
+  "source_staging": {
+    "status": "NETCUP_CLEAN_EXACT_SOURCE_STAGED",
+    "receipt_record": "finalization-candidates/FD-FC-PGRH/FINAL-0001/source-staging-evidence.json",
+    "run_id": 45542301666,
+    "job_id": 138963484544,
+    "artifact_id": 14989497781,
+    "control_commit": "345247b61fac413bf49f55f7c91bae083d97d831",
+    "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+    "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+    "checkout": "/home/ghrunner/netcup-spines/preflight/FD-FC-PGRH/FINAL-0001/33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+    "lake_manifest_sha256": "30ce4236c920016fd14fe7f7debbc09b8c0019cd09b5f774c173692ea6384bd1",
+    "git_status_clean": true,
+    "tested_source_hashes_match": true
+  }
 }
