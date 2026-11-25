@@ -1,0 +1,21 @@
+{
+  "schema": "netcup-container-cleanup-request-v1",
+  "enabled": false,
+  "host": "v2202607376101477840",
+  "inventory_workflow_run_id": null,
+  "minimum_age_hours": 24,
+  "container_ids": [],
+  "protected_name_patterns": [
+    "netcup-lean-workbench",
+    "netcup-gpt",
+    "rh-spine",
+    "actions-runner",
+    "github-runner"
+  ],
+  "require_not_running": true,
+  "remove_images": false,
+  "remove_volumes": false,
+  "remove_networks": false,
+  "broad_prune": false,
+  "notes": "Populate only with exact full container IDs from a successful inventory after the rotated privilege secret is available."
+}
