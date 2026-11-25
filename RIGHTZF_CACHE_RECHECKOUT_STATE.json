@@ -11,15 +11,25 @@
   },
   "repository": "randogelist/RH-Spine",
   "schema": "netcup-rightzf-cache-recheckout-state-v1",
-  "status": "BOOTSTRAP_COMMIT_PREPARED",
+  "status": "PROMISOR_SAFE_WORKTREE_PATCH_PREPARED",
+  "previous_request": {
+    "id": "RIGHTZF-CACHE-RECHECKOUT-0001",
+    "status": "FAILED_BEFORE_LEAN",
+    "failure": "LOCAL_SHARED_CLONE_COULD_NOT_FETCH_MISSING_PROMISOR_OBJECT"
+  },
+  "next_request": {
+    "id": "RIGHTZF-CACHE-RECHECKOUT-0002",
+    "status": "PENDING_BOOTSTRAP_PASS"
+  },
   "test_contract": {
     "cache_get": false,
+    "checkout_mode": "GIT_WORKTREE_ADD_DETACHED",
     "docker": false,
     "fresh_source_checkout": true,
     "github_ci_compilation": false,
     "lake_build": false,
     "lake_update": false,
-    "lean_execution": "NETCUP_CRON_WORKER_ONLY",
+    "lean_execution": "NETCUP_PERSISTENT_SERVICE_ONLY",
     "provider_build_metadata_must_remain_unchanged": true,
     "reuse_existing_lake_build": true
   }
