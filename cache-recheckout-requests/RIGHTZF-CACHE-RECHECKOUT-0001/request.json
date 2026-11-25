@@ -8,5 +8,5 @@
   "expected_toolchain": "leanprover/lean4:v4.33.1",
   "timeout_seconds": 14400,
   "retain_checkout": true,
-  "evidence_limit": "A successful cache re-checkout is a Netcup work pass over a reused compiled provider, not a clean rebuild, final pass, or binary publication."
+  "evidence_limit": "A successful cache re-checkout is a Netcup work pass over a reused compiled provider, with no update, cache restore, upstream build, Docker creation, final pass, or binary publication."
 }
