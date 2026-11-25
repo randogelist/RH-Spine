@@ -1,0 +1,33 @@
+name: "[NETCUP][ROOTLESS-CACHE-MOUNT][NO-LEAN]"
+run-name: "Probe rootless read-only cache mount ${{ github.sha }}"
+on:
+  push:
+    branches:
+      - 'patch/bridge-brick-protocol-v1'
+    paths:
+      - '.github/workflows/netcup-rootless-cache-mount-probe.yml'
+      - 'ops/bridge-brick/probe-rootless-cache-mount.py'
+permissions:
+  contents: read
+concurrency:
+  group: netcup-rootless-cache-mount-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - name: Read-only namespace capability test
+        run: python3 -I ops/bridge-brick/probe-rootless-cache-mount.py
+      - name: Preserve infrastructure result
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-rootless-mount-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-rootless-mount-probe/receipt.json
+          if-no-files-found: error
+          retention-days: 30
