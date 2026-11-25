@@ -41,3 +41,26 @@ Use remount,bind,ro to change only the per-mount VFS flags of the new
 root. Check ST_RDONLY before dropping capabilities. All source/dependency
 mounts remain read-only, and only disposable synthetic files are used to
 check rejected writes. v3 is a new inactive lane; previous results retained.
+
+## Fixed cached work dispatch v1
+
+The new worker source ops/bridge-brick/rootless-cached-work-v1.py preserves the v3 namespace setup and
+adds a bounded one-request work state machine, source snapshots and work
+receipt/log retrieval. It has a hard disabled release flag and no adopted
+provider pin. Its activation example is not installed. Ordinary submit
+does not set flags, launch an arbitrary command or select a filesystem
+path. Only a future reviewed source release can enable the exact work
+profile, with explicit authorization and an adopted/synchronized provider.
+
+A successful future work attempt must compile Statements, ConditionalSpine
+and Audit in fresh candidate output, with pre-work synthetic isolation
+smoke, source snapshots and pin checks, and hashes for compiled outputs
+and logs. Failures are retained. Restart marks a running request
+interrupted rather than retrying automatically. This fixed one-shot
+profile does not implement generalized repair batches or Last-Good
+promotion yet. A new request ID/profile is required for repaired source.
+
+Same-UID service and runner are one outer trust boundary. A work receipt
+is not an independent signed final receipt. Cache revisions and presence
+checks do not prove all cached binary bytes. Actual compilation, provider
+adoption/sync, activation and finalization remain unverified.

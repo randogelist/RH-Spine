@@ -194,8 +194,29 @@
         "previous_inactive_sidecar_attempts_retained": [
           45538025413,
           45538144833
-        ]
+        ],
+        "work_dispatch": {
+          "status": "PREPARED_DISABLED_NOT_DEPLOYED",
+          "source": "ops/bridge-brick/rootless-cached-work-v1.py",
+          "activation_template": "templates/netcup-rootless-cached-work-authorization.example.json",
+          "fixed_request": "FD-FC-PGRH-WORK-0001",
+          "provider_pin": "PENDING_ADOPTION_SYNC",
+          "enabled": false
+        }
       }
+    },
+    "checkpoint": {
+      "id": "SPINE_COMPILED",
+      "required_modules": [
+        "Statements",
+        "ConditionalSpine",
+        "Audit"
+      ],
+      "requires_exact_source_toolchain_dependency_pins": true,
+      "requires_binary_inventory": true,
+      "requires_axiom_report": true,
+      "status": "NOT_REACHED",
+      "publication_required_for_this_checkpoint": false
     }
   }
 }
