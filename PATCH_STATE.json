@@ -6,7 +6,7 @@
   "base_branch": "patch/netcup-gpt-endpoint-persistence",
   "base_commit": "f0e4a8b9e3db033b74f5a8ae8fb49670d0121722",
   "target": "Keep one persistent Netcup Lean environment warm, reuse its compiled endpoints and dependency cache, and publish size-aware endpoint packages without creating a fresh container per request.",
-  "current_mode": "PERSISTENT_HOST_WORKBENCH",
+  "current_mode": "PERSISTENT_HOST_WORKBENCH_WITH_PACKAGED_LAST_GOOD",
   "docker_mode": "STAGED_BLOCKED_PENDING_HOST_PRECONDITIONS",
   "observations": {
     "docker_cli": "PRESENT",
@@ -18,7 +18,24 @@
     "root_filesystem_size": "503G",
     "root_filesystem_available_at_probe": "3.4G",
     "zstd": "PRESENT",
-    "rsync": "ABSENT"
+    "rsync": "ABSENT",
+    "largest_cache_consumers": {
+      "/home/ghrunner/.cache/rh-spine-verifier": "236G",
+      "/home/ghrunner/.cache/rh-published-rightzf-premise-free": "105G",
+      "/home/ghrunner/.cache/rh-published-rightzf-zeta-direct": "105G"
+    }
+  },
+  "packaged_last_good": {
+    "request_id": "NSEB-ENDPOINTS-WORK-0001",
+    "package_id": "NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e",
+    "classification": "NETCUP_WORK_PASS_PACKAGE",
+    "bundle_size_bytes": 35360,
+    "bundle_sha256": "f69fa261bea4fafceb62c019a04f7dee524a756e292de302ee6f38f3ea600f0e",
+    "publish_mode": "GITHUB_ARTIFACT_AND_NETCUP_LOCAL",
+    "netcup_local_path": "/home/ghrunner/netcup-lean-workbench/endpoints/NSEB-ENDPOINTS-WORK-0001/NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e/NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e.thin.tar.zst",
+    "github_run_id": 45523172478,
+    "github_artifact_id": 14981870353,
+    "github_artifact_digest": "sha256:2d1ca1ca64ecf3b28aecef637df3ce745728bb11c93fdf9b6384873e0f5ab8ab"
   },
   "active_deliverables": [
     "persistent compiled endpoint package root",
@@ -38,5 +55,5 @@
   "github_job_proof_compilation": false,
   "goal_change": false,
   "evidence_promotion": false,
-  "status": "PATCH_PREPARED_WITH_ACTIVE_HOST_PACKAGE_LANE"
+  "status": "HOST_WORKBENCH_OPERATIONAL_DOCKER_SWITCH_PREPARED"
 }
