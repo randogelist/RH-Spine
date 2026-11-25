@@ -23,3 +23,13 @@ nor submits a proof request. The existing service and caches are unchanged.
 No automatic watchdog/reboot service is installed yet. Post-job liveness,
 actual imports, full binary provenance, provider adoption/sync and an
 explicit compile authorization remain separate gates.
+
+## v2 repair after run 45538025413
+
+The first inactive sidecar started and rejected submit. Its synthetic smoke
+failed at tmpfs root remount: fsconfig rejected host UID 1001 in the user
+namespace. v2 uses explicit namespace-local uid=0,gid=0 in the root tmpfs
+mount/remount. It also moves the write-rejection test to a disposable
+read-only fixture rather than attempting a write against actual staged source.
+The earlier inactive instance is retained, not overwritten or restarted.
+Both versions remain compilation-disabled. This repair is not a proof pass.
