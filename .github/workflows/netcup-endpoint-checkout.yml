@@ -1,0 +1,64 @@
+name: "[NETCUP][LEAN-WORKBENCH][CHECKOUT][NO-LEAN]"
+run-name: "[NETCUP][LEAN-WORKBENCH][CHECKOUT][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-persistent-lean-container'
+    paths:
+      - '.github/workflows/netcup-endpoint-checkout.yml'
+      - 'ops/netcup-lean-workbench/checkout-compiled-endpoint.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkout:
+    name: "Checkout current compiled endpoint without rebuilding"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact helper revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Materialize the current hash-verified endpoint package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          destination="$GITHUB_WORKSPACE/ci-results/netcup-endpoint-checkout/materialized"
+          bash ops/netcup-lean-workbench/checkout-compiled-endpoint.sh \
+            NSEB-ENDPOINTS-WORK-0001 "$destination"
+          test -s "$destination/manifest.json"
+          test -s "$destination/files.sha256"
+          test -d "$destination/lib/lean"
+          find "$destination/lib/lean" -type f \( -name '*.olean' -o -name '*.ilean' \) \
+            -print | sort | tee "$GITHUB_WORKSPACE/ci-results/netcup-endpoint-checkout/compiled-files.txt"
+          test -s "$GITHUB_WORKSPACE/ci-results/netcup-endpoint-checkout/compiled-files.txt"
+          grep -F 'NONE_CHECKOUT_ONLY' "$destination/checkout.json"
+          echo "CI_CHECKOUT_REUSES_COMPILED_ENDPOINT=PASS"
+          echo "NEW_DOCKER_CONTAINER=NONE"
+          echo "LEAN_EXECUTION=NONE"
+
+      - name: Preserve checkout evidence without republishing the package
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=ci-results/netcup-endpoint-checkout
+          rm -rf "$root/materialized/source" "$root/materialized/lib"
+
+      - name: Upload checkout metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-endpoint-checkout-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-endpoint-checkout/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
