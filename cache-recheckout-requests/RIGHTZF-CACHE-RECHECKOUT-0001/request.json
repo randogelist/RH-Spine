@@ -1,0 +1,12 @@
+{
+  "schema": "netcup-rightzf-cache-recheckout-v1",
+  "request_id": "RIGHTZF-CACHE-RECHECKOUT-0001",
+  "provider_id": "PUBLISHED_RIGHTZF_PREMISE_FREE",
+  "cutout_relative_path": "cache-recheckout-requests/RIGHTZF-CACHE-RECHECKOUT-0001/PublishedRightZeroFreePremiseFree.lean",
+  "expected_cutout_sha256": "12756a3ddfe6a61ee713d17fbe68cddc1033d274e82f6cef07f90d11dd252728",
+  "expected_provider_revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+  "expected_toolchain": "leanprover/lean4:v4.33.1",
+  "timeout_seconds": 14400,
+  "retain_checkout": true,
+  "evidence_limit": "A successful cache re-checkout is a Netcup work pass over a reused compiled provider, not a clean rebuild, final pass, or binary publication."
+}

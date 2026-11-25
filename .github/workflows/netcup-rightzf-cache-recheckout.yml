@@ -1,0 +1,153 @@
+name: "[NETCUP][RIGHTZF-CACHE][RECHECKOUT][TRANSPORT-NO-LEAN]"
+run-name: "[NETCUP][RIGHTZF-CACHE][RECHECKOUT][TRANSPORT-NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-published-rightzf-cache-recheckout'
+    paths:
+      - '.github/workflows/netcup-rightzf-cache-recheckout.yml'
+      - 'cache-recheckout-requests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-rightzf-cache-recheckout-request
+  cancel-in-progress: false
+
+jobs:
+  transport:
+    name: "Submit cached provider re-checkout to persistent Netcup service"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 240
+    steps:
+      - name: Checkout exact request revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Submit and retrieve request without invoking Lean in GitHub
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+
+          endpoint=http://127.0.0.1:19436
+          token_file=/home/ghrunner/.config/netcup-gpt-endpoint/token
+          request_dir=cache-recheckout-requests/RIGHTZF-CACHE-RECHECKOUT-0001
+          request_file="$request_dir/request.json"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-rightzf-cache-recheckout"
+          mkdir -p "$out"
+          test -s "$token_file"
+          test -s "$request_file"
+          token="$(cat "$token_file")"
+
+          curl --fail --silent --show-error --max-time 5 \
+            "$endpoint/v1/health" > "$out/health.json"
+
+          effective="$out/effective-request.json"
+          python3 - "$request_file" "$GITHUB_WORKSPACE" "$effective" <<'PY'
+          import json, pathlib, sys
+          src, workspace, out = sys.argv[1:]
+          request = json.load(open(src))
+          rel = request.pop("cutout_relative_path")
+          path = pathlib.Path(workspace, rel).resolve()
+          root = pathlib.Path(workspace).resolve()
+          path.relative_to(root)
+          request["cutout_path"] = str(path)
+          pathlib.Path(out).write_text(json.dumps(request, indent=2, sort_keys=True) + "\n")
+          PY
+
+          request_id="$(python3 - "$effective" <<'PY'
+          import json, sys
+          print(json.load(open(sys.argv[1]))["request_id"])
+          PY
+          )"
+
+          echo "request_id=$request_id"
+          echo "github_transport_invokes_lean=false"
+          echo "lake_update=false"
+          echo "cache_get=false"
+          echo "lake_build=false"
+          echo "docker=false"
+
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $token" \
+            -H 'Content-Type: application/json' \
+            --data-binary "@$effective" \
+            "$endpoint/v1/recheckouts" \
+            | tee "$out/submission.json"
+
+          deadline=$(( $(date +%s) + 15000 ))
+          status=UNKNOWN
+          while true; do
+            curl --fail --silent --show-error \
+              -H "Authorization: Bearer $token" \
+              "$endpoint/v1/recheckouts/$request_id" \
+              > "$out/state.json"
+            status="$(python3 - "$out/state.json" <<'PY'
+          import json, sys
+          print(json.load(open(sys.argv[1]))["status"])
+          PY
+            )"
+            echo "request_id=$request_id status=$status"
+            case "$status" in
+              PASS|FAILED|TIMEOUT|REJECTED|INTERRUPTED) break ;;
+            esac
+            if (( $(date +%s) >= deadline )); then
+              echo "TRANSPORT_POLL_TIMEOUT"
+              exit 31
+            fi
+            sleep 20
+          done
+
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $token" \
+            "$endpoint/v1/recheckouts/$request_id/result" \
+            > "$out/result.json" || true
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $token" \
+            "$endpoint/v1/recheckouts/$request_id/log" \
+            > "$out/combined.log" || true
+
+          persistent="/home/ghrunner/netcup-rightzf-cache-recheckout/results/$request_id"
+          if [[ -d "$persistent" ]]; then
+            find "$persistent" -maxdepth 1 -type f \
+              ! -name result.json ! -name combined.log \
+              -exec cp -a -- {} "$out/" \;
+          fi
+
+          python3 - "$out/result.json" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1]))
+          assert result["status"] == "PASS", result
+          assert result["classification"] == "NETCUP_WORK_PASS", result
+          assert result["provider_revision"] == "58afe6f4b8167e8945f7c82954b0fc477541f9d0", result
+          assert result["provider_source_unchanged"] is True, result
+          assert result["provider_build_metadata_unchanged"] is True, result
+          assert result["lean_command"]["returncode"] == 0, result
+          assert result["commands_forbidden_and_not_run"] == [
+              "lake update",
+              "lake exe cache get",
+              "lake build",
+              "docker build",
+              "docker run",
+          ], result
+          print("RIGHTZF_CACHE_RECHECKOUT=PASS")
+          print(f"ELAPSED_SECONDS={result['elapsed_seconds']}")
+          print("UPSTREAM_RECOMPILATION=NONE")
+          print("GITHUB_WORKFLOW_LEAN_EXECUTION=NONE")
+          PY
+
+      - name: Preserve cache re-checkout evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-rightzf-cache-recheckout-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-rightzf-cache-recheckout/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
