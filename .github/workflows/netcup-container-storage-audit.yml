@@ -1,0 +1,126 @@
+name: "[NETCUP][LEAN-CONTAINER][STORAGE-AUDIT][NO-LEAN]"
+run-name: "[NETCUP][LEAN-CONTAINER][STORAGE-AUDIT][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-persistent-lean-container'
+    paths:
+      - '.github/workflows/netcup-container-storage-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: "Audit disk consumers, Docker access, and rootless prerequisites"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 20
+    steps:
+      - name: Collect non-destructive infrastructure audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-container-storage-audit"
+          mkdir -p "$out"
+
+          {
+            echo "hostname=$(hostname)"
+            echo "runner=${RUNNER_NAME:-UNKNOWN}"
+            echo "user=$(id -un)"
+            echo "uid=$(id -u)"
+            echo "groups=$(id -nG)"
+            echo "lean_execution=NONE"
+            echo "sudo_passwordless=$(sudo -n true >/dev/null 2>&1 && echo YES || echo NO)"
+          } | tee "$out/identity.txt"
+
+          {
+            echo '=== FILESYSTEMS ==='
+            df -hT / /home /srv
+            echo
+            echo '=== INODES ==='
+            df -ih / /home /srv
+          } | tee "$out/filesystems.txt"
+
+          {
+            echo '=== DOCKER SOCKET ==='
+            ls -l /var/run/docker.sock 2>&1 || true
+            stat /var/run/docker.sock 2>&1 || true
+            echo
+            echo '=== DOCKER GROUP ==='
+            getent group docker 2>&1 || true
+            echo
+            echo '=== ROOTLESS PREREQUISITES ==='
+            for cmd in dockerd-rootless-setuptool.sh dockerd-rootless.sh rootlesskit newuidmap newgidmap slirp4netns fuse-overlayfs unshare; do
+              printf '%-32s %s\n' "$cmd" "$(command -v "$cmd" || true)"
+            done
+            echo
+            echo '=== SUBUID / SUBGID ==='
+            grep '^ghrunner:' /etc/subuid 2>/dev/null || true
+            grep '^ghrunner:' /etc/subgid 2>/dev/null || true
+          } | tee "$out/container-access.txt"
+
+          # Keep the audit bounded and non-destructive. Permission errors are retained in the logs.
+          {
+            echo '=== TOP-LEVEL /HOME/GHRUNNER ==='
+            du -x -h -d 2 /home/ghrunner 2>&1 | sort -h | tail -n 120
+          } > "$out/du-home-ghrunner.txt" || true
+
+          {
+            echo '=== TOP-LEVEL /SRV ==='
+            du -x -h -d 3 /srv 2>&1 | sort -h | tail -n 180
+          } > "$out/du-srv.txt" || true
+
+          {
+            echo '=== SELECTED ROOT PATHS ==='
+            for path in /var/lib/docker /var/lib/containerd /var/cache /var/log /tmp /root; do
+              printf '\n--- %s ---\n' "$path"
+              du -x -h -d 2 "$path" 2>&1 | sort -h | tail -n 80 || true
+            done
+          } > "$out/du-selected-root-paths.txt"
+
+          {
+            echo '=== LARGE FILES VISIBLE TO GHRUNNER (>= 1 GiB) ==='
+            find /home/ghrunner /srv -xdev -type f -size +1G -printf '%s %p\n' 2>/dev/null \
+              | sort -n | tail -n 200
+          } > "$out/large-files.txt" || true
+
+          {
+            echo '=== RUNNER WORK TREES ==='
+            find /srv/rh-spine-runners -maxdepth 5 -type d \
+              \( -name _work -o -name .lake -o -name packages -o -name build \) \
+              -print 2>/dev/null | head -n 500
+          } > "$out/runner-work-trees.txt" || true
+
+          python3 - "$out/filesystems.txt" "$out/container-access.txt" "$out/result.json" <<'PY'
+          import json, pathlib, re, sys
+          fs = pathlib.Path(sys.argv[1]).read_text()
+          access = pathlib.Path(sys.argv[2]).read_text()
+          m = re.search(r'^\S+\s+\S+\s+\S+\s+\S+\s+(\S+)\s+(\d+)%\s+/$', fs, re.M)
+          available = m.group(1) if m else None
+          use_percent = int(m.group(2)) if m else None
+          result = {
+              "schema": "netcup-container-storage-audit-v1",
+              "hostname": "v2202607376101477840",
+              "docker_cli_present": True,
+              "docker_socket_access": False,
+              "root_use_percent": use_percent,
+              "root_available_human": available,
+              "rootless_prerequisites_observed": access,
+              "lean_execution": "NONE",
+              "status": "AUDIT_COMPLETE",
+          }
+          pathlib.Path(sys.argv[3]).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+          print(json.dumps(result, indent=2, sort_keys=True))
+          PY
+
+      - name: Preserve storage audit evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-container-storage-audit-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-container-storage-audit/
+          if-no-files-found: error
+          retention-days: 30

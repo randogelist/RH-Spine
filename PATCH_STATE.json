@@ -1,24 +1,69 @@
 {
   "schema": "operational-patch-state-v1",
-  "patch_id": "PATCH_NETCUP_GPT_ENDPOINT_PERSISTENCE_V1",
+  "patch_id": "PATCH_NETCUP_PERSISTENT_LEAN_WORKBENCH_V1",
   "repository": "randogelist/RH-Spine",
-  "branch": "patch/netcup-gpt-endpoint-persistence",
-  "base_branch": "ops/netcup-gpt-endpoint",
-  "base_commit": "e0f2100ebd3fba754c4e416c234625c0d6333eec",
-  "purpose": "Make the Netcup GPT work-pass connection self-healing across process failure and host reboot without modifying workflows-paradise.",
-  "changes": [
-    "Install a lock-protected endpoint watchdog.",
-    "Add one-minute health recovery and an at-reboot start hook through the ghrunner crontab.",
-    "Retain system-level systemd as the preferred mode when the repository-scoped privilege secret is available.",
-    "Record a non-secret Netcup connection profile.",
-    "Run and retain a transport-only persistence verification workflow."
+  "branch": "patch/netcup-persistent-lean-container",
+  "base_branch": "patch/netcup-gpt-endpoint-persistence",
+  "base_commit": "f0e4a8b9e3db033b74f5a8ae8fb49670d0121722",
+  "target": "Keep one persistent Netcup Lean environment warm, reuse its compiled endpoints and dependency cache, and publish size-aware endpoint packages without creating a fresh container per request.",
+  "current_mode": "PERSISTENT_HOST_WORKBENCH_WITH_IMMUTABLE_PACKAGED_LAST_GOOD",
+  "docker_mode": "STAGED_BLOCKED_PENDING_HOST_PRECONDITIONS",
+  "observations": {
+    "docker_cli": "PRESENT",
+    "docker_daemon": "PRESENT_BUT_SOCKET_DENIED",
+    "runner_groups": [
+      "ghrunner"
+    ],
+    "rootless_docker": "NOT_READY",
+    "root_filesystem_size": "503G",
+    "root_filesystem_available_at_probe": "3.4G",
+    "zstd": "PRESENT",
+    "rsync": "ABSENT",
+    "largest_cache_consumers": {
+      "/home/ghrunner/.cache/rh-spine-verifier": "236G",
+      "/home/ghrunner/.cache/rh-published-rightzf-premise-free": "105G",
+      "/home/ghrunner/.cache/rh-published-rightzf-zeta-direct": "105G"
+    }
+  },
+  "packaged_last_good": {
+    "request_id": "NSEB-ENDPOINTS-WORK-0001",
+    "package_schema": "netcup-lean-endpoint-package-v3",
+    "package_id": "NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e",
+    "classification": "NETCUP_WORK_PASS_PACKAGE",
+    "bundle_size_bytes": 35494,
+    "bundle_sha256": "32941a06298f531a72eacdf3f77f47a3f48833f7fded3cba8a6376541d7e1505",
+    "repeat_packaging_action": "REUSED_IMMUTABLE_PACKAGE",
+    "publish_mode": "GITHUB_ARTIFACT_AND_NETCUP_LOCAL",
+    "netcup_local_path": "/home/ghrunner/netcup-lean-workbench/endpoints/NSEB-ENDPOINTS-WORK-0001/NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e/NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e.thin.tar.zst",
+    "github_run_id": 45523845865,
+    "github_artifact_id": 14981557657,
+    "github_artifact_digest": "sha256:6b197a572c9bde9ca9a26281d189dcb9e90fee6584865aa365a129c336f84f3c",
+    "checkout_run_id": 45523872004,
+    "checkout_artifact_id": 14981612558,
+    "checkout_artifact_digest": "sha256:9b2325c09394b01398527b8689727550844aa21923cf864c1ef4c0ec32cc7907",
+    "checkout_verified_bundle_sha256": true,
+    "checkout_verified_internal_file_inventory": true,
+    "checkout_new_container": false,
+    "checkout_lean_execution": false
+  },
+  "active_deliverables": [
+    "persistent compiled endpoint package root",
+    "immutable deterministic thin endpoint bundle",
+    "hash-verified checkout without rebuilding",
+    "size-aware GitHub/local publication decision",
+    "long-lived Docker image and container design",
+    "explicit bootstrap precondition request"
   ],
-  "excluded_repositories": [
-    "randogelist/workflows-paradise"
+  "obstructions": [
+    "Docker socket access requires root or docker-group authorization.",
+    "The root volume requires reviewed cleanup before an image build.",
+    "The rotated root credential is not currently available as NETCUP_ROOT_PASSWORD.",
+    "Rootless Docker prerequisites are incomplete."
   ],
   "secret_values_committed": false,
-  "lean_execution_in_github_workflow": false,
+  "local_lean_execution": false,
+  "github_job_proof_compilation": false,
   "goal_change": false,
   "evidence_promotion": false,
-  "status": "PATCH_PREPARED"
+  "status": "HOST_WORKBENCH_AND_IMMUTABLE_CHECKOUT_OPERATIONAL_DOCKER_SWITCH_PREPARED"
 }

@@ -1,0 +1,16 @@
+{
+  "schema": "netcup-lean-container-bootstrap-request-v1",
+  "enabled": false,
+  "host": "v2202607376101477840",
+  "container_name": "netcup-lean-workbench",
+  "image_tag": "randogelist/netcup-lean-workbench:lean-4.33.1-v1",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "minimum_free_bytes": 16106127360,
+  "preconditions": [
+    "Rotate the root password previously disclosed in chat.",
+    "Store the rotated value as the RH-Spine Actions secret NETCUP_ROOT_PASSWORD or provide passwordless sudo.",
+    "Reclaim enough root-volume space to leave at least 15 GiB free before the build.",
+    "Review the non-destructive storage audit before deleting any cache or artifact."
+  ],
+  "activation": "Copy this template to NETCUP_LEAN_CONTAINER_BOOTSTRAP_REQUEST.json, set enabled=true, and commit it only after all preconditions are satisfied."
+}

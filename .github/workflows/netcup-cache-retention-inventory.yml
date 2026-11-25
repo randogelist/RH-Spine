@@ -1,0 +1,92 @@
+name: "[NETCUP][LEAN-WORKBENCH][CACHE-INVENTORY][NO-LEAN]"
+run-name: "[NETCUP][LEAN-WORKBENCH][CACHE-INVENTORY][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-persistent-lean-container'
+    paths:
+      - '.github/workflows/netcup-cache-retention-inventory.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: "Inventory large caches before any cleanup"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 30
+    steps:
+      - name: Build a non-destructive retention inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-cache-retention-inventory"
+          mkdir -p "$out"
+
+          roots=(
+            /home/ghrunner/.cache/rh-spine-verifier
+            /home/ghrunner/.cache/rh-published-rightzf-premise-free
+            /home/ghrunner/.cache/rh-published-rightzf-zeta-direct
+          )
+
+          for root in "${roots[@]}"; do
+            safe="$(basename "$root")"
+            {
+              echo "ROOT=$root"
+              stat "$root" 2>&1 || true
+              echo
+              echo '=== DEPTH 2 SIZE INVENTORY ==='
+              du -x -h -d 2 "$root" 2>&1 | sort -h | tail -n 300
+            } > "$out/${safe}-sizes.txt" || true
+
+            {
+              echo "ROOT=$root"
+              echo '=== RECENT MARKERS / RECEIPTS / SUMMARIES ==='
+              find "$root" -maxdepth 5 -type f \
+                \( -iname '*receipt*' -o -iname '*manifest*' -o -iname '*last-good*' \
+                   -o -iname 'last-run.txt' -o -iname '*summary*' -o -iname '*status*' \) \
+                -printf '%TY-%Tm-%TdT%TH:%TM:%TSZ %s %p\n' 2>/dev/null \
+                | sort -r | head -n 500
+            } > "$out/${safe}-markers.txt" || true
+
+            {
+              echo "ROOT=$root"
+              echo '=== NEWEST FILES ==='
+              find "$root" -maxdepth 6 -type f \
+                -printf '%T@ %TY-%Tm-%TdT%TH:%TM:%TSZ %s %p\n' 2>/dev/null \
+                | sort -nr | head -n 300
+            } > "$out/${safe}-newest.txt" || true
+          done
+
+          {
+            echo '=== CURRENT PERSISTENT WORKBENCH ==='
+            du -x -h -d 3 /home/ghrunner/netcup-gpt-endpoint 2>&1 | sort -h | tail -n 200
+            du -x -h -d 4 /home/ghrunner/netcup-lean-workbench 2>&1 | sort -h | tail -n 200
+          } > "$out/current-workbench.txt"
+
+          cat > "$out/result.json" <<'JSON'
+          {
+            "schema": "netcup-cache-retention-inventory-v1",
+            "status": "INVENTORY_COMPLETE",
+            "destructive_changes": false,
+            "lean_execution": "NONE",
+            "roots": [
+              "/home/ghrunner/.cache/rh-spine-verifier",
+              "/home/ghrunner/.cache/rh-published-rightzf-premise-free",
+              "/home/ghrunner/.cache/rh-published-rightzf-zeta-direct"
+            ]
+          }
+          JSON
+          cat "$out/result.json"
+
+      - name: Preserve retention inventory
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-cache-retention-inventory-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-cache-retention-inventory/
+          if-no-files-found: error
+          retention-days: 30

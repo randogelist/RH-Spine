@@ -1,0 +1,68 @@
+name: "[NETCUP][LEAN-CONTAINER][CAPABILITY-PROBE][NO-LEAN]"
+run-name: "[NETCUP][LEAN-CONTAINER][CAPABILITY-PROBE][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-persistent-lean-container'
+    paths:
+      - '.github/workflows/netcup-container-capability-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: "Probe Docker, storage, and packaging capability"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 10
+    steps:
+      - name: Observe Netcup container capability without Lean execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+
+          out="$GITHUB_WORKSPACE/ci-results/netcup-container-capability"
+          mkdir -p "$out"
+
+          {
+            echo "hostname=$(hostname)"
+            echo "runner=${RUNNER_NAME:-UNKNOWN}"
+            echo "user=$(id -un)"
+            echo "uid=$(id -u)"
+            echo "groups=$(id -nG)"
+            echo "lean_execution=NONE"
+            echo "docker_path=$(command -v docker || true)"
+            echo "podman_path=$(command -v podman || true)"
+            echo "zstd_path=$(command -v zstd || true)"
+            echo "rsync_path=$(command -v rsync || true)"
+            echo "tar_path=$(command -v tar || true)"
+          } | tee "$out/identity.txt"
+
+          df -h / /home /srv 2>&1 | tee "$out/disk.txt"
+          free -h | tee "$out/memory.txt"
+
+          if ! command -v docker >/dev/null 2>&1; then
+            echo "CONTAINER_ENGINE=DOCKER_MISSING" | tee "$out/result.txt"
+            exit 40
+          fi
+
+          docker version 2>&1 | tee "$out/docker-version.txt"
+          docker info 2>&1 | tee "$out/docker-info.txt"
+          docker ps --no-trunc 2>&1 | tee "$out/docker-ps.txt"
+          docker image ls --digests --no-trunc 2>&1 | tee "$out/docker-images.txt"
+          docker volume ls 2>&1 | tee "$out/docker-volumes.txt"
+
+          echo "CONTAINER_ENGINE=DOCKER_READY" | tee "$out/result.txt"
+          echo "GITHUB_JOB_LEAN_EXECUTION=NONE" | tee -a "$out/result.txt"
+
+      - name: Preserve capability evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-container-capability-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-container-capability/
+          if-no-files-found: error
+          retention-days: 30

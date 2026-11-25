@@ -1,0 +1,106 @@
+{
+  "schema": "netcup-lean-workbench-profile-v1",
+  "profile_id": "NETCUP_PERSISTENT_LEAN_WORKBENCH",
+  "repository": "randogelist/RH-Spine",
+  "patch_branch": "patch/netcup-persistent-lean-container",
+  "host": "v2202607376101477840",
+  "current_backend": {
+    "kind": "PERSISTENT_HOST_SERVICE",
+    "service_root": "/home/ghrunner/netcup-gpt-endpoint",
+    "work_root": "/home/ghrunner/netcup-gpt-endpoint/work",
+    "cache_root": "/home/ghrunner/netcup-gpt-endpoint/cache",
+    "status": "ACTIVE"
+  },
+  "requested_backend": {
+    "kind": "PERSISTENT_DOCKER_CONTAINER",
+    "container_name": "netcup-lean-workbench",
+    "image_tag": "randogelist/netcup-lean-workbench:lean-4.33.1-v1",
+    "restart_policy": "unless-stopped",
+    "gateway_bind": "127.0.0.1:19433",
+    "gateway_mount": "/home/ghrunner/netcup-gpt-endpoint:/gateway",
+    "runner_sources_mount": "/srv/rh-spine-runners:/srv/rh-spine-runners:ro",
+    "workbench_mount": "/home/ghrunner/netcup-lean-workbench:/workbench",
+    "ci_request_model": "HTTP_REQUEST_TO_EXISTING_CONTAINER_SERVICE",
+    "new_container_per_request": false,
+    "status": "BLOCKED_PENDING_HOST_PRECONDITIONS"
+  },
+  "observed_storage": {
+    "root_filesystem": "503G",
+    "root_used": "479G",
+    "root_available": "3.4G",
+    "root_use_percent": 100,
+    "largest_visible_consumers": [
+      {
+        "path": "/home/ghrunner/.cache/rh-spine-verifier",
+        "size": "236G"
+      },
+      {
+        "path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free",
+        "size": "105G"
+      },
+      {
+        "path": "/home/ghrunner/.cache/rh-published-rightzf-zeta-direct",
+        "size": "105G"
+      },
+      {
+        "path": "/home/ghrunner/netcup-gpt-endpoint/cache",
+        "size": "7.6G"
+      },
+      {
+        "path": "/srv/rh-spine-runners",
+        "size": "14G"
+      }
+    ]
+  },
+  "observed_blockers": [
+    {
+      "id": "DOCKER_SOCKET_PERMISSION",
+      "detail": "ghrunner is not a member of the docker group and cannot access /var/run/docker.sock."
+    },
+    {
+      "id": "ROOT_VOLUME_FULL",
+      "detail": "The 503 GiB root filesystem had approximately 3.4 GiB available at the capability probe."
+    },
+    {
+      "id": "ROOTLESS_DOCKER_NOT_READY",
+      "detail": "Subordinate IDs exist, but newuidmap, newgidmap, slirp4netns, fuse-overlayfs, user lingering, and the rootless daemon socket are unavailable."
+    },
+    {
+      "id": "PRIVILEGE_SECRET_UNAVAILABLE",
+      "detail": "The NETCUP_ROOT_PASSWORD Actions secret was empty in the last bootstrap context; the disclosed password must not be reused."
+    }
+  ],
+  "persistent_packages": {
+    "root": "/home/ghrunner/netcup-lean-workbench/endpoints",
+    "last_good_root": "/home/ghrunner/netcup-lean-workbench/last-good",
+    "package_kind": "THIN_ENDPOINT_IMPORT_SURFACE",
+    "github_upload_threshold_bytes": 1500000000,
+    "oversize_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_HASHED_POINTER",
+    "small_package_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_GITHUB_ARTIFACT",
+    "latest": {
+      "request_id": "NSEB-ENDPOINTS-WORK-0001",
+      "package_schema": "netcup-lean-endpoint-package-v3",
+      "package_id": "NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e",
+      "package_action_on_repeat": "REUSED_IMMUTABLE_PACKAGE",
+      "bundle_size_bytes": 35494,
+      "bundle_sha256": "32941a06298f531a72eacdf3f77f47a3f48833f7fded3cba8a6376541d7e1505",
+      "netcup_local_path": "/home/ghrunner/netcup-lean-workbench/endpoints/NSEB-ENDPOINTS-WORK-0001/NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e/NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e.thin.tar.zst",
+      "publish_mode": "GITHUB_ARTIFACT_AND_NETCUP_LOCAL",
+      "github_run_id": 45523845865,
+      "github_artifact_id": 14981557657,
+      "github_artifact_digest": "sha256:6b197a572c9bde9ca9a26281d189dcb9e90fee6584865aa365a129c336f84f3c",
+      "checkout_run_id": 45523872004,
+      "checkout_artifact_id": 14981612558,
+      "checkout_artifact_digest": "sha256:9b2325c09394b01398527b8689727550844aa21923cf864c1ef4c0ec32cc7907",
+      "checkout_verifies_internal_file_inventory": true,
+      "checkout_creates_new_container": false,
+      "checkout_executes_lean": false
+    }
+  },
+  "execution_policy": {
+    "github_workflow_invokes_lean": false,
+    "netcup_service_invokes_lean": true,
+    "no_local_fallback": true,
+    "evidence_ceiling": "NETCUP_WORK_PASS_PACKAGE"
+  }
+}
