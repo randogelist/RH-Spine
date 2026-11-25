@@ -1,0 +1,131 @@
+name: "[NETCUP][ONE-OFF] Primitive network speed test"
+run-name: "[NETCUP][SPEEDTEST] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'ops/netcup-speedtest-20261125'
+    paths:
+      - '.github/workflows/netcup-speedtest-20261125.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-speedtest-20261125
+  cancel-in-progress: true
+
+jobs:
+  speedtest:
+    name: "Primitive curl network test on Netcup runner"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 15
+
+    steps:
+      - name: Run latency, download, and upload checks
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p speedtest-results
+          OUT="speedtest-results/netcup-speedtest.txt"
+          exec > >(tee "$OUT") 2>&1
+
+          echo "NETCUP_PRIMITIVE_SPEEDTEST=START"
+          echo "UTC=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          echo "HOSTNAME=$(hostname -f 2>/dev/null || hostname)"
+          echo "KERNEL=$(uname -srmo)"
+          echo "RUNNER_NAME=${RUNNER_NAME:-unknown}"
+          echo "PUBLIC_IPV4=$(curl -4 -fsS --max-time 15 https://api.ipify.org 2>/dev/null || echo unavailable)"
+          echo "PUBLIC_IPV6=$(curl -6 -fsS --max-time 15 https://api64.ipify.org 2>/dev/null || echo unavailable)"
+          echo
+
+          echo "[LATENCY_ICMP_IPV4]"
+          if command -v ping >/dev/null 2>&1; then
+            ping -4 -c 5 -W 2 1.1.1.1 || true
+          else
+            echo "ping=unavailable"
+          fi
+          echo
+
+          echo "[LATENCY_HTTPS_IPV4]"
+          LAT_RAW=$(curl -4 -fsS -o /dev/null --max-time 30 \
+            -w '%{remote_ip} %{time_namelookup} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total}' \
+            'https://speed.cloudflare.com/__down?bytes=1' 2>/dev/null || true)
+          if [[ -n "$LAT_RAW" ]]; then
+            read -r LAT_IP LAT_DNS LAT_TCP LAT_TLS LAT_TTFB LAT_TOTAL <<< "$LAT_RAW"
+            echo "remote_ip=$LAT_IP"
+            echo "dns_seconds=$LAT_DNS"
+            echo "tcp_connect_seconds=$LAT_TCP"
+            echo "tls_connect_seconds=$LAT_TLS"
+            echo "ttfb_seconds=$LAT_TTFB"
+            echo "total_seconds=$LAT_TOTAL"
+          else
+            echo "https_latency=failed"
+          fi
+          echo
+
+          echo "[DOWNLOAD_IPV4_CLOUDFLARE_100MB]"
+          DL_RAW=$(curl -4 --fail --location --silent --show-error -o /dev/null \
+            --max-time 240 \
+            -w '%{http_code} %{remote_ip} %{time_total} %{size_download} %{speed_download}' \
+            'https://speed.cloudflare.com/__down?bytes=100000000' 2>&1)
+          DL_RC=$?
+          if [[ $DL_RC -eq 0 ]]; then
+            read -r DL_HTTP DL_IP DL_TIME DL_BYTES DL_BPS <<< "$DL_RAW"
+            DL_MBPS=$(awk -v b="$DL_BPS" 'BEGIN { printf "%.2f", (b * 8) / 1000000 }')
+            echo "http_code=$DL_HTTP"
+            echo "remote_ip=$DL_IP"
+            echo "bytes=$DL_BYTES"
+            echo "seconds=$DL_TIME"
+            echo "bytes_per_second=$DL_BPS"
+            echo "megabits_per_second=$DL_MBPS"
+          else
+            echo "download_failed_rc=$DL_RC"
+            echo "$DL_RAW"
+          fi
+          echo
+
+          echo "[UPLOAD_IPV4_CLOUDFLARE_25MB]"
+          UP_RAW=$(dd if=/dev/zero bs=1M count=25 status=none | \
+            curl -4 --fail --silent --show-error -o /dev/null \
+              --max-time 240 --request POST --data-binary @- \
+              -w '%{http_code} %{remote_ip} %{time_total} %{size_upload} %{speed_upload}' \
+              'https://speed.cloudflare.com/__up' 2>&1)
+          UP_RC=$?
+          if [[ $UP_RC -eq 0 ]]; then
+            read -r UP_HTTP UP_IP UP_TIME UP_BYTES UP_BPS <<< "$UP_RAW"
+            UP_MBPS=$(awk -v b="$UP_BPS" 'BEGIN { printf "%.2f", (b * 8) / 1000000 }')
+            echo "http_code=$UP_HTTP"
+            echo "remote_ip=$UP_IP"
+            echo "bytes=$UP_BYTES"
+            echo "seconds=$UP_TIME"
+            echo "bytes_per_second=$UP_BPS"
+            echo "megabits_per_second=$UP_MBPS"
+          else
+            echo "upload_failed_rc=$UP_RC"
+            echo "$UP_RAW"
+          fi
+          echo
+
+          echo "NETCUP_PRIMITIVE_SPEEDTEST=END"
+
+          {
+            echo '## Netcup primitive network speed test'
+            echo
+            echo '```text'
+            cat "$OUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ $DL_RC -ne 0 || $UP_RC -ne 0 ]]; then
+            exit 1
+          fi
+
+      - name: Preserve speed-test report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-speedtest-${{ github.sha }}-${{ github.run_attempt }}
+          path: speedtest-results/
+          if-no-files-found: error
+          retention-days: 7
