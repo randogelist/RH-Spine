@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "PINNED_CACHE_STATIC_PASS_WORK_EXECUTION_BLOCKED",
+  "status": "CACHE_STAGED_WORKER_PROVISIONING_BLOCKED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -76,9 +76,10 @@
   ],
   "obstructions": [
     "Provider relay amendment not adopted; downstream exact pin remains v1.0.0.",
-    "Static dependency pins and presence pass; no full binary content validation, compiler import smoke test or actual isolated read-only mount yet.",
-    "Independent cached-only worker must be activated; legacy API runs lake update and is not the chosen lane.",
-    "Exact-source finalizer, receipt signer, OCI and publication/mirror gates not validated.",
+    "Rootless user/network namespace creation passed. Bubblewrap, dedicated worker account, root-controlled activation and worker output root are absent.",
+    "Runner home and staged source directory are mode 0700; dedicated worker needs a reviewed, narrow read-only exposure of source/toolchain/cache, without exposing runner credentials or changing home permissions broadly.",
+    "Actual isolated read-only mount and compiler import not tested; cached objects are not fully source-audited.",
+    "Exact-source finalizer, signer, OCI and publication/mirror gates not validated.",
     "No new mathematical work pass or published witness admission."
   ],
   "first_relay_test": {
@@ -119,8 +120,10 @@
       "activation_example": "templates/netcup-cached-work-activation.example.json",
       "status": "PREPARED_NOT_DEPLOYED",
       "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
-      "isolation": "UNVERIFIED",
-      "actual_execution": "NONE"
+      "isolation": "USER_NETWORK_NAMESPACE_PASS_BWRAP_MISSING_DEDICATED_ACCOUNT_MISSING",
+      "actual_execution": "NONE",
+      "isolation_preflight_receipt": "evidence/infrastructure/NETCUP_WORKER_ISOLATION_PREFLIGHT_45534844220.json",
+      "admin_handoff": "ops/bridge-brick/NETCUP_WORKER_ADMIN_HANDOFF.md"
     }
   }
 }

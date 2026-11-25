@@ -1,0 +1,84 @@
+{
+  "activation_directory_metadata": {
+    "present": false
+  },
+  "activation_file_metadata": {
+    "present": false
+  },
+  "available_runtime_commands": {
+    "docker": true,
+    "newgidmap": false,
+    "newuidmap": false,
+    "podman": false,
+    "systemd-run": true
+  },
+  "bwrap_metadata": {
+    "present": false
+  },
+  "bwrap_path": null,
+  "classification_ceiling": "INFRASTRUCTURE_ONLY",
+  "compile_request_submitted": false,
+  "control_commit": "32b353ea35e850ad4f6bb4f9f8365bcbc99cfa2c",
+  "dedicated_worker_isolation_verified": false,
+  "docker_execution": "NONE",
+  "evidence_promotion": "NONE",
+  "github_run_id": "45534844220",
+  "host": "v2202607376101477840",
+  "host_configuration_changed": false,
+  "kernel_apparmor_restrict_unprivileged_userns": null,
+  "kernel_max_user_namespaces": "63760",
+  "kernel_unprivileged_userns_clone": "1",
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "mathlib_build_metadata": {
+    "gid": 1001,
+    "mode": "0o755",
+    "present": true,
+    "symlink": false,
+    "uid": 1001
+  },
+  "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+  "privilege_elevation_attempted": false,
+  "provider_sync_verified": false,
+  "runner_home_metadata": {
+    "gid": 1001,
+    "mode": "0o700",
+    "present": true,
+    "symlink": false,
+    "uid": 1001
+  },
+  "runner_uid": 1001,
+  "schema": "netcup-cached-worker-isolation-preflight-v1",
+  "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+  "staged_source_metadata": {
+    "gid": 1001,
+    "mode": "0o700",
+    "present": true,
+    "symlink": false,
+    "uid": 1001
+  },
+  "status": "INFRASTRUCTURE_CAPABILITY_PROBE_COMPLETED",
+  "synthetic_read_only_sandbox_probe": {
+    "reason": "BWRAP_NOT_INSTALLED_OR_UNTRUSTED",
+    "status": "NOT_RUN"
+  },
+  "synthetic_user_network_namespace_probe": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "unshare_path": "/usr/bin/unshare",
+  "worker_account": {
+    "present": false
+  },
+  "worker_output_root_metadata": {
+    "present": false
+  },
+  "github_job_id": 138938802758,
+  "github_artifact_id": 14986442044,
+  "github_artifact_digest": "sha256:180fbf1602afe61d53eb7fef1edfa0e0b655fb5a75da2b2293d474aacbab023a",
+  "github_artifact_bytes": 1000,
+  "workflow_result": "success",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false
+}
