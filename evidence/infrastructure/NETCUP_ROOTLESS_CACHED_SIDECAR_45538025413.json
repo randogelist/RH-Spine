@@ -1,0 +1,48 @@
+{
+  "compiler_enabled": false,
+  "control_commit": "2e8fe153bbec2fdaef06a383a31027e7778d7c7f",
+  "dependency_rebuilds": 0,
+  "disabled_submit": {
+    "compiler_enabled": false,
+    "reason": "WORK_MODE_DISABLED_OR_OPERATION_NOT_ALLOWED",
+    "status": "BLOCKED"
+  },
+  "evidence_promotion": "NONE",
+  "health": {
+    "classification_ceiling": "INFRASTRUCTURE_ONLY",
+    "compiler_enabled": false,
+    "host": "v2202607376101477840",
+    "legacy_service_changed": false,
+    "pid": 3107128,
+    "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+    "service": "NETCUP_ROOTLESS_CACHED_MODE_V1",
+    "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+    "status": "OK",
+    "uid": 1001
+  },
+  "host": "v2202607376101477840",
+  "installed_git_blob": "7a6777106d32f709c42686486b418c09d7450408",
+  "installed_path": "/home/ghrunner/netcup-spines/cached-mode/TEST000001/rootless-cached-mode.py",
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "legacy_gateway_changed": false,
+  "post_job_liveness_verified": false,
+  "provider_sync": false,
+  "restart_after_reboot_verified": false,
+  "run_id": "45538025413",
+  "same_uid_outer_service": true,
+  "schema": "netcup-cached-mode-deployment-v1",
+  "sidecar_started": true,
+  "smoke": {
+    "failure_kind": "RuntimeError",
+    "reason": "sandbox child failed: Traceback (most recent call last):\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001/rootless-cached-mode.py\", line 333, in <module>\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001/rootless-cached-mode.py\", line 331, in main\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001/rootless-cached-mode.py\", line 212, in child\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001/rootless-cached-mode.py\", line 102, in mnt\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001/rootless-cached-mode.py\", line 98, in call\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001/rootless-cached-mode.py\", line 42, in need\nRuntimeError: /usr/bin/mount failed: mount: /: fsconfig() failed: tmpfs: Invalid uid '1001'.\n       dmesg(1) may have more information after failed mount system call.\n\n",
+    "status": "BLOCKED"
+  },
+  "status": "ROOTLESS_CACHED_MODE_SMOKE_BLOCKED",
+  "github_job_id": 138949356822,
+  "github_artifact_id": 14988430887,
+  "github_artifact_digest": "sha256:f850ac314c1d15a77fb93f28fdaf16ca6d95b6b67f475b16f4a95e0d8056b42c",
+  "workflow_result": "failure",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false
+}
