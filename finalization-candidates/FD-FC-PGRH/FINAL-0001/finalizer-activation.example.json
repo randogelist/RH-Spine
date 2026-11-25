@@ -1,0 +1,15 @@
+{
+  "schema": "netcup-finalizer-activation-v1",
+  "enabled": false,
+  "request_id": "FD-FC-PGRH-FINAL-0001",
+  "profile_git_blob": "f73ec1c69e02cae23c4ef0a2ed39d677e5d9fa18",
+  "finalizer_git_blob": "9d9a66cee34c26fd90abc041163fa771cf433eca",
+  "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+  "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+  "explicit_finalization_authorized": false,
+  "worker_uid": null,
+  "dependency_attestation_sha256": null,
+  "trusted_key_id": null,
+  "publication_authorized": false
+}

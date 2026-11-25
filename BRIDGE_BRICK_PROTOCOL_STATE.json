@@ -91,9 +91,9 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "SPINE_COMPILED and clean exact source staging are verified; existing work evidence preserved.",
-    "Observe actual compiler/cache and independent finalizer prerequisites before preparing activation.",
-    "Trusted content attestation and signer remain pending. No final proof request or publication authorized."
+    "Exact source and existing WORK-0002 pass remain matched. Readiness confirms source revisions clean and all observed cache roots runner-writable.",
+    "Dedicated finalizer account, administrator-controlled source/dependency profile, approved content baseline, isolated worker, signer and authenticated final relay not deployed.",
+    "Finalizer source hard disabled; synthetic fixtures only. Explicit finalization authorization and actual final pass outstanding."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -343,7 +343,7 @@
     }
   },
   "finalization_candidate": {
-    "status": "CLEAN_EXACT_SOURCE_STAGED_FINALIZER_PREFLIGHT_REQUESTED",
+    "status": "FINALIZER_SOURCE_CANDIDATE_DISABLED_TRUST_GATES_PENDING",
     "request": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalization-request.json",
     "request_id": "FD-FC-PGRH-FINAL-0001",
     "source_repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
@@ -357,6 +357,14 @@
     "staging_receipt": "finalization-candidates/FD-FC-PGRH/FINAL-0001/source-staging-evidence.json",
     "finalizer_profile_candidate": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalizer-profile-candidate.json",
     "finalizer_profile_git_blob": "f73ec1c69e02cae23c4ef0a2ed39d677e5d9fa18",
-    "dependency_content_attestation": "PENDING"
+    "dependency_content_attestation": "PENDING_TRUSTED_ORIGIN",
+    "readiness_receipt": "evidence/infrastructure/NETCUP_FINALIZER_READINESS_45550298099.json",
+    "finalizer_source": "ops/bridge-brick/netcup-finalizer-candidate-v1.py",
+    "finalizer_git_blob": "9d9a66cee34c26fd90abc041163fa771cf433eca",
+    "activation_example": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalizer-activation.example.json",
+    "dependency_attestation_example": "finalization-candidates/FD-FC-PGRH/FINAL-0001/trusted-dependency-attestation.example.json",
+    "observed_compiled_dependency_bytes": 6278245046,
+    "observed_toolchain_bytes": 3037354159,
+    "actual_finalizer_deployed": false
   }
 }
