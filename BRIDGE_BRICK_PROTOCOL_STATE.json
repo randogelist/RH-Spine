@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "FIXED_RELAY_BOOTSTRAP_V2_PREPARED_NOT_DEPLOYED",
+  "status": "FIXED_RELAY_STATIC_PASS_ADMIN_DEPLOYMENT_REQUIRED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -75,11 +75,11 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "One-time authorized administrator execution of reviewed bootstrap v2 required; no direct root session available.",
+    "Fresh live inventory confirms the dedicated worker, Bubblewrap, activation, socket and all nine mapped mounts absent; administrator provisioning is required.",
     "Provider amendment adoption and exact downstream sync pending.",
-    "Actual isolated service smoke and read-only mount verification not run; mounts need restoration on reboot.",
-    "Fixed relay source prepared; generalized incremental API and finalizer/publication not implemented.",
-    "No new Netcup work/final pass, published proof or evidence promotion."
+    "Read-only mounts and actual worker smoke have not been tested; automatic privileged remount from runner-owned cache is not yet approved or implemented. Worker fails closed when read-only mounts are missing.",
+    "Generalized incremental batch submission and finalizer/publication remain pending.",
+    "No Netcup work/final pass or proof publication for TEST000001."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -138,7 +138,15 @@
         "scope": "EXACT_FIXED_TEST000001_ONLY",
         "activation": "DISABLED",
         "service_smoke": "NOT_RUN",
-        "compile_request": "NOT_SUBMITTED"
+        "compile_request": "NOT_SUBMITTED",
+        "static_validation": {
+          "status": "STATIC_VALIDATION_PASS",
+          "receipt": "evidence/infrastructure/NETCUP_FIXED_RELAY_STATIC_45535974784.json",
+          "syntax_files": 4,
+          "embedded_components": 6,
+          "synthetic_checks": 8,
+          "live_deployment_status": "NOT_READY"
+        }
       }
     }
   }
