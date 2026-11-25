@@ -1,0 +1,91 @@
+name: "[NETCUP][CONTAINERS][ACCESS-ROUTE-PROBE][NO-LEAN]"
+run-name: "[NETCUP][CONTAINERS][ACCESS-ROUTE-PROBE][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-stale-container-cleanup'
+    paths:
+      - '.github/workflows/netcup-docker-access-route-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: "Probe narrow Docker access routes without deletion"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 10
+    steps:
+      - name: Inspect sudo, contexts, sockets, and local Docker TCP listeners
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-docker-access-route-probe"
+          mkdir -p "$out"
+
+          {
+            echo "user=$(id -un)"
+            echo "uid=$(id -u)"
+            echo "groups=$(id -nG)"
+            echo "lean_execution=NONE"
+            echo "deletion_performed=NO"
+          } | tee "$out/identity.txt"
+
+          sudo -n -l > "$out/sudo-list.txt" 2>&1 || true
+          docker context ls > "$out/docker-contexts.txt" 2>&1 || true
+          docker context inspect > "$out/docker-context-inspect.json" 2>&1 || true
+          getfacl -p /var/run/docker.sock > "$out/docker-socket-acl.txt" 2>&1 || true
+          ls -l /var/run/docker.sock /run/containerd/containerd.sock \
+            > "$out/sockets.txt" 2>&1 || true
+          ss -lnt > "$out/listening-tcp.txt" 2>&1 || true
+          ps -eo user,pid,args | grep -E '[d]ockerd|[c]ontainerd' \
+            > "$out/docker-processes.txt" 2>&1 || true
+          cat /etc/docker/daemon.json > "$out/daemon.json" 2>&1 || true
+          find /etc/systemd/system /lib/systemd/system -maxdepth 2 -type f \
+            \( -name 'docker*.service' -o -name 'docker*.socket' \) -print \
+            > "$out/docker-units.txt" 2>&1 || true
+
+          status=NO_ROUTE
+          detail=NONE
+          if sudo -n docker ps >/dev/null 2>&1; then
+            status=COMMAND_SPECIFIC_SUDO
+            detail='sudo -n docker ps'
+          elif DOCKER_HOST=tcp://127.0.0.1:2375 docker version >/dev/null 2>&1; then
+            status=LOCAL_TCP_2375
+            detail='tcp://127.0.0.1:2375'
+          elif DOCKER_HOST=tcp://127.0.0.1:2376 docker version >/dev/null 2>&1; then
+            status=LOCAL_TCP_2376
+            detail='tcp://127.0.0.1:2376'
+          elif [[ -S "/run/user/$(id -u)/docker.sock" ]] && \
+               DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock" docker version >/dev/null 2>&1; then
+            status=ROOTLESS_SOCKET
+            detail="unix:///run/user/$(id -u)/docker.sock"
+          fi
+
+          python3 - "$out/result.json" "$status" "$detail" <<'PY'
+          import datetime, json, pathlib, sys
+          out, status, detail = sys.argv[1:]
+          payload = {
+              "schema": "netcup-docker-access-route-probe-v1",
+              "hostname": "v2202607376101477840",
+              "status": status,
+              "route_detail": detail,
+              "deletion_performed": False,
+              "lean_execution": "NONE",
+              "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+          }
+          pathlib.Path(out).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+          print(json.dumps(payload, indent=2, sort_keys=True))
+          PY
+
+      - name: Preserve access-route evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-docker-access-route-probe-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-docker-access-route-probe/
+          if-no-files-found: error
+          retention-days: 30
