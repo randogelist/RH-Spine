@@ -89,7 +89,8 @@ def verify_checkout(dest,expected,values):
     need(dest.is_dir() and not dest.is_symlink(),"missing checkout")
     need(git(dest,"rev-parse","HEAD").decode().strip()==COMMIT and
          git(dest,"rev-parse","HEAD^{tree}").decode().strip()==TREE,"commit/tree mismatch")
-    need(git(dest,"status","--porcelain","--untracked-files=all")==b"","checkout not clean")
+    dirty=git(dest,"status","--porcelain","--untracked-files=all")
+    need(dirty==b"","checkout not clean: "+dirty.decode(errors="replace")[:1200])
     rows=git(dest,"ls-tree","-rz","-t","HEAD").split(b"\0")
     actual={}
     for entry in rows:
@@ -123,7 +124,11 @@ def main():
         h=git(tmp,"hash-object","-w","-t","commit","--stdin",data=commit_raw).decode().strip()
         need(h==COMMIT,"Git commit reconstruction mismatch")
         (tmp/".git/shallow").write_text(COMMIT+"\n")
-        git(tmp,"checkout","--quiet","--detach",COMMIT)
+        git(tmp,"checkout","--quiet","--force","--detach",COMMIT)
+        # The index was populated before HEAD existed. Explicitly materialize
+        # all tracked files in this fresh private temporary worktree.
+        git(tmp,"checkout-index","--all","--force")
+        git(tmp,"update-index","--refresh")
         verify_checkout(tmp,expected,values)
         # This checkout contains exact objects; no invented commit or missing
         # parent pretended to be full history. The shallow boundary is explicit.
