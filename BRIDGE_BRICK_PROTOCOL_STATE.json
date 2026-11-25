@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "ADMIN_INSTALLER_STAGED_ADMIN_EXECUTION_REQUIRED",
+  "status": "ROOTLESS_CACHE_BIND_PASS_CACHED_WORK_MODE_PENDING",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -37,6 +37,15 @@
       "patch": "provider-proposals/netcup-relay-v1.1.0/provider-v1.1.0.patch",
       "manifest": "provider-proposals/netcup-relay-v1.1.0/manifest.json",
       "status": "PREPARED_NOT_ADOPTED"
+    },
+    "rootless_cache_attachment": {
+      "status": "ROOTLESS_READ_ONLY_BIND_CAPABILITY_PASS",
+      "receipt": "evidence/infrastructure/NETCUP_ROOTLESS_CACHE_MOUNT_45537635582.json",
+      "worker_uid": 1001,
+      "dependency_read_only": true,
+      "full_sandbox_verified": false,
+      "credential_isolation_verified": false,
+      "compile_request_submitted": false
     }
   },
   "release_lane": {
@@ -82,11 +91,11 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "The exact administrator installer is staged on Netcup. Authorized administrator must copy to a root-owned directory, check pinned digest and review before execution. No administrator execution receipt.",
-    "Complete provider v1.1.0 patch prepared on RH-Spine; explicit provider-owner adoption and downstream Sync Workflow still required.",
-    "Read-only mounts and actual worker smoke have not been tested; automatic privileged remount from runner-owned cache is not yet approved or implemented. Worker fails closed when read-only mounts are missing.",
-    "Generalized incremental batch submission and finalizer/publication remain pending.",
-    "No Netcup work/final pass or proof publication for TEST000001."
+    "Rootless read-only cache bind capability passed. Full filesystem/credential isolation and cached-module service operation remain to be implemented and validated; no claim that a dedicated administrator worker is now deployed.",
+    "Provider relay amendment prepared; exact provider adoption and downstream Sync Workflow remain pending.",
+    "Existing v0.2 API unconditionally runs lake update and is not the cached-only lane. Do not submit through it silently.",
+    "Root-controlled administrator installer remains staged as alternative. Finalizer, signer, immutable binary publication and mirror remain separate.",
+    "No Netcup compilation or mathematical evidence promotion for TEST000001."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -162,6 +171,14 @@
           "receipt": "evidence/infrastructure/NETCUP_ADMIN_HANDOFF_STAGE_45536475791.json",
           "execution": "NOT_RUN"
         }
+      },
+      "rootless_optimization_route": {
+        "status": "CAPABILITY_VERIFIED_IMPLEMENTATION_PENDING",
+        "existing_service_version": "0.2.0",
+        "proposed_operation": "CACHED_MODULE_WORK_PASS",
+        "admin_bootstrap_required_for_this_route": "NOT_ESTABLISHED",
+        "same_uid_outer_service_trust_boundary": false,
+        "full_sandbox_verified": false
       }
     }
   }
