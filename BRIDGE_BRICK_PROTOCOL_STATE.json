@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "CACHE_STAGED_WORKER_PROVISIONING_BLOCKED",
+  "status": "ADMIN_BOOTSTRAP_PREPARED_PROVISIONING_BLOCKED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -75,10 +75,10 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
+    "Authorized administrator console needed to run the prepared inactive bootstrap; no direct root session available.",
     "Provider relay amendment not adopted; downstream exact pin remains v1.0.0.",
-    "Rootless user/network namespace creation passed. Bubblewrap, dedicated worker account, root-controlled activation and worker output root are absent.",
-    "Runner home and staged source directory are mode 0700; dedicated worker needs a reviewed, narrow read-only exposure of source/toolchain/cache, without exposing runner credentials or changing home permissions broadly.",
-    "Actual isolated read-only mount and compiler import not tested; cached objects are not fully source-audited.",
+    "Dedicated worker, read-only mounts and synthetic smoke not yet deployed/tested; mounts not automatically restored on reboot.",
+    "Persistent independent request launcher and scoped result export not yet installed.",
     "Exact-source finalizer, signer, OCI and publication/mirror gates not validated.",
     "No new mathematical work pass or published witness admission."
   ],
@@ -118,12 +118,17 @@
     "cached_worker": {
       "source": "ops/bridge-brick/cached-test000001-worker.py",
       "activation_example": "templates/netcup-cached-work-activation.example.json",
-      "status": "PREPARED_NOT_DEPLOYED",
+      "status": "ADMIN_BOOTSTRAP_PREPARED_NOT_EXECUTED",
       "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
       "isolation": "USER_NETWORK_NAMESPACE_PASS_BWRAP_MISSING_DEDICATED_ACCOUNT_MISSING",
       "actual_execution": "NONE",
       "isolation_preflight_receipt": "evidence/infrastructure/NETCUP_WORKER_ISOLATION_PREFLIGHT_45534844220.json",
-      "admin_handoff": "ops/bridge-brick/NETCUP_WORKER_ADMIN_HANDOFF.md"
+      "admin_handoff": "ops/bridge-brick/NETCUP_WORKER_ADMIN_HANDOFF.md",
+      "mapped_source": "ops/bridge-brick/cached-test000001-worker-admin-mapped.py",
+      "bootstrap": "ops/bridge-brick/provision-test000001-admin.py",
+      "bootstrap_instructions": "ops/bridge-brick/TEST000001_ADMIN_BOOTSTRAP.md",
+      "mount_profile": "/srv/netcup-spine-worker/TEST000001",
+      "activation": "DISABLED"
     }
   }
 }
