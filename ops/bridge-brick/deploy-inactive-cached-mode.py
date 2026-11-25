@@ -12,8 +12,8 @@ import sys
 import time
 
 HOST="v2202607376101477840"
-LANE=pathlib.Path("/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2")
-NAME="rootless-cached-mode-v2.py"
+LANE=pathlib.Path("/home/ghrunner/netcup-spines/cached-mode/TEST000001-v3")
+NAME="rootless-cached-mode-v3.py"
 SRC=pathlib.Path("ops/bridge-brick")/NAME
 PLAN=pathlib.Path("relay-candidates/FD-FC-PGRH/TEST000001/cached-work-plan.json")
 PLAN_BLOB="7e5fc928fee50d2079a7eefa7b3065f8c1f5377e"
@@ -69,7 +69,7 @@ def main():
     need(sock.is_socket(),"sidecar socket missing")
     health=client(inst,"health")
     need(health.get("status")=="OK" and health.get("compiler_enabled") is False and
-         health.get("plan_git_blob")==PLAN_BLOB and health.get("service")=="NETCUP_ROOTLESS_CACHED_MODE_V2","wrong or active sidecar")
+         health.get("plan_git_blob")==PLAN_BLOB and health.get("service")=="NETCUP_ROOTLESS_CACHED_MODE_V3","wrong or active sidecar")
     rejected=client(inst,"submit")
     need(rejected.get("status")=="BLOCKED","inactive submission not rejected")
     smoke=client(inst,"smoke")

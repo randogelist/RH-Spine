@@ -33,3 +33,11 @@ mount/remount. It also moves the write-rejection test to a disposable
 read-only fixture rather than attempting a write against actual staged source.
 The earlier inactive instance is retained, not overwritten or restarted.
 Both versions remain compilation-disabled. This repair is not a proof pass.
+
+## v3 repair after run 45538144833
+
+Explicit uid/gid did not fix the util-linux tmpfs reconfiguration path.
+Use remount,bind,ro to change only the per-mount VFS flags of the new
+root. Check ST_RDONLY before dropping capabilities. All source/dependency
+mounts remain read-only, and only disposable synthetic files are used to
+check rejected writes. v3 is a new inactive lane; previous results retained.
