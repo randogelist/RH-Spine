@@ -1,0 +1,41 @@
+name: "[NETCUP][GPT-ENDPOINT][PROBE][NO-LEAN]"
+run-name: "[NETCUP][GPT-ENDPOINT][PROBE][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'ops/netcup-gpt-endpoint'
+    paths:
+      - '.github/workflows/netcup-gpt-endpoint-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: "Read endpoint health and NSEB endpoint work-pass state"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 10
+    steps:
+      - name: Probe loopback endpoint without Lean execution
+        run: |
+          set -euo pipefail
+          endpoint=http://127.0.0.1:19433
+          token_file=/home/ghrunner/.config/netcup-gpt-endpoint/token
+          test -s "$token_file"
+          token="$(cat "$token_file")"
+          echo '=== HEALTH ==='
+          curl --fail --silent --show-error "$endpoint/v1/health"
+          echo
+          echo '=== STATE ==='
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $token" \
+            "$endpoint/v1/work-passes/NSEB-ENDPOINTS-WORK-0001"
+          echo
+          echo '=== LOG TAIL ==='
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $token" \
+            "$endpoint/v1/work-passes/NSEB-ENDPOINTS-WORK-0001/log" \
+            | tail -n 120 || true
+          echo 'probe_invokes_lean=false'
