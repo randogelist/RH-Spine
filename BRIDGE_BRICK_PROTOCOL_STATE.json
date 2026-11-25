@@ -343,7 +343,7 @@
     }
   },
   "finalization_candidate": {
-    "status": "FINALIZER_SOURCE_CANDIDATE_DISABLED_TRUST_GATES_PENDING",
+    "status": "FINALIZER_STATIC_FIXTURE_PASS_ADMIN_TRUST_GATES_PENDING",
     "request": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalization-request.json",
     "request_id": "FD-FC-PGRH-FINAL-0001",
     "source_repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
@@ -365,6 +365,8 @@
     "dependency_attestation_example": "finalization-candidates/FD-FC-PGRH/FINAL-0001/trusted-dependency-attestation.example.json",
     "observed_compiled_dependency_bytes": 6278245046,
     "observed_toolchain_bytes": 3037354159,
-    "actual_finalizer_deployed": false
+    "actual_finalizer_deployed": false,
+    "static_fixture_receipt": "evidence/infrastructure/NETCUP_FINALIZER_STATIC_FIXTURE_45550622132.json",
+    "synthetic_checks_passed": 6
   }
 }

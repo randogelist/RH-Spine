@@ -1,0 +1,29 @@
+{
+  "actual_final_receipt_generated": false,
+  "checks": [
+    "hard_disabled_gate",
+    "four_type_axiom_reports",
+    "type_axiom_mismatch_rejection",
+    "archive_members",
+    "archive_tamper_rejection",
+    "archive_path_rejection"
+  ],
+  "final_pass": false,
+  "finalizer_enabled": false,
+  "kernel_audit": "NONE",
+  "key_material_read": false,
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "publication": false,
+  "schema": "netcup-finalizer-synthetic-validation-v1",
+  "status": "FINALIZER_STATIC_FIXTURE_PASS",
+  "control_commit": "7818274bd4eb855b9f83cd0f163f943f1e210f86",
+  "finalizer_git_blob": "9d9a66cee34c26fd90abc041163fa771cf433eca",
+  "run_id": 45550622132,
+  "job_id": 138990661440,
+  "artifact_id": 14993605756,
+  "artifact_archive_digest": "sha256:9406f05afd61319e3daec7ff1b091be0c7033b6093c7c449c27c966c6dfc7252",
+  "workflow_result": "success",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false
+}
