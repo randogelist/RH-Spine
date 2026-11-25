@@ -1,157 +1,23 @@
-name: "[NETCUP][SYSTEM-PRUNE][SEALED-ROOT][NO-LEAN]"
-run-name: "[NETCUP][SYSTEM-PRUNE][SEALED-ROOT][NO-LEAN] ${{ github.sha }}"
+name: "[NETCUP][SYSTEM-PRUNE][SEALED-ROOT][DISABLED][NO-LEAN]"
+run-name: "[NETCUP][SYSTEM-PRUNE][SEALED-ROOT][DISABLED][NO-LEAN] ${{ github.sha }}"
 
 on:
-  push:
-    branches:
-      - 'patch/netcup-stale-container-cleanup'
-    paths:
-      - '.github/workflows/netcup-sealed-system-prune.yml'
-      - 'maintenance/NETCUP_SYSTEM_PRUNE_SEALED.json'
-      - 'ops/netcup-maintenance/prune-system.sh'
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: netcup-sealed-system-prune
-  cancel-in-progress: false
-
 jobs:
-  prune:
-    name: "Decrypt one-time root channel and prune guarded stale state"
+  disabled:
+    name: "One-time root channel is disabled"
     runs-on: [self-hosted, linux, x64, rh-spine]
-    timeout-minutes: 180
+    timeout-minutes: 5
     steps:
-      - name: Checkout exact maintenance revision
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-          clean: true
-          fetch-depth: 1
-
-      - name: Validate and execute the single-use sealed request
-        shell: bash
+      - name: Report disabled single-use channel
         run: |
           set -euo pipefail
-          set +x
           test "$(hostname)" = "v2202607376101477840"
-
-          request="$GITHUB_WORKSPACE/maintenance/NETCUP_SYSTEM_PRUNE_SEALED.json"
-          test -s "$request"
-
-          readarray -t fields < <(python3 - "$request" <<'PY'
-          import json, sys
-          r = json.load(open(sys.argv[1]))
-          assert r["schema"] == "netcup-sealed-root-maintenance-request-v1", r
-          assert r["enabled"] is True, r
-          assert r["single_use"] is True, r
-          assert r["operation"] == "GUARDED_SYSTEM_PRUNE", r
-          assert r["hostname"] == "v2202607376101477840", r
-          assert r["lean_execution"] == "NONE", r
-          print(r["key_id"])
-          print(r["public_key_fingerprint_sha256"])
-          print(r["ciphertext_sha256"])
-          print(r["ciphertext_base64"])
-          print(r["script_path"])
-          print(r["script_git_blob_sha"])
-          PY
-          )
-
-          key_id="${fields[0]}"
-          expected_public_fingerprint="${fields[1]}"
-          expected_ciphertext_sha="${fields[2]}"
-          ciphertext_b64="${fields[3]}"
-          script_rel="${fields[4]}"
-          expected_script_blob="${fields[5]}"
-
-          [[ "$key_id" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$expected_public_fingerprint" =~ ^[0-9a-f]{64}$ ]]
-          [[ "$expected_ciphertext_sha" =~ ^[0-9a-f]{64}$ ]]
-          [[ "$expected_script_blob" =~ ^[0-9a-f]{40}$ ]]
-
-          script="$GITHUB_WORKSPACE/$script_rel"
-          test -f "$script"
-          actual_script_blob="$(git hash-object "$script")"
-          test "$actual_script_blob" = "$expected_script_blob"
-
-          key_root="/home/ghrunner/.config/netcup-maintenance/keys/$key_id"
-          private="$key_root/private.pem"
-          consumed_root="/home/ghrunner/.config/netcup-maintenance/consumed"
-          consumed="$consumed_root/$key_id.json"
-          test -s "$private"
-          test ! -e "$consumed"
-          mkdir -p "$consumed_root"
-          chmod 0700 "$consumed_root"
-
-          actual_public_fingerprint="$(openssl pkey -in "$private" -pubout -outform DER \
-            | sha256sum | awk '{print $1}')"
-          test "$actual_public_fingerprint" = "$expected_public_fingerprint"
-
-          secret_dir="$(mktemp -d /home/ghrunner/.config/netcup-maintenance/.sealed.XXXXXX)"
-          chmod 0700 "$secret_dir"
-          ciphertext="$secret_dir/ciphertext.bin"
-          password_file="$secret_dir/password"
-
-          cleanup_secrets() {
-            set +e
-            [[ -f "$password_file" ]] && shred -u "$password_file"
-            [[ -f "$ciphertext" ]] && shred -u "$ciphertext"
-            [[ -f "$private" ]] && shred -u "$private"
-            rmdir "$key_root" 2>/dev/null || true
-            rm -rf "$secret_dir"
-          }
-          trap cleanup_secrets EXIT
-
-          printf '%s' "$ciphertext_b64" | base64 -d > "$ciphertext"
-          chmod 0600 "$ciphertext"
-          actual_ciphertext_sha="$(sha256sum "$ciphertext" | awk '{print $1}')"
-          test "$actual_ciphertext_sha" = "$expected_ciphertext_sha"
-
-          umask 077
-          openssl pkeyutl -decrypt \
-            -inkey "$private" \
-            -pkeyopt rsa_padding_mode:oaep \
-            -pkeyopt rsa_oaep_md:sha256 \
-            -pkeyopt rsa_mgf1_md:sha256 \
-            -in "$ciphertext" \
-            -out "$password_file"
-          chmod 0600 "$password_file"
-          test -s "$password_file"
-
-          # Password bytes are consumed by sudo from a private file descriptor and never logged.
-          sudo -k
-          cat "$password_file" | sudo -S -p '' \
-            env GITHUB_WORKSPACE="$GITHUB_WORKSPACE" \
-            bash "$script"
-
-          python3 - "$consumed" "$key_id" "$GITHUB_SHA" <<'PY'
-          import datetime, json, pathlib, sys
-          out, key_id, commit = sys.argv[1:]
-          payload = {
-              "schema": "netcup-one-time-maintenance-consumption-v1",
-              "key_id": key_id,
-              "request_commit": commit,
-              "operation": "GUARDED_SYSTEM_PRUNE",
-              "status": "CONSUMED",
-              "consumed_utc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
-              "credential_value_logged": False,
-              "lean_execution": "NONE",
-          }
-          pathlib.Path(out).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
-          PY
-
-          echo "SEALED_ROOT_MAINTENANCE=CONSUMED"
-          echo "ROOT_PASSWORD_LOGGED=NO"
+          echo "SEALED_ROOT_MAINTENANCE=DISABLED"
+          echo "REASON=CREDENTIAL_REJECTED_AND_SERVER_PRIVATE_KEY_DESTROYED"
+          echo "ROOT_CHANGES=NONE"
           echo "LEAN_EXECUTION=NONE"
-
-      - name: Preserve prune inventory and receipt
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: netcup-system-prune-${{ github.sha }}-${{ github.run_attempt }}
-          path: ci-results/netcup-system-prune/
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 30
