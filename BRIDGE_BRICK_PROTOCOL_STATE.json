@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "ROOTLESS_CACHED_MODE_SIDECAR_SMOKE_PASS_COMPILER_DISABLED",
+  "status": "ROOTLESS_CACHED_WORK_DISPATCH_INACTIVE_PASS",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -91,11 +91,11 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Rootless sidecar v3 installed, disabled-request rejection and synthetic sandbox smoke passed. Post-job liveness and reboot recovery unverified; earlier two inactive instances retained and not confirmed stopped.",
-    "Cached compiler command candidate exists, but work request dispatch remains disabled and actual Lean imports have not been exercised. A separate reviewed activation and explicit compile authorization are required.",
-    "Provider v1.1.0 amendment adoption and exact downstream Sync Workflow pending.",
-    "Same-UID outer service is not an independent trust authority; synthetic isolation checks do not certify arbitrary untrusted code or full binary provenance.",
-    "Exact-source finalizer, signer, immutable binary publication/mirror and generalized incremental work remain pending. No TEST000001 Lean work pass."
+    "Rootless cached-work dispatch installed and synthetic checks passed; actual compile is release-disabled. New service post-job liveness and reboot recovery remain unverified; prior v3 post-job liveness verified.",
+    "Adopt the reviewed provider v1.1.0 amendment, explicitly synchronize the exact downstream pin, and authorize compilation of the fixed request. Do not change provider or authorization flags solely to pass a gate.",
+    "The actual three-module build/import and theorem audit are untested. Synthetic fixture objects are not compiled Lean evidence.",
+    "Same-UID service/runner share the outer trust boundary; the synthetic sandbox is not a general security certification, nor an independent signed finalizer.",
+    "Generalized incremental batches, reusable Last-Good, exact finalizer and immutable binary publication remain pending. No new mathematical work pass."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -189,20 +189,32 @@
         "capability_drop_verified_in_smoke": true,
         "full_untrusted_code_security_certification": false,
         "same_uid_outer_service": true,
-        "post_job_liveness_verified": false,
+        "post_job_liveness_verified": true,
         "reboot_persistence_verified": false,
         "previous_inactive_sidecar_attempts_retained": [
           45538025413,
           45538144833
         ],
         "work_dispatch": {
-          "status": "PREPARED_DISABLED_NOT_DEPLOYED",
+          "status": "INSTALLED_DISABLED_SYNTHETIC_DISPATCH_PASS",
           "source": "ops/bridge-brick/rootless-cached-work-v1.py",
           "activation_template": "templates/netcup-rootless-cached-work-authorization.example.json",
           "fixed_request": "FD-FC-PGRH-WORK-0001",
           "provider_pin": "PENDING_ADOPTION_SYNC",
-          "enabled": false
-        }
+          "enabled": false,
+          "receipt": "evidence/infrastructure/NETCUP_ROOTLESS_CACHED_WORK_INACTIVE_45538678559.json",
+          "installed_path": "/home/ghrunner/netcup-spines/cached-mode/TEST000001-work-v1/rootless-cached-work-v1.py",
+          "installed_git_blob": "709939a871fe3fd825469d9b2525bda2caecb063",
+          "service": "NETCUP_ROOTLESS_CACHED_WORK_V1",
+          "pid": 3109953,
+          "synthetic_checks_passed": 7,
+          "smoke_seconds": 0.267,
+          "real_request_state": "IDLE",
+          "real_compile_submitted": false,
+          "post_job_liveness_verified": false,
+          "reboot_persistence_verified": false
+        },
+        "same_pid_as_install": true
       }
     },
     "checkpoint": {
