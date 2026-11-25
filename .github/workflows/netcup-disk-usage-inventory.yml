@@ -1,0 +1,122 @@
+name: "[NETCUP][DISK-INVENTORY][READ-ONLY][NO-LEAN]"
+run-name: "[NETCUP][DISK-INVENTORY][READ-ONLY][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-stale-container-cleanup'
+    paths:
+      - '.github/workflows/netcup-disk-usage-inventory.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: "Inventory current Netcup disk usage without modification"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 30
+    steps:
+      - name: Collect read-only disk inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-disk-inventory"
+          mkdir -p "$out"
+
+          df -B1 -T / > "$out/df-bytes.txt"
+          df -hT / > "$out/df-human.txt"
+
+          # User-owned/persistent program state: exact and accessible.
+          du -x -B1 --max-depth=1 /home/ghrunner 2>/dev/null \
+            | sort -nr > "$out/home-ghrunner-depth1-bytes.txt"
+          du -x -B1 --max-depth=2 /home/ghrunner/.cache 2>/dev/null \
+            | sort -nr > "$out/home-ghrunner-cache-depth2-bytes.txt"
+          du -x -B1 --max-depth=2 /home/ghrunner/netcup-gpt-endpoint 2>/dev/null \
+            | sort -nr > "$out/netcup-gpt-endpoint-depth2-bytes.txt"
+          du -x -B1 --max-depth=3 /home/ghrunner/netcup-lean-workbench 2>/dev/null \
+            | sort -nr > "$out/netcup-lean-workbench-depth3-bytes.txt"
+          du -x -B1 --max-depth=3 /home/ghrunner/netcup-github-artifacts 2>/dev/null \
+            | sort -nr > "$out/netcup-github-artifacts-depth3-bytes.txt"
+          du -x -B1 --max-depth=2 /srv/rh-spine-runners 2>/dev/null \
+            | sort -nr > "$out/rh-spine-runners-depth2-bytes.txt"
+
+          # Readable OS-level trees. Permission-denied areas are recorded separately.
+          for path in /usr /var /opt /root /tmp; do
+            name="$(echo "$path" | tr '/' '_' | sed 's/^_//')"
+            du -x -B1 --max-depth=1 "$path" \
+              > "$out/${name}-depth1-bytes.txt" \
+              2> "$out/${name}-du-errors.txt" || true
+            sort -nr -o "$out/${name}-depth1-bytes.txt" "$out/${name}-depth1-bytes.txt" || true
+          done
+
+          # Top accessible subtrees in the main persistent locations.
+          {
+            du -x -B1 --max-depth=1 /home/ghrunner 2>/dev/null || true
+            du -x -B1 --max-depth=1 /srv 2>/dev/null || true
+            du -x -B1 --max-depth=1 /usr 2>/dev/null || true
+            du -x -B1 --max-depth=1 /var 2>/dev/null || true
+            du -x -B1 --max-depth=1 /opt 2>/dev/null || true
+            du -x -B1 --max-depth=1 /tmp 2>/dev/null || true
+          } | sort -nr > "$out/accessibly-measured-top-level-bytes.txt"
+
+          python3 - "$out" <<'PY'
+          import json, pathlib, re, sys
+          out = pathlib.Path(sys.argv[1])
+
+          def parse_du(path):
+              rows = []
+              if not path.exists():
+                  return rows
+              for line in path.read_text(errors='replace').splitlines():
+                  m = re.match(r'^(\d+)\s+(.+)$', line)
+                  if m:
+                      rows.append({"bytes": int(m.group(1)), "path": m.group(2)})
+              return rows
+
+          df = (out / 'df-bytes.txt').read_text().splitlines()[-1].split()
+          total, used, available = map(int, df[2:5])
+          home = parse_du(out / 'home-ghrunner-depth1-bytes.txt')
+          cache = parse_du(out / 'home-ghrunner-cache-depth2-bytes.txt')
+          srv = parse_du(out / 'rh-spine-runners-depth2-bytes.txt')
+          top = parse_du(out / 'accessibly-measured-top-level-bytes.txt')
+
+          payload = {
+              "schema": "netcup-post-prune-disk-inventory-v1",
+              "hostname": "v2202607376101477840",
+              "filesystem": {
+                  "total_bytes": total,
+                  "used_bytes": used,
+                  "available_bytes": available,
+              },
+              "home_ghrunner_depth1": home,
+              "home_cache_depth2": cache,
+              "rh_spine_runners_depth2": srv,
+              "accessible_top_level": top,
+              "method_limitations": [
+                  "No root credential or Docker socket was used.",
+                  "Unreadable root-owned subdirectories may not be fully represented by du.",
+                  "Filesystem used bytes include metadata, reserved blocks, deleted-open files, and root-only content not attributable by this inventory."
+              ],
+              "modification_performed": False,
+              "lean_execution": "NONE",
+          }
+          (out / 'result.json').write_text(json.dumps(payload, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(payload, indent=2, sort_keys=True))
+          PY
+
+          echo 'DISK_INVENTORY=PASS'
+          echo 'MODIFICATION_PERFORMED=NO'
+          echo 'LEAN_EXECUTION=NONE'
+
+      - name: Preserve inventory evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-disk-inventory-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-disk-inventory/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
