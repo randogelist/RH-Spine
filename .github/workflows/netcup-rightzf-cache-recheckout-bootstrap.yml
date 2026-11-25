@@ -50,6 +50,50 @@ jobs:
           set -euo pipefail
           bash ops/netcup-rightzf-cache-recheckout/install.sh
 
+      - name: Restart service onto patched executable
+        run: |
+          set -euo pipefail
+          root=/home/ghrunner/netcup-rightzf-cache-recheckout
+          service_root="$root/service"
+          pid_file="$root/service.pid"
+          endpoint=http://127.0.0.1:19436/v1/health
+
+          if [[ -s "$pid_file" ]]; then
+            pid="$(cat "$pid_file")"
+            if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+              cmdline="$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null || true)"
+              [[ "$cmdline" == *"$service_root/server.py"* ]]
+              kill -TERM "$pid"
+              for _ in $(seq 1 20); do
+                kill -0 "$pid" 2>/dev/null || break
+                sleep 1
+              done
+              kill -KILL "$pid" 2>/dev/null || true
+            fi
+          fi
+
+          RUNNER_TRACKING_ID="" "$service_root/ensure-running.sh"
+          for _ in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 3 \
+                "$endpoint" \
+                > ci-results/netcup-rightzf-cache-recheckout-bootstrap/health.json; then
+              version="$(python3 - <<'PY'
+          import json
+          print(json.load(open('ci-results/netcup-rightzf-cache-recheckout-bootstrap/health.json'))['service_version'])
+          PY
+          )"
+              [[ "$version" == "0.1.1" ]] && break
+            fi
+            sleep 1
+          done
+          test "$(python3 - <<'PY'
+          import json
+          print(json.load(open('ci-results/netcup-rightzf-cache-recheckout-bootstrap/health.json'))['service_version'])
+          PY
+          )" = "0.1.1"
+          echo "PATCHED_SERVICE_RESTART=PASS"
+          echo "LEAN_EXECUTION=NONE"
+
       - name: Verify bootstrap receipt
         run: |
           set -euo pipefail
