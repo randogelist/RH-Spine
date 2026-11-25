@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "REPAIR_0002_EXPLICIT_WORK_RELAY_REQUESTED",
+  "status": "SPINE_COMPILED_NETCUP_WORK_PASS",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -91,8 +91,9 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Retained Statements binary bytes verified and corrected source staged. Await terminal result of explicitly authorized work 0002.",
-    "No integrated proof pass or final certification yet."
+    "SPINE_COMPILED checkpoint reached for exact conditional source overlay. No compilation obstruction remains for this request.",
+    "Published GRH anchor LFunction_eq_zero_re remains a source candidate; FRONTIER_PUBLISHED is an explicit mathematical hypothesis.",
+    "Clean exact-source finalization, complete dependency binary provenance audit, authenticated final receipt and unchanged CI binary publication remain outstanding. No frozen or sealed status."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -100,7 +101,7 @@
     "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
     "packet": "relay-candidates/FD-FC-PGRH/TEST000001",
     "request_id": "FD-FC-PGRH-WORK-0001",
-    "status": "STATEMENTS_COMPILED_CONDITIONAL_SPINE_STYLE_LINTER_FAILED",
+    "status": "CONDITIONAL_SPINE_COMPILED_AND_AUDITED_WORK_PASS",
     "goal_change": false,
     "evidence_promotion": false,
     "cache_preflight": {
@@ -244,15 +245,23 @@
       "requires_exact_source_toolchain_dependency_pins": true,
       "requires_binary_inventory": true,
       "requires_axiom_report": true,
-      "status": "NOT_REACHED",
+      "status": "REACHED",
       "publication_required_for_this_checkpoint": false,
       "first_obstruction": {
         "module": "ConditionalSpine",
         "line": 41,
         "kind": "STYLE_LINTER_TREATED_AS_ERROR",
         "diagnosis": "The goal is a proposition, so `let` is preferred over `letI`.",
-        "warning_as_error_retained": true
-      }
+        "warning_as_error_retained": true,
+        "status": "REPAIRED_IN_WORK_0002"
+      },
+      "evidence_status": "NETCUP_WORK_PASS",
+      "request_id": "FD-FC-PGRH-WORK-0002",
+      "receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "actual_source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+      "binary_inventory_verified": true,
+      "standard_axioms_only": true,
+      "explicit_hypothesis_retained": true
     },
     "provider_sync": {
       "status": "ADOPTED_AND_SYNCED",
@@ -265,7 +274,7 @@
     "repair_candidate": {
       "request_id": "FD-FC-PGRH-WORK-0002",
       "manifest": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/repair-candidate.json",
-      "status": "HOST_MANAGEMENT_STAGED_REUSE_BYTES_VERIFIED_RELAY_REQUESTED",
+      "status": "TERMINAL_NETCUP_WORK_PASS",
       "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
       "statement_module_reuse_candidate": true,
       "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
@@ -300,7 +309,37 @@
       },
       "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/authorization-v2.json",
       "staging_receipt": "evidence/infrastructure/NETCUP_AUTHORIZED_REPAIR_STAGE_45540367486.json",
-      "dispatch": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/dispatch-authorized-work-0002.json"
+      "dispatch": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/dispatch-authorized-work-0002.json",
+      "real_request_submitted": true,
+      "actual_compilation_executed": true,
+      "host_manager_ancestry_verified": true,
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "result_sha256": "d1efd2375f6c1864ab5ab373ae6d53f79cb4a2af20a5f6499f7350fc8b326271",
+      "elapsed_seconds": 10.655,
+      "reuse_verified": true
+    },
+    "active_work_request": "FD-FC-PGRH-WORK-0002",
+    "work_pass": {
+      "request_id": "FD-FC-PGRH-WORK-0002",
+      "classification": "NETCUP_WORK_PASS",
+      "receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "audit": "evidence/work/NETCUP_WORK_PASS_45540466620_audit.txt",
+      "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+      "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "compiled_modules": [
+        "ConditionalSpine",
+        "Audit"
+      ],
+      "reused_modules": [
+        "Statements"
+      ],
+      "strict_warning_checks": true,
+      "all_six_binary_hashes_verified": true,
+      "elapsed_seconds": 10.655,
+      "final_pass": false,
+      "published": false,
+      "frozen": false,
+      "sealed": false
     }
   }
 }

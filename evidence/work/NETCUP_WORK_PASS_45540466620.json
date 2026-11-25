@@ -1,0 +1,257 @@
+{
+  "schema": "netcup-work-attempt-record-v1",
+  "classification": "NETCUP_WORK_PASS",
+  "checkpoint": "SPINE_COMPILED",
+  "checkpoint_reached": true,
+  "result": {
+    "audit_log_reviewed": false,
+    "binary_inventory": {
+      "Audit.ilean": {
+        "bytes": 1392,
+        "sha256": "69f3565759c148f97880c3cb791bb5574bfe11d3a72692de627bdf694f8a4533"
+      },
+      "Audit.olean": {
+        "bytes": 1408,
+        "sha256": "07f0b52461139a7abc7c4e2cb72769460ae6c69917b941e0b1686acc54b0664f"
+      },
+      "ConditionalSpine.ilean": {
+        "bytes": 10363,
+        "sha256": "3f679f6ebce52caf90e210bd30d8e01dde94352e4e0f04ae41ef984af92e4e5b"
+      },
+      "ConditionalSpine.olean": {
+        "bytes": 80192,
+        "sha256": "c73acdab3622dfba59232c86f787785507d414b5ba47c5274359f4d3e8458c1c"
+      },
+      "Statements.ilean": {
+        "bytes": 2968,
+        "sha256": "28885e73e23cfc48a368941fb40b8c7b38dd01863bcae41fb3e0739e670c0df3"
+      },
+      "Statements.olean": {
+        "bytes": 20712,
+        "sha256": "46452003ce1120ed7ad1367a3856764221aaa88173e0440b03fc759861a72b53"
+      }
+    },
+    "cache_restore": false,
+    "classification": "NETCUP_WORK_PASS",
+    "classification_ceiling": "NETCUP_WORK_PASS",
+    "combined_log_sha256": "31a55f4b568fe04a483769015dc36ace6275aaf9f9ffc8c65b0fea858cb6cedd",
+    "compiler_commands": [
+      {
+        "compiler_argv": [
+          "/toolchain/bin/lean",
+          "--root=/src",
+          "-DwarningAsError=true",
+          "-o",
+          "/out/ConditionalSpine.olean",
+          "-i",
+          "/out/ConditionalSpine.ilean",
+          "/src/ConditionalSpine.lean"
+        ],
+        "elapsed_seconds": 4.836,
+        "log_bytes": 0,
+        "module": "ConditionalSpine",
+        "returncode": 0
+      },
+      {
+        "compiler_argv": [
+          "/toolchain/bin/lean",
+          "--root=/src",
+          "-DwarningAsError=true",
+          "-o",
+          "/out/Audit.olean",
+          "-i",
+          "/out/Audit.ilean",
+          "/src/Audit.lean"
+        ],
+        "elapsed_seconds": 4.832,
+        "log_bytes": 3995,
+        "module": "Audit",
+        "returncode": 0
+      }
+    ],
+    "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "dependency_content_full_audit": false,
+    "dependency_package_revisions": {
+      "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+    },
+    "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+    "elapsed_seconds": 10.655,
+    "exact_source_file_hashes": {
+      "Audit.lean": "0495c8b832808c5b063b709e6bd297a043ab180bce31c31ba2cf3c9ddc3dc714",
+      "ConditionalSpine.lean": "d9dd34c9103baafac1f74a8fc2388d9975153be962683558d5dd593fb48a743f",
+      "Statements.lean": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+      "cache-profile.json": "27fe408cb6487eeb0acb46d204dc7b8935de2a55e8775f4c2b81f976a754d5c9",
+      "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "upstream-lake-manifest.json": "fee57ee9ed399d0a638ca955e5ad40a37a36eeb9b6dfd9f5964114fa7bbe4774"
+    },
+    "failure_kind": null,
+    "finalized": false,
+    "host_manager_ancestry": [
+      {
+        "comm": "python3",
+        "pid": 3115464
+      },
+      {
+        "comm": "sh",
+        "pid": 3115460
+      },
+      {
+        "comm": "cron",
+        "pid": 3115452
+      },
+      {
+        "comm": "cron",
+        "pid": 817
+      },
+      {
+        "comm": "systemd",
+        "pid": 1
+      }
+    ],
+    "hostname": "v2202607376101477840",
+    "lake_build": false,
+    "lake_update": false,
+    "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
+    "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+    "published": false,
+    "request_id": "FD-FC-PGRH-WORK-0002",
+    "reused_modules": [
+      {
+        "actual_binary_bytes_verified": true,
+        "binary_inventory": {
+          "Statements.ilean": {
+            "bytes": 2968,
+            "sha256": "28885e73e23cfc48a368941fb40b8c7b38dd01863bcae41fb3e0739e670c0df3"
+          },
+          "Statements.olean": {
+            "bytes": 20712,
+            "sha256": "46452003ce1120ed7ad1367a3856764221aaa88173e0440b03fc759861a72b53"
+          }
+        },
+        "mode": "HASH_VERIFIED_REUSE",
+        "module": "Statements",
+        "parent_request_id": "FD-FC-PGRH-WORK-0001",
+        "parent_result_sha256": "744030574b68a019d42430d3655ba0f33ee2052daf91041e2f69bc6b3627d538",
+        "recompiled": false,
+        "source_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf"
+      }
+    ],
+    "schema": "netcup-cached-module-work-result-v1",
+    "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+    "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+    "source_mode": "BASE_COMMIT_PLUS_EXACT_OVERLAY",
+    "status": "PASS",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "upstream_witness_admitted": false,
+    "worker_git_blob": "9bc93f875a617d3792afd5051ada9a2d19161833"
+  },
+  "relay": {
+    "axiom_reports_found": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "report": "'FiniteDirichletFactorizationClosure.FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "standard_only": true,
+        "theorem": "FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "report": "'FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "standard_only": true,
+        "theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "report": "'FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+        "standard_only": true,
+        "theorem": "FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "report": "'FiniteDirichletFactorizationClosure.conditionalSpine' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "standard_only": true,
+        "theorem": "conditionalSpine"
+      }
+    ],
+    "binary_bytes_verified": true,
+    "combined_log_sha256": "31a55f4b568fe04a483769015dc36ace6275aaf9f9ffc8c65b0fea858cb6cedd",
+    "control_commit": "93930b8e3db1ba71c7ba09f64fe8fa6841c498d1",
+    "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+    "finalized": false,
+    "github_run_id": "45540466620",
+    "host": "v2202607376101477840",
+    "job_invoked_lean_lake": false,
+    "job_started_service": false,
+    "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
+    "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+    "published": false,
+    "request_id": "FD-FC-PGRH-WORK-0002",
+    "result_sha256": "d1efd2375f6c1864ab5ab373ae6d53f79cb4a2af20a5f6499f7350fc8b326271",
+    "schema": "netcup-fixed-work-relay-receipt-v1",
+    "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+    "spine_compiled_checkpoint": true,
+    "standard_axioms_only": true,
+    "statements_reuse_verified": true,
+    "status": "NETCUP_RESULT_RETRIEVED",
+    "strict_warning_checks": true,
+    "theorem_axiom_surface_requires_review": true,
+    "work_classification": "NETCUP_WORK_PASS",
+    "work_status": "PASS",
+    "worker_git_blob": "9bc93f875a617d3792afd5051ada9a2d19161833"
+  },
+  "submitted_state": {
+    "request_id": "FD-FC-PGRH-WORK-0002",
+    "started_unix": 1795577443,
+    "status": "RUNNING"
+  },
+  "github_run_id": 45540466620,
+  "github_job_id": 138957447126,
+  "github_artifact_id": 14989131407,
+  "github_artifact_digest": "sha256:1277b6bde8f8e1510206b6372b860b1f0d99d3df0e9a85adc82822f6b4bc7e04",
+  "github_artifact_bytes": 6303,
+  "workflow_result": "success",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false,
+  "actual_diagnostic_sha256": "31a55f4b568fe04a483769015dc36ace6275aaf9f9ffc8c65b0fea858cb6cedd",
+  "audit_timestamped_extract": "evidence/work/NETCUP_WORK_PASS_45540466620_audit.txt",
+  "audit_review": {
+    "reviewed": true,
+    "all_four_expected_theorems": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonstandard_axioms_reported": false,
+    "conditional_hypothesis_preserved": true,
+    "upstream_witness_admitted": false
+  },
+  "work_source_mode": "BASE_COMMIT_PLUS_EXACT_OVERLAY",
+  "finalized": false,
+  "published": false,
+  "frozen": false,
+  "sealed": false
+}

@@ -1,0 +1,71 @@
+2026-11-25T03:30:55.4689040Z NETCUP_DIAGNOSTIC_BEGIN
+2026-11-25T03:30:55.4689641Z 
+2026-11-25T03:30:55.4689880Z ===== Statements =====
+2026-11-25T03:30:55.4690283Z HASH_VERIFIED_REUSE (no Lean invocation)
+2026-11-25T03:30:55.4690486Z 
+2026-11-25T03:30:55.4690610Z ===== ConditionalSpine =====
+2026-11-25T03:30:55.4690751Z 
+2026-11-25T03:30:55.4690871Z ===== Audit =====
+2026-11-25T03:30:55.4691105Z DirichletLZerosOnLine : Prop
+2026-11-25T03:30:55.4691386Z def DirichletLZerosOnLine : Prop :=
+2026-11-25T03:30:55.4692067Z ∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+2026-11-25T03:30:55.4692591Z   0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2
+2026-11-25T03:30:55.4693050Z @[reducible] def FiniteDirichletFactorizationClosure.FRONTIER_PUBLISHED : Prop :=
+2026-11-25T03:30:55.4693454Z DirichletLZerosOnLine
+2026-11-25T03:30:55.4693853Z def FiniteDirichletFactorizationClosure.FiniteDirichletFactorizationGRH : Prop :=
+2026-11-25T03:30:55.4694622Z ∀ (n : ℕ) (factors : Fin n → DirichletFactor) (correction F : ℂ → ℂ),
+2026-11-25T03:30:55.4695127Z   (∀ (s : ℂ), F s = correction s * ∏ i, (factors i).value s) →
+2026-11-25T03:30:55.4695715Z     (∀ (s : ℂ), 0 < s.re → s.re < 1 → correction s ≠ 0) → ∀ (s : ℂ), 0 < s.re → s.re < 1 → F s = 0 → s.re = 1 / 2
+2026-11-25T03:30:55.4696333Z FiniteDirichletFactorizationClosure.FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH :
+2026-11-25T03:30:55.4697034Z   FRONTIER_PUBLISHED → FiniteDirichletFactorizationGRH
+2026-11-25T03:30:55.4697946Z theorem FiniteDirichletFactorizationClosure.FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH : FRONTIER_PUBLISHED →
+2026-11-25T03:30:55.4698543Z   FiniteDirichletFactorizationGRH :=
+2026-11-25T03:30:55.4698907Z fun h n factors correction F hfactor hcorrection s h0 h1 hz =>
+2026-11-25T03:30:55.4699298Z   have hmul := Eq.trans (Eq.symm (hfactor s)) hz;
+2026-11-25T03:30:55.4699703Z   have hprod := Or.resolve_left (mul_eq_zero.mp hmul) (hcorrection s h0 h1);
+2026-11-25T03:30:55.4700178Z   Exists.casesOn (Finset.prod_eq_zero_iff.mp hprod) fun i h_1 =>
+2026-11-25T03:30:55.4700562Z     And.casesOn h_1 fun left hi =>
+2026-11-25T03:30:55.4700899Z       let this := (factors i).nonzero;
+2026-11-25T03:30:55.4701402Z       h (factors i).modulus (factors i).character s h0 h1 hi
+2026-11-25T03:30:55.4702497Z 'FiniteDirichletFactorizationClosure.FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH' depends on axioms: [propext,
+2026-11-25T03:30:55.4703007Z  Classical.choice,
+2026-11-25T03:30:55.4703277Z  Quot.sound]
+2026-11-25T03:30:55.4703967Z FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED :
+2026-11-25T03:30:55.4704502Z   FiniteDirichletFactorizationGRH → FRONTIER_PUBLISHED
+2026-11-25T03:30:55.4705167Z theorem FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED : FiniteDirichletFactorizationGRH →
+2026-11-25T03:30:55.4728058Z   FRONTIER_PUBLISHED :=
+2026-11-25T03:30:55.4728425Z fun h N [NeZero N] χ s h0 h1 hz =>
+2026-11-25T03:30:55.4728805Z   let d := { modulus := N, nonzero := inferInstance, character := χ };
+2026-11-25T03:30:55.4729105Z   have hf := fun z =>
+2026-11-25T03:30:55.4729305Z     of_eq_true
+2026-11-25T03:30:55.4729740Z       (Eq.trans
+2026-11-25T03:30:55.4730025Z         (congrArg (Eq (DirichletCharacter.LFunction χ z))
+2026-11-25T03:30:55.4730292Z           (Eq.trans
+2026-11-25T03:30:55.4730508Z             (congrArg (HMul.hMul 1)
+2026-11-25T03:30:55.4730738Z               (Eq.trans
+2026-11-25T03:30:55.4730944Z                 (Eq.trans
+2026-11-25T03:30:55.4731428Z                   (congrFun' (congrArg Finset.prod Finset.univ_unique) fun _i => DirichletCharacter.LFunction χ z)
+2026-11-25T03:30:55.4731948Z                   (Finset.prod_const (DirichletCharacter.LFunction χ z)))
+2026-11-25T03:30:55.4732464Z                 (Eq.trans (congrArg (HPow.hPow (DirichletCharacter.LFunction χ z)) (Finset.card_singleton 0))
+2026-11-25T03:30:55.4732925Z                   (pow_one (DirichletCharacter.LFunction χ z)))))
+2026-11-25T03:30:55.4733287Z             (one_mul (DirichletCharacter.LFunction χ z))))
+2026-11-25T03:30:55.4733635Z         (eq_self (DirichletCharacter.LFunction χ z)));
+2026-11-25T03:30:55.4734168Z   h 1 (fun x => d) (fun x => 1) (fun z => DirichletCharacter.LFunction χ z) hf (fun z hz0 hz1 => one_ne_zero) s h0 h1 hz
+2026-11-25T03:30:55.4734804Z 'FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED' depends on axioms: [propext,
+2026-11-25T03:30:55.4735247Z  Classical.choice,
+2026-11-25T03:30:55.4735468Z  Quot.sound]
+2026-11-25T03:30:55.4735832Z FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED :
+2026-11-25T03:30:55.4736298Z   FiniteDirichletFactorizationGRH ↔ FRONTIER_PUBLISHED
+2026-11-25T03:30:55.4736897Z theorem FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED : FiniteDirichletFactorizationGRH ↔
+2026-11-25T03:30:55.4737455Z   FRONTIER_PUBLISHED :=
+2026-11-25T03:30:55.4737747Z { mp := FINITE_DIRICHLET_FACTORIZATION_GRH_IMP_FRONTIER_PUBLISHED,
+2026-11-25T03:30:55.4738117Z   mpr := FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH }
+2026-11-25T03:30:55.4738682Z 'FiniteDirichletFactorizationClosure.FINITE_DIRICHLET_FACTORIZATION_GRH_IFF_FRONTIER_PUBLISHED' depends on axioms: [propext,
+2026-11-25T03:30:55.4739124Z  Classical.choice,
+2026-11-25T03:30:55.4739318Z  Quot.sound]
+2026-11-25T03:30:55.4739730Z FiniteDirichletFactorizationClosure.conditionalSpine (h : FRONTIER_PUBLISHED) : FiniteDirichletFactorizationGRH
+2026-11-25T03:30:55.4740460Z theorem FiniteDirichletFactorizationClosure.conditionalSpine : FRONTIER_PUBLISHED → FiniteDirichletFactorizationGRH :=
+2026-11-25T03:30:55.4741023Z fun h => FRONTIER_PUBLISHED_IMP_FINITE_DIRICHLET_FACTORIZATION_GRH h
+2026-11-25T03:30:55.4741638Z 'FiniteDirichletFactorizationClosure.conditionalSpine' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-11-25T03:30:55.4742001Z 
+2026-11-25T03:30:55.4742101Z NETCUP_DIAGNOSTIC_END
