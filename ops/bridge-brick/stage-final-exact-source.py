@@ -78,22 +78,13 @@ def load():
     need(set(values)=={n for n,x in expected.items() if x["type"]=="blob"},"incomplete source inventory")
     return m,expected,values
 def exact_commit(m):
-    c=m["commit_metadata"]
-    need(c["verification"]["reason"]=="unsigned" and c["verification"]["signature"] is None,"unsupported signed commit")
-    def identity(which):
-        v=c[which]
-        need(all(isinstance(v[k],str) and "\n" not in v[k] and "\0" not in v[k] for k in ("name","email","date")),"invalid identity")
-        dt=datetime.datetime.fromisoformat(v["date"].replace("Z","+00:00"))
-        need(dt.tzinfo is not None,"missing timestamp zone")
-        return which+" "+v["name"]+" <"+v["email"]+"> "+str(int(dt.timestamp()))+" +0000\n"
-    need(all(re.fullmatch("[0-9a-f]{40}",x) for x in c["parents"]),"invalid parent")
-    head="tree "+TREE+"\n"+"".join("parent "+x+"\n" for x in c["parents"])+identity("author")+identity("committer")+"\n"
-    # Only representation differences allowed here. The original Git hash,
-    # not reconstructed semantic metadata, is the acceptance criterion.
-    messages=list(dict.fromkeys([c["message"],c["message"]+"\n",c["message"].rstrip("\n")+"\n"]))
-    matches=[(head+x).encode() for x in messages if object_hash("commit",(head+x).encode())==COMMIT]
-    need(len(matches)==1,"exact Git commit bytes could not be reconstructed")
-    return matches[0]
+    # Exact raw bytes recovered from the API metadata and verified against
+    # the original Git commit hash. Never accept a semantic substitute.
+    raw=read(PACK/"commit.raw")
+    need(object_hash("blob",raw)=="8f04b72b0905abe63e48dc4ccd968ec726a126fe","transported raw commit blob mismatch")
+    need(object_hash("commit",raw)==COMMIT,"raw Git commit hash mismatch")
+    need(raw.startswith(("tree "+TREE+"\n").encode()),"raw commit tree mismatch")
+    return raw
 def verify_checkout(dest,expected,values):
     need(dest.is_dir() and not dest.is_symlink(),"missing checkout")
     need(git(dest,"rev-parse","HEAD").decode().strip()==COMMIT and
