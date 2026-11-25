@@ -29,9 +29,10 @@ sha_file="$bundle.sha256"
 python3 - "$manifest" "$REQUEST_ID" <<'PY'
 import json, sys
 manifest = json.load(open(sys.argv[1]))
-assert manifest["schema"] == "netcup-lean-endpoint-package-v2", manifest
+assert manifest["schema"] == "netcup-lean-endpoint-package-v3", manifest
 assert manifest["request_id"] == sys.argv[2], manifest
 assert manifest["classification"] == "NETCUP_WORK_PASS_PACKAGE", manifest
+assert manifest["reproducibility"]["checksum_sidecar_uses_bundle_basename"] is True, manifest
 assert manifest["reproducibility"]["package_id_is_immutable"] is True, manifest
 PY
 
@@ -76,7 +77,7 @@ out, request_id, package_root, bundle, destination, manifest_path = sys.argv[1:]
 h = hashlib.sha256(pathlib.Path(bundle).read_bytes()).hexdigest()
 manifest = json.load(open(manifest_path))
 payload = {
-    "schema": "netcup-compiled-endpoint-checkout-v2",
+    "schema": "netcup-compiled-endpoint-checkout-v3",
     "request_id": request_id,
     "package_id": manifest["package_id"],
     "source_package_root": package_root,
