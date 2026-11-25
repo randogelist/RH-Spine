@@ -18,13 +18,31 @@
   "seed_link": {
     "request_file": "artifact-links/NSEB-ENDPOINTS-WORK-0001-v3.json",
     "artifact_id": 14981557657,
-    "expected_digest": "sha256:6b197a572c9bde9ca9a26281d189dcb9e90fee6584865aa365a129c336f84f3c",
-    "netcup_package_id": "NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e"
+    "artifact_name": "netcup-lean-endpoint-package-9ab0df6044ed3b08f5abcb4c14e8cbd432ad1860-2",
+    "artifact_size_bytes": 38478,
+    "artifact_digest": "sha256:6b197a572c9bde9ca9a26281d189dcb9e90fee6584865aa365a129c336f84f3c",
+    "workflow_run_id": 45523845865,
+    "netcup_package_id": "NSEB-ENDPOINTS-WORK-0001-v3-92829e59cbb1529e",
+    "alias": "nseb-endpoints-work-0001-v3",
+    "storage_mode": "FULL_COPY",
+    "canonical_path": "/home/ghrunner/netcup-github-artifacts/repos/randogelist__RH-Spine/artifacts/14981557657-6b197a572c9bde9ca9a26281d189dcb9e90fee6584865aa365a129c336f84f3c",
+    "materialization_test": "PASS"
+  },
+  "validation": {
+    "mirror_workflow_run_id": 45525239288,
+    "mirror_commit": "0b09c1782de4cba536762a178cd1c0b94deaa3d2",
+    "status": "PASS",
+    "action": "CREATED_IMMUTABLE_MIRROR",
+    "decision_reason": "SIZE_AND_SPACE_POLICY_PERMIT_FULL_COPY",
+    "receipt_artifact_id": 14980928923,
+    "receipt_artifact_digest": "sha256:958e17f7562d56767b302a0aaffa339525cfa7f743ac3767bea48181a6e47d42",
+    "lean_execution": "NONE",
+    "docker_execution": "NONE"
   },
   "secret_values_committed": false,
   "local_lean_execution": false,
   "github_job_proof_compilation": false,
   "goal_change": false,
   "evidence_promotion": false,
-  "status": "PATCH_PREPARED"
+  "status": "OPERATIONAL_FULL_COPY_AND_MATERIALIZATION_PASS"
 }
