@@ -1,0 +1,56 @@
+{
+  "schema": "netcup-gpt-connection-profile-v1",
+  "profile_id": "NETCUP_GPT_ENDPOINT_PRIMARY",
+  "repository": "randogelist/RH-Spine",
+  "patch_branch": "patch/netcup-gpt-endpoint-persistence",
+  "target_branch": "ops/netcup-gpt-endpoint",
+  "host": {
+    "hostname": "v2202607376101477840.nicesrv.de",
+    "machine_name": "v2202607376101477840",
+    "ipv4": "159.195.58.17",
+    "ipv6": "2a0a:4cc0:c1:e9ec:c42f:ddff:fe15:ca65",
+    "ssh_port": 22,
+    "administrative_user": "root"
+  },
+  "transport": {
+    "mode": "GITHUB_SELF_HOSTED_RUNNER",
+    "repository": "randogelist/RH-Spine",
+    "runner_labels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "rh-spine"
+    ],
+    "runner_account": "ghrunner",
+    "direct_ssh_required": false
+  },
+  "endpoint": {
+    "listen_host": "127.0.0.1",
+    "listen_port": 19433,
+    "public_exposure": "NONE_LOOPBACK_ONLY",
+    "install_root": "/home/ghrunner/netcup-gpt-endpoint",
+    "token_file": "/home/ghrunner/.config/netcup-gpt-endpoint/token",
+    "health_path": "/v1/health"
+  },
+  "persistence": {
+    "preferred_mode": "SYSTEMD_SYSTEM",
+    "rootless_mode": "USER_WATCHDOG_CRONTAB",
+    "watchdog_interval": "ONE_MINUTE",
+    "reboot_hook": true,
+    "process_failure_recovery": true,
+    "watchdog_script": "/home/ghrunner/netcup-gpt-endpoint/service/ensure-running.sh",
+    "heartbeat_file": "/home/ghrunner/netcup-gpt-endpoint/last-health.utc"
+  },
+  "credentials": {
+    "privilege_secret_ref": "NETCUP_ROOT_PASSWORD",
+    "loopback_bearer_token_storage": "NETCUP_LOCAL_FILE_ONLY",
+    "secret_values_committed": false,
+    "plaintext_password_permitted_in_git": false
+  },
+  "execution_policy": {
+    "lean_host": "NETCUP_SERVICE_ONLY",
+    "github_workflow_invokes_lean": false,
+    "local_assistant_lean": false,
+    "classification_ceiling": "NETCUP_WORK_PASS"
+  }
+}

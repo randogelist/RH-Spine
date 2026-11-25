@@ -1,0 +1,24 @@
+{
+  "schema": "operational-patch-state-v1",
+  "patch_id": "PATCH_NETCUP_GPT_ENDPOINT_PERSISTENCE_V1",
+  "repository": "randogelist/RH-Spine",
+  "branch": "patch/netcup-gpt-endpoint-persistence",
+  "base_branch": "ops/netcup-gpt-endpoint",
+  "base_commit": "e0f2100ebd3fba754c4e416c234625c0d6333eec",
+  "purpose": "Make the Netcup GPT work-pass connection self-healing across process failure and host reboot without modifying workflows-paradise.",
+  "changes": [
+    "Install a lock-protected endpoint watchdog.",
+    "Add one-minute health recovery and an at-reboot start hook through the ghrunner crontab.",
+    "Retain system-level systemd as the preferred mode when the repository-scoped privilege secret is available.",
+    "Record a non-secret Netcup connection profile.",
+    "Run and retain a transport-only persistence verification workflow."
+  ],
+  "excluded_repositories": [
+    "randogelist/workflows-paradise"
+  ],
+  "secret_values_committed": false,
+  "lean_execution_in_github_workflow": false,
+  "goal_change": false,
+  "evidence_promotion": false,
+  "status": "PATCH_PREPARED"
+}

@@ -1,16 +1,20 @@
-name: "[NETCUP][GPT-ENDPOINT][BOOTSTRAP][NO-LEAN]"
-run-name: "[NETCUP][GPT-ENDPOINT][BOOTSTRAP][NO-LEAN] ${{ github.sha }}"
+name: "[NETCUP][GPT-ENDPOINT][PERSISTENCE-PATCH][NO-LEAN]"
+run-name: "[NETCUP][GPT-ENDPOINT][PERSISTENCE-PATCH][NO-LEAN] ${{ github.sha }}"
 
 on:
   push:
     branches:
       - 'ops/netcup-gpt-endpoint'
+      - 'patch/netcup-gpt-endpoint-persistence'
     paths:
       - '.github/workflows/netcup-gpt-endpoint-bootstrap.yml'
       - 'ops/netcup-gpt-endpoint/server.py'
       - 'ops/netcup-gpt-endpoint/openapi.json'
       - 'ops/netcup-gpt-endpoint/install.sh'
+      - 'ops/netcup-gpt-endpoint/ensure-running.sh'
+      - 'NETCUP_CONNECTION_PROFILE.json'
       - 'GPT_ENDPOINT_PROTOCOL.md'
+      - 'PATCH_STATE.json'
   workflow_dispatch:
 
 permissions:
@@ -22,29 +26,54 @@ concurrency:
 
 jobs:
   bootstrap:
-    name: "Install loopback GPT transport endpoint on Netcup"
+    name: "Install persistent loopback GPT transport endpoint on Netcup"
     runs-on: [self-hosted, linux, x64, rh-spine]
     timeout-minutes: 20
     steps:
-      - name: Checkout exact bootstrap revision
+      - name: Checkout exact persistence-patch revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           clean: true
           fetch-depth: 1
 
-      - name: Bootstrap endpoint without Lean execution
+      - name: Bootstrap persistent endpoint without Lean execution
         env:
           NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
         run: |
           set -euo pipefail
           bash ops/netcup-gpt-endpoint/install.sh
 
-      - name: Preserve bootstrap evidence
+      - name: Verify persistence contract without Lean execution
+        run: |
+          set -euo pipefail
+          result=ci-results/netcup-gpt-endpoint-bootstrap/result.json
+          health=ci-results/netcup-gpt-endpoint-bootstrap/health.json
+          test -s "$result"
+          test -s "$health"
+          python3 - "$result" "$health" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1]))
+          health = json.load(open(sys.argv[2]))
+          assert result["status"] == "PASS", result
+          assert result["persistence_mode"] in {
+              "SYSTEMD_SYSTEM",
+              "USER_WATCHDOG_CRONTAB",
+          }, result
+          assert result["public_exposure"] == "NONE_LOOPBACK_ONLY", result
+          assert health["status"] == "OK", health
+          assert health["hostname"] == "v2202607376101477840", health
+          assert health["execution_policy"]["github_transport_invokes_lean"] is False, health
+          print("PERSISTENCE_CONTRACT=PASS")
+          print(f"PERSISTENCE_MODE={result['persistence_mode']}")
+          print("LEAN_EXECUTION=NONE")
+          PY
+
+      - name: Preserve persistence-patch evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: netcup-gpt-endpoint-bootstrap-${{ github.sha }}-${{ github.run_attempt }}
+          name: netcup-gpt-endpoint-persistence-${{ github.sha }}-${{ github.run_attempt }}
           path: ci-results/netcup-gpt-endpoint-bootstrap/
           if-no-files-found: error
           retention-days: 30

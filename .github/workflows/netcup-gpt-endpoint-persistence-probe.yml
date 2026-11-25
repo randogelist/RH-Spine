@@ -1,0 +1,85 @@
+name: "[NETCUP][GPT-ENDPOINT][PERSISTENCE-PROBE][NO-LEAN]"
+run-name: "[NETCUP][GPT-ENDPOINT][PERSISTENCE-PROBE][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-gpt-endpoint-persistence'
+    paths:
+      - '.github/workflows/netcup-gpt-endpoint-persistence-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: "Prove post-job endpoint survival and watchdog heartbeat"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 5
+    steps:
+      - name: Verify endpoint survives and cron advances heartbeat
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+
+          endpoint=http://127.0.0.1:19433
+          root=/home/ghrunner/netcup-gpt-endpoint
+          heartbeat="$root/last-health.utc"
+          pid_file="$root/gateway.pid"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-gpt-endpoint-persistence-probe"
+          mkdir -p "$out"
+
+          crontab -l > "$out/crontab.txt"
+          grep -F '# BEGIN NETCUP GPT ENDPOINT WATCHDOG' "$out/crontab.txt"
+          grep -F '@reboot RUNNER_TRACKING_ID= /home/ghrunner/netcup-gpt-endpoint/service/ensure-running.sh' "$out/crontab.txt"
+          grep -F '* * * * * RUNNER_TRACKING_ID= /home/ghrunner/netcup-gpt-endpoint/service/ensure-running.sh' "$out/crontab.txt"
+          grep -F '# END NETCUP GPT ENDPOINT WATCHDOG' "$out/crontab.txt"
+
+          test -s "$heartbeat"
+          test -s "$pid_file"
+          pid="$(cat "$pid_file")"
+          kill -0 "$pid"
+
+          curl --fail --silent --show-error --max-time 3 \
+            "$endpoint/v1/health" > "$out/health-before.json"
+          before="$(cat "$heartbeat")"
+          printf 'heartbeat_before=%s\npid_before=%s\n' "$before" "$pid" \
+            | tee "$out/before.txt"
+
+          sleep 75
+
+          curl --fail --silent --show-error --max-time 3 \
+            "$endpoint/v1/health" > "$out/health-after.json"
+          after="$(cat "$heartbeat")"
+          pid_after="$(cat "$pid_file")"
+          kill -0 "$pid_after"
+          printf 'heartbeat_after=%s\npid_after=%s\n' "$after" "$pid_after" \
+            | tee "$out/after.txt"
+
+          if [[ "$before" == "$after" ]]; then
+            echo "WATCHDOG_HEARTBEAT_DID_NOT_ADVANCE"
+            exit 31
+          fi
+
+          python3 - "$out/health-before.json" "$out/health-after.json" <<'PY'
+          import json, sys
+          before = json.load(open(sys.argv[1]))
+          after = json.load(open(sys.argv[2]))
+          for value in (before, after):
+              assert value["status"] == "OK", value
+              assert value["hostname"] == "v2202607376101477840", value
+              assert value["execution_policy"]["github_transport_invokes_lean"] is False, value
+          print("POST_JOB_ENDPOINT_SURVIVAL=PASS")
+          print("WATCHDOG_CRON_HEARTBEAT=PASS")
+          print("LEAN_EXECUTION=NONE")
+          PY
+
+      - name: Preserve persistence probe evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-gpt-endpoint-persistence-probe-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-gpt-endpoint-persistence-probe/
+          if-no-files-found: error
+          retention-days: 30
