@@ -168,7 +168,7 @@ def main():
          "trusted distribution bubblewrap unavailable")
     user=account()
     for d in (PROFILE.parent,PROFILE,PROFILE/"source",PROFILE/"deps",CONF,
-              OUT.parent,LIBEXEC):
+              OUT.parent,LIBEXEC.parent,LIBEXEC):
         root_dir(d)
     if not OUT.exists():
         OUT.mkdir(mode=0o700)
