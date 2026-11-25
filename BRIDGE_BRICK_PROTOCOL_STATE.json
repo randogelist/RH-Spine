@@ -91,9 +91,9 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "SPINE_COMPILED checkpoint reached for exact conditional source overlay. No compilation obstruction remains for this request.",
-    "Published GRH anchor LFunction_eq_zero_re remains a source candidate; FRONTIER_PUBLISHED is an explicit mathematical hypothesis.",
-    "Clean exact-source finalization, complete dependency binary provenance audit, authenticated final receipt and unchanged CI binary publication remain outstanding. No frozen or sealed status."
+    "Conditional Spine work checkpoint remains verified.",
+    "Exact source commit registered in project; staging and source-tree verification pending.",
+    "Independent finalizer, trusted dependency attestation and signer authorization remain unresolved; no final pass or publication."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -341,5 +341,18 @@
       "frozen": false,
       "sealed": false
     }
+  },
+  "finalization_candidate": {
+    "status": "EXACT_SOURCE_COMMITTED_STAGING_REQUESTED",
+    "request": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalization-request.json",
+    "request_id": "FD-FC-PGRH-FINAL-0001",
+    "source_repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+    "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+    "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+    "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+    "work_checkpoint_preserved": true,
+    "finalizer_authorized": false,
+    "signer_verified": false,
+    "publication_authorized": false
   }
 }
