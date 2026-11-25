@@ -30,7 +30,14 @@
     "relay_client": "ops/bridge-brick/netcup-work-relay.py",
     "relay_live_test": "NETCUP_RELAY_HEALTH_PASS",
     "provider_amendment": "provider-proposals/NETCUP_RELAY_V1.md",
-    "relay_health_receipt": "evidence/infrastructure/NETCUP_RELAY_HEALTH_45534267794.json"
+    "relay_health_receipt": "evidence/infrastructure/NETCUP_RELAY_HEALTH_45534267794.json",
+    "provider_revision_package": {
+      "base_commit": "911540d4d2909ed1a99291b609a07e242167a61a",
+      "proposed_version": "1.1.0",
+      "patch": "provider-proposals/netcup-relay-v1.1.0/provider-v1.1.0.patch",
+      "manifest": "provider-proposals/netcup-relay-v1.1.0/manifest.json",
+      "status": "PREPARED_NOT_ADOPTED"
+    }
   },
   "release_lane": {
     "requires_netcup_final_pass": true,
@@ -76,7 +83,7 @@
   ],
   "obstructions": [
     "Fresh live inventory confirms the dedicated worker, Bubblewrap, activation, socket and all nine mapped mounts absent; administrator provisioning is required.",
-    "Provider amendment adoption and exact downstream sync pending.",
+    "Complete provider v1.1.0 patch prepared on RH-Spine; explicit provider-owner adoption and downstream Sync Workflow still required.",
     "Read-only mounts and actual worker smoke have not been tested; automatic privileged remount from runner-owned cache is not yet approved or implemented. Worker fails closed when read-only mounts are missing.",
     "Generalized incremental batch submission and finalizer/publication remain pending.",
     "No Netcup work/final pass or proof publication for TEST000001."

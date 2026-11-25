@@ -1,0 +1,72 @@
+{
+  "schema": "workflow-provider-revision-proposal-v1",
+  "repository": "randogelist/workflows-paradise",
+  "base_commit": "911540d4d2909ed1a99291b609a07e242167a61a",
+  "target_version": "1.1.0",
+  "status": "PREPARED_NOT_ADOPTED",
+  "files": [
+    {
+      "path": "README.md",
+      "base_git_blob": "feb6f83b11200685efd04841c4c857e6a227ea8d"
+    },
+    {
+      "path": "GPT.txt",
+      "base_git_blob": "f83cc67aba891934969accd00bd387cb3c901c1b"
+    },
+    {
+      "path": "INDEX-WORTHY.txt",
+      "base_git_blob": "5cce27b9840e6c8544a033033c1ce9c3bfead6d9"
+    },
+    {
+      "path": "WORKFLOW_SPECIFICATION.txt",
+      "base_git_blob": "d5f3ccc02b2bd2d4685ebd2fa73171b04f819cc1"
+    },
+    {
+      "path": "CURRENT_STATE.json",
+      "base_git_blob": "064c83a4fb2d388ec132789a8a744637bde1208f"
+    },
+    {
+      "path": "VERSION",
+      "base_git_blob": "3eefcb9dd5b38e2c1dc061052455dd97bcd51e6c"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "base_git_blob": "5b01487026f38a16c1198fb478aabf07e4f97de0"
+    },
+    {
+      "path": "CUSTOM_INSTRUCTION_SNIPPET.txt",
+      "base_git_blob": "2b287ce2e814fbb612b947374ed6c506940066a3"
+    },
+    {
+      "path": "provider/NETCUP_BINARY_PROTOCOL.md",
+      "base_git_blob": "782b0a12d75e8d908f6f4aac5c31fd79e5e38282"
+    },
+    {
+      "path": "provider/COMMANDS.md",
+      "base_git_blob": "0c613b5d7b8c5dceffb4660a92e286d3edf98119"
+    },
+    {
+      "path": "templates/WORKFLOW_PROVIDER.json",
+      "base_git_blob": "823e428cf352c3f87ea4a766d8fe9a56a61c1630"
+    },
+    {
+      "path": ".github/workflows/validate-provider.yml",
+      "base_git_blob": "fe20c796318abe09d64181bdfa2cba9aa0447a06"
+    }
+  ],
+  "unchanged_status_lattice": [
+    "SOURCE_CANDIDATE",
+    "NETCUP_WORK_PASS",
+    "TRIGGER_READY",
+    "NETCUP_FINAL_PASS",
+    "CI_PUBLISHED_BINARY",
+    "FROZEN_UNCONDITIONAL",
+    "SPINE_FRAGMENT_VERIFIED",
+    "SPINE_SEALED"
+  ],
+  "goal_change": false,
+  "evidence_promotion": false,
+  "provider_mutation": false,
+  "explicit_sync_required": true,
+  "validation": "STATIC_CONSISTENCY_ONLY_GIT_APPLY_NOT_RUN"
+}
