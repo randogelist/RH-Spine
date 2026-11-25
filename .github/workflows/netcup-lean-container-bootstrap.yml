@@ -1,0 +1,81 @@
+name: "[NETCUP][LEAN-CONTAINER][BOOTSTRAP][NO-PROOF-COMPILE]"
+run-name: "[NETCUP][LEAN-CONTAINER][BOOTSTRAP][NO-PROOF-COMPILE] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-persistent-lean-container'
+    paths:
+      - 'NETCUP_LEAN_CONTAINER_BOOTSTRAP_REQUEST.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-persistent-lean-container-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    name: "Build once and switch the persistent Netcup Lean service into Docker"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 120
+    env:
+      NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
+      NETCUP_CONTAINER_MIN_FREE_BYTES: '16106127360'
+    steps:
+      - name: Checkout exact bootstrap revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Validate explicit bootstrap request
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s NETCUP_LEAN_CONTAINER_BOOTSTRAP_REQUEST.json
+          python3 - <<'PY'
+          import json
+          request = json.load(open('NETCUP_LEAN_CONTAINER_BOOTSTRAP_REQUEST.json'))
+          assert request['schema'] == 'netcup-lean-container-bootstrap-request-v1', request
+          assert request['enabled'] is True, request
+          assert request['host'] == 'v2202607376101477840', request
+          assert request['container_name'] == 'netcup-lean-workbench', request
+          assert request['lean_toolchain'] == 'leanprover/lean4:v4.33.1', request
+          print('BOOTSTRAP_REQUEST=VALID')
+          PY
+
+      - name: Build persistent image and switch gateway container
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ops/netcup-lean-container/ensure-container.sh
+
+      - name: Verify no per-request container lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          result=ci-results/netcup-lean-container-bootstrap/result.json
+          test -s "$result"
+          python3 - "$result" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1]))
+          assert result['status'] == 'PASS', result
+          assert result['new_container_per_request'] is False, result
+          assert result['github_request_model'] == 'HTTP_TO_EXISTING_CONTAINER', result
+          print('PERSISTENT_CONTAINER_CONTRACT=PASS')
+          print('GITHUB_JOB_PROOF_COMPILATION=NONE')
+          PY
+
+      - name: Preserve bootstrap evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-persistent-lean-container-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-lean-container-bootstrap/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,59 @@
+{
+  "schema": "netcup-lean-workbench-profile-v1",
+  "profile_id": "NETCUP_PERSISTENT_LEAN_WORKBENCH",
+  "repository": "randogelist/RH-Spine",
+  "patch_branch": "patch/netcup-persistent-lean-container",
+  "host": "v2202607376101477840",
+  "current_backend": {
+    "kind": "PERSISTENT_HOST_SERVICE",
+    "service_root": "/home/ghrunner/netcup-gpt-endpoint",
+    "work_root": "/home/ghrunner/netcup-gpt-endpoint/work",
+    "cache_root": "/home/ghrunner/netcup-gpt-endpoint/cache",
+    "status": "ACTIVE"
+  },
+  "requested_backend": {
+    "kind": "PERSISTENT_DOCKER_CONTAINER",
+    "container_name": "netcup-lean-workbench",
+    "image_tag": "randogelist/netcup-lean-workbench:lean-4.33.1-v1",
+    "restart_policy": "unless-stopped",
+    "gateway_bind": "127.0.0.1:19433",
+    "gateway_mount": "/home/ghrunner/netcup-gpt-endpoint:/gateway",
+    "runner_sources_mount": "/srv/rh-spine-runners:/srv/rh-spine-runners:ro",
+    "workbench_mount": "/home/ghrunner/netcup-lean-workbench:/workbench",
+    "ci_request_model": "HTTP_REQUEST_TO_EXISTING_CONTAINER_SERVICE",
+    "new_container_per_request": false,
+    "status": "BLOCKED_PENDING_HOST_PRECONDITIONS"
+  },
+  "observed_blockers": [
+    {
+      "id": "DOCKER_SOCKET_PERMISSION",
+      "detail": "ghrunner is not a member of the docker group and cannot access /var/run/docker.sock."
+    },
+    {
+      "id": "ROOT_VOLUME_FULL",
+      "detail": "The 503 GiB root filesystem had approximately 3.4 GiB available at the capability probe."
+    },
+    {
+      "id": "ROOTLESS_DOCKER_NOT_READY",
+      "detail": "Subordinate IDs exist, but newuidmap, newgidmap, slirp4netns, fuse-overlayfs, user lingering, and the rootless daemon socket are unavailable."
+    },
+    {
+      "id": "PRIVILEGE_SECRET_UNAVAILABLE",
+      "detail": "The NETCUP_ROOT_PASSWORD Actions secret was empty in the last bootstrap context; the disclosed password must not be reused."
+    }
+  ],
+  "persistent_packages": {
+    "root": "/home/ghrunner/netcup-lean-workbench/endpoints",
+    "last_good_root": "/home/ghrunner/netcup-lean-workbench/last-good",
+    "package_kind": "THIN_ENDPOINT_IMPORT_SURFACE",
+    "github_upload_threshold_bytes": 1500000000,
+    "oversize_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_HASHED_POINTER",
+    "small_package_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_GITHUB_ARTIFACT"
+  },
+  "execution_policy": {
+    "github_workflow_invokes_lean": false,
+    "netcup_service_invokes_lean": true,
+    "no_local_fallback": true,
+    "evidence_ceiling": "NETCUP_WORK_PASS_PACKAGE"
+  }
+}

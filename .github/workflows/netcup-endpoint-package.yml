@@ -1,0 +1,62 @@
+name: "[NETCUP][LEAN-WORKBENCH][PACKAGE][NO-LEAN]"
+run-name: "[NETCUP][LEAN-WORKBENCH][PACKAGE][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-persistent-lean-container'
+    paths:
+      - '.github/workflows/netcup-endpoint-package.yml'
+      - 'ops/netcup-lean-workbench/freeze-work-pass.sh'
+      - 'NETCUP_LEAN_WORKBENCH_PROFILE.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-lean-workbench-package
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: "Package existing compiled endpoint without rebuilding"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 30
+    env:
+      NETCUP_REQUEST_ID: NSEB-ENDPOINTS-WORK-0001
+      GITHUB_UPLOAD_LIMIT_BYTES: '1500000000'
+    steps:
+      - name: Checkout exact packaging revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Freeze the already-compiled Netcup endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          bash ops/netcup-lean-workbench/freeze-work-pass.sh "$NETCUP_REQUEST_ID"
+
+      - name: Verify packaging did not execute Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          summary="ci-results/netcup-lean-package/$NETCUP_REQUEST_ID/summary.txt"
+          test -s "$summary"
+          grep -Fx 'LEAN_EXECUTION=NONE_PACKAGING_ONLY' "$summary"
+          grep -Fx 'CLASSIFICATION=NETCUP_WORK_PASS_PACKAGE' "$summary"
+          cat "$summary"
+
+      - name: Publish thin bundle or local pointer according to size
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-lean-endpoint-package-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-lean-package/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
