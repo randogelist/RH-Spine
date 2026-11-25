@@ -36,7 +36,7 @@ transport. This alternative is a proposal only, not deployed.
 
 `ops/bridge-brick/netcup-client.py` uses only the authenticated loopback API.
 It supports health, status, result and log. Submitting a work-pass requires
-an explicit --submit option and a JSON request already staged on Netcup.
+the submit command with explicit --authorize-work-pass and a JSON request pointing to source already staged on Netcup.
 The client does not copy or execute source, invoke SSH, or invoke Lean/Lake.
 The API's old full-project work-pass operation can call lake update and is
 not the final incremental implementation. No request has been submitted.
@@ -84,3 +84,5 @@ Proposed operations (not yet implemented):
 Only the first two steps are infrastructure tests. The first two are not
 yet executed. Do not activate the dormant release workflow until the
 canonical envelope verifier and immutable finalizer are integrated.
+
+The envelope verifier additionally reads the exact checked-out Git commit/tree using read-only Git commands. It authenticates the raw receipt using the proposed HMAC-SHA256 convention and checks the original compressed archive, regular binary members, and source pins. It has not yet been exercised against a genuine Netcup final receipt. OCI and mirror checks are separate pending release gates; the dormant YAML cannot publish or tag while blocked.

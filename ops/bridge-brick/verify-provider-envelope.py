@@ -9,6 +9,7 @@ import hmac
 import json
 import pathlib
 import re
+import subprocess
 import sys
 import tarfile
 
@@ -59,7 +60,7 @@ def verify(receipt_path, signature_path, bundle, key, contract, source):
     need(len(key) >= 32 and HEX64.fullmatch(sig), "invalid signing key/signature")
     need(hmac.compare_digest(hmac.new(key, raw, hashlib.sha256).hexdigest(), sig), "receipt authentication failed")
     r = json.loads(raw)
-    need(contract.get("enabled") is True, "release contract not enabled")
+    need(contract.get("schema") == "bridge-provider-envelope-contract-candidate-v1" and contract.get("enabled") is True, "release contract not enabled")
     need(r.get("schema") == "netcup-final-pass-receipt-v1" and r.get("result") == "PASS", "not a final-pass receipt")
     for field in ("receipt_id", "repository", "branch", "source_commit", "source_tree", "toolchain", "lake_manifest_sha256", "mathlib_revision", "target_module", "theorem", "exact_type", "source_endpoint", "destination_endpoint", "bundle_sha256", "bundle_bytes"):
         need(field in contract and r.get(field) == contract[field], "contract mismatch: " + field)
@@ -68,7 +69,15 @@ def verify(receipt_path, signature_path, bundle, key, contract, source):
     for field in ("bundle_sha256", "lake_manifest_sha256"):
         need(HEX64.fullmatch(r[field]), "invalid hash")
     need(isinstance(r["bundle_bytes"], int) and 0 < r["bundle_bytes"] <= 2 * 1024**3, "bundle exceeds thin-release limit")
-    need(isinstance(r.get("axioms"), list) and set(r["axioms"]) <= STANDARD, "nonstandard or unknown axiom dependency")
+    need(isinstance(r.get("axioms"), list) and all(isinstance(x, str) for x in r["axioms"]) and set(r["axioms"]) <= STANDARD, "nonstandard or unknown axiom dependency")
+    for field in ("source_endpoint", "destination_endpoint", "theorem", "exact_type", "target_module", "repository", "branch", "mathlib_revision", "toolchain"):
+        need(isinstance(r[field], str) and r[field].strip(), "missing canonical field: " + field)
+    def git(*args):
+        return subprocess.run(["git", "-C", str(source), *args], check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120).stdout.strip()
+    need(git("rev-parse", "--show-toplevel") == str(source.resolve()), "source root is not Git checkout root")
+    need(git("rev-parse", "HEAD") == r["source_commit"], "checked-out Git commit mismatch")
+    need(git("rev-parse", "HEAD^{tree}") == r["source_tree"], "checked-out Git tree mismatch")
+    need(not git("status", "--porcelain", "--untracked-files=all"), "source checkout is dirty")
     need(contract.get("exact_adjacent_signature_reviewed") is True and contract.get("no_unresolved_premise_reviewed") is True, "bridge review gate missing")
     src = inventory(r["source_files"])
     binaries = inventory(r["binary_members"], binary=True)
@@ -82,6 +91,7 @@ def verify(receipt_path, signature_path, bundle, key, contract, source):
     need(any(x.endswith(".olean") for x in binaries) and any(x.endswith(".ilean") for x in binaries), "incomplete Lean binary inventory")
     # No extraction. Reject nonregular files, duplicate paths and unlisted binaries.
     seen = set()
+    seen_regular = set()
     total = 0
     with tarfile.open(bundle, "r:gz") as archive:
         for member in archive:
@@ -96,6 +106,7 @@ def verify(receipt_path, signature_path, bundle, key, contract, source):
             if member.isdir():
                 continue
             need(member.isfile(), "nonregular archive member: " + name)
+            seen_regular.add(name)
             total += member.size
             need(total <= 4 * 1024**3, "archive expanded size limit")
             if name.startswith("lib/lean/"):
@@ -104,7 +115,7 @@ def verify(receipt_path, signature_path, bundle, key, contract, source):
                 need(stream is not None, "missing member stream")
                 with stream:
                     need(digest_stream(stream) == binaries[name], "binary member mismatch: " + name)
-    need(set(binaries) <= seen, "missing archive binary member")
+    need(set(binaries) <= seen_regular, "missing regular archive binary member")
     return {"status": "STATIC_ENVELOPE_PASS", "receipt_sha256": hashlib.sha256(raw).hexdigest(), "bundle_sha256": r["bundle_sha256"], "source_commit": r["source_commit"], "theorem": r["theorem"], "classification_ceiling": "STATIC_RECEIPT_VERIFICATION_ONLY", "lean_execution": "NONE"}
 
 def main():
@@ -118,6 +129,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, tarfile.TarError) as e:
+    except (OSError, ValueError, KeyError, TypeError, tarfile.TarError, subprocess.SubprocessError) as e:
         print("STATIC_ENVELOPE_BLOCKED:", type(e).__name__, str(e), file=sys.stderr)
         sys.exit(1)
