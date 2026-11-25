@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "FIXED_RELAY_STATIC_PASS_ADMIN_DEPLOYMENT_REQUIRED",
+  "status": "ADMIN_INSTALLER_STAGED_ADMIN_EXECUTION_REQUIRED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -82,7 +82,7 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Fresh live inventory confirms the dedicated worker, Bubblewrap, activation, socket and all nine mapped mounts absent; administrator provisioning is required.",
+    "The exact administrator installer is staged on Netcup. Authorized administrator must copy to a root-owned directory, check pinned digest and review before execution. No administrator execution receipt.",
     "Complete provider v1.1.0 patch prepared on RH-Spine; explicit provider-owner adoption and downstream Sync Workflow still required.",
     "Read-only mounts and actual worker smoke have not been tested; automatic privileged remount from runner-owned cache is not yet approved or implemented. Worker fails closed when read-only mounts are missing.",
     "Generalized incremental batch submission and finalizer/publication remain pending.",
@@ -153,6 +153,14 @@
           "embedded_components": 6,
           "synthetic_checks": 8,
           "live_deployment_status": "NOT_READY"
+        },
+        "admin_handoff_stage": {
+          "status": "ADMIN_INSTALLER_STAGED_AS_DATA",
+          "installer_path": "/home/ghrunner/netcup-spines/preflight/admin-handoff/1c73f1c8307f3f1adc4029d5fe1c2fd16c666383/provision-test000001-admin-v2.py",
+          "installer_git_blob": "1c73f1c8307f3f1adc4029d5fe1c2fd16c666383",
+          "installer_sha256": "2e7e12f4bcceaf643f8dc6a31bf22a41576bf09af06d0d32a425f203fb44514e",
+          "receipt": "evidence/infrastructure/NETCUP_ADMIN_HANDOFF_STAGE_45536475791.json",
+          "execution": "NOT_RUN"
         }
       }
     }
