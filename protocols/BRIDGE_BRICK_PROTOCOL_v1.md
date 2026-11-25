@@ -84,7 +84,7 @@ checkout the exact source commit
 inspect an already-built OCI image
 run the image's non-compiling verification entrypoint
 verify hashes and receipts
-package the already-compiled brick
+copy the unchanged Netcup-produced bundle (no recompression or regeneration)
 upload artifacts
 download the uploaded artifact for mirror verification
 write a promotion candidate receipt
@@ -374,9 +374,9 @@ CI must fail closed on any mismatch. It verifies:
 6. theorem-type, axiom-report, import-closure, dependency, and compiler-log
    hashes match the Netcup final receipt;
 7. statement status and requested tag prefix are compatible;
-8. the output artifact is deterministic and content-addressed.
+8. the original Netcup bundle digest and byte length match its authenticated receipt; the Actions wrapper must not change those bytes.
 
-CI then packages and uploads the already-built thin brick. The upload artifact
+CI publishes the unchanged Netcup bundle. The upload artifact
 ID and GitHub digest are recorded in a CI receipt.
 
 ## 12. Artifact mirror contract
@@ -458,6 +458,8 @@ unconditional/<spine-id>/<root-id>/<short-brick-digest>
 A bare `unconditional` tag is forbidden for a theorem whose statement still has
 scientific hypotheses or certificate parameters.
 
+Under the pinned provider, `FROZEN_UNCONDITIONAL` requires the exact registered adjacent signature A_i → A_(i+1), the canonical endpoint constants, no additional unresolved premise, and matching final-pass/publication evidence. Visible source-node hypotheses in an exact implication do not disqualify that bridge. A certificate-conditional result with extra premises may be registered as a candidate but must not count as a frozen bridge or close the chain.
+
 The tag points to the exact source commit that received the Netcup final pass.
 The compiled commit is never mutated merely to add binary metadata.
 
@@ -529,3 +531,7 @@ PROTOCOL_SOURCE_PREPARED
 
 It does not compile a bridge, build an image, publish an artifact, freeze a
 branch, or seal a Spine.
+
+## 19. Provider compatibility and activation gate
+
+The exact authority is `randogelist/workflows-paradise@911540d4d2909ed1a99291b609a07e242167a61a` for the NSE-B observer. `SPINAL_COMPOSABLE_BINARY_V1` remains the canonical publication envelope: `receipt.json`, `receipt.hmac`, and `bundle.tar.gz`. A thin OCI image is an additional carrier, not a substitute for the authenticated archive. Keep the final receipt external to the archive it authenticates to avoid a circular digest. The existing dormant release YAML is blocked pending authenticated-envelope integration, exact-source checkout separation, OCI validation, and mirror verification. Do not activate or tag from it. See `protocols/DIRECT_NETCUP_WORK_LANE_v1.md` and the static envelope verifier.

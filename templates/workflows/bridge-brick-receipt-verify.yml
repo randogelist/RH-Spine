@@ -1,3 +1,5 @@
+# ACTIVATION BLOCKED: historical draft; see protocol section 19.
+# Provider requires unchanged Netcup archive and authenticated receipt.
 # Dormant template: copy into .github/workflows only when a protected release
 # lane is intentionally enabled. Keeping it under templates prevents CI during
 # ordinary bridge assembly.
@@ -36,6 +38,10 @@ jobs:
       brick_sha256: ${{ steps.resolve.outputs.brick_sha256 }}
       mirror_relative_path: ${{ steps.resolve.outputs.mirror_relative_path }}
     steps:
+      - name: Fail closed until canonical provider envelope is integrated
+        run: |
+          echo 'RELEASE_TEMPLATE_BLOCKED_PENDING_PROVIDER_ENVELOPE_INTEGRATION'
+          exit 1
       - name: Checkout exact release-control revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

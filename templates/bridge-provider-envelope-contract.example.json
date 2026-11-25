@@ -1,0 +1,21 @@
+{
+  "schema": "bridge-provider-envelope-contract-candidate-v1",
+  "enabled": false,
+  "receipt_id": "FILL_FROM_NETCUP_FINALIZER",
+  "repository": "randogelist/Navier-Stokes-Fefferman-B",
+  "branch": "FILL_AUTHENTICATED_BRANCH",
+  "source_commit": null,
+  "source_tree": null,
+  "toolchain": null,
+  "lake_manifest_sha256": null,
+  "mathlib_revision": null,
+  "target_module": null,
+  "theorem": null,
+  "exact_type": null,
+  "source_endpoint": null,
+  "destination_endpoint": null,
+  "bundle_sha256": null,
+  "bundle_bytes": null,
+  "exact_adjacent_signature_reviewed": false,
+  "no_unresolved_premise_reviewed": false
+}

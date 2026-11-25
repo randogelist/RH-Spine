@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "PROTOCOL_SOURCE_FROZEN_CANDIDATE",
+  "status": "PROTOCOL_SOURCE_FROZEN_CANDIDATE_ACTIVATION_BLOCKED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -15,16 +15,26 @@
       "RESTRICTED_SSH_TUNNEL"
     ],
     "push_triggered_ci_during_assembly": false,
-    "github_ci_lean_compilation": false
+    "github_ci_lean_compilation": false,
+    "direct_transport_status": "NOT_VERIFIED_DIRECTLY",
+    "existing_loopback_client": "ops/bridge-brick/netcup-client.py",
+    "github_runner_courier_during_assembly": false
   },
   "release_lane": {
     "requires_netcup_final_pass": true,
     "requires_prebuilt_binary_brick": true,
     "requires_prebuilt_oci_image": true,
-    "ci_role": "RECEIPT_HASH_VERIFICATION_PACKAGING_PUBLICATION_ONLY",
+    "ci_role": "AUTHENTICATED_RECEIPT_AND_UNCHANGED_ARCHIVE_PUBLICATION_ONLY",
     "requires_github_artifact_download_roundtrip": true,
     "requires_verified_netcup_mirror": true,
-    "tag_after_mirror_only": true
+    "tag_after_mirror_only": true,
+    "template_activation": "BLOCKED_PENDING_INTEGRATION",
+    "canonical_provider_envelope": [
+      "receipt.json",
+      "receipt.hmac",
+      "bundle.tar.gz"
+    ],
+    "static_envelope_verifier": "ops/bridge-brick/verify-provider-envelope.py"
   },
   "schemas": [
     "schemas/bridge-brick-v1.schema.json",
@@ -51,5 +61,11 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != BRIDGE_CLOSED",
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != NETCUP_FINAL_PASS",
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
+  ],
+  "obstructions": [
+    "No verified direct external SSH/HTTP connector; no routine Actions fallback authorized.",
+    "Existing API requires server-staged paths and runs full-project work passes; direct upload and incremental workspace operation remain unimplemented.",
+    "Netcup finalizer, signing convention, OCI access and corrected CI mirror/promotion wiring must be validated before activation.",
+    "Observer node and bridge registries are empty; no exact bridge release is eligible."
   ]
 }
