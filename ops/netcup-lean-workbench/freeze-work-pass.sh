@@ -6,7 +6,7 @@ SERVICE_ROOT="${NETCUP_GPT_ROOT:-/home/ghrunner/netcup-gpt-endpoint}"
 WORKBENCH_ROOT="${NETCUP_LEAN_WORKBENCH_ROOT:-/home/ghrunner/netcup-lean-workbench}"
 GITHUB_UPLOAD_LIMIT_BYTES="${GITHUB_UPLOAD_LIMIT_BYTES:-1500000000}"
 OUT_ROOT="${GITHUB_WORKSPACE:-$PWD}/ci-results/netcup-lean-package/$REQUEST_ID"
-PACKAGE_SCHEMA_VERSION="v2"
+PACKAGE_SCHEMA_VERSION="v3"
 
 case "$REQUEST_ID" in
   ''|*[!A-Za-z0-9._-]*) echo "invalid request id" >&2; exit 20 ;;
@@ -88,7 +88,7 @@ compiled = sorted(
     if p.is_file() and p.suffix in {".olean", ".ilean"}
 )
 manifest = {
-    "schema": "netcup-lean-endpoint-package-v2",
+    "schema": "netcup-lean-endpoint-package-v3",
     "package_id": package_id,
     "request_id": result["request_id"],
     "classification": "NETCUP_WORK_PASS_PACKAGE",
@@ -110,6 +110,7 @@ manifest = {
         "archive_owner": 0,
         "archive_group": 0,
         "zstd_threads": 1,
+        "checksum_sidecar_uses_bundle_basename": True,
         "package_id_is_immutable": True,
     },
     "non_implications": [
@@ -132,7 +133,13 @@ PY
   # Fixed metadata and one zstd thread make the endpoint bundle reproducible.
   tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner \
     -I 'zstd -T1 -19 --no-progress' -cf "$staging_bundle" -C "$stage" .
-  sha256sum "$staging_bundle" > "$staging_sha"
+
+  # The sidecar records only the bundle basename, so the package remains valid
+  # after its staging directory is atomically renamed to the immutable location.
+  (
+    cd "$staging_root"
+    sha256sum "$(basename "$staging_bundle")" > "$(basename "$staging_sha")"
+  )
 
   # Publish atomically. An existing package ID may never be overwritten.
   if [[ -e "$package_root" ]]; then
@@ -155,9 +162,10 @@ if [[ -d "$package_root" ]]; then
   python3 - "$manifest" "$package_id" "$result_sha" <<'PY'
 import json, sys
 manifest = json.load(open(sys.argv[1]))
-assert manifest["schema"] == "netcup-lean-endpoint-package-v2", manifest
+assert manifest["schema"] == "netcup-lean-endpoint-package-v3", manifest
 assert manifest["package_id"] == sys.argv[2], manifest
 assert manifest["result_json_sha256"] == sys.argv[3], manifest
+assert manifest["reproducibility"]["checksum_sidecar_uses_bundle_basename"] is True, manifest
 assert manifest["reproducibility"]["package_id_is_immutable"] is True, manifest
 PY
   package_action="REUSED_IMMUTABLE_PACKAGE"
@@ -191,7 +199,7 @@ python3 - "$OUT_ROOT/publish-decision.json" "$publish_mode" "$bundle" \
 import datetime, json, pathlib, sys
 out, mode, local_path, size, sha, limit, package_id, action = sys.argv[1:]
 payload = {
-    "schema": "netcup-size-aware-publication-v2",
+    "schema": "netcup-size-aware-publication-v3",
     "package_id": package_id,
     "package_action": action,
     "publish_mode": mode,
