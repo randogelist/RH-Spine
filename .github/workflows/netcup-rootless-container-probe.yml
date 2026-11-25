@@ -1,0 +1,62 @@
+name: "[NETCUP][LEAN-CONTAINER][ROOTLESS-PROBE][NO-LEAN]"
+run-name: "[NETCUP][LEAN-CONTAINER][ROOTLESS-PROBE][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-persistent-lean-container'
+    paths:
+      - '.github/workflows/netcup-rootless-container-probe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: "Probe rootless Docker feasibility"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 5
+    steps:
+      - name: Inspect prerequisites without mutating host
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-rootless-container-probe"
+          mkdir -p "$out"
+
+          {
+            echo "user=$(id -un)"
+            echo "uid=$(id -u)"
+            echo "groups=$(id -nG)"
+            echo "xdg_runtime_dir=${XDG_RUNTIME_DIR:-}"
+            echo "docker_host=${DOCKER_HOST:-}"
+            echo "systemd_user=$(systemctl --user is-system-running 2>&1 || true)"
+            echo "loginctl_linger=$(loginctl show-user "$(id -un)" -p Linger 2>&1 || true)"
+            echo "subuid=$(grep '^ghrunner:' /etc/subuid 2>/dev/null || true)"
+            echo "subgid=$(grep '^ghrunner:' /etc/subgid 2>/dev/null || true)"
+            for cmd in dockerd-rootless-setuptool.sh dockerd-rootless.sh rootlesskit newuidmap newgidmap slirp4netns fuse-overlayfs unshare; do
+              echo "$cmd=$(command -v "$cmd" || true)"
+            done
+            echo "user_socket=$(ls -l /run/user/$(id -u)/docker.sock 2>&1 || true)"
+            echo "root_socket=$(ls -l /var/run/docker.sock 2>&1 || true)"
+            echo "lean_execution=NONE"
+          } | tee "$out/probe.txt"
+
+          if DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock" docker version \
+              > "$out/rootless-docker-version.txt" 2>&1; then
+            echo "ROOTLESS_DOCKER=READY" | tee "$out/result.txt"
+          else
+            echo "ROOTLESS_DOCKER=NOT_READY" | tee "$out/result.txt"
+          fi
+          echo "LEAN_EXECUTION=NONE" | tee -a "$out/result.txt"
+
+      - name: Preserve rootless probe evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-rootless-container-probe-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-rootless-container-probe/
+          if-no-files-found: error
+          retention-days: 30
