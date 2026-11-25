@@ -1,0 +1,26 @@
+{
+  "base_branch": "patch/netcup-persistent-lean-container",
+  "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
+  "branch": "patch/netcup-published-rightzf-cache-recheckout",
+  "evidence_promotion": false,
+  "provider": {
+    "id": "PUBLISHED_RIGHTZF_PREMISE_FREE",
+    "revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+    "root": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis",
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "repository": "randogelist/RH-Spine",
+  "schema": "netcup-rightzf-cache-recheckout-state-v1",
+  "status": "BOOTSTRAP_COMMIT_PREPARED",
+  "test_contract": {
+    "cache_get": false,
+    "docker": false,
+    "fresh_source_checkout": true,
+    "github_ci_compilation": false,
+    "lake_build": false,
+    "lake_update": false,
+    "lean_execution": "NETCUP_CRON_WORKER_ONLY",
+    "provider_build_metadata_must_remain_unchanged": true,
+    "reuse_existing_lake_build": true
+  }
+}
