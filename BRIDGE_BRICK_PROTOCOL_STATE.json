@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "REPAIR_0002_AUTHORIZED_RELEASE_PREPARED",
+  "status": "REPAIR_0002_EXPLICIT_WORK_RELAY_REQUESTED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -91,8 +91,8 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "Exact repair authorized. Verify parent retained bytes and stage revised source, then submit request 0002 to independent Netcup service.",
-    "Integrated Spine compile and axiom reports not yet verified."
+    "Retained Statements binary bytes verified and corrected source staged. Await terminal result of explicitly authorized work 0002.",
+    "No integrated proof pass or final certification yet."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -265,7 +265,7 @@
     "repair_candidate": {
       "request_id": "FD-FC-PGRH-WORK-0002",
       "manifest": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/repair-candidate.json",
-      "status": "AUTHORIZED_RELEASE_PREPARED_NOT_STAGED",
+      "status": "HOST_MANAGEMENT_STAGED_REUSE_BYTES_VERIFIED_RELAY_REQUESTED",
       "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
       "statement_module_reuse_candidate": true,
       "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
@@ -298,7 +298,9 @@
         },
         "require_exact_binary_reuse": true
       },
-      "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/authorization-v2.json"
+      "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/authorization-v2.json",
+      "staging_receipt": "evidence/infrastructure/NETCUP_AUTHORIZED_REPAIR_STAGE_45540367486.json",
+      "dispatch": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/dispatch-authorized-work-0002.json"
     }
   }
 }

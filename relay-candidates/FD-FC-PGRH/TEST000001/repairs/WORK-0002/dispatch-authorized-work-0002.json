@@ -1,0 +1,21 @@
+{
+  "schema": "netcup-explicit-fixed-work-dispatch-v1",
+  "operation": "CACHED_MODULE_WORK_PASS",
+  "request_id": "FD-FC-PGRH-WORK-0002",
+  "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+  "worker_git_blob": "9bc93f875a617d3792afd5051ada9a2d19161833",
+  "authorization_git_blob": "22b83b5627af445ce7391e4871f1247acea9f3cc",
+  "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
+  "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+  "host": "v2202607376101477840",
+  "staging_control_commit": "47e14422b10ef8bff12aeb98ab6a5b596978bd35",
+  "staging_run_id": 45540367486,
+  "explicit_user_authorization": "Compile FD-FC-PGRH-WORK-0002 on Netcup. Reuse the hash-verified Statements binary and retain strict warning checks.",
+  "allow_service_launch": false,
+  "allow_dependency_update": false,
+  "allow_finalization": false,
+  "allow_publication": false,
+  "require_statements_binary_reuse": true,
+  "warning_as_error": true
+}

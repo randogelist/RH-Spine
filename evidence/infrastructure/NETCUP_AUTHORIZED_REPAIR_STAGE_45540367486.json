@@ -1,0 +1,38 @@
+{
+  "authorization_git_blob": "22b83b5627af445ce7391e4871f1247acea9f3cc",
+  "control_commit": "47e14422b10ef8bff12aeb98ab6a5b596978bd35",
+  "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+  "finalized": false,
+  "github_run_id": "45540367486",
+  "host": "v2202607376101477840",
+  "host_manager_registration": "* * * * * /usr/bin/python3 -I /home/ghrunner/netcup-spines/cached-mode/TEST000001-authorized-v2/ensure-host-service.py >> /home/ghrunner/netcup-spines/cached-mode/TEST000001-authorized-v2/manager.log 2>&1",
+  "job_started_manager": false,
+  "job_started_service": false,
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "old_crontab_preserved": true,
+  "parent_binary_bytes_verified": {
+    "Statements.ilean": {
+      "bytes": 2968,
+      "sha256": "28885e73e23cfc48a368941fb40b8c7b38dd01863bcae41fb3e0739e670c0df3"
+    },
+    "Statements.olean": {
+      "bytes": 20712,
+      "sha256": "46452003ce1120ed7ad1367a3856764221aaa88173e0440b03fc759861a72b53"
+    }
+  },
+  "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "published": false,
+  "rebuild_statements": false,
+  "request_id": "FD-FC-PGRH-WORK-0002",
+  "request_submitted": false,
+  "schema": "netcup-host-managed-release-staging-v1",
+  "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+  "status": "HOST_MANAGED_AUTHORIZED_RELEASE_STAGED",
+  "worker_git_blob": "9bc93f875a617d3792afd5051ada9a2d19161833",
+  "github_job_id": 138957136700,
+  "github_artifact_id": 14988498301,
+  "github_artifact_digest": "sha256:19b4d737c09b2f7cb3efb409b7236573232fe2d6c419824a0ef7ae6223abba9d",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false
+}
