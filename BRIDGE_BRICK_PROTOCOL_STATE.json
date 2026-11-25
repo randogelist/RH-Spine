@@ -1,0 +1,55 @@
+{
+  "schema": "bridge-brick-protocol-state-v1",
+  "protocol_id": "BRIDGE_BRICK_PROTOCOL_v1",
+  "repository": "randogelist/RH-Spine",
+  "branch": "patch/bridge-brick-protocol-v1",
+  "base_branch": "patch/netcup-persistent-lean-container",
+  "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
+  "project_id": "NSE_FEFFERMAN_B_0001",
+  "spine_id": "Spine_0001",
+  "status": "PROTOCOL_SOURCE_FROZEN_CANDIDATE",
+  "development_lane": {
+    "lean_host": "NETCUP_ONLY",
+    "allowed_transports": [
+      "PERSISTENT_NETCUP_HTTP_PROTOCOL",
+      "RESTRICTED_SSH_TUNNEL"
+    ],
+    "push_triggered_ci_during_assembly": false,
+    "github_ci_lean_compilation": false
+  },
+  "release_lane": {
+    "requires_netcup_final_pass": true,
+    "requires_prebuilt_binary_brick": true,
+    "requires_prebuilt_oci_image": true,
+    "ci_role": "RECEIPT_HASH_VERIFICATION_PACKAGING_PUBLICATION_ONLY",
+    "requires_github_artifact_download_roundtrip": true,
+    "requires_verified_netcup_mirror": true,
+    "tag_after_mirror_only": true
+  },
+  "schemas": [
+    "schemas/bridge-brick-v1.schema.json",
+    "schemas/bridge-release-request-v1.schema.json",
+    "schemas/bridge-registry-entry-v1.schema.json"
+  ],
+  "static_verifier": "ops/bridge-brick/verify_bridge_brick.py",
+  "templates": [
+    "templates/bridge-brick.example.json",
+    "templates/bridge-release-request.example.json",
+    "templates/bridge-registry-entry.example.json"
+  ],
+  "evidence": {
+    "protocol_source_prepared": true,
+    "static_repository_inspection": true,
+    "lean_execution": false,
+    "netcup_work_pass": false,
+    "netcup_final_pass": false,
+    "ci_publication": false,
+    "bridge_frozen": false,
+    "spine_sealed": false
+  },
+  "non_implications": [
+    "PROTOCOL_SOURCE_FROZEN_CANDIDATE != BRIDGE_CLOSED",
+    "PROTOCOL_SOURCE_FROZEN_CANDIDATE != NETCUP_FINAL_PASS",
+    "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/randogelist/RH-Spine/schemas/bridge-release-request-v1.schema.json",
+  "title": "Lean Spine Bridge Release Request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "project_id",
+    "spine_id",
+    "bridge_id",
+    "source",
+    "brick",
+    "oci",
+    "final_receipt_sha256",
+    "publication_policy",
+    "requested_tag",
+    "expected_status",
+    "non_implications"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lean-spine-bridge-release-request-v1"
+    },
+    "status": {
+      "const": "READY_FOR_CI"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spine_id": {
+      "type": "string",
+      "pattern": "^Spine_[0-9]{4}$"
+    },
+    "bridge_id": {
+      "type": "string",
+      "pattern": "^BR[0-9]{6}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "branch"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "commit": {
+          "$ref": "#/$defs/sha1"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "brick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_path",
+        "root_path",
+        "sha256",
+        "netcup_uri"
+      ],
+      "properties": {
+        "manifest_path": {
+          "$ref": "#/$defs/safePath"
+        },
+        "root_path": {
+          "$ref": "#/$defs/safePath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "netcup_uri": {
+          "type": "string",
+          "pattern": "^netcup://lean-bricks/.+$"
+        }
+      }
+    },
+    "oci": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_ref",
+        "image_digest"
+      ],
+      "properties": {
+        "image_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_digest": {
+          "$ref": "#/$defs/sha256Digest"
+        }
+      }
+    },
+    "final_receipt_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "publication_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "github_full_bundle_max_bytes",
+        "netcup_full_copy",
+        "require_download_roundtrip",
+        "artifact_retention_days"
+      ],
+      "properties": {
+        "github_full_bundle_max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "netcup_full_copy": {
+          "const": true
+        },
+        "require_download_roundtrip": {
+          "const": true
+        },
+        "artifact_retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        }
+      }
+    },
+    "requested_tag": {
+      "type": "string",
+      "pattern": "^(?:unconditional-proof|conditional-closed|unconditional)/Spine_[0-9]{4}/(?:BR[0-9]{6}|ROOT[0-9]{4})/[0-9a-f]{12,64}$"
+    },
+    "expected_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proof_status",
+        "statement_status",
+        "evidence_status_after_publication"
+      ],
+      "properties": {
+        "proof_status": {
+          "const": "UNCONDITIONAL_LEAN_PROOF"
+        },
+        "statement_status": {
+          "enum": [
+            "PREMISE_FREE",
+            "EXPLICITLY_CONDITIONAL",
+            "CONDITIONAL_ON_EXPLICIT_CERTIFICATES"
+          ]
+        },
+        "evidence_status_after_publication": {
+          "const": "E4_PUBLISHED"
+        }
+      }
+    },
+    "non_implications": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "safePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+    }
+  }
+}

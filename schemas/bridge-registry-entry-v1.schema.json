@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/randogelist/RH-Spine/schemas/bridge-registry-entry-v1.schema.json",
+  "title": "Lean Spine Bridge Registry Entry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project_id",
+    "spine_id",
+    "bridge_id",
+    "source_commit",
+    "proof_status_tag",
+    "brick",
+    "oci",
+    "netcup_final_receipt_sha256",
+    "github_publication",
+    "netcup_mirror",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lean-spine-bridge-registry-entry-v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spine_id": {
+      "type": "string",
+      "pattern": "^Spine_[0-9]{4}$"
+    },
+    "bridge_id": {
+      "type": "string",
+      "pattern": "^BR[0-9]{6}$"
+    },
+    "source_commit": {
+      "$ref": "#/$defs/sha1"
+    },
+    "proof_status_tag": {
+      "type": "string",
+      "pattern": "^(?:unconditional-proof|conditional-closed|unconditional)/Spine_[0-9]{4}/(?:BR[0-9]{6}|ROOT[0-9]{4})/[0-9a-f]{12,64}$"
+    },
+    "brick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "manifest_sha256",
+        "netcup_uri"
+      ],
+      "properties": {
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "netcup_uri": {
+          "type": "string",
+          "pattern": "^netcup://lean-bricks/.+$"
+        }
+      }
+    },
+    "oci": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_ref",
+        "image_digest"
+      ],
+      "properties": {
+        "image_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_digest": {
+          "$ref": "#/$defs/sha256Digest"
+        }
+      }
+    },
+    "netcup_final_receipt_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "github_publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_run_id",
+        "artifact_id",
+        "artifact_name",
+        "artifact_digest",
+        "inner_bundle_sha256"
+      ],
+      "properties": {
+        "workflow_run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "artifact_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "artifact_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_digest": {
+          "$ref": "#/$defs/sha256Digest"
+        },
+        "inner_bundle_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "netcup_mirror": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "verified",
+        "verified_utc",
+        "artifact_digest_matches",
+        "inner_bundle_sha256_matches"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "pattern": "^netcup://github-artifacts/.+$"
+        },
+        "verified": {
+          "const": true
+        },
+        "verified_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "artifact_digest_matches": {
+          "const": true
+        },
+        "inner_bundle_sha256_matches": {
+          "const": true
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proof_status",
+        "statement_status",
+        "evidence_status",
+        "registry_status"
+      ],
+      "properties": {
+        "proof_status": {
+          "const": "UNCONDITIONAL_LEAN_PROOF"
+        },
+        "statement_status": {
+          "enum": [
+            "PREMISE_FREE",
+            "EXPLICITLY_CONDITIONAL",
+            "CONDITIONAL_ON_EXPLICIT_CERTIFICATES"
+          ]
+        },
+        "evidence_status": {
+          "const": "E4_PUBLISHED"
+        },
+        "registry_status": {
+          "const": "ACTIVE_IMMUTABLE"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

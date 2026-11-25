@@ -1,0 +1,38 @@
+{
+  "schema": "lean-spine-bridge-registry-entry-v1",
+  "project_id": "NSE_FEFFERMAN_B_0001",
+  "spine_id": "Spine_0001",
+  "bridge_id": "BR000109",
+  "source_commit": "0000000000000000000000000000000000000000",
+  "proof_status_tag": "unconditional-proof/Spine_0001/BR000109/000000000000",
+  "brick": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "netcup_uri": "netcup://lean-bricks/NSE_FEFFERMAN_B_0001/Spine_0001/BR000109/sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "oci": {
+    "image_ref": "local/netcup-bridge-brick:Spine_0001-BR000109",
+    "image_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "netcup_final_receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "github_publication": {
+    "workflow_run_id": 1,
+    "artifact_id": 1,
+    "artifact_name": "Spine_0001-BR000109-000000000000-000000000000.tar.zst",
+    "artifact_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "inner_bundle_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "netcup_mirror": {
+    "uri": "netcup://github-artifacts/randogelist__RH-Spine/bridge-bricks/Spine_0001/BR000109/1-sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "verified": true,
+    "verified_utc": "2026-11-25T00:00:00Z",
+    "artifact_digest_matches": true,
+    "inner_bundle_sha256_matches": true
+  },
+  "status": {
+    "proof_status": "UNCONDITIONAL_LEAN_PROOF",
+    "statement_status": "EXPLICITLY_CONDITIONAL",
+    "evidence_status": "E4_PUBLISHED",
+    "registry_status": "ACTIVE_IMMUTABLE"
+  }
+}
