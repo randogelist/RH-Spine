@@ -7,7 +7,7 @@
   "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
   "project_id": "NSE_FEFFERMAN_B_0001",
   "spine_id": "Spine_0001",
-  "status": "NETCUP_WORK_FAILED_FIRST_COMPILER_OBSTRUCTION",
+  "status": "REPAIR_0002_AUTHORIZED_RELEASE_PREPARED",
   "development_lane": {
     "lean_host": "NETCUP_ONLY",
     "allowed_transports": [
@@ -91,9 +91,8 @@
     "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
   ],
   "obstructions": [
-    "First genuine Netcup work attempt returned FAILED: ConditionalSpine.lean:41 style.haveILetI linter treated as error; Statements compiled successfully; Audit not reached.",
-    "Minimal linter-directed repair candidate prepared as a new immutable request. Exact request 0001 remains terminal and must not be retried with changed bytes; request 0002 needs explicit authorization.",
-    "No Netcup work pass for integrated Spine, no theorem axiom audit, no final receipt or publication."
+    "Exact repair authorized. Verify parent retained bytes and stage revised source, then submit request 0002 to independent Netcup service.",
+    "Integrated Spine compile and axiom reports not yet verified."
   ],
   "first_relay_test": {
     "project": "FD-FC-PGRH",
@@ -266,9 +265,40 @@
     "repair_candidate": {
       "request_id": "FD-FC-PGRH-WORK-0002",
       "manifest": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/repair-candidate.json",
-      "status": "PREPARED_NOT_AUTHORIZED",
+      "status": "AUTHORIZED_RELEASE_PREPARED_NOT_STAGED",
       "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
-      "statement_module_reuse_candidate": true
+      "statement_module_reuse_candidate": true,
+      "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
+      "worker_git_blob": "9bc93f875a617d3792afd5051ada9a2d19161833",
+      "authorization_git_blob": "22b83b5627af445ce7391e4871f1247acea9f3cc",
+      "source": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/ConditionalSpine.lean",
+      "compile_modules": [
+        "ConditionalSpine",
+        "Audit"
+      ],
+      "mandatory_reuse": {
+        "module": "Statements",
+        "parent_request_id": "FD-FC-PGRH-WORK-0001",
+        "parent_lane": "/home/ghrunner/netcup-spines/cached-mode/TEST000001-authorized-v1",
+        "parent_result_sha256": "744030574b68a019d42430d3655ba0f33ee2052daf91041e2f69bc6b3627d538",
+        "parent_plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+        "parent_source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+        "parent_worker_git_blob": "466a481f1dd07785bdaf7fef422c077f5750fe7a",
+        "parent_source_root": "/home/ghrunner/netcup-spines/preflight/FD-FC-PGRH/TEST000001/f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+        "source_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+        "binary_inventory": {
+          "Statements.ilean": {
+            "bytes": 2968,
+            "sha256": "28885e73e23cfc48a368941fb40b8c7b38dd01863bcae41fb3e0739e670c0df3"
+          },
+          "Statements.olean": {
+            "bytes": 20712,
+            "sha256": "46452003ce1120ed7ad1367a3856764221aaa88173e0440b03fc759861a72b53"
+          }
+        },
+        "require_exact_binary_reuse": true
+      },
+      "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/authorization-v2.json"
     }
   }
 }
