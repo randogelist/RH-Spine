@@ -9,6 +9,11 @@ TOKEN_DIR="/home/ghrunner/.config/netcup-gpt-endpoint"
 TOKEN_FILE="$TOKEN_DIR/token"
 PORT=19433
 REPORT_DIR="$REPO_ROOT/ci-results/netcup-gpt-endpoint-bootstrap"
+WATCHDOG="$SERVICE_ROOT/ensure-running.sh"
+WATCHDOG_LOG="$INSTALL_ROOT/watchdog.log"
+CRON_BEGIN="# BEGIN NETCUP GPT ENDPOINT WATCHDOG"
+CRON_END="# END NETCUP GPT ENDPOINT WATCHDOG"
+
 mkdir -p "$REPORT_DIR"
 exec > >(tee "$REPORT_DIR/bootstrap.log") 2>&1
 
@@ -23,10 +28,10 @@ write_result() {
     token_sha="$(sha256sum "$TOKEN_FILE" | awk '{print $1}')"
   fi
   python3 - "$REPORT_DIR" "$status" "$code" "$persistence_mode" "$sudo_mode" "$token_sha" <<'PY'
-import json, pathlib, socket, sys, datetime
+import datetime, json, pathlib, socket, sys
 out = pathlib.Path(sys.argv[1])
 payload = {
-    "schema": "netcup-gpt-endpoint-bootstrap-result-v1",
+    "schema": "netcup-gpt-endpoint-bootstrap-result-v2",
     "status": sys.argv[2],
     "exit_code": int(sys.argv[3]),
     "persistence_mode": sys.argv[4],
@@ -59,6 +64,7 @@ install -d -m 0750 "$INSTALL_ROOT" "$SERVICE_ROOT" "$TOKEN_DIR"
 install -d -m 0750 /home/ghrunner/.cache /home/ghrunner/.elan
 install -m 0750 "$REPO_ROOT/ops/netcup-gpt-endpoint/server.py" "$SERVICE_ROOT/server.py"
 install -m 0640 "$REPO_ROOT/ops/netcup-gpt-endpoint/openapi.json" "$SERVICE_ROOT/openapi.json"
+install -m 0750 "$REPO_ROOT/ops/netcup-gpt-endpoint/ensure-running.sh" "$WATCHDOG"
 
 if [[ ! -s "$TOKEN_FILE" ]]; then
   umask 077
@@ -95,6 +101,103 @@ as_root() {
   fi
 }
 
+remove_watchdog_cron() {
+  command -v crontab >/dev/null 2>&1 || return 0
+  local old new
+  old="$(mktemp)"
+  new="$(mktemp)"
+  crontab -l > "$old" 2>/dev/null || true
+  python3 - "$old" "$new" "$CRON_BEGIN" "$CRON_END" "$SERVICE_ROOT" <<'PY'
+import pathlib, sys
+src, dst, begin, end, service_root = sys.argv[1:]
+lines = pathlib.Path(src).read_text().splitlines()
+out = []
+skip = False
+for line in lines:
+    if line == begin:
+        skip = True
+        continue
+    if line == end:
+        skip = False
+        continue
+    if skip:
+        continue
+    if line == "# netcup-gpt-endpoint":
+        continue
+    if service_root in line and ("start-user.sh" in line or "ensure-running.sh" in line):
+        continue
+    out.append(line)
+pathlib.Path(dst).write_text(("\n".join(out).rstrip() + "\n") if out else "")
+PY
+  crontab "$new"
+  rm -f "$old" "$new"
+}
+
+install_watchdog_cron() {
+  command -v crontab >/dev/null 2>&1 || return 77
+  local old new
+  old="$(mktemp)"
+  new="$(mktemp)"
+  crontab -l > "$old" 2>/dev/null || true
+  python3 - "$old" "$new" "$CRON_BEGIN" "$CRON_END" "$SERVICE_ROOT" "$WATCHDOG" "$WATCHDOG_LOG" <<'PY'
+import pathlib, sys
+src, dst, begin, end, service_root, watchdog, log = sys.argv[1:]
+lines = pathlib.Path(src).read_text().splitlines()
+out = []
+skip = False
+for line in lines:
+    if line == begin:
+        skip = True
+        continue
+    if line == end:
+        skip = False
+        continue
+    if skip:
+        continue
+    if line == "# netcup-gpt-endpoint":
+        continue
+    if service_root in line and ("start-user.sh" in line or "ensure-running.sh" in line):
+        continue
+    out.append(line)
+while out and not out[-1].strip():
+    out.pop()
+out.extend([
+    begin,
+    f"@reboot RUNNER_TRACKING_ID= {watchdog} >> {log} 2>&1",
+    f"* * * * * RUNNER_TRACKING_ID= {watchdog} >> {log} 2>&1",
+    end,
+])
+pathlib.Path(dst).write_text("\n".join(out) + "\n")
+PY
+  crontab "$new"
+  rm -f "$old" "$new"
+  crontab -l > "$REPORT_DIR/crontab.txt"
+}
+
+stop_rootless_gateway() {
+  if [[ -s "$INSTALL_ROOT/gateway.pid" ]]; then
+    local pid cmdline=""
+    pid="$(cat "$INSTALL_ROOT/gateway.pid" 2>/dev/null || true)"
+    if [[ "$pid" =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+      if [[ -r "/proc/$pid/cmdline" ]]; then
+        cmdline="$(tr '\0' ' ' < "/proc/$pid/cmdline")"
+      fi
+      if [[ "$cmdline" == *"$SERVICE_ROOT/server.py"* ]]; then
+        kill -TERM "$pid" 2>/dev/null || true
+        for _ in $(seq 1 10); do
+          kill -0 "$pid" 2>/dev/null || break
+          sleep 1
+        done
+        kill -KILL "$pid" 2>/dev/null || true
+      fi
+    fi
+  fi
+  rm -f "$INSTALL_ROOT/gateway.pid"
+  while IFS= read -r pid; do
+    [[ -n "$pid" ]] && kill -TERM "$pid" 2>/dev/null || true
+  done < <(pgrep -u "$(id -u)" -f "$SERVICE_ROOT/server.py.*--port $PORT" 2>/dev/null || true)
+}
+
 unit_tmp="$(mktemp)"
 cat > "$unit_tmp" <<EOF
 [Unit]
@@ -109,6 +212,7 @@ Group=ghrunner
 WorkingDirectory=$SERVICE_ROOT
 Environment=HOME=/home/ghrunner
 Environment=PATH=/home/ghrunner/.elan/bin:/usr/local/bin:/usr/bin:/bin
+ExecStartPre=/usr/bin/test -s $TOKEN_FILE
 ExecStart=$SERVICE_ROOT/start-user.sh
 Restart=always
 RestartSec=3
@@ -122,40 +226,27 @@ WantedBy=multi-user.target
 EOF
 
 if as_root install -m 0644 "$unit_tmp" /etc/systemd/system/netcup-gpt-endpoint.service; then
+  remove_watchdog_cron
+  as_root systemctl stop netcup-gpt-endpoint.service >/dev/null 2>&1 || true
+  stop_rootless_gateway
   as_root systemctl daemon-reload
   as_root systemctl enable --now netcup-gpt-endpoint.service
   persistence_mode="SYSTEMD_SYSTEM"
 else
-  echo "SYSTEMD_INSTALL_OBSTRUCTED: no noninteractive sudo; using user-space fallback"
+  echo "SYSTEMD_INSTALL_OBSTRUCTED: no noninteractive sudo; installing self-healing user watchdog"
   sudo_mode="UNAVAILABLE"
-  if [[ -f "$INSTALL_ROOT/gateway.pid" ]]; then
-    old_pid="$(cat "$INSTALL_ROOT/gateway.pid" || true)"
-    if [[ "$old_pid" =~ ^[0-9]+$ ]]; then kill "$old_pid" 2>/dev/null || true; fi
-  fi
-  RUNNER_TRACKING_ID="" nohup setsid "$SERVICE_ROOT/start-user.sh" \
-    > "$INSTALL_ROOT/service.log" 2>&1 < /dev/null &
-  echo $! > "$INSTALL_ROOT/gateway.pid"
-  if command -v crontab >/dev/null 2>&1; then
-    current="$(crontab -l 2>/dev/null || true)"
-    marker="# netcup-gpt-endpoint"
-    if ! grep -Fq "$marker" <<<"$current"; then
-      {
-        printf '%s\n' "$current"
-        printf '%s\n' "$marker"
-        printf '@reboot RUNNER_TRACKING_ID= %q >> %q 2>&1\n' \
-          "$SERVICE_ROOT/start-user.sh" "$INSTALL_ROOT/service.log"
-      } | crontab -
-    fi
-    persistence_mode="USER_NOHUP_CRONTAB"
+  "$WATCHDOG" --restart
+  if install_watchdog_cron; then
+    persistence_mode="USER_WATCHDOG_CRONTAB"
   else
-    persistence_mode="USER_NOHUP_ONLY"
+    persistence_mode="USER_WATCHDOG_NO_CRON"
   fi
 fi
 rm -f "$unit_tmp"
 
 for _ in $(seq 1 30); do
-  if curl --fail --silent --show-error "http://127.0.0.1:$PORT/v1/health" \
-      > "$REPORT_DIR/health.json"; then
+  if curl --fail --silent --show-error --max-time 3 \
+      "http://127.0.0.1:$PORT/v1/health" > "$REPORT_DIR/health.json"; then
     break
   fi
   sleep 1
@@ -168,6 +259,7 @@ if [[ ! -s "$REPORT_DIR/health.json" ]]; then
     as_root journalctl -u netcup-gpt-endpoint.service --no-pager -n 120 || true
   else
     tail -n 120 "$INSTALL_ROOT/service.log" || true
+    tail -n 120 "$WATCHDOG_LOG" || true
   fi
   exit 30
 fi
@@ -185,6 +277,11 @@ PY
 if [[ "$persistence_mode" == "SYSTEMD_SYSTEM" ]]; then
   as_root systemctl is-active netcup-gpt-endpoint.service | tee "$REPORT_DIR/systemd-active.txt"
   as_root systemctl is-enabled netcup-gpt-endpoint.service | tee "$REPORT_DIR/systemd-enabled.txt"
+else
+  test -s "$INSTALL_ROOT/gateway.pid"
+  test -s "$INSTALL_ROOT/last-health.utc"
+  grep -F "$CRON_BEGIN" "$REPORT_DIR/crontab.txt" >/dev/null
+  grep -F "$CRON_END" "$REPORT_DIR/crontab.txt" >/dev/null
 fi
 
 status="PASS"
@@ -192,3 +289,4 @@ echo "NETCUP_GPT_ENDPOINT_BOOTSTRAP=PASS"
 echo "persistence_mode=$persistence_mode"
 echo "service_url=http://127.0.0.1:$PORT"
 echo "public_exposure=NONE_LOOPBACK_ONLY"
+echo "watchdog=$WATCHDOG"
