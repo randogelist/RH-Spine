@@ -86,3 +86,7 @@ yet executed. Do not activate the dormant release workflow until the
 canonical envelope verifier and immutable finalizer are integrated.
 
 The envelope verifier additionally reads the exact checked-out Git commit/tree using read-only Git commands. It authenticates the raw receipt using the proposed HMAC-SHA256 convention and checks the original compressed archive, regular binary members, and source pins. It has not yet been exercised against a genuine Netcup final receipt. OCI and mirror checks are separate pending release gates; the dormant YAML cannot publish or tag while blocked.
+
+## Revised transport decision
+
+The user approved an Actions relay when direct SSH is blocked. See `NETCUP_RELAY_PROTOCOL_v1.md` and `provider-proposals/NETCUP_RELAY_V1.md`. After provider adoption and explicit sync, the no-Actions development preference becomes no compiling Actions jobs, with an optional zero-job mailbox. Until that sync, the direct-only pinned contract remains authoritative and the new relay template is dormant.

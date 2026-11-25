@@ -25,7 +25,11 @@
       "GITHUB_ACTIONS_TRANSPORT_RELAY",
       "PRIVATE_DATA_MAILBOX"
     ],
-    "relay_activation": "DISABLED_PENDING_PROVIDER_ADOPTION_AND_SYNC"
+    "relay_activation": "DISABLED_PENDING_PROVIDER_ADOPTION_AND_SYNC",
+    "relay_template": "templates/workflows/netcup-work-relay.yml",
+    "relay_client": "ops/bridge-brick/netcup-work-relay.py",
+    "relay_live_test": "NOT_RUN",
+    "provider_amendment": "provider-proposals/NETCUP_RELAY_V1.md"
   },
   "release_lane": {
     "requires_netcup_final_pass": true,

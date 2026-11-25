@@ -1,0 +1,48 @@
+# Dormant until the relay amendment is adopted and the exact downstream pin
+# is explicitly synchronized. Copy to .github/workflows only after review.
+name: "[NETCUP][WORK-RELAY][NO-LEAN]"
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Transport-only operation"
+        type: choice
+        options: [health, submit, retrieve]
+        default: health
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-work-relay-test000001
+  cancel-in-progress: false
+
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/patch/bridge-brick-protocol-v1'
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    environment: netcup-relay-approved
+    timeout-minutes: 8
+    steps:
+      - name: Checkout exact approved control revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 0
+      - name: Relay request or retrieve diagnostics
+        env:
+          RELAY_OPERATION: ${{ inputs.operation }}
+        run: |
+          set -euo pipefail
+          python3 ops/bridge-brick/netcup-work-relay.py "$RELAY_OPERATION"
+      - name: Preserve transport receipt and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-work-relay-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-results/netcup-work-relay/${{ github.run_id }}/${{ github.run_attempt }}/
+          if-no-files-found: warn
+          retention-days: 30

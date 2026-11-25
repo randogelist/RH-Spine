@@ -96,3 +96,13 @@ freeze BR000001, BR000002 or seal the Spine.
 Provider adoption, live relay health, actual cache/profile compatibility,
 incremental server implementation, exact-source finalizer, Docker capability,
 receipt signing and publication/mirror integration are distinct pending gates.
+
+## Staged relay files and activation procedure
+
+- `templates/workflows/netcup-work-relay.yml` is dormant (manual dispatch only after intentional installation).
+- `ops/bridge-brick/netcup-work-relay.py` is a narrowly scoped legacy compatibility client for TEST000001. It does not implement the future incremental or finalizer API. No network other than loopback and read-only Git provenance checks.
+- `templates/netcup-relay-activation.example.json` is disabled. Only after the provider is adopted, the downstream pin synchronized, and actual Netcup worker isolation/dependency compatibility reviewed, create `relay-control/NETCUP_RELAY_ACTIVATION.json` on the reviewed control branch. The reviewer must verify the real provider commit and downstream pin; a JSON boolean alone is not evidence.
+- The reviewed request must be enabled in its own immutable packet commit with status AUTHORIZED_FOR_BOOTSTRAP_WORK. The activation record pins that commit, request ID, and canonical payload digest (SHA-256 of compact key-sorted JSON array of path, sha256, bytes, in path order, plus newline). The request and each of its four payload files are checked against that commit.
+- Initial health is read-only. The legacy submit gate deliberately requires separate review because the existing service invokes lake update and may build missing dependencies. It cannot guarantee strict incremental/no-rebuild behavior; do not enable until that bootstrap is approved and safe. The client never enables cache get for this lane.
+- A transport receipt never promotes proof evidence. It may report a matching server work pass, pending or failure. The server result is preserved separately. A pending request can be retrieved later through a new relay call; no new compilation is requested by retrieval.
+- Final relay and publication remain blocked pending actual finalizer implementation and receipt-envelope/OCI/mirror integration. No new live service or protected environment is created by this commit.
