@@ -1,0 +1,31 @@
+name: "[NETCUP][RELAY][STATIC-VALIDATION][NO-LEAN]"
+run-name: "Validate fixed relay and inspect deployment ${{ github.sha }}"
+on:
+  push:
+    branches:
+      - 'patch/bridge-brick-protocol-v1'
+    paths:
+      - '.github/workflows/netcup-fixed-relay-static-validation.yml'
+      - 'ops/bridge-brick/validate-fixed-relay-static.py'
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - name: Non-compiling syntax and mocked relay tests
+        run: python3 -I ops/bridge-brick/validate-fixed-relay-static.py
+      - name: Preserve static receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-fixed-relay-static-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-relay-static/receipt.json
+          if-no-files-found: warn
+          retention-days: 30
