@@ -24,6 +24,34 @@
     "new_container_per_request": false,
     "status": "BLOCKED_PENDING_HOST_PRECONDITIONS"
   },
+  "observed_storage": {
+    "root_filesystem": "503G",
+    "root_used": "479G",
+    "root_available": "3.4G",
+    "root_use_percent": 100,
+    "largest_visible_consumers": [
+      {
+        "path": "/home/ghrunner/.cache/rh-spine-verifier",
+        "size": "236G"
+      },
+      {
+        "path": "/home/ghrunner/.cache/rh-published-rightzf-premise-free",
+        "size": "105G"
+      },
+      {
+        "path": "/home/ghrunner/.cache/rh-published-rightzf-zeta-direct",
+        "size": "105G"
+      },
+      {
+        "path": "/home/ghrunner/netcup-gpt-endpoint/cache",
+        "size": "7.6G"
+      },
+      {
+        "path": "/srv/rh-spine-runners",
+        "size": "14G"
+      }
+    ]
+  },
   "observed_blockers": [
     {
       "id": "DOCKER_SOCKET_PERMISSION",
@@ -48,7 +76,18 @@
     "package_kind": "THIN_ENDPOINT_IMPORT_SURFACE",
     "github_upload_threshold_bytes": 1500000000,
     "oversize_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_HASHED_POINTER",
-    "small_package_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_GITHUB_ARTIFACT"
+    "small_package_policy": "RETAIN_ON_NETCUP_AND_UPLOAD_GITHUB_ARTIFACT",
+    "latest": {
+      "request_id": "NSEB-ENDPOINTS-WORK-0001",
+      "package_id": "NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e",
+      "bundle_size_bytes": 35360,
+      "bundle_sha256": "f69fa261bea4fafceb62c019a04f7dee524a756e292de302ee6f38f3ea600f0e",
+      "netcup_local_path": "/home/ghrunner/netcup-lean-workbench/endpoints/NSEB-ENDPOINTS-WORK-0001/NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e/NSEB-ENDPOINTS-WORK-0001-92829e59cbb1529e.thin.tar.zst",
+      "publish_mode": "GITHUB_ARTIFACT_AND_NETCUP_LOCAL",
+      "github_run_id": 45523172478,
+      "github_artifact_id": 14981870353,
+      "github_artifact_digest": "sha256:2d1ca1ca64ecf3b28aecef637df3ce745728bb11c93fdf9b6384873e0f5ab8ab"
+    }
   },
   "execution_policy": {
     "github_workflow_invokes_lean": false,
