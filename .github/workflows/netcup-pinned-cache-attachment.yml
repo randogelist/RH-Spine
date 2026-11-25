@@ -1,0 +1,39 @@
+name: "[NETCUP][PINNED-CACHE-ATTACHMENT][STATIC-NO-LEAN]"
+run-name: "Pinned Mathlib cache and Statements staging ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/bridge-brick-protocol-v1'
+    paths:
+      - '.github/workflows/netcup-pinned-cache-attachment.yml'
+      - 'ops/bridge-brick/stage-pinned-cache.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-pinned-cache-attachment-test000001
+  cancel-in-progress: false
+
+jobs:
+  static-preflight:
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact control revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - name: Static dependency pin validation and stage exact source
+        run: python3 ops/bridge-brick/stage-pinned-cache.py
+      - name: Preserve infrastructure receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-pinned-cache-attachment-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-pinned-cache-attachment/receipt.json
+          if-no-files-found: warn
+          retention-days: 30
