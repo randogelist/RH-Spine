@@ -1,0 +1,48 @@
+{
+  "compiler_enabled": false,
+  "control_commit": "854035ee745a9f82e75d836ef4ad58db28d2c107",
+  "dependency_rebuilds": 0,
+  "disabled_submit": {
+    "compiler_enabled": false,
+    "reason": "WORK_MODE_DISABLED_OR_OPERATION_NOT_ALLOWED",
+    "status": "BLOCKED"
+  },
+  "evidence_promotion": "NONE",
+  "health": {
+    "classification_ceiling": "INFRASTRUCTURE_ONLY",
+    "compiler_enabled": false,
+    "host": "v2202607376101477840",
+    "legacy_service_changed": false,
+    "pid": 3107833,
+    "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+    "service": "NETCUP_ROOTLESS_CACHED_MODE_V2",
+    "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+    "status": "OK",
+    "uid": 1001
+  },
+  "host": "v2202607376101477840",
+  "installed_git_blob": "25d81b00a792342445d6e1778dcbd0c33657234d",
+  "installed_path": "/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2/rootless-cached-mode-v2.py",
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "legacy_gateway_changed": false,
+  "post_job_liveness_verified": false,
+  "provider_sync": false,
+  "restart_after_reboot_verified": false,
+  "run_id": "45538144833",
+  "same_uid_outer_service": true,
+  "schema": "netcup-cached-mode-deployment-v1",
+  "sidecar_started": true,
+  "smoke": {
+    "failure_kind": "RuntimeError",
+    "reason": "sandbox child failed: Traceback (most recent call last):\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2/rootless-cached-mode-v2.py\", line 339, in <module>\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2/rootless-cached-mode-v2.py\", line 337, in main\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2/rootless-cached-mode-v2.py\", line 214, in child\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2/rootless-cached-mode-v2.py\", line 102, in mnt\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2/rootless-cached-mode-v2.py\", line 98, in call\n  File \"/home/ghrunner/netcup-spines/cached-mode/TEST000001-v2/rootless-cached-mode-v2.py\", line 42, in need\nRuntimeError: /usr/bin/mount failed: mount: /: fsconfig() failed: tmpfs: Invalid uid '1001'.\n       dmesg(1) may have more information after failed mount system call.\n\n",
+    "status": "BLOCKED"
+  },
+  "status": "ROOTLESS_CACHED_MODE_SMOKE_BLOCKED",
+  "github_job_id": 138949743780,
+  "github_artifact_id": 14987802087,
+  "github_artifact_digest": "sha256:01887f14ee5c31cdbedce7fe8dc3c0d1ca8a696807c285cd8f4c8cbbe02c8175",
+  "workflow_result": "failure",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false
+}

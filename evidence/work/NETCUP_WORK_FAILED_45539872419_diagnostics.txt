@@ -1,0 +1,17 @@
+2026-11-25T03:26:08.8316045Z NETCUP_DIAGNOSTIC_BEGIN
+2026-11-25T03:26:08.8316218Z 
+2026-11-25T03:26:08.8316319Z ===== Statements =====
+2026-11-25T03:26:08.8316450Z 
+2026-11-25T03:26:08.8316768Z ===== ConditionalSpine =====
+2026-11-25T03:26:08.8317052Z /src/ConditionalSpine.lean:41:2: error: Try this: 
+2026-11-25T03:26:08.8317834Z   letI̵
+2026-11-25T03:26:08.8317969Z 
+2026-11-25T03:26:08.8318127Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-11-25T03:26:08.8318569Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-11-25T03:26:08.8318981Z But this is not relevant for proofs because of proof irrelevance.
+2026-11-25T03:26:08.8319228Z 
+2026-11-25T03:26:08.8319456Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-11-25T03:26:08.8319708Z 
+2026-11-25T03:26:08.8319912Z WORK_BLOCKED: RuntimeError: compiler failed at ConditionalSpine
+2026-11-25T03:26:08.8320210Z 
+2026-11-25T03:26:08.8320310Z NETCUP_DIAGNOSTIC_END

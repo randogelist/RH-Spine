@@ -1,0 +1,282 @@
+# ACTIVATION BLOCKED: historical draft; see protocol section 19.
+# Provider requires unchanged Netcup archive and authenticated receipt.
+# Dormant template: copy into .github/workflows only when a protected release
+# lane is intentionally enabled. Keeping it under templates prevents CI during
+# ordinary bridge assembly.
+name: "[BRIDGE-BRICK][VERIFY-PUBLISH-MIRROR][NO-LEAN]"
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_request:
+        description: "Repository-relative bridge release request"
+        required: true
+        type: string
+      promote:
+        description: "Create the proof-status tag after mirror verification"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bridge-brick-${{ inputs.release_request }}
+  cancel-in-progress: false
+
+jobs:
+  verify_and_publish:
+    name: "Verify prebuilt bridge brick and publish artifact"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 30
+    outputs:
+      artifact_name: ${{ steps.package.outputs.artifact_name }}
+      bundle_sha256: ${{ steps.package.outputs.bundle_sha256 }}
+      source_commit: ${{ steps.resolve.outputs.source_commit }}
+      requested_tag: ${{ steps.resolve.outputs.requested_tag }}
+      brick_sha256: ${{ steps.resolve.outputs.brick_sha256 }}
+      mirror_relative_path: ${{ steps.resolve.outputs.mirror_relative_path }}
+    steps:
+      - name: Fail closed until canonical provider envelope is integrated
+        run: |
+          echo 'RELEASE_TEMPLATE_BLOCKED_PENDING_PROVIDER_ENVELOPE_INTEGRATION'
+          exit 1
+      - name: Checkout exact release-control revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Resolve immutable release request
+        id: resolve
+        env:
+          RELEASE_REQUEST: ${{ inputs.release_request }}
+        run: |
+          set -euo pipefail
+          python3 - "$RELEASE_REQUEST" "$GITHUB_OUTPUT" <<'PY'
+          import json, pathlib, sys
+          request_path = pathlib.Path(sys.argv[1])
+          output_path = pathlib.Path(sys.argv[2])
+          if request_path.is_absolute() or ".." in request_path.parts:
+              raise SystemExit("unsafe release request path")
+          request = json.loads(request_path.read_text())
+          if request["schema"] != "lean-spine-bridge-release-request-v1":
+              raise SystemExit("release schema mismatch")
+          if request["status"] != "READY_FOR_CI":
+              raise SystemExit("release is not READY_FOR_CI")
+          values = {
+              "manifest": request["brick"]["manifest_path"],
+              "brick_root": request["brick"]["root_path"],
+              "brick_sha256": request["brick"]["sha256"],
+              "image_ref": request["oci"]["image_ref"],
+              "image_digest": request["oci"]["image_digest"],
+              "source_commit": request["source"]["commit"],
+              "requested_tag": request["requested_tag"],
+              "spine_id": request["spine_id"],
+              "bridge_id": request["bridge_id"],
+              "mirror_relative_path": (
+                  f"bridge-bricks/{request['spine_id']}/{request['bridge_id']}"
+              ),
+          }
+          with output_path.open("a") as out:
+              for key, value in values.items():
+                  out.write(f"{key}={value}\n")
+          PY
+
+      - name: Verify source commit and static brick relationships
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ steps.resolve.outputs.source_commit }}"
+          mkdir -p ci-results/bridge-brick
+          python3 ops/bridge-brick/verify_bridge_brick.py \
+            --manifest "${{ steps.resolve.outputs.manifest }}" \
+            --root "${{ steps.resolve.outputs.brick_root }}" \
+            --release-request "${{ inputs.release_request }}" \
+            --expected-source-commit "${{ steps.resolve.outputs.source_commit }}" \
+            --receipt-out ci-results/bridge-brick/static-verification.json
+          echo "LEAN_EXECUTION=NONE"
+          echo "LAKE_EXECUTION=NONE"
+
+      - name: Verify prebuilt OCI image without compilation
+        run: |
+          set -euo pipefail
+          image="${{ steps.resolve.outputs.image_ref }}@${{ steps.resolve.outputs.image_digest }}"
+          actual="$(docker image inspect "$image" --format '{{index .RepoDigests 0}}')"
+          test -n "$actual"
+          docker run --rm \
+            --network=none \
+            --read-only \
+            --cap-drop=ALL \
+            "$image"
+          echo "DOCKER_BUILD=NONE"
+          echo "LEAN_EXECUTION=NONE"
+
+      - name: Package already-compiled thin brick
+        id: package
+        run: |
+          set -euo pipefail
+          root="${{ steps.resolve.outputs.brick_root }}"
+          short_source="${{ steps.resolve.outputs.source_commit }}"
+          short_source="${short_source:0:12}"
+          short_brick="${{ steps.resolve.outputs.brick_sha256 }}"
+          short_brick="${short_brick:0:12}"
+          artifact_name="${{ steps.resolve.outputs.spine_id }}-${{ steps.resolve.outputs.bridge_id }}-${short_source}-${short_brick}"
+          bundle="$GITHUB_WORKSPACE/ci-results/bridge-brick/${artifact_name}.tar.zst"
+          tar --sort=name \
+            --mtime='UTC 1970-01-01' \
+            --owner=0 --group=0 --numeric-owner \
+            -C "$root" -cf - . \
+            | zstd -19 -T0 -o "$bundle"
+          bundle_sha256="$(sha256sum "$bundle" | awk '{print $1}')"
+          printf '%s  %s\n' "$bundle_sha256" "$(basename "$bundle")" \
+            > "$bundle.sha256"
+          {
+            echo "artifact_name=$artifact_name"
+            echo "bundle_sha256=$bundle_sha256"
+          } >> "$GITHUB_OUTPUT"
+          echo "LEAN_EXECUTION=NONE"
+
+      - name: Upload compiled bridge brick
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.package.outputs.artifact_name }}
+          path: |
+            ci-results/bridge-brick/${{ steps.package.outputs.artifact_name }}.tar.zst
+            ci-results/bridge-brick/${{ steps.package.outputs.artifact_name }}.tar.zst.sha256
+            ci-results/bridge-brick/static-verification.json
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
+
+      - name: Write CI publication receipt
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          ARTIFACT_NAME: ${{ steps.package.outputs.artifact_name }}
+          BUNDLE_SHA256: ${{ steps.package.outputs.bundle_sha256 }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          payload = {
+              "schema": "bridge-brick-ci-publication-receipt-v1",
+              "status": "CI_RECEIPT_PASS",
+              "workflow_run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "source_commit": os.environ["GITHUB_SHA"],
+              "artifact_id": int(os.environ["ARTIFACT_ID"]),
+              "artifact_name": os.environ["ARTIFACT_NAME"],
+              "artifact_digest": os.environ["ARTIFACT_DIGEST"],
+              "inner_bundle_sha256": os.environ["BUNDLE_SHA256"],
+              "lean_execution": "NONE",
+              "lake_execution": "NONE",
+              "docker_build": "NONE",
+          }
+          pathlib.Path("ci-results/bridge-brick/ci-publication-receipt.json").write_text(
+              json.dumps(payload, indent=2, sort_keys=True) + "\n"
+          )
+          PY
+
+      - name: Upload publication receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.package.outputs.artifact_name }}-receipt
+          path: ci-results/bridge-brick/ci-publication-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+
+  mirror:
+    name: "Round-trip published artifact into Netcup mirror"
+    needs: verify_and_publish
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 20
+    steps:
+      - name: Download just-published artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.verify_and_publish.outputs.artifact_name }}
+          path: downloaded
+
+      - name: Verify and atomically mirror to Netcup
+        run: |
+          set -euo pipefail
+          name="${{ needs.verify_and_publish.outputs.artifact_name }}"
+          expected="${{ needs.verify_and_publish.outputs.bundle_sha256 }}"
+          bundle="downloaded/${name}.tar.zst"
+          test "$(sha256sum "$bundle" | awk '{print $1}')" = "$expected"
+
+          mirror_root="/home/ghrunner/netcup-github-artifacts/repos/randogelist__RH-Spine/${{ needs.verify_and_publish.outputs.mirror_relative_path }}"
+          final="$mirror_root/${GITHUB_RUN_ID}-${expected}"
+          staging="${final}.staging-${GITHUB_RUN_ATTEMPT}"
+          if [[ -d "$final" ]]; then
+            test "$(sha256sum "$final/${name}.tar.zst" | awk '{print $1}')" = "$expected"
+          else
+            rm -rf "$staging"
+            mkdir -p "$staging"
+            cp -a downloaded/. "$staging/"
+            sync
+            mv "$staging" "$final"
+          fi
+          test "$(sha256sum "$final/${name}.tar.zst" | awk '{print $1}')" = "$expected"
+
+          mkdir -p ci-results/bridge-brick-mirror
+          python3 - "$final" "$expected" <<'PY'
+          import datetime, json, pathlib, sys
+          final, digest = sys.argv[1:]
+          payload = {
+              "schema": "bridge-brick-netcup-mirror-receipt-v1",
+              "status": "MIRRORED",
+              "workflow_run_id": int(__import__('os').environ['GITHUB_RUN_ID']),
+              "source_commit": __import__('os').environ['GITHUB_SHA'],
+              "inner_bundle_sha256": digest,
+              "netcup_path": final,
+              "verified": True,
+              "verified_utc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00', 'Z'),
+              "lean_execution": "NONE",
+          }
+          pathlib.Path("ci-results/bridge-brick-mirror/netcup-mirror-receipt.json").write_text(
+              json.dumps(payload, indent=2, sort_keys=True) + "\n"
+          )
+          PY
+          echo "LEAN_EXECUTION=NONE"
+
+      - name: Upload mirror receipt and promotion candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ needs.verify_and_publish.outputs.artifact_name }}-mirror-receipt
+          path: ci-results/bridge-brick-mirror/netcup-mirror-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+
+  promote:
+    name: "Create proof-status tag after verified mirror"
+    if: ${{ inputs.promote }}
+    needs: [verify_and_publish, mirror]
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    environment: bridge-promotion
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout source repository history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Create immutable annotated proof-status tag
+        run: |
+          set -euo pipefail
+          tag="${{ needs.verify_and_publish.outputs.requested_tag }}"
+          commit="${{ needs.verify_and_publish.outputs.source_commit }}"
+          brick="${{ needs.verify_and_publish.outputs.brick_sha256 }}"
+          git cat-file -e "$commit^{commit}"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            test "$(git rev-list -n 1 "$tag")" = "$commit"
+          else
+            git tag -a "$tag" "$commit" \
+              -m "Bridge brick sha256:$brick; Netcup mirror verified in workflow $GITHUB_RUN_ID"
+            git push origin "refs/tags/$tag"
+          fi
+          echo "LEAN_EXECUTION=NONE"

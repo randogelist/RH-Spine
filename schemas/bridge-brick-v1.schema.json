@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/randogelist/RH-Spine/schemas/bridge-brick-v1.schema.json",
+  "title": "Lean Spine Bridge Brick v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project_id",
+    "spine_id",
+    "bridge_id",
+    "brick_sha256",
+    "edge",
+    "source",
+    "toolchain",
+    "final_pass",
+    "inventory",
+    "oci",
+    "status",
+    "non_implications"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lean-spine-bridge-brick-v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spine_id": {
+      "type": "string",
+      "pattern": "^Spine_[0-9]{4}$"
+    },
+    "bridge_id": {
+      "type": "string",
+      "pattern": "^BR[0-9]{6}$"
+    },
+    "brick_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left_node",
+        "right_node",
+        "theorem_names"
+      ],
+      "properties": {
+        "left_node": {
+          "type": "string",
+          "minLength": 1
+        },
+        "right_node": {
+          "type": "string",
+          "minLength": 1
+        },
+        "theorem_names": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "tree_sha256",
+        "branch",
+        "clean_tree",
+        "source_inventory_sha256"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "commit": {
+          "$ref": "#/$defs/sha1"
+        },
+        "tree_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clean_tree": {
+          "const": true
+        },
+        "source_inventory_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lean_toolchain",
+        "lake_manifest_sha256",
+        "provider_bricks"
+      ],
+      "properties": {
+        "lean_toolchain": {
+          "type": "string",
+          "pattern": "^leanprover/lean4:v[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+].*)?$"
+        },
+        "lake_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "provider_bricks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "digest"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "digest": {
+                "$ref": "#/$defs/sha256Digest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "final_pass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "host_id",
+        "passed_utc",
+        "receipt_sha256",
+        "receipt_hmac_sha256",
+        "compiler_log_sha256",
+        "theorem_type_sha256",
+        "theorem_print_sha256",
+        "axiom_report_sha256",
+        "import_closure_sha256",
+        "source_matched",
+        "network_disabled_after_materialization"
+      ],
+      "properties": {
+        "classification": {
+          "const": "NETCUP_FINAL_PASS"
+        },
+        "host_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passed_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "receipt_hmac_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "compiler_log_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "theorem_type_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "theorem_print_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "axiom_report_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "import_closure_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_matched": {
+          "const": true
+        },
+        "network_disabled_after_materialization": {
+          "const": true
+        }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "role",
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/safePath"
+          },
+          "role": {
+            "enum": [
+              "SOURCE",
+              "LEAN_TOOLCHAIN",
+              "LAKE_MANIFEST",
+              "OLEAN",
+              "ILEAN",
+              "THEOREM_TYPE",
+              "THEOREM_PRINT",
+              "AXIOM_REPORT",
+              "IMPORT_CLOSURE",
+              "COMPILER_LOG",
+              "FINAL_RECEIPT",
+              "FINAL_RECEIPT_HMAC"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "oci": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image_ref",
+        "image_digest",
+        "base_image_digest",
+        "verification_entrypoint",
+        "labels"
+      ],
+      "properties": {
+        "image_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_digest": {
+          "$ref": "#/$defs/sha256Digest"
+        },
+        "base_image_digest": {
+          "$ref": "#/$defs/sha256Digest"
+        },
+        "verification_entrypoint": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "required": [
+            "org.randogelist.project",
+            "org.randogelist.spine",
+            "org.randogelist.bridge",
+            "org.randogelist.left-node",
+            "org.randogelist.right-node",
+            "org.randogelist.source-commit",
+            "org.randogelist.lean-toolchain",
+            "org.randogelist.lake-manifest-sha256",
+            "org.randogelist.brick-sha256",
+            "org.randogelist.netcup-final-receipt-sha256"
+          ]
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proof_status",
+        "statement_status",
+        "evidence_status"
+      ],
+      "properties": {
+        "proof_status": {
+          "const": "UNCONDITIONAL_LEAN_PROOF"
+        },
+        "statement_status": {
+          "enum": [
+            "PREMISE_FREE",
+            "EXPLICITLY_CONDITIONAL",
+            "CONDITIONAL_ON_EXPLICIT_CERTIFICATES"
+          ]
+        },
+        "evidence_status": {
+          "enum": [
+            "E3_AXIOM_AUDITED",
+            "E4_PUBLISHED"
+          ]
+        }
+      }
+    },
+    "non_implications": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256Digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "safePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+    }
+  }
+}

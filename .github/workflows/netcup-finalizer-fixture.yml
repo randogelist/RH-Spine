@@ -1,0 +1,38 @@
+name: "[NETCUP][FINALIZER][SYNTHETIC][NO-LEAN]"
+run-name: "Validate disabled finalizer envelope and audit logic ${{ github.sha }}"
+on:
+  push:
+    branches:
+      - 'patch/bridge-brick-protocol-v1'
+    paths:
+      - '.github/workflows/netcup-finalizer-fixture.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify hard disabled source and exercise synthetic fixtures only
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import ast, hashlib, pathlib
+          p=pathlib.Path("ops/bridge-brick/netcup-finalizer-candidate-v1.py")
+          raw=p.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="9d9a66cee34c26fd90abc041163fa771cf433eca"
+          tree=ast.parse(raw)
+          v=[n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="FINAL_ENABLED" for t in n.targets)]
+          assert len(v)==1 and ast.literal_eval(v[0].value) is False
+          PY
+          mkdir -p ci-results/netcup-finalizer-fixture
+          python3 -I ops/bridge-brick/netcup-finalizer-candidate-v1.py synthetic-test | tee ci-results/netcup-finalizer-fixture/receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: finalizer-fixture-${{ github.sha }}
+          path: ci-results/netcup-finalizer-fixture/receipt.json
+          if-no-files-found: error
+          retention-days: 30

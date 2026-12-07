@@ -1,0 +1,15 @@
+{
+  "schema": "netcup-fixed-cached-work-authorization-v1",
+  "request_id": "FD-FC-PGRH-WORK-0001",
+  "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+  "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+  "provider_commit": null,
+  "downstream_provider_commit": null,
+  "worker_git_blob": null,
+  "explicit_compile_authorized": false,
+  "provider_sync_reviewed": false,
+  "fixed_source_reviewed": false,
+  "authorization_record": null,
+  "finalize": false,
+  "publish": false
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "lean-spine-bridge-brick-v1",
+  "project_id": "NSE_FEFFERMAN_B_0001",
+  "spine_id": "Spine_0001",
+  "bridge_id": "BR000109",
+  "brick_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "edge": {
+    "left_node": "Bottom.B2_UniformDirichlet",
+    "right_node": "Bottom.B3_UniformGap",
+    "theorem_names": [
+      "TEXTBOOK_DIRICHLET_MODEL_GIVES_UNIFORM_CORE_GAP"
+    ]
+  },
+  "source": {
+    "repository": "randogelist/Navier-Stokes-Fefferman-B",
+    "commit": "0000000000000000000000000000000000000000",
+    "tree_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "branch": "bridge_assembler/Spine_0001/bottom/uniform-dirichlet-to-uniform-gap",
+    "clean_tree": true,
+    "source_inventory_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "toolchain": {
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lake_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "provider_bricks": []
+  },
+  "final_pass": {
+    "classification": "NETCUP_FINAL_PASS",
+    "host_id": "v2202607376101477840",
+    "passed_utc": "2026-11-25T00:00:00Z",
+    "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "receipt_hmac_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "compiler_log_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "theorem_type_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "theorem_print_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "axiom_report_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "import_closure_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source_matched": true,
+    "network_disabled_after_materialization": true
+  },
+  "inventory": [
+    {
+      "path": "source/lean-toolchain",
+      "role": "LEAN_TOOLCHAIN",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "source/lake-manifest.json",
+      "role": "LAKE_MANIFEST",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "source/Bridge_BR000109.lean",
+      "role": "SOURCE",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "lib/lean/Bridge_BR000109.olean",
+      "role": "OLEAN",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "lib/lean/Bridge_BR000109.ilean",
+      "role": "ILEAN",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "audit/theorem-type.txt",
+      "role": "THEOREM_TYPE",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "audit/theorem-print.txt",
+      "role": "THEOREM_PRINT",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "audit/theorem-axioms.txt",
+      "role": "AXIOM_REPORT",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "audit/import-closure.json",
+      "role": "IMPORT_CLOSURE",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "audit/compiler.log",
+      "role": "COMPILER_LOG",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "receipts/netcup-final-receipt.json",
+      "role": "FINAL_RECEIPT",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "path": "receipts/netcup-final-receipt.hmac",
+      "role": "FINAL_RECEIPT_HMAC",
+      "size_bytes": 0,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "oci": {
+    "image_ref": "local/netcup-bridge-brick:Spine_0001-BR000109",
+    "image_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "base_image_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "verification_entrypoint": [
+      "/usr/local/bin/verify-bridge-brick"
+    ],
+    "labels": {
+      "org.randogelist.project": "NSE_FEFFERMAN_B_0001",
+      "org.randogelist.spine": "Spine_0001",
+      "org.randogelist.bridge": "BR000109",
+      "org.randogelist.left-node": "Bottom.B2_UniformDirichlet",
+      "org.randogelist.right-node": "Bottom.B3_UniformGap",
+      "org.randogelist.source-commit": "0000000000000000000000000000000000000000",
+      "org.randogelist.lean-toolchain": "leanprover/lean4:v4.33.1",
+      "org.randogelist.lake-manifest-sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "org.randogelist.brick-sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "org.randogelist.netcup-final-receipt-sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "status": {
+    "proof_status": "UNCONDITIONAL_LEAN_PROOF",
+    "statement_status": "EXPLICITLY_CONDITIONAL",
+    "evidence_status": "E3_AXIOM_AUDITED"
+  },
+  "non_implications": [
+    "NETCUP_FINAL_PASS != CI_RECEIPT_PASS",
+    "CI_RECEIPT_PASS != MIRRORED",
+    "UNCONDITIONAL_LEAN_PROOF != PREMISE_FREE_STATEMENT"
+  ]
+}

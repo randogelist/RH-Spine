@@ -1,0 +1,40 @@
+{
+  "schema": "lean-spine-bridge-release-request-v1",
+  "status": "READY_FOR_CI",
+  "project_id": "NSE_FEFFERMAN_B_0001",
+  "spine_id": "Spine_0001",
+  "bridge_id": "BR000109",
+  "source": {
+    "repository": "randogelist/Navier-Stokes-Fefferman-B",
+    "commit": "0000000000000000000000000000000000000000",
+    "branch": "bridge_assembler/Spine_0001/bottom/uniform-dirichlet-to-uniform-gap"
+  },
+  "brick": {
+    "manifest_path": "bridge-brick.json",
+    "root_path": "staged-bricks/Spine_0001/BR000109",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "netcup_uri": "netcup://lean-bricks/NSE_FEFFERMAN_B_0001/Spine_0001/BR000109/sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "oci": {
+    "image_ref": "local/netcup-bridge-brick:Spine_0001-BR000109",
+    "image_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "final_receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "publication_policy": {
+    "github_full_bundle_max_bytes": 1610612736,
+    "netcup_full_copy": true,
+    "require_download_roundtrip": true,
+    "artifact_retention_days": 90
+  },
+  "requested_tag": "unconditional-proof/Spine_0001/BR000109/000000000000",
+  "expected_status": {
+    "proof_status": "UNCONDITIONAL_LEAN_PROOF",
+    "statement_status": "EXPLICITLY_CONDITIONAL",
+    "evidence_status_after_publication": "E4_PUBLISHED"
+  },
+  "non_implications": [
+    "NETCUP_FINAL_PASS != CI_RECEIPT_PASS",
+    "CI_RECEIPT_PASS != MIRRORED",
+    "UNCONDITIONAL_LEAN_PROOF != PREMISE_FREE_STATEMENT"
+  ]
+}

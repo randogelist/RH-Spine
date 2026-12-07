@@ -1,0 +1,33 @@
+name: "[NETCUP][FINAL-0001][READINESS][NO-LEAN]"
+run-name: "Observe finalizer prerequisites ${{ github.sha }}"
+on:
+  push:
+    branches:
+      - 'patch/bridge-brick-protocol-v1'
+    paths:
+      - '.github/workflows/netcup-finalizer-readiness.yml'
+      - 'ops/bridge-brick/probe-finalizer-readiness.py'
+permissions:
+  contents: read
+concurrency:
+  group: netcup-finalizer-readiness-fd-fc-pgrh
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - name: Check exact staged checkout and observe cache and finalizer prerequisites
+        run: python3 -I ops/bridge-brick/probe-finalizer-readiness.py
+      - name: Preserve readiness evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fd-fc-pgrh-finalizer-readiness-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/fd-fc-pgrh-finalizer-preflight/receipt.json
+          if-no-files-found: error
+          retention-days: 30

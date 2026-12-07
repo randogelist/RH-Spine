@@ -1,0 +1,1464 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -10,412 +10,441 @@
+ |---|---|
+ | Provider repository | `randogelist/workflows-paradise` |
+ | Canonical provider branch | `main` |
+-| Provider version | `1.0.0` |
+-| Provider status | `ACTIVE` |
+-| Repository role | `WORKFLOW_AUTHORITY` |
+-| Mathematical project | `NONE` |
+-| Lean source files | `0` |
+-| Lean/Lake execution in this repository | `FORBIDDEN` |
+-| Assistant-side Lean/Lake execution | `FORBIDDEN` |
+-| Authorized Lean execution | `EXTERNAL_NETCUP_ONLY` |
+-| GitHub Actions role | `STATIC_VALIDATION + RECEIPT_VERIFICATION + ARTIFACT_PUBLICATION` |
+-| Binary protocol | `SPINAL_COMPOSABLE_BINARY_V1` |
+-| Downstream provider pin | `REQUIRED` |
+-| Workflow inheritance | `EXACT_COMMIT_PIN` |
+-| Dummy fixture | `DUMMY_PROVIDER_0000` |
+-| Dummy fixture status | `OPEN_CHAIN` |
+-| Certified bridge count | `0` |
+-| Sealed Spine count | `0` |
+-
+-The repository currently formalizes the architecture. It makes no claim that any downstream theorem, bridge, endpoint, chain, witness, or seal has been proved.
+-
+----
+-
+-## 1. Authority boundary
+-
+-This repository is authoritative for:
+-
+-- command meanings;
+-- branch families;
+-- scope and target recovery;
+-- status transitions;
+-- evidence classifications;
+-- Netcup work and finalization rules;
+-- binary packaging and publication rules;
+-- endpoint, bridge, adapter, Spine, seal, and witness registries;
+-- downstream workflow synchronization;
+-- the distinction between work passes, final passes, published binaries, frozen bridges, and sealed Spines.
+-
+-It is **not** authoritative for:
+-
+-- the mathematical content of a downstream project;
+-- the truth of a theorem;
+-- the correctness of a candidate proof before external verification;
+-- the existence of an admitted witness;
+-- the availability of a Netcup compiler;
+-- the successful compilation of any downstream source revision.
+-
+-A workflow document never upgrades mathematical evidence by itself.
+-
+----
+-
+-## 2. Main commands
+-
+-| Command | Meaning |
+-|---|---|
+-| `Init` | Resolve the downstream repository and branch, read its provider pin, reread this provider's `README.md`, `GPT.txt`, and `INDEX-WORTHY.txt` at the pinned commit, then recover local targets, phase, nodes, bridges, evidence, obstructions, binaries, seals, admissions, and reach. |
+-| `local target <T>` | Set the downstream branch-local target without changing its project goal. |
+-| `parse` | Enter ordered collection mode. Record input only; do not execute repository, proof, compiler, or publication actions. |
+-| `Emit` | Remove only the latest uncompiled collected request. Preserve all earlier state. |
+-| `compile` | Process the collected buffer inside the active scope. This command never authorizes local Lean/Lake execution. |
+-| `compile branch` | Reconstruct an accessible branch's targets, route, evidence, binaries, obstructions, statuses, and reach. It does not run Lean and does not mutate Git. |
+-| `Commit` | Update branch-local control files and indices, then commit and push the authenticated downstream branch. |
+-| `CHANGE <G>` | Explicitly replace the downstream project goal. No other command changes it. |
+-| `go on` | Continue the current work neutrally. It does not mean compile, create a branch, publish a binary, or change the project goal. |
+-| `Sync Workflow` | Compare the downstream provider pin with this repository's current `main`, adopt an explicitly selected provider revision, update the pin and local workflow mirrors, and preserve all mathematics and evidence. |
+-| `Reason Sync-Main` | Produce a non-mutating plan for integrating downstream branch material into its local `main`. |
+-| `Sync Main` | Integrate selected downstream material into its local `main`, followed by the required re-audits. |
+-| `CI call <trigger-id>` | Publish an authenticated exact-source Netcup final pass. GitHub verifies the receipt and package and publishes the unchanged binary artifact; it does not compile Lean. |
+-| `BRANCH-AUTHENTICATED` | Single-use authorization for one exact branch, base revision, role, scope, endpoints, target, and merge destination. |
+-
+----
+-
+-## 3. Provider pin contract
+-
+-Every governed downstream branch should contain a file named:
+-
+-```text
+-WORKFLOW_PROVIDER.json
+-```
+-
+-with an exact pin:
+-
+-```json
+-{
+-  "schema": "workflow-provider-pin-v1",
+-  "repository": "randogelist/workflows-paradise",
+-  "branch": "main",
+-  "commit": "<40-hex-provider-commit>",
+-  "version": "1.0.0",
+-  "sync_status": "PINNED"
+-}
+-```
+-
+-The provider branch name is informative. The exact commit is authoritative.
+-
+-A consumer must not silently track a moving provider branch. A provider update becomes active only after `Sync Workflow` records a new exact commit.
+-
+-### `Init` order
+-
+-A governed branch initializes in this order:
+-
+-```text
+-1. resolve downstream repository and branch;
+-2. read WORKFLOW_PROVIDER.json;
+-3. fetch provider README.md at the exact pinned commit;
+-4. fetch provider GPT.txt at the exact pinned commit;
+-5. fetch provider INDEX-WORTHY.txt at the exact pinned commit;
+-6. read downstream README.md, GPT.txt, and INDEX-WORTHY.txt;
+-7. recover project goal, local target, phase, Spine, bridges, evidence,
+-   binaries, seals, admission state, and reach;
+-8. report unknown or contradictory evidence as an obstruction;
+-9. select B-tier, A-tier preparation, discussion, or parse mode.
+-```
+-
+-Unknown evidence is never treated as a pass.
+-
+----
+-
+-## 4. Scope hierarchy
+-
+-Each downstream project uses three target levels:
+-
+-```text
+-MICRO := assistant-assessed next step
+-MESO  := user-stated local target
+-MACRO := project goal
+-```
+-
+-Active scope is resolved as:
+-
+-```text
+-ACTIVE_SCOPE := MESO
+-                else nonempty MACRO
+-                else explicit current task
+-```
+-
+-Changing a local target does not change the project goal. Initializing, compiling a buffer, updating a micro-step, or synchronizing this provider does not change the project goal.
+-
+----
+-
+-## 5. Structural phases
+-
+-The principal proof-program phases are:
+-
+-```text
+-SPINE_CONSTRUCTION
+-BRIDGE_DISCHARGE
+-INTEGRATED_SEAL
+-ADMISSION_CERTIFICATION
+-```
+-
+-Typical progression:
+-
+-```text
+-nodes and exact interfaces
+-        ↓
+-conditional chain
+-        ↓
+-one exact bridge per branch
+-        ↓
+-frozen compiled bridges
+-        ↓
+-integrated composition and seal
+-        ↓
+-optional witness/admission certification
+-```
+-
+-A chain with every bridge individually closed is still not sealed until the combined imports and root composition have been externally audited together.
+-
+----
+-
+-## 6. Branch families
+-
+-A governed downstream repository should use these branch families:
+-
+-```text
+-main
+-│
+-├── observer/global/<route-name>
+-├── observer/Spine_NNNN/top/<route-name>
+-├── observer/Spine_NNNN/bottom/<route-name>
+-├── observer/Spine_NNNN/junction/<route-name>
+-│
+-├── identity_register
+-├── unconditional_endpoints
+-│
+-├── spine/Spine_NNNN/top
+-├── spine/Spine_NNNN/bottom
+-│
+-├── bridge_assembler/Spine_NNNN/top/<source>-to-<destination>
+-├── bridge_assembler/Spine_NNNN/bottom/<source>-to-<destination>
+-├── bridge_assembler/Spine_NNNN/junction/<source>-to-<destination>
+-│
+-├── endpoint_recompiler/EPxxxxxx
+-├── identity_recompiler/IDxxxxxx
+-├── adapter/<adapter-name>
+-├── seal/Spine_NNNN
+-├── admission/checker
+-├── admission/candidate-<id>
+-├── admission/search-<name>
+-└── archive/...
+-```
+-
+-### Branch rules
+-
+-- `main` presents architecture, registries, frozen interfaces, integrated status, and released artifacts. It must not contain active unfinished bridge research payloads.
+-- Observer branches perform B-tier route discovery only.
+-- Spine branches define canonical nodes, endpoint interfaces, exact adjacent signatures, and conditional composition.
+-- A Bridge Assembler branch proves exactly one signature: `A_i -> A_(i+1)`.
+-- An adapter branch proves an explicit conversion between canonical endpoint families.
+-- A seal branch imports exact frozen revisions and audits integrated composition.
+-- Admission branches must not mutate a sealed Spine or its frozen bridges.
+-
+----
+-
+-## 7. Evidence tiers
+-
+-### B-tier
+-
+-A B-tier result consists of:
+-
+-```text
+-ordered nodes
+-+ individually reasoned edges
+-+ explicit premises
+-+ first obstruction
+-+ no Lean verification claim
+-```
+-
+-At the first unresolved derivation edge, stop the remaining derivation and record:
+-
+-```text
+-BLOCKED_EDGE
+-CAUSE
+-UNRESOLVED_REQUIREMENT
+-```
+-
+-An incomplete chain does not yield the root conclusion.
+-
+-### Prepared
+-
+-Source and audit surfaces exist but no matching external compiler evidence exists.
+-
+-### Netcup work pass
+-
+-A mutable persistent Netcup workspace compiled a candidate and returned diagnostics. It is useful for iteration only.
+-
+-### Netcup final pass
+-
+-A clean exact-source finalization compiled and audited one exact Git commit and produced an immutable authenticated receipt and binary package.
+-
+-### CI-published binary
+-
+-GitHub authenticated the Netcup receipt, verified exact source and binary hashes, and published the unchanged package as an artifact. GitHub did not run Lean.
+-
+-### Frozen unconditional bridge
+-
+-A bridge is frozen only when all of these hold:
+-
+-```text
+-exact signature A_i -> A_(i+1)
+-matching canonical endpoint interfaces
+-matching source commit and tree
+-matching external compilation
+-exact theorem type audit
+-transitive axiom audit
+-no unresolved mathematical premise
+-published binary package
+-immutable receipt and digest
+-```
+-
+-### Sealed Spine
+-
+-A Spine is sealed only when all required bridges are frozen and the integrated composition imports those exact frozen packages and passes a final root audit.
+-
+----
+-
+-## 8. Status lattice
+-
+-```text
+-SOURCE_CANDIDATE
+-  -> NETCUP_WORK_PASS
+-  -> TRIGGER_READY
+-  -> NETCUP_FINAL_PASS
+-  -> CI_PUBLISHED_BINARY
+-  -> FROZEN_UNCONDITIONAL
+-  -> SPINE_FRAGMENT_VERIFIED
+-  -> SPINE_SEALED
+-```
+-
+-Important non-implications:
+-
+-```text
+-prepared source          != Netcup work pass
+-Netcup work pass         != Netcup final pass
+-Netcup final pass        != CI-published binary
+-CI-published binary      != frozen bridge unless the exact bridge contract holds
+-all bridges frozen       != sealed Spine
+-conditional closure      != unconditional closure
+-clicked chain            != realized clicked chain
+-```
+-
+-Reserved signals:
+-
+-```text
+-🟢                  matching published certification
+-🟢 BRIDGE-CLOSED    frozen unconditional bridge
+-🟢 ⟐                certified clicked conditional chain
+-🟢 !=!              sealed integrated Spine
+-!!!!                 final admitted witness/root closure where applicable
+-```
+-
+-No signal may be emitted for queued, running, failed, cancelled, skipped, source-mismatched, type-mismatched, or unaudited work.
+-
+----
+-
+-## 9. Canonical endpoint ABI
+-
+-Endpoint modules are the stable ABI of the proof graph.
+-
+-A reusable bridge must reference the exact canonical endpoint constants. It must not copy or recreate them under new names.
+-
+-Conceptual example:
+-
+-```lean
+-import Project.Spines.Spine_0001.Bottom.BridgeSignatures
+-
+-namespace Project.Frozen
+-
+-theorem BR000104 :
+-    Project.Spine_0001.Bottom.A3 ->
+-    Project.Spine_0001.Bottom.A4 := by
+-  -- externally developed and compiled on Netcup
+-  ...
+-
+-end Project.Frozen
+-```
+-
+-The reusable theorem identity includes:
+-
+-```text
+-module name
+-fully qualified theorem name
+-exact type
+-source endpoint name and hash
+-destination endpoint name and hash
+-Lean toolchain
+-Lake manifest
+-Mathlib revision
+-source tree
+-axiom surface
+-```
+-
+----
+-
+-## 10. Direct Netcup work
+-
+-Netcup is the persistent Lean work machine.
+-
+-Its mutable work lane may:
+-
+-- keep warm Lake, Mathlib, and project build state;
+-- receive small source batches;
+-- compile changed modules;
+-- return diagnostics directly;
+-- preserve Last-Good state;
+-- discard failed candidate state;
+-- mark a candidate `TRIGGER_READY`.
+-
+-A mutable work pass cannot by itself certify a bridge, endpoint, chain, seal, or witness.
+-
+-The provider repository does not invoke Netcup and does not run Lean. Downstream projects implement the transport and finalizer specified here.
+-
+----
+-
+-## 11. Exact Netcup finalization
+-
+-A finalization operation must use a clean checkout of one exact downstream source commit. It must verify:
+-
+-```text
+-repository and branch
+-source commit and Git tree
+-clean tracked source
+-Lean toolchain
+-Lake manifest and dependency revisions
+-exact target module
+-exact theorem name and type
+-transitive axioms
+-relevant source hashes
+-compiled binary member hashes
+-complete archive hash
+-```
+-
+-The final pass produces:
+-
+-```text
+-receipt.json
+-receipt.hmac
+-bundle.tar.gz
+-```
+-
+-The receipt authenticates the exact compiler result. It is not a claim about a mutable workspace.
+-
+----
+-
+-## 12. GitHub publication role
+-
+-GitHub Actions must not compile Lean under this architecture.
++| Provider version | `1.1.0` |
++| Provider status | `ACTIVE` |
++| Repository role | `WORKFLOW_AUTHORITY` |
++| Mathematical project | `NONE` |
++| Lean source files | `0` |
++| Lean/Lake execution in this repository | `FORBIDDEN` |
++| Assistant-side Lean/Lake execution | `FORBIDDEN` |
++| Authorized Lean execution | `EXTERNAL_NETCUP_ONLY` |
++| GitHub Actions role | `STATIC_VALIDATION + AUTHENTICATED_NETCUP_REQUEST_RELAY + NETCUP_DIAGNOSTIC_RETRIEVAL + RECEIPT_VERIFICATION + HASH_VERIFICATION + ARTIFACT_PUBLICATION` |
++| Binary protocol | `SPINAL_COMPOSABLE_BINARY_V1` |
++| Downstream provider pin | `REQUIRED` |
++| Workflow inheritance | `EXACT_COMMIT_PIN` |
++| Dummy fixture | `DUMMY_PROVIDER_0000` |
++| Dummy fixture status | `OPEN_CHAIN` |
++| Certified bridge count | `0` |
++| Sealed Spine count | `0` |
++
++The repository currently formalizes the architecture. It makes no claim that any downstream theorem, bridge, endpoint, chain, witness, or seal has been proved.
++
++---
++
++## 1. Authority boundary
++
++This repository is authoritative for:
++
++- command meanings;
++- branch families;
++- scope and target recovery;
++- status transitions;
++- evidence classifications;
++- Netcup work and finalization rules;
++- binary packaging and publication rules;
++- endpoint, bridge, adapter, Spine, seal, and witness registries;
++- downstream workflow synchronization;
++- the distinction between work passes, final passes, published binaries, frozen bridges, and sealed Spines.
++
++It is **not** authoritative for:
++
++- the mathematical content of a downstream project;
++- the truth of a theorem;
++- the correctness of a candidate proof before external verification;
++- the existence of an admitted witness;
++- the availability of a Netcup compiler;
++- the successful compilation of any downstream source revision.
++
++A workflow document never upgrades mathematical evidence by itself.
++
++---
++
++## 2. Main commands
++
++| Command | Meaning |
++|---|---|
++| `Init` | Resolve the downstream repository and branch, read its provider pin, reread this provider's `README.md`, `GPT.txt`, and `INDEX-WORTHY.txt` at the pinned commit, then recover local targets, phase, nodes, bridges, evidence, obstructions, binaries, seals, admissions, and reach. |
++| `local target <T>` | Set the downstream branch-local target without changing its project goal. |
++| `parse` | Enter ordered collection mode. Record input only; do not execute repository, proof, compiler, or publication actions. |
++| `Emit` | Remove only the latest uncompiled collected request. Preserve all earlier state. |
++| `compile` | Process the collected buffer inside the active scope. This command never authorizes local Lean/Lake execution. |
++| `compile branch` | Reconstruct an accessible branch's targets, route, evidence, binaries, obstructions, statuses, and reach. It does not run Lean and does not mutate Git. |
++| `Commit` | Update branch-local control files and indices, then commit and push the authenticated downstream branch. |
++| `CHANGE <G>` | Explicitly replace the downstream project goal. No other command changes it. |
++| `go on` | Continue the current work neutrally. It does not mean compile, create a branch, publish a binary, or change the project goal. |
++| `Sync Workflow` | Compare the downstream provider pin with this repository's current `main`, adopt an explicitly selected provider revision, update the pin and local workflow mirrors, and preserve all mathematics and evidence. |
++| `Reason Sync-Main` | Produce a non-mutating plan for integrating downstream branch material into its local `main`. |
++| `Sync Main` | Integrate selected downstream material into its local `main`, followed by the required re-audits. |
++| `CI call <trigger-id>` | Publish an authenticated exact-source Netcup final pass. GitHub verifies the receipt and package and publishes the unchanged binary artifact; it does not compile Lean. |
++| `BRANCH-AUTHENTICATED` | Single-use authorization for one exact branch, base revision, role, scope, endpoints, target, and merge destination. |
++
++---
++
++## 3. Provider pin contract
++
++Every governed downstream branch should contain a file named:
++
++```text
++WORKFLOW_PROVIDER.json
++```
++
++with an exact pin:
++
++```json
++{
++  "schema": "workflow-provider-pin-v1",
++  "repository": "randogelist/workflows-paradise",
++  "branch": "main",
++  "commit": "<40-hex-provider-commit>",
++  "version": "1.1.0",
++  "sync_status": "PINNED"
++}
++```
++
++The provider branch name is informative. The exact commit is authoritative.
++
++A consumer must not silently track a moving provider branch. A provider update becomes active only after `Sync Workflow` records a new exact commit.
++
++### `Init` order
++
++A governed branch initializes in this order:
++
++```text
++1. resolve downstream repository and branch;
++2. read WORKFLOW_PROVIDER.json;
++3. fetch provider README.md at the exact pinned commit;
++4. fetch provider GPT.txt at the exact pinned commit;
++5. fetch provider INDEX-WORTHY.txt at the exact pinned commit;
++6. read downstream README.md, GPT.txt, and INDEX-WORTHY.txt;
++7. recover project goal, local target, phase, Spine, bridges, evidence,
++   binaries, seals, admission state, and reach;
++8. report unknown or contradictory evidence as an obstruction;
++9. select B-tier, A-tier preparation, discussion, or parse mode.
++```
++
++Unknown evidence is never treated as a pass.
++
++---
++
++## 4. Scope hierarchy
++
++Each downstream project uses three target levels:
++
++```text
++MICRO := assistant-assessed next step
++MESO  := user-stated local target
++MACRO := project goal
++```
++
++Active scope is resolved as:
++
++```text
++ACTIVE_SCOPE := MESO
++                else nonempty MACRO
++                else explicit current task
++```
++
++Changing a local target does not change the project goal. Initializing, compiling a buffer, updating a micro-step, or synchronizing this provider does not change the project goal.
++
++---
++
++## 5. Structural phases
++
++The principal proof-program phases are:
++
++```text
++SPINE_CONSTRUCTION
++BRIDGE_DISCHARGE
++INTEGRATED_SEAL
++ADMISSION_CERTIFICATION
++```
++
++Typical progression:
++
++```text
++nodes and exact interfaces
++        ↓
++conditional chain
++        ↓
++one exact bridge per branch
++        ↓
++frozen compiled bridges
++        ↓
++integrated composition and seal
++        ↓
++optional witness/admission certification
++```
++
++A chain with every bridge individually closed is still not sealed until the combined imports and root composition have been externally audited together.
++
++---
++
++## 6. Branch families
++
++A governed downstream repository should use these branch families:
++
++```text
++main
++│
++├── observer/global/<route-name>
++├── observer/Spine_NNNN/top/<route-name>
++├── observer/Spine_NNNN/bottom/<route-name>
++├── observer/Spine_NNNN/junction/<route-name>
++│
++├── identity_register
++├── unconditional_endpoints
++│
++├── spine/Spine_NNNN/top
++├── spine/Spine_NNNN/bottom
++│
++├── bridge_assembler/Spine_NNNN/top/<source>-to-<destination>
++├── bridge_assembler/Spine_NNNN/bottom/<source>-to-<destination>
++├── bridge_assembler/Spine_NNNN/junction/<source>-to-<destination>
++│
++├── endpoint_recompiler/EPxxxxxx
++├── identity_recompiler/IDxxxxxx
++├── adapter/<adapter-name>
++├── seal/Spine_NNNN
++├── admission/checker
++├── admission/candidate-<id>
++├── admission/search-<name>
++└── archive/...
++```
++
++### Branch rules
++
++- `main` presents architecture, registries, frozen interfaces, integrated status, and released artifacts. It must not contain active unfinished bridge research payloads.
++- Observer branches perform B-tier route discovery only.
++- Spine branches define canonical nodes, endpoint interfaces, exact adjacent signatures, and conditional composition.
++- A Bridge Assembler branch proves exactly one signature: `A_i -> A_(i+1)`.
++- An adapter branch proves an explicit conversion between canonical endpoint families.
++- A seal branch imports exact frozen revisions and audits integrated composition.
++- Admission branches must not mutate a sealed Spine or its frozen bridges.
++
++---
++
++## 7. Evidence tiers
++
++### B-tier
++
++A B-tier result consists of:
++
++```text
++ordered nodes
+++ individually reasoned edges
+++ explicit premises
+++ first obstruction
+++ no Lean verification claim
++```
++
++At the first unresolved derivation edge, stop the remaining derivation and record:
++
++```text
++BLOCKED_EDGE
++CAUSE
++UNRESOLVED_REQUIREMENT
++```
++
++An incomplete chain does not yield the root conclusion.
++
++### Prepared
++
++Source and audit surfaces exist but no matching external compiler evidence exists.
++
++### Netcup work pass
++
++A mutable persistent Netcup workspace compiled a candidate and returned diagnostics. It is useful for iteration only.
++
++### Netcup final pass
++
++A clean exact-source finalization compiled and audited one exact Git commit and produced an immutable authenticated receipt and binary package.
++
++### CI-published binary
++
++GitHub authenticated the Netcup receipt, verified exact source and binary hashes, and published the unchanged package as an artifact. GitHub did not run Lean.
++
++### Frozen unconditional bridge
++
++A bridge is frozen only when all of these hold:
++
++```text
++exact signature A_i -> A_(i+1)
++matching canonical endpoint interfaces
++matching source commit and tree
++matching external compilation
++exact theorem type audit
++transitive axiom audit
++no unresolved mathematical premise
++published binary package
++immutable receipt and digest
++```
++
++### Sealed Spine
++
++A Spine is sealed only when all required bridges are frozen and the integrated composition imports those exact frozen packages and passes a final root audit.
++
++---
++
++## 8. Status lattice
++
++```text
++SOURCE_CANDIDATE
++  -> NETCUP_WORK_PASS
++  -> TRIGGER_READY
++  -> NETCUP_FINAL_PASS
++  -> CI_PUBLISHED_BINARY
++  -> FROZEN_UNCONDITIONAL
++  -> SPINE_FRAGMENT_VERIFIED
++  -> SPINE_SEALED
++```
++
++Important non-implications:
++
++```text
++prepared source          != Netcup work pass
++Netcup work pass         != Netcup final pass
++Netcup final pass        != CI-published binary
++CI-published binary      != frozen bridge unless the exact bridge contract holds
++all bridges frozen       != sealed Spine
++conditional closure      != unconditional closure
++clicked chain            != realized clicked chain
++```
++
++Reserved signals:
++
++```text
++🟢                  matching published certification
++🟢 BRIDGE-CLOSED    frozen unconditional bridge
++🟢 ⟐                certified clicked conditional chain
++🟢 !=!              sealed integrated Spine
++!!!!                 final admitted witness/root closure where applicable
++```
++
++No signal may be emitted for queued, running, failed, cancelled, skipped, source-mismatched, type-mismatched, or unaudited work.
++
++---
++
++## 9. Canonical endpoint ABI
++
++Endpoint modules are the stable ABI of the proof graph.
++
++A reusable bridge must reference the exact canonical endpoint constants. It must not copy or recreate them under new names.
++
++Conceptual example:
++
++```lean
++import Project.Spines.Spine_0001.Bottom.BridgeSignatures
++
++namespace Project.Frozen
++
++theorem BR000104 :
++    Project.Spine_0001.Bottom.A3 ->
++    Project.Spine_0001.Bottom.A4 := by
++  -- externally developed and compiled on Netcup
++  ...
++
++end Project.Frozen
++```
++
++The reusable theorem identity includes:
++
++```text
++module name
++fully qualified theorem name
++exact type
++source endpoint name and hash
++destination endpoint name and hash
++Lean toolchain
++Lake manifest
++Mathlib revision
++source tree
++axiom surface
++```
++
++---
++
++## 10. Direct Netcup work
++
++Netcup is the persistent Lean work machine.
++
++The transport may be direct authenticated access, a restricted SSH tunnel,
++an explicit GitHub Actions relay, or a reviewed private request mailbox.
++In every case an independently managed persistent Netcup service is the
++compiler. A GitHub job may stage an exact authorized request and retrieve
++state/diagnostics, but may not invoke Lean or Lake, directly or through its
++child processes, or act as the compiler service launcher.
++
++A relay must identify the authorized repository/branch, request ID,
++source and overlay digests, exact toolchain and dependency pins, and target.
++It sends only allowlisted operations to a reviewed service; no arbitrary
++commands, privilege escalation, credentials in Git, or untrusted executable
++payloads. The Netcup service enforces these constraints independently.
++Use isolated candidate output, reviewed cache attachment and bounded
++diagnostics. Missing or mismatching dependencies fail closed unless a
++separately authorized Netcup bootstrap is requested. Ordinary work requests
++must not silently update dependencies or rebuild the base.
++
++A work relay can return a pending, failed, or successful external work
++receipt. Its own transport success is infrastructure evidence only.
++A final relay may request exact-source finalization by the independent
++Netcup finalizer and retrieve its authenticated receipt and existing archive.
++It cannot substitute a work receipt for final evidence. Both relays are
++distinct from the final publication command. No routine source-edit push
++may implicitly request compilation; explicit scoped requests are required.
++
++Its mutable work lane may:
++
++- keep warm Lake, Mathlib, and project build state;
++- receive small source batches;
++- compile changed modules;
++- return diagnostics directly;
++- preserve Last-Good state;
++- discard failed candidate state;
++- mark a candidate `TRIGGER_READY`.
++
++A mutable work pass cannot by itself certify a bridge, endpoint, chain, seal, or witness.
++
++The provider repository does not invoke Netcup and does not run Lean. Downstream projects implement the transport and finalizer specified here.
++
++---
++
++## 11. Exact Netcup finalization
++
++A finalization operation must use a clean checkout of one exact downstream source commit. It must verify:
++
++```text
++repository and branch
++source commit and Git tree
++clean tracked source
++Lean toolchain
++Lake manifest and dependency revisions
++exact target module
++exact theorem name and type
++transitive axioms
++relevant source hashes
++compiled binary member hashes
++complete archive hash
++```
++
++The final pass produces:
++
++```text
++receipt.json
++receipt.hmac
++bundle.tar.gz
++```
++
++The receipt authenticates the exact compiler result. It is not a claim about a mutable workspace.
++
++---
++
++## 12. GitHub publication role
++
++GitHub Actions must not compile Lean or Lake under this architecture.
++
++Transport-only work and final relays are allowed as described in section 10.
++They neither certify closure nor call the publication workflow automatically.
++`CI call` continues to require an exact authenticated Netcup final pass.
+ 
+ A publication workflow may:
+ 
+diff --git a/GPT.txt b/GPT.txt
+--- a/GPT.txt
++++ b/GPT.txt
+@@ -1,17 +1,30 @@
+ DOCUMENT := WORKFLOWS_PARADISE_PROVIDER
+-VERSION := 1.0.0
+-STATUS := ACTIVE
+-ROLE := CANONICAL_WORKFLOW_AUTHORITY
+-CANONICAL_REPOSITORY := randogelist/workflows-paradise
+-CANONICAL_BRANCH := main
+-
+-NO_LEAN_COMPILATION := TRUE
+-LOCAL_LEAN := STRICTLY_FORBIDDEN
+-LOCAL_LAKE := STRICTLY_FORBIDDEN
+-ASSISTANT_SIDE_LEAN := STRICTLY_FORBIDDEN
+-AUTHORIZED_EXTERNAL_COMPILER := NETCUP_ONLY
+-GITHUB_ACTIONS_LEAN_COMPILER := FORBIDDEN
+-GITHUB_ACTIONS_ROLE := STATIC_VALIDATION + RECEIPT_VERIFICATION + HASH_VERIFICATION + ARTIFACT_PUBLICATION
++VERSION := 1.1.0
++STATUS := ACTIVE
++ROLE := CANONICAL_WORKFLOW_AUTHORITY
++CANONICAL_REPOSITORY := randogelist/workflows-paradise
++CANONICAL_BRANCH := main
++
++NO_LEAN_COMPILATION := TRUE
++LOCAL_LEAN := STRICTLY_FORBIDDEN
++LOCAL_LAKE := STRICTLY_FORBIDDEN
++ASSISTANT_SIDE_LEAN := STRICTLY_FORBIDDEN
++AUTHORIZED_EXTERNAL_COMPILER := NETCUP_ONLY
++GITHUB_ACTIONS_LEAN_COMPILER := FORBIDDEN
++GITHUB_ACTIONS_ROLE := STATIC_VALIDATION + AUTHENTICATED_NETCUP_REQUEST_RELAY + NETCUP_DIAGNOSTIC_RETRIEVAL + RECEIPT_VERIFICATION + HASH_VERIFICATION + ARTIFACT_PUBLICATION
++NETCUP_COMPILER := INDEPENDENT_PERSISTENT_SERVICE
++NETCUP_WORK_RELAY := EXPLICIT_AUTHORIZED_WORK_REQUEST + STATE_AND_DIAGNOSTIC_RETRIEVAL
++NETCUP_FINAL_RELAY := EXPLICIT_EXACT_SOURCE_FINALIZATION_REQUEST + AUTHENTICATED_RECEIPT_RETRIEVAL
++NETCUP_PUBLICATION := AUTHENTICATE_RECEIPT + VERIFY_HASHES + PUBLISH_UNCHANGED_NETCUP_PACKAGE
++GITHUB_JOB_DIRECT_OR_CHILD_LEAN_LAKE_EXECUTION := FORBIDDEN
++RELAY_MAY_NOT_LAUNCH_COMPILER_SERVICE := TRUE
++RELAY_TRANSPORT_PASS != NETCUP_WORK_PASS.
++NETCUP_WORK_RELAY != CI_CALL.
++NETCUP_FINAL_RELAY != CI_CALL.
++RELAY_REQUIRE := AUTHENTICATED_SCOPE + IMMUTABLE_REQUEST_ID + EXACT_SOURCE_AND_DEPENDENCY_PINS + ALLOWLISTED_OPERATION + REVIEWED_INDEPENDENT_SERVICE
++RELAY_UNKNOWN_OR_MISMATCH := REPORT_OBSTRUCTION + RETAIN_CANDIDATE
++RELAY_CREDENTIALS_IN_GIT := FORBIDDEN
++ROUTINE_SOURCE_PUSH_IMPLICIT_COMPILATION := FORBIDDEN
+ EXTERNAL_UNAVAILABLE := REPORT_OBSTRUCTION + RETAIN_CANDIDATE + NO_LOCAL_FALLBACK
+ 
+ PROVIDER_MAIN_IS_CANONICAL := TRUE
+diff --git a/INDEX-WORTHY.txt b/INDEX-WORTHY.txt
+--- a/INDEX-WORTHY.txt
++++ b/INDEX-WORTHY.txt
+@@ -4,22 +4,32 @@
+ [PROVIDER]
+   repository: randogelist/workflows-paradise
+   canonical branch: main
+-  version: 1.0.0
+-  status: ACTIVE
+-  role: canonical workflow authority
+-  mathematical claims: NONE
+-
+-[EXECUTION-POLICY]
+-  local Lean: FORBIDDEN
+-  local Lake: FORBIDDEN
+-  assistant-side Lean: FORBIDDEN
+-  authorized external Lean: NETCUP_ONLY
+-  GitHub Actions Lean compilation: FORBIDDEN
+-  GitHub Actions role:
+-    static validation
+-    authenticated receipt verification
+-    source and binary hash verification
+-    unchanged artifact publication
++  version: 1.1.0
++  status: ACTIVE
++  role: canonical workflow authority
++  mathematical claims: NONE
++
++[EXECUTION-POLICY]
++  local Lean: FORBIDDEN
++  local Lake: FORBIDDEN
++  assistant-side Lean: FORBIDDEN
++  authorized external Lean: NETCUP_ONLY
++  GitHub Actions Lean compilation: FORBIDDEN
++  GitHub Actions role:
++    static validation
++    authenticated Netcup work/final request relay
++    Netcup state and diagnostic retrieval
++    authenticated receipt verification
++    source and binary hash verification
++    unchanged artifact publication
++
++[RELAY-LANES]
++  NETCUP_WORK_RELAY: external mutable work request and diagnostics
++  NETCUP_FINAL_RELAY: external exact-source finalization and receipt retrieval
++  NETCUP_PUBLICATION: verify and publish unchanged final-pass package
++  relay success: infrastructure only; no automatic evidence promotion
++  compiler service: independent persistent Netcup process
++  source-edit pushes: no implicit compilation
+ 
+ [PROVIDER-PIN]
+   required downstream file: WORKFLOW_PROVIDER.json
+diff --git a/WORKFLOW_SPECIFICATION.txt b/WORKFLOW_SPECIFICATION.txt
+--- a/WORKFLOW_SPECIFICATION.txt
++++ b/WORKFLOW_SPECIFICATION.txt
+@@ -1,154 +1,184 @@
+ DOCUMENT := WORKFLOWS_PARADISE_CANONICAL_PROVIDER_SPECIFICATION
+-VERSION := 1.0.0
+-STATUS := ACTIVE
+-CANONICAL_REPOSITORY := randogelist/workflows-paradise
+-CANONICAL_BRANCH := main
+-CONSUMER_PIN_MODE := EXACT_COMMIT
+-
+-0. PROVIDER ROLE
+-
+-This repository defines workflow architecture only. It contains no mathematical
+-proof payload and performs no Lean or Lake execution.
+-
+-PROVIDER_AUTHORITY := COMMANDS + BRANCH_MODEL + TARGET_MODEL + STATUS_MODEL
+-  + EVIDENCE_RULES + NETCUP_PROTOCOL + BINARY_PROTOCOL + SEAL_PROTOCOL
+-  + WORKFLOW_SYNC_PROTOCOL.
+-
+-PROVIDER_NON_AUTHORITY := DOWNSTREAM_MATHEMATICS + THEOREM_TRUTH
+-  + COMPILER_SUCCESS + WITNESS_EXISTENCE.
+-
+-Every governed downstream branch MUST pin one exact provider commit in
+-WORKFLOW_PROVIDER.json. A moving branch reference is not evidence.
+-
+-1. EXECUTION POLICY
+-
+-NO_LEAN_COMPILATION := TRUE
+-LOCAL_LEAN := FORBIDDEN
+-LOCAL_LAKE := FORBIDDEN
+-ASSISTANT_SIDE_LEAN := FORBIDDEN
+-AUTHORIZED_EXTERNAL_COMPILER := NETCUP_ONLY
+-GITHUB_ACTIONS_LEAN_COMPILATION := FORBIDDEN
+-
+-EXTERNAL_UNAVAILABLE := REPORT_OBSTRUCTION + RETAIN_CANDIDATE
+-  + PRESERVE_LAST_GOOD + NO_LOCAL_FALLBACK.
+-
+-GITHUB_ACTIONS_ROLE := STATIC_VALIDATION + RECEIPT_AUTHENTICATION
+-  + SOURCE_HASH_VERIFICATION + BINARY_HASH_VERIFICATION
+-  + UNCHANGED_ARTIFACT_PUBLICATION.
+-
+-2. TARGETS AND SCOPE
+-
+-MICRO := assistant-assessed next step.
+-MESO := user-stated local target.
+-MACRO := project goal.
+-ACTIVE_SCOPE := MESO ELSE NONEMPTY_MACRO ELSE EXPLICIT_CURRENT_TASK.
+-Only COMMAND("CHANGE", G) changes MACRO.
+-
+-3. INITIALIZATION
+-
+-COMMAND("Init") :=
+-  RESOLVE_DOWNSTREAM_REPOSITORY_AND_BRANCH
+-  -> READ WORKFLOW_PROVIDER.json
+-  -> FETCH PROVIDER{README.md,GPT.txt,INDEX-WORTHY.txt}@EXACT_PIN
+-  -> READ DOWNSTREAM{README.md,GPT.txt,INDEX-WORTHY.txt}
+-  -> RECOVER{TARGETS,PHASE,SPINE,NODES,BRIDGES,ENDPOINTS,EVIDENCE,
+-             BINARIES,FROZEN_REVISIONS,SEAL,ADMISSION,REACH,OBSTRUCTIONS}
+-  -> UNKNOWN_EVIDENCE_IS_NOT_OK
+-  -> REPORT_SHORT
+-  -> SELECT_MODE.
+-
+-4. COMMANDS
+-
+-COMMAND("local target", T) := SET_MESO(T) -> REASSESS_MICRO.
+-COMMAND("parse") := SAVE_RESUME_MODE -> ORDERED_COLLECTION.
+-COMMAND("Emit") := REMOVE_LAST_UNCOMPILED_REQUEST_ONLY + PRESERVE_EARLIER_STATE.
+-COMMAND("compile") := PROCESS_BUFFER_WITHIN_ACTIVE_SCOPE
+-  + NO_LOCAL_LEAN_OR_LAKE + REPORT_RESULT_OR_EXTERNAL_OBSTRUCTION.
+-COMMAND("compile branch") := RECONSTRUCT_ACCESSIBLE_BRANCH
+-  + NO_LEAN_EXECUTION + NO_GIT_MUTATION + NO_GOAL_CHANGE.
+-COMMAND("go on") := CONTINUE_CURRENT_WORK + NEUTRAL.
+-COMMAND("Sync Workflow") := DIFF_PROVIDER_REVISIONS + REPORT_CONFLICTS
+-  + UPDATE_EXACT_PIN + PRESERVE_MATHEMATICS + PRESERVE_EVIDENCE.
+-COMMAND("CI call", EVENT_ID) := REQUIRE TRIGGER_READY
+-  -> REQUIRE NETCUP_FINAL_PASS
+-  -> VERIFY_EXACT_SOURCE_RECEIPT_TYPE_AXIOMS_AND_BINARY
+-  -> PUBLISH_UNCHANGED_PACKAGE
+-  -> RECORD_ARTIFACT_DIGEST.
+-
+-5. STRUCTURAL PHASES
+-
+-STRUCTURAL_PHASE := {SPINE_CONSTRUCTION,BRIDGE_DISCHARGE,INTEGRATED_SEAL,
+-                     ADMISSION_CERTIFICATION}.
+-
+-ONE_BRIDGE_BRANCH := EXACTLY_ONE_SIGNATURE(A_i -> A_(i+1)).
+-EXTRA_UNRESOLVED_MATHEMATICAL_PREMISE := BRIDGE_NOT_CLOSED.
+-HIDDEN_PREMISE_VIA_TYPECLASS_AXIOM_OR_CERTIFICATE := FORBIDDEN.
+-FIRST_DERIVATION_OBSTRUCTION := RECORD{BLOCKED_EDGE,CAUSE,
+-  UNRESOLVED_REQUIREMENT} + STOP_REMAINING_DERIVATION.
+-
+-6. BRANCH FAMILIES
+-
+-main
+-observer/...
+-spine/Spine_NNNN/top
+-spine/Spine_NNNN/bottom
+-bridge_assembler/Spine_NNNN/<layer>/<source>-to-<destination>
+-endpoint_recompiler/EPxxxxxx
+-identity_recompiler/IDxxxxxx
+-adapter/<name>
+-seal/Spine_NNNN
+-admission/...
+-archive/...
+-
+-7. STATUS LATTICE
+-
+-SOURCE_CANDIDATE
+-  -> NETCUP_WORK_PASS
+-  -> TRIGGER_READY
+-  -> NETCUP_FINAL_PASS
+-  -> CI_PUBLISHED_BINARY
+-  -> FROZEN_UNCONDITIONAL
+-  -> SPINE_FRAGMENT_VERIFIED
+-  -> SPINE_SEALED.
+-
+-NETCUP_WORK_PASS != NETCUP_FINAL_PASS.
+-NETCUP_FINAL_PASS != CI_PUBLISHED_BINARY.
+-CI_PUBLISHED_BINARY != FROZEN_UNCONDITIONAL unless EXACT_BRIDGE_CONTRACT.
+-EVERY_BRIDGE_FROZEN alone != SPINE_SEALED.
+-CONDITIONAL_CLOSURE != UNCONDITIONAL_CLOSURE.
+-CLICKED_CHAIN != REALIZED_CLICKED_CHAIN.
+-
+-8. CANONICAL ENDPOINT ABI
+-
+-Canonical endpoint modules are the stable ABI of the proof graph. A bridge MUST
+-use exact canonical endpoint constants and MUST NOT recreate, shadow, copy, or
+-redefine them. Endpoint identity pins module, declaration, exact type,
+-normalized interface hash, source commit and tree, toolchain, dependencies, and
+-permitted axioms. Changing an endpoint type creates a new version.
+-
+-9. NETCUP WORK LANE
+-
+-The mutable Netcup work lane may retain warm state, compile changed modules,
+-return diagnostics, discard failed candidates, preserve Last-Good, emit
+-NETCUP_WORK_PASS, and detect TRIGGER_READY. It may not emit a green signal,
+-closed bridge, clicked chain, realized endpoint, sealed Spine, or callable
+-binary.
+-
+-10. NETCUP FINAL PASS
+-
+-NETCUP_FINAL_PASS requires a clean exact source commit, Git tree, toolchain,
+-Lake manifest, Mathlib revision, target module, theorem name and exact type,
+-transitive axiom audit, source hashes, binary hashes, complete archive hash, and
+-immutable authenticated receipt.
+-
+-Final pass objects:
+-  receipt.json
+-  receipt.hmac
+-  bundle.tar.gz
+-
+-11. GITHUB PUBLICATION
+-
+-GitHub does not compile Lean. It checks out the exact source revision,
++VERSION := 1.1.0
++STATUS := ACTIVE
++CANONICAL_REPOSITORY := randogelist/workflows-paradise
++CANONICAL_BRANCH := main
++CONSUMER_PIN_MODE := EXACT_COMMIT
++
++0. PROVIDER ROLE
++
++This repository defines workflow architecture only. It contains no mathematical
++proof payload and performs no Lean or Lake execution.
++
++PROVIDER_AUTHORITY := COMMANDS + BRANCH_MODEL + TARGET_MODEL + STATUS_MODEL
++  + EVIDENCE_RULES + NETCUP_PROTOCOL + BINARY_PROTOCOL + SEAL_PROTOCOL
++  + WORKFLOW_SYNC_PROTOCOL.
++
++PROVIDER_NON_AUTHORITY := DOWNSTREAM_MATHEMATICS + THEOREM_TRUTH
++  + COMPILER_SUCCESS + WITNESS_EXISTENCE.
++
++Every governed downstream branch MUST pin one exact provider commit in
++WORKFLOW_PROVIDER.json. A moving branch reference is not evidence.
++
++1. EXECUTION POLICY
++
++NO_LEAN_COMPILATION := TRUE
++LOCAL_LEAN := FORBIDDEN
++LOCAL_LAKE := FORBIDDEN
++ASSISTANT_SIDE_LEAN := FORBIDDEN
++AUTHORIZED_EXTERNAL_COMPILER := NETCUP_ONLY
++GITHUB_ACTIONS_LEAN_COMPILATION := FORBIDDEN
++
++EXTERNAL_UNAVAILABLE := REPORT_OBSTRUCTION + RETAIN_CANDIDATE
++  + PRESERVE_LAST_GOOD + NO_LOCAL_FALLBACK.
++
++GITHUB_ACTIONS_ROLE := STATIC_VALIDATION + AUTHENTICATED_NETCUP_REQUEST_RELAY
++  + NETCUP_DIAGNOSTIC_RETRIEVAL + RECEIPT_AUTHENTICATION
++  + SOURCE_HASH_VERIFICATION + BINARY_HASH_VERIFICATION
++  + UNCHANGED_ARTIFACT_PUBLICATION.
++GITHUB_JOB_DIRECT_OR_CHILD_LEAN_LAKE_EXECUTION := FORBIDDEN.
++NETCUP_COMPILER := INDEPENDENT_PERSISTENT_SERVICE.
++
++2. TARGETS AND SCOPE
++
++MICRO := assistant-assessed next step.
++MESO := user-stated local target.
++MACRO := project goal.
++ACTIVE_SCOPE := MESO ELSE NONEMPTY_MACRO ELSE EXPLICIT_CURRENT_TASK.
++Only COMMAND("CHANGE", G) changes MACRO.
++
++3. INITIALIZATION
++
++COMMAND("Init") :=
++  RESOLVE_DOWNSTREAM_REPOSITORY_AND_BRANCH
++  -> READ WORKFLOW_PROVIDER.json
++  -> FETCH PROVIDER{README.md,GPT.txt,INDEX-WORTHY.txt}@EXACT_PIN
++  -> READ DOWNSTREAM{README.md,GPT.txt,INDEX-WORTHY.txt}
++  -> RECOVER{TARGETS,PHASE,SPINE,NODES,BRIDGES,ENDPOINTS,EVIDENCE,
++             BINARIES,FROZEN_REVISIONS,SEAL,ADMISSION,REACH,OBSTRUCTIONS}
++  -> UNKNOWN_EVIDENCE_IS_NOT_OK
++  -> REPORT_SHORT
++  -> SELECT_MODE.
++
++4. COMMANDS
++
++COMMAND("local target", T) := SET_MESO(T) -> REASSESS_MICRO.
++COMMAND("parse") := SAVE_RESUME_MODE -> ORDERED_COLLECTION.
++COMMAND("Emit") := REMOVE_LAST_UNCOMPILED_REQUEST_ONLY + PRESERVE_EARLIER_STATE.
++COMMAND("compile") := PROCESS_BUFFER_WITHIN_ACTIVE_SCOPE
++  + NO_LOCAL_LEAN_OR_LAKE + REPORT_RESULT_OR_EXTERNAL_OBSTRUCTION.
++COMMAND("compile branch") := RECONSTRUCT_ACCESSIBLE_BRANCH
++  + NO_LEAN_EXECUTION + NO_GIT_MUTATION + NO_GOAL_CHANGE.
++COMMAND("go on") := CONTINUE_CURRENT_WORK + NEUTRAL.
++COMMAND("Sync Workflow") := DIFF_PROVIDER_REVISIONS + REPORT_CONFLICTS
++  + UPDATE_EXACT_PIN + PRESERVE_MATHEMATICS + PRESERVE_EVIDENCE.
++COMMAND("CI call", EVENT_ID) := REQUIRE TRIGGER_READY
++  -> REQUIRE NETCUP_FINAL_PASS
++  -> VERIFY_EXACT_SOURCE_RECEIPT_TYPE_AXIOMS_AND_BINARY
++  -> PUBLISH_UNCHANGED_PACKAGE
++  -> RECORD_ARTIFACT_DIGEST.
++
++5. STRUCTURAL PHASES
++
++STRUCTURAL_PHASE := {SPINE_CONSTRUCTION,BRIDGE_DISCHARGE,INTEGRATED_SEAL,
++                     ADMISSION_CERTIFICATION}.
++
++ONE_BRIDGE_BRANCH := EXACTLY_ONE_SIGNATURE(A_i -> A_(i+1)).
++EXTRA_UNRESOLVED_MATHEMATICAL_PREMISE := BRIDGE_NOT_CLOSED.
++HIDDEN_PREMISE_VIA_TYPECLASS_AXIOM_OR_CERTIFICATE := FORBIDDEN.
++FIRST_DERIVATION_OBSTRUCTION := RECORD{BLOCKED_EDGE,CAUSE,
++  UNRESOLVED_REQUIREMENT} + STOP_REMAINING_DERIVATION.
++
++6. BRANCH FAMILIES
++
++main
++observer/...
++spine/Spine_NNNN/top
++spine/Spine_NNNN/bottom
++bridge_assembler/Spine_NNNN/<layer>/<source>-to-<destination>
++endpoint_recompiler/EPxxxxxx
++identity_recompiler/IDxxxxxx
++adapter/<name>
++seal/Spine_NNNN
++admission/...
++archive/...
++
++7. STATUS LATTICE
++
++SOURCE_CANDIDATE
++  -> NETCUP_WORK_PASS
++  -> TRIGGER_READY
++  -> NETCUP_FINAL_PASS
++  -> CI_PUBLISHED_BINARY
++  -> FROZEN_UNCONDITIONAL
++  -> SPINE_FRAGMENT_VERIFIED
++  -> SPINE_SEALED.
++
++NETCUP_WORK_PASS != NETCUP_FINAL_PASS.
++NETCUP_FINAL_PASS != CI_PUBLISHED_BINARY.
++CI_PUBLISHED_BINARY != FROZEN_UNCONDITIONAL unless EXACT_BRIDGE_CONTRACT.
++EVERY_BRIDGE_FROZEN alone != SPINE_SEALED.
++CONDITIONAL_CLOSURE != UNCONDITIONAL_CLOSURE.
++CLICKED_CHAIN != REALIZED_CLICKED_CHAIN.
++
++8. CANONICAL ENDPOINT ABI
++
++Canonical endpoint modules are the stable ABI of the proof graph. A bridge MUST
++use exact canonical endpoint constants and MUST NOT recreate, shadow, copy, or
++redefine them. Endpoint identity pins module, declaration, exact type,
++normalized interface hash, source commit and tree, toolchain, dependencies, and
++permitted axioms. Changing an endpoint type creates a new version.
++
++9. NETCUP WORK LANE
++
++The transport may be direct authenticated access, a restricted SSH tunnel,
++an explicit GitHub Actions relay, or a reviewed private request mailbox.
++In every case an independently managed persistent Netcup service is the
++compiler. A GitHub job may stage an exact authorized request and retrieve
++state/diagnostics, but may not invoke Lean or Lake, directly or through its
++child processes, or act as the compiler service launcher.
++
++A relay must identify the authorized repository/branch, request ID,
++source and overlay digests, exact toolchain and dependency pins, and target.
++It sends only allowlisted operations to a reviewed service; no arbitrary
++commands, privilege escalation, credentials in Git, or untrusted executable
++payloads. The Netcup service enforces these constraints independently.
++Use isolated candidate output, reviewed cache attachment and bounded
++diagnostics. Missing or mismatching dependencies fail closed unless a
++separately authorized Netcup bootstrap is requested. Ordinary work requests
++must not silently update dependencies or rebuild the base.
++
++A work relay can return a pending, failed, or successful external work
++receipt. Its own transport success is infrastructure evidence only.
++A final relay may request exact-source finalization by the independent
++Netcup finalizer and retrieve its authenticated receipt and existing archive.
++It cannot substitute a work receipt for final evidence. Both relays are
++distinct from the final publication command. No routine source-edit push
++may implicitly request compilation; explicit scoped requests are required.
++
++The mutable Netcup work lane may retain warm state, compile changed modules,
++return diagnostics, discard failed candidates, preserve Last-Good, emit
++NETCUP_WORK_PASS, and detect TRIGGER_READY. It may not emit a green signal,
++closed bridge, clicked chain, realized endpoint, sealed Spine, or callable
++binary.
++
++10. NETCUP FINAL PASS
++
++NETCUP_FINAL_PASS requires a clean exact source commit, Git tree, toolchain,
++Lake manifest, Mathlib revision, target module, theorem name and exact type,
++transitive axiom audit, source hashes, binary hashes, complete archive hash, and
++immutable authenticated receipt.
++
++Final pass objects:
++  receipt.json
++  receipt.hmac
++  bundle.tar.gz
++
++11. GITHUB PUBLICATION
++
++GitHub does not compile Lean or Lake. Transport and diagnostic retrieval are
++separate from publication. Only CI call with matching final evidence may
++publish a proof binary. It checks out the exact source revision,
+ authenticates the receipt, verifies source and bundle hashes, verifies theorem,
+ exact type, and axioms, publishes the unchanged Netcup package, and records the
+ artifact ID and digest.
+diff --git a/CURRENT_STATE.json b/CURRENT_STATE.json
+--- a/CURRENT_STATE.json
++++ b/CURRENT_STATE.json
+@@ -3,21 +3,32 @@
+   "provider": {
+     "repository": "randogelist/workflows-paradise",
+     "branch": "main",
+-    "version": "1.0.0",
+-    "status": "ACTIVE",
+-    "role": "WORKFLOW_AUTHORITY"
+-  },
+-  "execution_policy": {
+-    "local_lean": "FORBIDDEN",
+-    "local_lake": "FORBIDDEN",
+-    "assistant_side_lean": "FORBIDDEN",
+-    "authorized_external_compiler": "NETCUP_ONLY",
+-    "github_actions_lean_compilation": "FORBIDDEN",
+-    "github_actions_roles": [
+-      "STATIC_VALIDATION",
+-      "RECEIPT_VERIFICATION",
+-      "HASH_VERIFICATION",
+-      "ARTIFACT_PUBLICATION"
++    "version": "1.1.0",
++    "status": "ACTIVE",
++    "role": "WORKFLOW_AUTHORITY"
++  },
++  "execution_policy": {
++    "local_lean": "FORBIDDEN",
++    "local_lake": "FORBIDDEN",
++    "assistant_side_lean": "FORBIDDEN",
++    "authorized_external_compiler": "NETCUP_ONLY",
++    "github_actions_lean_compilation": "FORBIDDEN",
++    "github_actions_roles": [
++      "STATIC_VALIDATION",
++      "AUTHENTICATED_NETCUP_REQUEST_RELAY",
++      "NETCUP_DIAGNOSTIC_RETRIEVAL",
++      "RECEIPT_VERIFICATION",
++      "HASH_VERIFICATION",
++      "ARTIFACT_PUBLICATION"
++    ],
++    "netcup_compiler": "INDEPENDENT_PERSISTENT_SERVICE",
++    "github_job_child_lean_lake_execution": "FORBIDDEN",
++    "implicit_compile_on_source_push": false,
++    "relay_transport_pass_promotes_evidence": false,
++    "relay_channels": [
++      "NETCUP_WORK_RELAY",
++      "NETCUP_FINAL_RELAY",
++      "NETCUP_PUBLICATION"
+     ]
+   },
+   "architecture": {
+diff --git a/VERSION b/VERSION
+--- a/VERSION
++++ b/VERSION
+@@ -1,1 +1,1 @@
+-1.0.0
++1.1.0
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,13 @@
+ # Changelog
+ 
++## 1.1.0 — Netcup transport-only relay
++
++Adds explicit authenticated work/final request relay and diagnostic retrieval
++through GitHub Actions or a reviewed private mailbox. The persistent Netcup
++compiler remains independently managed. Neither a relay nor a source push
++confers mathematical evidence. No GitHub-job Lean/Lake execution or change to
++the evidence lattice, canonical endpoints, CI call contract or seal rules.
++
+ ## 1.0.0 — 2026-11-24
+ 
+ Initial canonical provider release.
+diff --git a/CUSTOM_INSTRUCTION_SNIPPET.txt b/CUSTOM_INSTRUCTION_SNIPPET.txt
+--- a/CUSTOM_INSTRUCTION_SNIPPET.txt
++++ b/CUSTOM_INSTRUCTION_SNIPPET.txt
+@@ -13,8 +13,11 @@
+ 5. Use only authorized external Netcup compiler evidence.
+ 6. If external verification is unavailable, report the obstruction, retain the
+    candidate, and do not fall back to local compilation.
+-7. GitHub Actions may verify receipts and hashes and publish exact Netcup binary
+-   artifacts, but must not recompile Lean.
++7. GitHub Actions may relay explicit authenticated Netcup work/final requests,
++   retrieve diagnostics, verify receipts and hashes, and publish exact Netcup
++   binary artifacts. The independently managed persistent Netcup service alone
++   invokes Lean/Lake. A runner may not invoke Lean/Lake directly or through child
++   processes. Relay success does not certify a proof.
+ 8. Preserve the distinction between Netcup work pass, Netcup final pass,
+    published binary, frozen bridge, and sealed Spine.
+ 9. Workflow synchronization must not change the mathematical project goal or
+diff --git a/provider/NETCUP_BINARY_PROTOCOL.md b/provider/NETCUP_BINARY_PROTOCOL.md
+--- a/provider/NETCUP_BINARY_PROTOCOL.md
++++ b/provider/NETCUP_BINARY_PROTOCOL.md
+@@ -16,6 +16,33 @@
+   -> import frozen `.olean` modules and build new structures above them
+ ```
+ 
++## Transport-only relay
++
++The transport may be direct authenticated access, a restricted SSH tunnel,
++an explicit GitHub Actions relay, or a reviewed private request mailbox.
++In every case an independently managed persistent Netcup service is the
++compiler. A GitHub job may stage an exact authorized request and retrieve
++state/diagnostics, but may not invoke Lean or Lake, directly or through its
++child processes, or act as the compiler service launcher.
++
++A relay must identify the authorized repository/branch, request ID,
++source and overlay digests, exact toolchain and dependency pins, and target.
++It sends only allowlisted operations to a reviewed service; no arbitrary
++commands, privilege escalation, credentials in Git, or untrusted executable
++payloads. The Netcup service enforces these constraints independently.
++Use isolated candidate output, reviewed cache attachment and bounded
++diagnostics. Missing or mismatching dependencies fail closed unless a
++separately authorized Netcup bootstrap is requested. Ordinary work requests
++must not silently update dependencies or rebuild the base.
++
++A work relay can return a pending, failed, or successful external work
++receipt. Its own transport success is infrastructure evidence only.
++A final relay may request exact-source finalization by the independent
++Netcup finalizer and retrieve its authenticated receipt and existing archive.
++It cannot substitute a work receipt for final evidence. Both relays are
++distinct from the final publication command. No routine source-edit push
++may implicitly request compilation; explicit scoped requests are required.
++
+ ## Work pass
+ 
+ A work pass may use warm mutable state and Last-Good caches. It cannot certify closure.
+diff --git a/provider/COMMANDS.md b/provider/COMMANDS.md
+--- a/provider/COMMANDS.md
++++ b/provider/COMMANDS.md
+@@ -53,6 +53,15 @@
+ 
+ Moves a downstream branch from one exact provider revision to another. It must report semantic changes before updating the pin. It must not alter theorem content merely because the provider changed.
+ 
++## Explicit Netcup relay requests
++
++A downstream may implement NETCUP_WORK_RELAY and NETCUP_FINAL_RELAY as scoped
++transport operations. They must not be inferred from `go on`, a source push,
++branch creation, or a connectivity test. They require an exact authorized
++request and the independently managed Netcup service. No Lean/Lake inside
++GitHub jobs; a transport receipt has no proof-evidence promotion. Neither
++operation changes the semantics of `CI call`.
++
+ ## `CI call <trigger-id>`
+ 
+ Invokes final publication of an existing authenticated Netcup final pass. GitHub verifies and publishes; it does not compile Lean.
+diff --git a/templates/WORKFLOW_PROVIDER.json b/templates/WORKFLOW_PROVIDER.json
+--- a/templates/WORKFLOW_PROVIDER.json
++++ b/templates/WORKFLOW_PROVIDER.json
+@@ -3,6 +3,6 @@
+   "repository": "randogelist/workflows-paradise",
+   "branch": "main",
+   "commit": "0000000000000000000000000000000000000000",
+-  "version": "1.0.0",
++  "version": "1.1.0",
+   "sync_status": "PINNED"
+ }
+diff --git a/.github/workflows/validate-provider.yml b/.github/workflows/validate-provider.yml
+--- a/.github/workflows/validate-provider.yml
++++ b/.github/workflows/validate-provider.yml
+@@ -54,6 +54,14 @@
+           assert state['provider']['repository'] == 'randogelist/workflows-paradise'
+           assert state['execution_policy']['local_lean'] == 'FORBIDDEN'
+           assert state['execution_policy']['github_actions_lean_compilation'] == 'FORBIDDEN'
++          assert state['execution_policy']['github_job_child_lean_lake_execution'] == 'FORBIDDEN'
++          assert state['execution_policy']['netcup_compiler'] == 'INDEPENDENT_PERSISTENT_SERVICE'
++          assert state['execution_policy']['implicit_compile_on_source_push'] is False
++          assert state['execution_policy']['relay_transport_pass_promotes_evidence'] is False
++          assert set(state['execution_policy']['github_actions_roles']) == {
++              'STATIC_VALIDATION', 'AUTHENTICATED_NETCUP_REQUEST_RELAY',
++              'NETCUP_DIAGNOSTIC_RETRIEVAL', 'RECEIPT_VERIFICATION',
++              'HASH_VERIFICATION', 'ARTIFACT_PUBLICATION'}
+ 
+           project = json.loads((root / 'dummy/PROJECT_STATE.json').read_text(encoding='utf-8'))
+           branch = json.loads((root / 'dummy/BRANCH_STATE.json').read_text(encoding='utf-8'))

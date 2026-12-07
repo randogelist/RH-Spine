@@ -1,0 +1,21 @@
+{
+  "schema": "netcup-fixed-cached-work-authorization-v1",
+  "request_id": "FD-FC-PGRH-WORK-0002",
+  "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
+  "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+  "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "downstream_provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+  "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+  "downstream_repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+  "downstream_branch": "spine/Spine_0001/top",
+  "source_base_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+  "worker_git_blob": "9bc93f875a617d3792afd5051ada9a2d19161833",
+  "explicit_compile_authorized": true,
+  "provider_sync_reviewed": true,
+  "fixed_source_reviewed": true,
+  "authorization_record": "User: Compile FD-FC-PGRH-WORK-0002 on Netcup. Reuse the hash-verified Statements binary and retain strict warning checks.",
+  "finalize": false,
+  "publish": false,
+  "reuse_statements_required": true,
+  "warning_as_error": true
+}

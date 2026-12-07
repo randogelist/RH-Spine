@@ -1,0 +1,33 @@
+name: "[NETCUP][HOST-MANAGED-RELEASE][PROVISION-ONLY]"
+run-name: "Stage explicitly authorized fixed release without service launch ${{ github.sha }}"
+on:
+  push:
+    branches:
+      - 'patch/bridge-brick-protocol-v1'
+    paths:
+      - '.github/workflows/netcup-authorized-cached-release-stage.yml'
+      - 'ops/bridge-brick/stage-authorized-cached-release.py'
+permissions:
+  contents: read
+concurrency:
+  group: netcup-fixed-fd-fc-pgrh-release
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - name: Stage exact release and register independent cron management
+        run: python3 -I ops/bridge-brick/stage-authorized-cached-release.py
+      - name: Preserve provisioning receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-authorized-release-stage-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-authorized-release-stage/receipt.json
+          if-no-files-found: error
+          retention-days: 30

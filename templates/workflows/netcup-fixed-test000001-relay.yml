@@ -1,0 +1,43 @@
+# Dormant. Activate only after reviewed provider adoption and explicit sync.
+name: "[NETCUP][FIXED-TEST000001-RELAY][NO-LEAN]"
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [health, status, submit, retrieve]
+        default: health
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: netcup-fixed-test000001-relay
+  cancel-in-progress: false
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/patch/bridge-brick-protocol-v1'
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    environment: netcup-relay-approved
+    timeout-minutes: 5
+    steps:
+      - name: Relay fixed request or retrieve result
+        env:
+          OP: ${{ inputs.operation }}
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = v2202607376101477840
+          mkdir -p "$RUNNER_TEMP/netcup-fixed-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          out="$RUNNER_TEMP/netcup-fixed-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          case "$OP" in
+            health|status|submit) python3 -I /usr/local/libexec/netcup-spine-worker/test000001-relay-client.py "$OP" | tee "$out/response.json" ;;
+            retrieve) python3 -I /usr/local/libexec/netcup-spine-worker/test000001-relay-client.py retrieve --out "$out/retrieved" | tee "$out/response.json" ;;
+            *) exit 2 ;;
+          esac
+      - name: Preserve transport response
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fixed-test000001-relay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/netcup-fixed-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: warn
+          retention-days: 30

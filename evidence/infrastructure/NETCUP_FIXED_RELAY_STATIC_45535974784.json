@@ -1,0 +1,82 @@
+{
+  "classification_ceiling": "INFRASTRUCTURE_ONLY",
+  "compiler_request_submitted": false,
+  "control_commit": "9df9ca9358c64210a9b3294158f9fd080d122019",
+  "docker_execution": "NONE",
+  "embedded_bytes_match": [
+    "PLAN_BYTES",
+    "RELAY_BROKER",
+    "RELAY_CLIENT",
+    "RELAY_SERVICE",
+    "RELAY_SOCKET",
+    "WORKER_BYTES"
+  ],
+  "host": "v2202607376101477840",
+  "installer_executed": false,
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "live_deployment_inventory": {
+    "activation_metadata": {
+      "present": false
+    },
+    "all_nine_mount_flags_read_only": false,
+    "bubblewrap": {
+      "present": false
+    },
+    "deployment_status": "NOT_READY",
+    "live_socket_request_sent": false,
+    "live_worker_smoke_verified": false,
+    "read_only_mount_flags": {
+      "deps/LeanSearchClient": false,
+      "deps/Qq": false,
+      "deps/aesop": false,
+      "deps/batteries": false,
+      "deps/importGraph": false,
+      "deps/mathlib": false,
+      "deps/plausible": false,
+      "deps/proofwidgets": false,
+      "toolchain": false
+    },
+    "socket_is_active": {
+      "returncode": 4,
+      "value": "inactive"
+    },
+    "socket_is_enabled": {
+      "returncode": 4,
+      "value": "not-found"
+    },
+    "socket_metadata": {
+      "present": false
+    },
+    "worker_account": {
+      "present": false
+    }
+  },
+  "proof_evidence_promotion": "NONE",
+  "python_ast_parsed": [
+    "ops/bridge-brick/provision-test000001-admin-v2.py",
+    "ops/bridge-brick/cached-test000001-worker-admin-mapped.py",
+    "ops/bridge-brick/test000001-relay.py",
+    "ops/bridge-brick/test000001-relay-client.py"
+  ],
+  "run_id": "45535974784",
+  "schema": "netcup-relay-static-validation-v1",
+  "status": "STATIC_VALIDATION_PASS",
+  "synthetic_checks": [
+    "disabled_health",
+    "disabled_submit_no_state",
+    "reject_extra_fields_wrong_id_wrong_plan_finalize",
+    "activation_pin_and_isolation_gate",
+    "duplicate_no_thread",
+    "synthetic_failed_receipt_and_paged_log",
+    "reject_oversize_and_tampered_log",
+    "terminal_request_not_restarted"
+  ],
+  "github_job_id": 138942538327,
+  "github_artifact_id": 14987322327,
+  "github_artifact_digest": "sha256:75584bb759c3fa83b22a245d6ac1f93d5f2cb471a98f075f45ed0857090618ac",
+  "github_artifact_bytes": 1012,
+  "workflow_result": "success",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false
+}

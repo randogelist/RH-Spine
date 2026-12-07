@@ -1,0 +1,223 @@
+{
+  "schema": "netcup-exact-git-source-manifest-v1",
+  "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+  "branch": "spine/Spine_0001/top",
+  "commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+  "tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+  "commit_metadata": {
+    "author": {
+      "name": "randogelist",
+      "email": "simon.suchan43@gmail.com",
+      "date": "2026-11-25T03:43:31Z"
+    },
+    "committer": {
+      "name": "randogelist",
+      "email": "simon.suchan43@gmail.com",
+      "date": "2026-11-25T03:43:31Z"
+    },
+    "message": "Register conditional Spine work pass and exact source candidate for final certification",
+    "parents": [
+      "9157e5ed0146b2fde57c61c5d6c4813791cef047"
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "tree_entries": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e06462ea41423ce49c2f7377dfce3c8c537cc269",
+      "bytes": 124
+    },
+    {
+      "path": "Audit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2db410497378078f89762e6ea0dd6211cf88594e",
+      "bytes": 875
+    },
+    {
+      "path": "BRANCH_STATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cb884b9037c5412c722cda6685bdb6748b843e2",
+      "bytes": 1395
+    },
+    {
+      "path": "CURRENT_STATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b9263c55b7d12cd5b6e89ae28d9cbcaa08b7703",
+      "bytes": 1778
+    },
+    {
+      "path": "ConditionalSpine.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43736123d39a0a5af71a85e989a926ae216b6eb3",
+      "bytes": 2656
+    },
+    {
+      "path": "DEPENDENCY_PINS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11cdf29235b181edbf5de9950576562fbbfbde9b",
+      "bytes": 1866
+    },
+    {
+      "path": "GPT.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a30af6b8b84984907928a068d69b83b4cb28499",
+      "bytes": 2769
+    },
+    {
+      "path": "INDEX-WORTHY.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78be39224fdcd72ff6df6dc501ca8553633752d0",
+      "bytes": 2445
+    },
+    {
+      "path": "PROJECT_STATE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "efd4cb13b33e8f57d33e717e1ebb008b2308002e",
+      "bytes": 950
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b2e9beb9174fc352d6f6c9f8bae4c864867b2d1",
+      "bytes": 3159
+    },
+    {
+      "path": "REGISTRY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "102ade0fc61dc20fb278ebc15c45029056640514",
+      "bytes": 3130
+    },
+    {
+      "path": "Statements.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cd1bce93344065936b2b392b23306254e0785ef",
+      "bytes": 783
+    },
+    {
+      "path": "WORKFLOW_PROVIDER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4f5c763c1782ce5ebdd067f7b466ba2ff7d031d",
+      "bytes": 218
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3e31e41791179e5fd1b57b4df5397cce180e9cff"
+    },
+    {
+      "path": "docs/BUILD.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f682fc901da0ab9ed4cc231a358709ad080fe49a",
+      "bytes": 2213
+    },
+    {
+      "path": "docs/FRONTIER.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f32373abfaa4320aebb1aa60ede0655bbba77cc",
+      "bytes": 1866
+    },
+    {
+      "path": "docs/SPINE_0001.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df6775aed9dd77a89db325baf78797090df5d7db",
+      "bytes": 2992
+    },
+    {
+      "path": "evidence",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "93f2cc125846ed9cc2bc9f9481883f9da9f61726"
+    },
+    {
+      "path": "evidence/work",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e4a405b513f32ac3b38d694a74bcc66bfb6ec320"
+    },
+    {
+      "path": "evidence/work/EXACT_SOURCE_PROVENANCE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60213dc55f55174383d45e8fbea43c624705abea",
+      "bytes": 4448
+    },
+    {
+      "path": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f0b78eab0ead742912ec3e535468d28b099fd0f",
+      "bytes": 9549
+    },
+    {
+      "path": "evidence/workflow",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "67d80e6d2ae742fd9ee13b62073e06abfb94b52a"
+    },
+    {
+      "path": "evidence/workflow/PROVIDER_SYNC_1_1_0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e17af34b1fe674584036e78c3664e9acadd6ffd",
+      "bytes": 1466
+    },
+    {
+      "path": "lake-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "121f990bf842e5fa29c2945f9b7c59a122aa986c",
+      "bytes": 3252
+    },
+    {
+      "path": "lakefile.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "179bf626e1c38f4798365ed0af536a7e5573c026",
+      "bytes": 306
+    },
+    {
+      "path": "lean-toolchain",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+      "bytes": 25
+    }
+  ],
+  "parts": [
+    {
+      "path": "part-1.json",
+      "git_blob": "d7b1fce281a4fd97284928cd5206a80a39a340e7"
+    },
+    {
+      "path": "part-2.json",
+      "git_blob": "97dfac3bdfce62b0fa024bc4e9cbf17b53b622a8"
+    }
+  ],
+  "source_origin": "AUTHENTICATED_GITHUB_API_EXACT_GIT_OBJECTS",
+  "read_only_checkout_required": true,
+  "proof_execution": false
+}

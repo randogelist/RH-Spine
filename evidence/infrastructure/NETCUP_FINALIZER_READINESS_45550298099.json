@@ -1,0 +1,220 @@
+{
+  "actual_finalizer_deployed": false,
+  "administrator_profile_metadata": {
+    "administrator_activation": {
+      "present": false
+    },
+    "administrator_attestation": {
+      "present": false
+    },
+    "administrator_profile_root": {
+      "present": false
+    },
+    "worker_output_root": {
+      "present": false
+    }
+  },
+  "clean_source_and_all_tracked_hashes_match": true,
+  "compiled_dependency_content_hashes_verified": false,
+  "control_commit": "c6b1a9e8880ed9a51c6da9320490c94efec0114f",
+  "dedicated_finalizer_account": {
+    "present": false
+  },
+  "dependency_revisions_match": true,
+  "distribution_bwrap": {
+    "present": false
+  },
+  "final_pass": false,
+  "finalizer_enabled": false,
+  "host": "v2202607376101477840",
+  "inspection_elapsed_seconds": 2.368,
+  "kernel_audit": "NONE",
+  "key_material_read": false,
+  "lake_execution": "NONE",
+  "lean_execution": "NONE",
+  "native_lean_executable_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "packages": [
+    {
+      "compiled_tree": {
+        "bytes": 6016109732,
+        "files": 108106,
+        "ilean": 8322,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 8322,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 108106,
+        "symlinks": 0
+      },
+      "name": "mathlib",
+      "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "tracked_source_clean": true
+    },
+    {
+      "compiled_tree": {
+        "bytes": 9835589,
+        "files": 169,
+        "ilean": 13,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 13,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 169,
+        "symlinks": 0
+      },
+      "name": "plausible",
+      "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "tracked_source_clean": true
+    },
+    {
+      "compiled_tree": {
+        "bytes": 3792516,
+        "files": 52,
+        "ilean": 4,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 4,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 52,
+        "symlinks": 0
+      },
+      "name": "LeanSearchClient",
+      "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "tracked_source_clean": true
+    },
+    {
+      "compiled_tree": {
+        "bytes": 4028329,
+        "files": 130,
+        "ilean": 10,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 10,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 130,
+        "symlinks": 0
+      },
+      "name": "importGraph",
+      "revision": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "tracked_source_clean": true
+    },
+    {
+      "compiled_tree": {
+        "bytes": 14830451,
+        "files": 169,
+        "ilean": 13,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 13,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 169,
+        "symlinks": 0
+      },
+      "name": "proofwidgets",
+      "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "tracked_source_clean": true
+    },
+    {
+      "compiled_tree": {
+        "bytes": 99169018,
+        "files": 1716,
+        "ilean": 132,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 132,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 1716,
+        "symlinks": 0
+      },
+      "name": "aesop",
+      "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "tracked_source_clean": true
+    },
+    {
+      "compiled_tree": {
+        "bytes": 15975193,
+        "files": 182,
+        "ilean": 14,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 14,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 182,
+        "symlinks": 0
+      },
+      "name": "Qq",
+      "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "tracked_source_clean": true
+    },
+    {
+      "compiled_tree": {
+        "bytes": 114504218,
+        "files": 2496,
+        "ilean": 192,
+        "mount_read_only": false,
+        "nonregular": 0,
+        "olean": 192,
+        "root_mode": "0o755",
+        "root_uid": 1001,
+        "root_writable_by_runner": true,
+        "runner_writable_regular_files": 2496,
+        "symlinks": 0
+      },
+      "name": "batteries",
+      "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "tracked_source_clean": true
+    },
+    {
+      "name": "Cli",
+      "revision": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "tracked_source_clean": true
+    }
+  ],
+  "profile_git_blob": "f73ec1c69e02cae23c4ef0a2ed39d677e5d9fa18",
+  "publication": false,
+  "run_id": "45550298099",
+  "schema": "netcup-finalizer-readiness-preflight-v1",
+  "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+  "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+  "status": "FINALIZER_READINESS_OBSERVED_NOT_ATTESTED",
+  "toolchain_tree": {
+    "bytes": 3037354159,
+    "files": 17493,
+    "ilean": 2485,
+    "mount_read_only": false,
+    "nonregular": 0,
+    "olean": 2485,
+    "root_mode": "0o755",
+    "root_uid": 1001,
+    "root_writable_by_runner": true,
+    "runner_writable_regular_files": 17493,
+    "symlinks": 12
+  },
+  "trusted_dependency_content_attestation": false,
+  "trusted_signer_verified": false,
+  "job_id": 138989622265,
+  "artifact_id": 14992769589,
+  "artifact_archive_digest": "sha256:c87e9f52fc410df8140c49db7e1cbfca0baeb6576ac879f30e48ed8a0f7d791c",
+  "record_kind": "LOG_EXTRACT_AND_ARTIFACT_METADATA",
+  "artifact_archive_bytes_independently_verified": false,
+  "observed_totals": {
+    "compiled_dependency_regular_bytes": 6278245046,
+    "compiled_dependency_regular_files": 113020,
+    "runner_writable_dependency_files": 113020,
+    "toolchain_and_compiled_dependency_regular_bytes": 9315599205
+  }
+}

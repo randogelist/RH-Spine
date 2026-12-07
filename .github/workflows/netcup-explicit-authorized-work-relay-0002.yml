@@ -1,0 +1,33 @@
+name: "[NETCUP][EXPLICIT-WORK-RELAY][FD-FC-PGRH-WORK-0002]"
+run-name: "Explicit authorized cached work relay FD-FC-PGRH-WORK-0002 ${{ github.sha }}"
+on:
+  push:
+    branches:
+      - 'patch/bridge-brick-protocol-v1'
+    paths:
+      - 'relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/dispatch-authorized-work-0002.json'
+permissions:
+  contents: read
+concurrency:
+  group: netcup-fixed-fd-fc-pgrh-release
+  cancel-in-progress: false
+jobs:
+  relay:
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+      - name: Verify independently launched service and relay exact authorized request
+        run: python3 -I ops/bridge-brick/relay-authorized-fixed-work-0002.py
+      - name: Preserve work receipt and actual diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-fixed-work-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-fixed-authorized-work-0002/
+          if-no-files-found: error
+          retention-days: 30

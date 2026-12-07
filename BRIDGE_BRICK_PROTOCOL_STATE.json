@@ -1,0 +1,372 @@
+{
+  "schema": "bridge-brick-protocol-state-v1",
+  "protocol_id": "BRIDGE_BRICK_PROTOCOL_v1",
+  "repository": "randogelist/RH-Spine",
+  "branch": "patch/bridge-brick-protocol-v1",
+  "base_branch": "patch/netcup-persistent-lean-container",
+  "base_commit": "af791acd27d144fde4c9fde3ba4c4d0fc658c5e5",
+  "project_id": "NSE_FEFFERMAN_B_0001",
+  "spine_id": "Spine_0001",
+  "status": "SPINE_COMPILED_NETCUP_WORK_PASS",
+  "development_lane": {
+    "lean_host": "NETCUP_ONLY",
+    "allowed_transports": [
+      "PERSISTENT_NETCUP_HTTP_PROTOCOL",
+      "RESTRICTED_SSH_TUNNEL"
+    ],
+    "push_triggered_ci_during_assembly": false,
+    "github_ci_lean_compilation": false,
+    "direct_transport_status": "SSH_BLOCKED_GITHUB_READ_ONLY_RELAY_VERIFIED",
+    "existing_loopback_client": "ops/bridge-brick/netcup-client.py",
+    "github_runner_courier_during_assembly": "PROPOSED_AFTER_PROVIDER_SYNC",
+    "proposed_transports": [
+      "PERSISTENT_NETCUP_HTTP_PROTOCOL",
+      "RESTRICTED_SSH_TUNNEL",
+      "GITHUB_ACTIONS_TRANSPORT_RELAY",
+      "PRIVATE_DATA_MAILBOX"
+    ],
+    "relay_activation": "DISABLED_PENDING_PROVIDER_ADOPTION_AND_SYNC",
+    "relay_template": "templates/workflows/netcup-work-relay.yml",
+    "relay_client": "ops/bridge-brick/netcup-work-relay.py",
+    "relay_live_test": "NETCUP_RELAY_HEALTH_PASS",
+    "provider_amendment": "provider-proposals/NETCUP_RELAY_V1.md",
+    "relay_health_receipt": "evidence/infrastructure/NETCUP_RELAY_HEALTH_45534267794.json",
+    "provider_revision_package": {
+      "base_commit": "911540d4d2909ed1a99291b609a07e242167a61a",
+      "proposed_version": "1.1.0",
+      "patch": "provider-proposals/netcup-relay-v1.1.0/provider-v1.1.0.patch",
+      "manifest": "provider-proposals/netcup-relay-v1.1.0/manifest.json",
+      "status": "PREPARED_NOT_ADOPTED"
+    },
+    "rootless_cache_attachment": {
+      "status": "ROOTLESS_READ_ONLY_BIND_CAPABILITY_PASS",
+      "receipt": "evidence/infrastructure/NETCUP_ROOTLESS_CACHE_MOUNT_45537635582.json",
+      "worker_uid": 1001,
+      "dependency_read_only": true,
+      "full_sandbox_verified": false,
+      "credential_isolation_verified": false,
+      "compile_request_submitted": false
+    }
+  },
+  "release_lane": {
+    "requires_netcup_final_pass": true,
+    "requires_prebuilt_binary_brick": true,
+    "requires_prebuilt_oci_image": true,
+    "ci_role": "AUTHENTICATED_RECEIPT_AND_UNCHANGED_ARCHIVE_PUBLICATION_ONLY",
+    "requires_github_artifact_download_roundtrip": true,
+    "requires_verified_netcup_mirror": true,
+    "tag_after_mirror_only": true,
+    "template_activation": "BLOCKED_PENDING_INTEGRATION",
+    "canonical_provider_envelope": [
+      "receipt.json",
+      "receipt.hmac",
+      "bundle.tar.gz"
+    ],
+    "static_envelope_verifier": "ops/bridge-brick/verify-provider-envelope.py"
+  },
+  "schemas": [
+    "schemas/bridge-brick-v1.schema.json",
+    "schemas/bridge-release-request-v1.schema.json",
+    "schemas/bridge-registry-entry-v1.schema.json"
+  ],
+  "static_verifier": "ops/bridge-brick/verify_bridge_brick.py",
+  "templates": [
+    "templates/bridge-brick.example.json",
+    "templates/bridge-release-request.example.json",
+    "templates/bridge-registry-entry.example.json"
+  ],
+  "evidence": {
+    "protocol_source_prepared": true,
+    "static_repository_inspection": true,
+    "lean_execution": false,
+    "netcup_work_pass": false,
+    "netcup_final_pass": false,
+    "ci_publication": false,
+    "bridge_frozen": false,
+    "spine_sealed": false
+  },
+  "non_implications": [
+    "PROTOCOL_SOURCE_FROZEN_CANDIDATE != BRIDGE_CLOSED",
+    "PROTOCOL_SOURCE_FROZEN_CANDIDATE != NETCUP_FINAL_PASS",
+    "PROTOCOL_SOURCE_FROZEN_CANDIDATE != E4_PUBLISHED"
+  ],
+  "obstructions": [
+    "Exact source and existing WORK-0002 pass remain matched. Readiness confirms source revisions clean and all observed cache roots runner-writable.",
+    "Dedicated finalizer account, administrator-controlled source/dependency profile, approved content baseline, isolated worker, signer and authenticated final relay not deployed.",
+    "Finalizer source hard disabled; synthetic fixtures only. Explicit finalization authorization and actual final pass outstanding."
+  ],
+  "first_relay_test": {
+    "project": "FD-FC-PGRH",
+    "repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+    "source_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+    "packet": "relay-candidates/FD-FC-PGRH/TEST000001",
+    "request_id": "FD-FC-PGRH-WORK-0001",
+    "status": "CONDITIONAL_SPINE_COMPILED_AND_AUDITED_WORK_PASS",
+    "goal_change": false,
+    "evidence_promotion": false,
+    "cache_preflight": {
+      "legacy_cache_key": "565e38532788c77b5b05edc45a10181b4c61f32524f36196f5eb1b101df266fa",
+      "legacy_cache_present": false,
+      "pinned_provider_revision": "7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+      "existing_provider_revision": "58afe6f4b8167e8945f7c82954b0fc477541f9d0",
+      "mathlib_revision_matches": true,
+      "statements_source_matches": false,
+      "strict_no_update_supported": false
+    },
+    "cache_attachment": {
+      "status": "NETCUP_PINNED_CACHE_ATTACHMENT_STATIC_PASS",
+      "source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+      "staged_source_path": "/home/ghrunner/netcup-spines/preflight/FD-FC-PGRH/TEST000001/f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+      "staged_source_bytes": 10449,
+      "all_nine_dependency_revisions_match": true,
+      "mathlib_olean_count": 8322,
+      "selected_packages_root": "/home/ghrunner/.cache/rh-published-rightzf-premise-free/riemann-hypothesis/.lake/packages",
+      "upstream_provider_build_excluded": true,
+      "dependency_binary_bytes_copied": 0,
+      "receipt": "evidence/infrastructure/NETCUP_PINNED_CACHE_ATTACHMENT_45534510001.json",
+      "work_plan": "relay-candidates/FD-FC-PGRH/TEST000001/cached-work-plan.json",
+      "read_only_mount_established": false,
+      "compiler_import_test_run": false
+    },
+    "cached_worker": {
+      "source": "ops/bridge-brick/cached-test000001-worker.py",
+      "activation_example": "templates/netcup-cached-work-activation.example.json",
+      "status": "ADMIN_BOOTSTRAP_PREPARED_NOT_EXECUTED",
+      "plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+      "isolation": "USER_NETWORK_NAMESPACE_PASS_BWRAP_MISSING_DEDICATED_ACCOUNT_MISSING",
+      "actual_execution": "NONE",
+      "isolation_preflight_receipt": "evidence/infrastructure/NETCUP_WORKER_ISOLATION_PREFLIGHT_45534844220.json",
+      "admin_handoff": "ops/bridge-brick/NETCUP_WORKER_ADMIN_HANDOFF.md",
+      "mapped_source": "ops/bridge-brick/cached-test000001-worker-admin-mapped.py",
+      "bootstrap": "ops/bridge-brick/provision-test000001-admin.py",
+      "bootstrap_instructions": "ops/bridge-brick/TEST000001_ADMIN_BOOTSTRAP.md",
+      "mount_profile": "/srv/netcup-spine-worker/TEST000001",
+      "activation": "DISABLED",
+      "fixed_relay": {
+        "status": "SOURCE_CANDIDATE_NOT_DEPLOYED",
+        "bootstrap": "ops/bridge-brick/provision-test000001-admin-v2.py",
+        "broker": "ops/bridge-brick/test000001-relay.py",
+        "client": "ops/bridge-brick/test000001-relay-client.py",
+        "socket": "/run/netcup-test000001-relay.sock",
+        "workflow": "templates/workflows/netcup-fixed-test000001-relay.yml",
+        "scope": "EXACT_FIXED_TEST000001_ONLY",
+        "activation": "DISABLED",
+        "service_smoke": "NOT_RUN",
+        "compile_request": "NOT_SUBMITTED",
+        "static_validation": {
+          "status": "STATIC_VALIDATION_PASS",
+          "receipt": "evidence/infrastructure/NETCUP_FIXED_RELAY_STATIC_45535974784.json",
+          "syntax_files": 4,
+          "embedded_components": 6,
+          "synthetic_checks": 8,
+          "live_deployment_status": "NOT_READY"
+        },
+        "admin_handoff_stage": {
+          "status": "ADMIN_INSTALLER_STAGED_AS_DATA",
+          "installer_path": "/home/ghrunner/netcup-spines/preflight/admin-handoff/1c73f1c8307f3f1adc4029d5fe1c2fd16c666383/provision-test000001-admin-v2.py",
+          "installer_git_blob": "1c73f1c8307f3f1adc4029d5fe1c2fd16c666383",
+          "installer_sha256": "2e7e12f4bcceaf643f8dc6a31bf22a41576bf09af06d0d32a425f203fb44514e",
+          "receipt": "evidence/infrastructure/NETCUP_ADMIN_HANDOFF_STAGE_45536475791.json",
+          "execution": "NOT_RUN"
+        }
+      },
+      "rootless_optimization_route": {
+        "status": "INACTIVE_SIDECAR_SYNTHETIC_SMOKE_PASS",
+        "existing_service_version": "0.2.0",
+        "sidecar_service": "NETCUP_ROOTLESS_CACHED_MODE_V3",
+        "installed_path": "/home/ghrunner/netcup-spines/cached-mode/TEST000001-v3/rootless-cached-mode-v3.py",
+        "installed_git_blob": "c3755a28d3594683a3cf22c6c8d59fc136b8788f",
+        "pid": 3108477,
+        "receipt": "evidence/infrastructure/NETCUP_ROOTLESS_CACHED_SIDECAR_45538229793.json",
+        "compiler_enabled": false,
+        "proposed_operation": "CACHED_MODULE_WORK_PASS",
+        "sandbox_smoke_seconds": 0.261,
+        "root_read_only": true,
+        "read_only_dependency_mounts": 8,
+        "runner_home_and_token_hidden_in_smoke": true,
+        "capability_drop_verified_in_smoke": true,
+        "full_untrusted_code_security_certification": false,
+        "same_uid_outer_service": true,
+        "post_job_liveness_verified": true,
+        "reboot_persistence_verified": false,
+        "previous_inactive_sidecar_attempts_retained": [
+          45538025413,
+          45538144833
+        ],
+        "work_dispatch": {
+          "status": "INSTALLED_DISABLED_SYNTHETIC_DISPATCH_PASS",
+          "source": "ops/bridge-brick/rootless-cached-work-v1.py",
+          "activation_template": "templates/netcup-rootless-cached-work-authorization.example.json",
+          "fixed_request": "FD-FC-PGRH-WORK-0001",
+          "provider_pin": "PENDING_ADOPTION_SYNC",
+          "enabled": false,
+          "receipt": "evidence/infrastructure/NETCUP_ROOTLESS_CACHED_WORK_INACTIVE_45538678559.json",
+          "installed_path": "/home/ghrunner/netcup-spines/cached-mode/TEST000001-work-v1/rootless-cached-work-v1.py",
+          "installed_git_blob": "709939a871fe3fd825469d9b2525bda2caecb063",
+          "service": "NETCUP_ROOTLESS_CACHED_WORK_V1",
+          "pid": 3109953,
+          "synthetic_checks_passed": 7,
+          "smoke_seconds": 0.267,
+          "real_request_state": "IDLE",
+          "real_compile_submitted": false,
+          "post_job_liveness_verified": false,
+          "reboot_persistence_verified": false
+        },
+        "same_pid_as_install": true,
+        "authorized_release": {
+          "status": "TERMINAL_WORK_FAILED",
+          "source": "ops/bridge-brick/rootless-cached-work-authorized-v1.py",
+          "worker_git_blob": "466a481f1dd07785bdaf7fef422c077f5750fe7a",
+          "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/authorization-v1.json",
+          "authorization_git_blob": "46cdfc89aaed9f0546be262e2ec0fb21992e3345",
+          "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+          "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+          "host_management": "INDEPENDENT_USER_CRON_PENDING",
+          "request_id": "FD-FC-PGRH-WORK-0001",
+          "enabled_in_release": true,
+          "real_request_submitted": true,
+          "classification_ceiling": "NETCUP_WORK_PASS",
+          "staging_receipt": "evidence/infrastructure/NETCUP_AUTHORIZED_RELEASE_STAGE_45539727819.json",
+          "dispatch": "relay-candidates/FD-FC-PGRH/TEST000001/dispatch-authorized-work-0001.json",
+          "work_receipt": "evidence/work/NETCUP_WORK_FAILED_45539872419.json",
+          "actual_compilation_executed": true,
+          "result_sha256": "744030574b68a019d42430d3655ba0f33ee2052daf91041e2f69bc6b3627d538",
+          "host_manager_ancestry_verified": true
+        }
+      }
+    },
+    "checkpoint": {
+      "id": "SPINE_COMPILED",
+      "required_modules": [
+        "Statements",
+        "ConditionalSpine",
+        "Audit"
+      ],
+      "requires_exact_source_toolchain_dependency_pins": true,
+      "requires_binary_inventory": true,
+      "requires_axiom_report": true,
+      "status": "REACHED",
+      "publication_required_for_this_checkpoint": false,
+      "first_obstruction": {
+        "module": "ConditionalSpine",
+        "line": 41,
+        "kind": "STYLE_LINTER_TREATED_AS_ERROR",
+        "diagnosis": "The goal is a proposition, so `let` is preferred over `letI`.",
+        "warning_as_error_retained": true,
+        "status": "REPAIRED_IN_WORK_0002"
+      },
+      "evidence_status": "NETCUP_WORK_PASS",
+      "request_id": "FD-FC-PGRH-WORK-0002",
+      "receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "actual_source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+      "binary_inventory_verified": true,
+      "standard_axioms_only": true,
+      "explicit_hypothesis_retained": true
+    },
+    "provider_sync": {
+      "status": "ADOPTED_AND_SYNCED",
+      "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+      "downstream_sync_commit": "9157e5ed0146b2fde57c61c5d6c4813791cef047",
+      "mathematical_base_commit": "3fd7ad98eba140d63c76cbb7a351477605deddbb",
+      "goal_change": false,
+      "evidence_promotion": false
+    },
+    "repair_candidate": {
+      "request_id": "FD-FC-PGRH-WORK-0002",
+      "manifest": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/repair-candidate.json",
+      "status": "TERMINAL_NETCUP_WORK_PASS",
+      "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+      "statement_module_reuse_candidate": true,
+      "plan_git_blob": "81d923c6fd6eddb2965e2fd735328115c6479019",
+      "worker_git_blob": "9bc93f875a617d3792afd5051ada9a2d19161833",
+      "authorization_git_blob": "22b83b5627af445ce7391e4871f1247acea9f3cc",
+      "source": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/ConditionalSpine.lean",
+      "compile_modules": [
+        "ConditionalSpine",
+        "Audit"
+      ],
+      "mandatory_reuse": {
+        "module": "Statements",
+        "parent_request_id": "FD-FC-PGRH-WORK-0001",
+        "parent_lane": "/home/ghrunner/netcup-spines/cached-mode/TEST000001-authorized-v1",
+        "parent_result_sha256": "744030574b68a019d42430d3655ba0f33ee2052daf91041e2f69bc6b3627d538",
+        "parent_plan_git_blob": "7e5fc928fee50d2079a7eefa7b3065f8c1f5377e",
+        "parent_source_inventory_digest": "f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+        "parent_worker_git_blob": "466a481f1dd07785bdaf7fef422c077f5750fe7a",
+        "parent_source_root": "/home/ghrunner/netcup-spines/preflight/FD-FC-PGRH/TEST000001/f27b373a592da10bfe296396c1341138a9d6f81a1ad9fb7390a0802d0d6e10cc",
+        "source_sha256": "79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf",
+        "binary_inventory": {
+          "Statements.ilean": {
+            "bytes": 2968,
+            "sha256": "28885e73e23cfc48a368941fb40b8c7b38dd01863bcae41fb3e0739e670c0df3"
+          },
+          "Statements.olean": {
+            "bytes": 20712,
+            "sha256": "46452003ce1120ed7ad1367a3856764221aaa88173e0440b03fc759861a72b53"
+          }
+        },
+        "require_exact_binary_reuse": true
+      },
+      "authorization": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/authorization-v2.json",
+      "staging_receipt": "evidence/infrastructure/NETCUP_AUTHORIZED_REPAIR_STAGE_45540367486.json",
+      "dispatch": "relay-candidates/FD-FC-PGRH/TEST000001/repairs/WORK-0002/dispatch-authorized-work-0002.json",
+      "real_request_submitted": true,
+      "actual_compilation_executed": true,
+      "host_manager_ancestry_verified": true,
+      "work_receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "result_sha256": "d1efd2375f6c1864ab5ab373ae6d53f79cb4a2af20a5f6499f7350fc8b326271",
+      "elapsed_seconds": 10.655,
+      "reuse_verified": true
+    },
+    "active_work_request": "FD-FC-PGRH-WORK-0002",
+    "work_pass": {
+      "request_id": "FD-FC-PGRH-WORK-0002",
+      "classification": "NETCUP_WORK_PASS",
+      "receipt": "evidence/work/NETCUP_WORK_PASS_45540466620.json",
+      "audit": "evidence/work/NETCUP_WORK_PASS_45540466620_audit.txt",
+      "source_inventory_digest": "a657ce84eb35a10ca738e96c29f44e540fa18a667f939360219fb0b138864c24",
+      "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "compiled_modules": [
+        "ConditionalSpine",
+        "Audit"
+      ],
+      "reused_modules": [
+        "Statements"
+      ],
+      "strict_warning_checks": true,
+      "all_six_binary_hashes_verified": true,
+      "elapsed_seconds": 10.655,
+      "final_pass": false,
+      "published": false,
+      "frozen": false,
+      "sealed": false
+    }
+  },
+  "finalization_candidate": {
+    "status": "FINALIZER_STATIC_FIXTURE_PASS_ADMIN_TRUST_GATES_PENDING",
+    "request": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalization-request.json",
+    "request_id": "FD-FC-PGRH-FINAL-0001",
+    "source_repository": "randogelist/Finite-Dirichlet-Factorization-Closure-of-GRH",
+    "source_commit": "33cae6737d1bdb47692d1eeb94bb6cc98701d95b",
+    "source_tree": "34fb7b1f24f863d2c272689ca3a57e74ba44ad45",
+    "provider_commit": "907982e75e97f285a5461cba0ed2511122698be6",
+    "work_checkpoint_preserved": true,
+    "finalizer_authorized": false,
+    "signer_verified": false,
+    "publication_authorized": false,
+    "staging_receipt": "finalization-candidates/FD-FC-PGRH/FINAL-0001/source-staging-evidence.json",
+    "finalizer_profile_candidate": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalizer-profile-candidate.json",
+    "finalizer_profile_git_blob": "f73ec1c69e02cae23c4ef0a2ed39d677e5d9fa18",
+    "dependency_content_attestation": "PENDING_TRUSTED_ORIGIN",
+    "readiness_receipt": "evidence/infrastructure/NETCUP_FINALIZER_READINESS_45550298099.json",
+    "finalizer_source": "ops/bridge-brick/netcup-finalizer-candidate-v1.py",
+    "finalizer_git_blob": "9d9a66cee34c26fd90abc041163fa771cf433eca",
+    "activation_example": "finalization-candidates/FD-FC-PGRH/FINAL-0001/finalizer-activation.example.json",
+    "dependency_attestation_example": "finalization-candidates/FD-FC-PGRH/FINAL-0001/trusted-dependency-attestation.example.json",
+    "observed_compiled_dependency_bytes": 6278245046,
+    "observed_toolchain_bytes": 3037354159,
+    "actual_finalizer_deployed": false,
+    "static_fixture_receipt": "evidence/infrastructure/NETCUP_FINALIZER_STATIC_FIXTURE_45550622132.json",
+    "synthetic_checks_passed": 6
+  }
+}
