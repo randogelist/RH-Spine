@@ -1,0 +1,168 @@
+name: "[NETCUP][CONTAINERS][INVENTORY][NO-LEAN]"
+run-name: "[NETCUP][CONTAINERS][INVENTORY][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-stale-container-cleanup'
+    paths:
+      - '.github/workflows/netcup-container-inventory.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: "Inventory Docker state without deleting containers"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 15
+    steps:
+      - name: Inspect Docker through the authorized privilege route
+        env:
+          NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+
+          out="$GITHUB_WORKSPACE/ci-results/netcup-container-inventory"
+          mkdir -p "$out"
+
+          mode=NONE
+          run_docker() { docker "$@"; }
+
+          if docker info >/dev/null 2>&1; then
+            mode=DIRECT_DOCKER_SOCKET
+          elif sudo -n docker info >/dev/null 2>&1; then
+            mode=PASSWORDLESS_SUDO
+            run_docker() { sudo -n docker "$@"; }
+          elif [[ -n "${NETCUP_ROOT_PASSWORD:-}" ]] && \
+               printf '%s\n' "$NETCUP_ROOT_PASSWORD" | sudo -S -p '' docker info >/dev/null 2>&1; then
+            mode=PROTECTED_REPOSITORY_SECRET
+            run_docker() {
+              printf '%s\n' "$NETCUP_ROOT_PASSWORD" | sudo -S -p '' docker "$@"
+            }
+          else
+            cat > "$out/result.json" <<'JSON'
+          {
+            "schema": "netcup-container-inventory-v1",
+            "status": "PRIVILEGE_ROUTE_BLOCKED",
+            "hostname": "v2202607376101477840",
+            "docker_inventory_available": false,
+            "deletion_performed": false,
+            "lean_execution": "NONE"
+          }
+          JSON
+            echo "CONTAINER_INVENTORY=PRIVILEGE_ROUTE_BLOCKED"
+            echo "NETCUP_ROOT_PASSWORD_PRESENT=$([[ -n "${NETCUP_ROOT_PASSWORD:-}" ]] && echo YES || echo NO)"
+            echo "LEAN_EXECUTION=NONE"
+            exit 0
+          fi
+
+          echo "PRIVILEGE_MODE=$mode" | tee "$out/summary.txt"
+          echo "LEAN_EXECUTION=NONE" | tee -a "$out/summary.txt"
+          echo "DELETION_PERFORMED=NO" | tee -a "$out/summary.txt"
+
+          run_docker version > "$out/docker-version.txt" 2>&1
+          run_docker info > "$out/docker-info.txt" 2>&1
+          run_docker system df -v > "$out/docker-system-df.txt" 2>&1
+          run_docker ps -a --no-trunc \
+            --format '{{json .}}' > "$out/containers.jsonl"
+          run_docker image ls --digests --no-trunc \
+            --format '{{json .}}' > "$out/images.jsonl"
+          run_docker volume ls --format '{{json .}}' > "$out/volumes.jsonl"
+          run_docker network ls --no-trunc --format '{{json .}}' > "$out/networks.jsonl"
+
+          mapfile -t ids < <(run_docker ps -aq --no-trunc)
+          if (( ${#ids[@]} > 0 )); then
+            run_docker inspect "${ids[@]}" > "$out/container-inspect.json"
+          else
+            printf '[]\n' > "$out/container-inspect.json"
+          fi
+
+          python3 - "$out/container-inspect.json" "$out/result.json" "$mode" <<'PY'
+          import datetime, json, pathlib, re, sys
+          source, destination, mode = sys.argv[1:]
+          containers = json.load(open(source))
+          now = datetime.datetime.now(datetime.timezone.utc)
+          protected_name = re.compile(
+              r"(netcup-lean-workbench|netcup-gpt|rh-spine|actions-runner|github-runner)",
+              re.I,
+          )
+          rows = []
+          candidates = []
+          for item in containers:
+              state = item.get("State", {})
+              config = item.get("Config", {})
+              name = item.get("Name", "").lstrip("/")
+              created_raw = item.get("Created")
+              try:
+                  created = datetime.datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
+                  age_hours = (now - created).total_seconds() / 3600
+              except Exception:
+                  age_hours = None
+              status = state.get("Status")
+              protected = bool(protected_name.search(name)) or config.get("Labels", {}).get(
+                  "netcup.preserve"
+              ) == "true"
+              stale_candidate = (
+                  status in {"exited", "dead", "created"}
+                  and age_hours is not None
+                  and age_hours >= 24
+                  and not protected
+              )
+              row = {
+                  "id": item.get("Id"),
+                  "name": name,
+                  "image": config.get("Image"),
+                  "status": status,
+                  "running": state.get("Running"),
+                  "exit_code": state.get("ExitCode"),
+                  "created": created_raw,
+                  "age_hours": age_hours,
+                  "restart_policy": item.get("HostConfig", {}).get("RestartPolicy", {}).get("Name"),
+                  "protected": protected,
+                  "stale_candidate": stale_candidate,
+                  "labels": config.get("Labels") or {},
+              }
+              rows.append(row)
+              if stale_candidate:
+                  candidates.append(row)
+          payload = {
+              "schema": "netcup-container-inventory-v1",
+              "status": "INVENTORY_COMPLETE",
+              "hostname": "v2202607376101477840",
+              "privilege_mode": mode,
+              "container_count": len(rows),
+              "stale_candidate_count": len(candidates),
+              "containers": rows,
+              "stale_candidates": candidates,
+              "candidate_rule": (
+                  "status in exited/dead/created; age >=24h; name not matching "
+                  "protected service patterns; netcup.preserve label not true"
+              ),
+              "deletion_performed": False,
+              "lean_execution": "NONE",
+              "created_utc": now.isoformat().replace("+00:00", "Z"),
+          }
+          pathlib.Path(destination).write_text(
+              json.dumps(payload, indent=2, sort_keys=True) + "\n"
+          )
+          print(json.dumps({
+              "container_count": len(rows),
+              "stale_candidate_count": len(candidates),
+              "candidates": [c["name"] for c in candidates],
+          }, indent=2, sort_keys=True))
+          PY
+
+          cat "$out/result.json"
+
+      - name: Preserve inventory evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-container-inventory-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-container-inventory/
+          if-no-files-found: error
+          retention-days: 30

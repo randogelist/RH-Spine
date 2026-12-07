@@ -1,0 +1,23 @@
+name: "[NETCUP][SYSTEM-PRUNE][SEALED-ROOT][DISABLED][NO-LEAN]"
+run-name: "[NETCUP][SYSTEM-PRUNE][SEALED-ROOT][DISABLED][NO-LEAN] ${{ github.sha }}"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disabled:
+    name: "One-time root channel is disabled"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 5
+    steps:
+      - name: Report disabled single-use channel
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          echo "SEALED_ROOT_MAINTENANCE=DISABLED"
+          echo "REASON=CREDENTIAL_REJECTED_AND_SERVER_PRIVATE_KEY_DESTROYED"
+          echo "ROOT_CHANGES=NONE"
+          echo "LEAN_EXECUTION=NONE"

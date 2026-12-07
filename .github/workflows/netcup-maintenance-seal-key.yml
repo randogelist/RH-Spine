@@ -1,0 +1,84 @@
+name: "[NETCUP][MAINTENANCE][ONE-TIME-SEAL-KEY][NO-LEAN]"
+run-name: "[NETCUP][MAINTENANCE][ONE-TIME-SEAL-KEY][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-stale-container-cleanup'
+    paths:
+      - '.github/workflows/netcup-maintenance-seal-key.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    name: "Generate a server-local one-time maintenance seal key"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 10
+    steps:
+      - name: Generate private key on Netcup and export public half only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(hostname)" = "v2202607376101477840"
+          command -v openssl >/dev/null
+
+          key_id="${GITHUB_SHA}"
+          key_root="/home/ghrunner/.config/netcup-maintenance/keys/$key_id"
+          out="$GITHUB_WORKSPACE/ci-results/netcup-maintenance-seal-key"
+          mkdir -p "$key_root" "$out"
+          chmod 0700 "/home/ghrunner/.config/netcup-maintenance" \
+            "/home/ghrunner/.config/netcup-maintenance/keys" "$key_root"
+
+          private="$key_root/private.pem"
+          public="$out/public.pem"
+
+          if [[ -e "$private" ]]; then
+            echo "ONE_TIME_PRIVATE_KEY_ALREADY_EXISTS"
+            exit 30
+          fi
+
+          umask 077
+          openssl genpkey \
+            -algorithm RSA \
+            -pkeyopt rsa_keygen_bits:3072 \
+            -out "$private"
+          chmod 0600 "$private"
+          openssl pkey -in "$private" -pubout -out "$public"
+          chmod 0644 "$public"
+
+          fingerprint="$(openssl pkey -pubin -in "$public" -outform DER \
+            | sha256sum | awk '{print $1}')"
+
+          python3 - "$out/metadata.json" "$key_id" "$fingerprint" <<'PY'
+          import datetime, json, pathlib, sys
+          out, key_id, fingerprint = sys.argv[1:]
+          payload = {
+              "schema": "netcup-one-time-maintenance-seal-key-v1",
+              "hostname": "v2202607376101477840",
+              "key_id": key_id,
+              "algorithm": "RSA-3072-OAEP-SHA256",
+              "public_key_fingerprint_sha256": fingerprint,
+              "private_key_location": "NETCUP_SERVER_LOCAL_ONLY",
+              "private_key_exported": False,
+              "lean_execution": "NONE",
+              "created_utc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
+          }
+          pathlib.Path(out).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+          print(json.dumps(payload, indent=2, sort_keys=True))
+          PY
+
+          echo "ONE_TIME_SEAL_KEY=READY"
+          echo "KEY_ID=$key_id"
+          echo "PRIVATE_KEY_EXPORTED=NO"
+          echo "LEAN_EXECUTION=NONE"
+
+      - name: Publish public key and metadata only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-maintenance-seal-public-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-maintenance-seal-key/
+          if-no-files-found: error
+          retention-days: 1

@@ -1,0 +1,83 @@
+name: "[NETCUP][CONTAINERS][EXACT-ID-CLEANUP][NO-LEAN]"
+run-name: "[NETCUP][CONTAINERS][EXACT-ID-CLEANUP][NO-LEAN] ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - 'patch/netcup-stale-container-cleanup'
+    paths:
+      - 'NETCUP_CONTAINER_CLEANUP_REQUEST.json'
+      - 'ops/netcup-container-cleanup/cleanup-stale-containers.sh'
+      - '.github/workflows/netcup-container-cleanup.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcup-exact-container-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: "Remove only exact authorized stopped container IDs"
+    runs-on: [self-hosted, linux, x64, rh-spine]
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact cleanup revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          clean: true
+          fetch-depth: 1
+
+      - name: Check whether the cleanup request is enabled
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          enabled="$(python3 - <<'PY'
+          import json
+          print('true' if json.load(open('NETCUP_CONTAINER_CLEANUP_REQUEST.json'))['enabled'] else 'false')
+          PY
+          )"
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          echo "CLEANUP_REQUEST_ENABLED=$enabled"
+
+      - name: Execute exact-ID guarded cleanup
+        if: steps.request.outputs.enabled == 'true'
+        env:
+          NETCUP_ROOT_PASSWORD: ${{ secrets.NETCUP_ROOT_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ops/netcup-container-cleanup/cleanup-stale-containers.sh \
+            NETCUP_CONTAINER_CLEANUP_REQUEST.json
+
+      - name: Record disabled request without deletion
+        if: steps.request.outputs.enabled != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=ci-results/netcup-container-cleanup
+          mkdir -p "$out"
+          cat > "$out/result.json" <<'JSON'
+          {
+            "schema": "netcup-container-cleanup-result-v1",
+            "status": "REQUEST_DISABLED",
+            "removed_container_count": 0,
+            "deletion_performed": false,
+            "lean_execution": "NONE"
+          }
+          JSON
+          echo 'CONTAINER_CLEANUP=REQUEST_DISABLED'
+          echo 'LEAN_EXECUTION=NONE'
+
+      - name: Preserve cleanup evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: netcup-container-cleanup-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/netcup-container-cleanup/
+          if-no-files-found: error
+          retention-days: 30
